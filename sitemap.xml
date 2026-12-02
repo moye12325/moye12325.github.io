@@ -362,15 +362,6 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/about/</loc>
-    
-    <lastmod>2024-10-31</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://www.kanes.top/archives/</loc>
     
     <lastmod>2024-10-31</lastmod>
@@ -380,7 +371,7 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/links/</loc>
+    <loc>https://www.kanes.top/about/</loc>
     
     <lastmod>2024-10-31</lastmod>
     
@@ -390,6 +381,15 @@
   
   <url>
     <loc>https://www.kanes.top/categories/</loc>
+    
+    <lastmod>2024-10-31</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.kanes.top/links/</loc>
     
     <lastmod>2024-10-31</lastmod>
     
@@ -1226,6 +1226,15 @@
   </url>
   
   <url>
+    <loc>https://www.kanes.top/2022/08/16/HW8/</loc>
+    
+    <lastmod>2022-08-16</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://www.kanes.top/2022/08/16/HW9/</loc>
     
     <lastmod>2022-08-16</lastmod>
@@ -1236,15 +1245,6 @@
   
   <url>
     <loc>https://www.kanes.top/2022/08/16/Homework%206%20-%20Generative%20Adversarial%20Network/</loc>
-    
-    <lastmod>2022-08-16</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://www.kanes.top/2022/08/16/HW8/</loc>
     
     <lastmod>2022-08-16</lastmod>
     
@@ -1334,7 +1334,7 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%AF%94%E8%B5%9B%E8%AE%B0%E5%BD%95/</loc>
+    <loc>https://www.kanes.top/2022/08/16/%E6%9D%8E%E5%AE%8F%E6%AF%85%E7%AC%AC%E4%BA%8C%E8%8A%82/</loc>
     
     <lastmod>2022-08-16</lastmod>
     
@@ -1343,7 +1343,7 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%9D%8E%E5%AE%8F%E6%AF%85%E7%AC%AC%E4%BA%8C%E8%8A%82/</loc>
+    <loc>https://www.kanes.top/2022/08/16/%E6%AF%94%E8%B5%9B%E8%AE%B0%E5%BD%95/</loc>
     
     <lastmod>2022-08-16</lastmod>
     
@@ -1379,7 +1379,7 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-%E4%BD%BF%E7%94%A8%E5%9D%97%E4%B8%AD%E7%9A%84%E7%BD%91%E7%BB%9C/</loc>
+    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-Residual%20Networks/</loc>
     
     <lastmod>2022-08-16</lastmod>
     
@@ -1388,7 +1388,7 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-Residual%20Networks/</loc>
+    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-%E4%BD%BF%E7%94%A8%E5%9D%97%E4%B8%AD%E7%9A%84%E7%BD%91%E7%BB%9C/</loc>
     
     <lastmod>2022-08-16</lastmod>
     
@@ -1424,6 +1424,15 @@
   </url>
   
   <url>
+    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%89%E8%8A%82-SoftMax/</loc>
+    
+    <lastmod>2022-08-16</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%89%E8%8A%82-%E6%84%9F%E7%9F%A5%E6%9C%BA/</loc>
     
     <lastmod>2022-08-16</lastmod>
@@ -1433,7 +1442,7 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%89%E8%8A%82-SoftMax/</loc>
+    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%89%E8%8A%82-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/</loc>
     
     <lastmod>2022-08-16</lastmod>
     
@@ -1451,7 +1460,7 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%89%E8%8A%82-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/</loc>
+    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B9%9D%E8%8A%82-%E6%9D%9F%E6%90%9C%E7%B4%A2/</loc>
     
     <lastmod>2022-08-16</lastmod>
     
@@ -1470,15 +1479,6 @@
   
   <url>
     <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B9%9D%E8%8A%82-%E9%95%BF%E7%9F%AD%E6%9C%9F%E8%AE%B0%E5%BF%86%E7%BD%91%E7%BB%9C%EF%BC%88LSTM%EF%BC%89/</loc>
-    
-    <lastmod>2022-08-16</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B9%9D%E8%8A%82-%E6%9D%9F%E6%90%9C%E7%B4%A2/</loc>
     
     <lastmod>2022-08-16</lastmod>
     
@@ -1523,7 +1523,7 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%94%E8%8A%82-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%B1%82%E3%80%81%E8%AF%BB%E5%86%99%E6%96%87%E4%BB%B6%E3%80%81GPU/</loc>
+    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%94%E8%8A%82-%E5%B1%82%E5%92%8C%E5%9D%97/</loc>
     
     <lastmod>2022-08-16</lastmod>
     
@@ -1532,7 +1532,7 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%94%E8%8A%82-%E5%B1%82%E5%92%8C%E5%9D%97/</loc>
+    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%94%E8%8A%82-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%B1%82%E3%80%81%E8%AF%BB%E5%86%99%E6%96%87%E4%BB%B6%E3%80%81GPU/</loc>
     
     <lastmod>2022-08-16</lastmod>
     
@@ -1649,7 +1649,7 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E6%A0%B7%E5%BC%8F%E8%BF%81%E7%A7%BB/</loc>
+    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E5%BE%AE%E8%B0%83/</loc>
     
     <lastmod>2022-08-16</lastmod>
     
@@ -1658,7 +1658,7 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E5%BE%AE%E8%B0%83/</loc>
+    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E6%A0%B7%E5%BC%8F%E8%BF%81%E7%A7%BB/</loc>
     
     <lastmod>2022-08-16</lastmod>
     
@@ -1676,7 +1676,25 @@
   </url>
   
   <url>
+    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E8%BD%AC%E7%BD%AE%E5%8D%B7%E7%A7%AF/</loc>
+    
+    <lastmod>2022-08-16</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
     <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E9%94%9A%E6%A1%86/</loc>
+    
+    <lastmod>2022-08-16</lastmod>
+    
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%BA%8C%E8%8A%82-%E5%A4%9AGPU%E8%AE%AD%E7%BB%83/</loc>
     
     <lastmod>2022-08-16</lastmod>
     
@@ -1694,25 +1712,7 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E8%BD%AC%E7%BD%AE%E5%8D%B7%E7%A7%AF/</loc>
-    
-    <lastmod>2022-08-16</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%BA%8C%E8%8A%82-%E7%A1%AC%E4%BB%B6%E3%80%81CPU%E3%80%81GPU/</loc>
-    
-    <lastmod>2022-08-16</lastmod>
-    
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%BA%8C%E8%8A%82-%E5%A4%9AGPU%E8%AE%AD%E7%BB%83/</loc>
     
     <lastmod>2022-08-16</lastmod>
     
@@ -1739,7 +1739,7 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E8%8A%82-BahdanauAttention/</loc>
+    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E8%8A%82-TransformerModel/</loc>
     
     <lastmod>2022-08-16</lastmod>
     
@@ -1748,7 +1748,7 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E8%8A%82-TransformerModel/</loc>
+    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E8%8A%82-BahdanauAttention/</loc>
     
     <lastmod>2022-08-16</lastmod>
     
@@ -1840,7 +1840,7 @@
 
   <url>
     <loc>https://www.kanes.top/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
