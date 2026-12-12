@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Python, 全栈开发, 编程学习, 技术分享, moye12325">
+    
+    <meta name="author" content="moye">
+    
+    <!-- Completely eliminate flash of wrong theme -->
+    <script>
+        (function() {
+            const THEME_KEY = "REDEFINE-THEME-STATUS";
+            const DARK = "dark", LIGHT = "light";
+            
+            // Get preferred theme
+            function getTheme() {
+                try {
+                    const saved = localStorage.getItem(THEME_KEY);
+                    if (saved) {
+                        const { isDark } = JSON.parse(saved);
+                        return isDark ? DARK : LIGHT;
+                    }
+                } catch (e) {}
+                
+                return matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
+            }
+            
+            // Apply theme to document
+            function applyTheme(theme) {
+                const isDark = theme === DARK;
+                const root = document.documentElement;
+                
+                // Set data attribute for CSS variables
+                root.setAttribute("data-theme", theme);
+                
+                // Set classes for compatibility
+                root.classList.add(theme);
+                root.classList.remove(isDark ? LIGHT : DARK);
+                root.style.colorScheme = theme;
+            }
+            
+            // Initial application
+            const theme = getTheme();
+            applyTheme(theme);
+            
+            // Listen for system preference changes
+            matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
+                // Only update if using system preference (no localStorage entry)
+                if (!localStorage.getItem(THEME_KEY)) {
+                    applyTheme(matches ? DARK : LIGHT);
+                }
+            });
+            
+            // Set body classes once DOM is ready
+            if (document.readyState !== "loading") {
+                document.body.classList.add(theme + "-mode");
+            } else {
+                document.addEventListener("DOMContentLoaded", () => {
+                    document.body.classList.add(theme + "-mode");
+                    document.body.classList.remove((theme === DARK ? LIGHT : DARK) + "-mode");
+                });
+            }
+        })();
+    </script>
+    
+    <!-- Critical CSS to prevent flash -->
+    <style>
+        :root[data-theme="dark"] {
+            --background-color: #202124;
+            --background-color-transparent: rgba(32, 33, 36, 0.6);
+            --second-background-color: #2d2e32;
+            --third-background-color: #34353a;
+            --third-background-color-transparent: rgba(32, 33, 36, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #ffffff;
+            --second-text-color: #eeeeee;
+            --third-text-color: #bebec6;
+            --fourth-text-color: #999999;
+            --default-text-color: #bebec6;
+            --invert-text-color: #373D3F;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(255, 255, 255, 0.08);
+            --shadow-color-2: rgba(255, 255, 255, 0.05);
+        }
+        
+        :root[data-theme="light"] {
+            --background-color: #fff;
+            --background-color-transparent: rgba(255, 255, 255, 0.6);
+            --second-background-color: #f8f8f8;
+            --third-background-color: #f2f2f2;
+            --third-background-color-transparent: rgba(241, 241, 241, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #16171a;
+            --second-text-color: #2f3037;
+            --third-text-color: #5e5e5e;
+            --fourth-text-color: #eeeeee;
+            --default-text-color: #373D3F;
+            --invert-text-color: #bebec6;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(0, 0, 0, 0.08);
+            --shadow-color-2: rgba(0, 0, 0, 0.05);
+        }
+        
+        body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+        
+        /* Apply body classes as soon as DOM is ready */
+        :root[data-theme="dark"] body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+    </style>
+    
+    <!-- preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    
+    <!--- Seo Part-->
+    
+    <link rel="canonical" href="https://www.kanes.top/2026/12/12/ai-daily-2026-12-12/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+    
+    
+    
+        
+        <meta name="description" content="从 38 条内容中筛选出 12 条重要资讯。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 日报 · 2026-12-12">
+<meta property="og:url" content="https://www.kanes.top/2026/12/12/ai-daily-2026-12-12/">
+<meta property="og:site_name" content="Moye的日常">
+<meta property="og:description" content="从 38 条内容中筛选出 12 条重要资讯。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.kanes.top/images/redefine-og.webp">
+<meta property="article:published_time" content="2026-12-12T01:55:43.000Z">
+<meta property="article:modified_time" content="2026-12-12T01:55:43.000Z">
+<meta property="article:author" content="moye12325">
+<meta property="article:tag" content="AI 日报">
+<meta property="article:tag" content="Horizon">
+<meta property="article:tag" content="周刊">
+<meta property="article:tag" content="自动生成">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://www.kanes.top/images/redefine-og.webp">
+    
+    
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="/images/favicon.png" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon.png">
+    <meta name="theme-color" content="#A31F34">
+    <link rel="shortcut icon" href="/images/favicon.png">
+    <!--- Page Info-->
+    
+    <title>
+        
+            AI 日报 · 2026-12-12 | Moye活着的记录
+        
+    </title>
+
+    
+<link rel="stylesheet" href="/fonts/Chillax/chillax.css">
+
+
+    <!--- Inject Part-->
+    
+
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    
+        
+<link rel="stylesheet" href="/css/build/tailwind.css">
+
+    
+
+    
+<link rel="stylesheet" href="/fonts/GeistMono/geist-mono.css">
+
+    
+<link rel="stylesheet" href="/fonts/Geist/geist.css">
+
+    <!--- Font Part-->
+    
+    
+    
+    
+    
+    
+        
+<script src="/js/build/libs/anime.min.js"></script>
+
+    
+
+    <script id="hexo-configurations">
+    window.config = {"hostname":"www.kanes.top","root":"/","language":"zh-CN","path":"search.xml"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.5,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":true,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#A31F34","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":true,"custom_message":null},"side_tools":{"gear_rotation":true,"auto_expand":true},"open_graph":{"enable":true,"image":"/images/redefine-og.webp","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"/images/banner-light.webp","dark":"/images/banner-dark.webp"},"title":"OK, so what?","subtitle":{"text":["What matters most in life is often invisible."],"hitokoto":{"enable":true,"show_author":true,"api":"https://v1.hitokoto.cn/?c=a&c=d&c=i&c=k"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/moye12325","instagram":null,"zhihu":null,"twitter":null,"email":null,"music":"https://music.163.com/#/user/home?id=609685181","bilibili":"https://space.bilibili.com/180380237"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","style":{"light":"neutral","dark":"dark"}}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#f78736","right":"#367df7","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"博客":{"icon":"fa-regular fa-book","submenus":{"全部文章":"/archives/","分类":"/categories/","标签":"/tags/","归档":"/archives/"}},"随笔":{"path":"/categories/随笔/","icon":"fa-regular fa-pen"},"AI日报":{"path":"/categories/AI日报/","icon":"fa-regular fa-newspaper"},"项目":{"path":"/projects/","icon":"fa-regular fa-folder"},"关于":{"path":"/about/","icon":"fa-regular fa-user"},"友链":{"path":"/links/","icon":"fa-regular fa-link"}},"search":{"enable":true,"preload":true}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":true,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":{"博客":{"path":"/archives/","icon":"fa-regular fa-book"},"随笔":{"path":"/notes/","icon":"fa-regular fa-pen"},"项目":{"path":"/projects/","icon":"fa-regular fa-folder"},"友链":{"path":"/links/","icon":"fa-regular fa-link"},"关于":{"path":"/about/","icon":"fa-regular fa-user"},"Tags":{"path":"/tags/","icon":"fa-regular fa-tags"},"Categories":{"path":"/categories/","icon":"fa-regular fa-folder"}}},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
+    window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
+    window.data = {"masonry":false};
+  </script>
+    
+    <!--- Fontawesome Part-->
+    
+<link rel="stylesheet" href="/fontawesome/fontawesome.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/brands.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/solid.min.css">
+
+    
+<link rel="stylesheet" href="/fontawesome/regular.min.css">
+
+    
+    
+    
+    
+<meta name="generator" content="Hexo 8.1.1"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Moye的日常","url":"https://www.kanes.top/"},{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI 日报 · 2026-12-12","description":"从 38 条内容中筛选出 12 条重要资讯。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2026/12/12/ai-daily-2026-12-12/"},"author":{"@type":"Person","name":"moye12325"},"publisher":{"@type":"Organization","name":"Moye的日常","url":"https://www.kanes.top/"},"datePublished":"2026-12-12T01:55:43.000Z","dateModified":"2026-12-12T01:55:43.000Z","image":"https://www.kanes.top/images/redefine-og.webp","keywords":"AI 日报, 自动生成, Horizon, 周刊"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"AI 日报 · 2026-12-12","item":"https://www.kanes.top/2026/12/12/ai-daily-2026-12-12/"}]}]</script></head>
+
+
+
+<body>
+	<div class="progress-bar-container">
+	
+
+	
+	<span class="pjax-progress-bar"></span>
+	<!--        <span class="swup-progress-icon">-->
+	<!--            <i class="fa-solid fa-circle-notch fa-spin"></i>-->
+	<!--        </span>-->
+	
+</div>
+
+<style>
+    :root {
+        --preloader-background-color: #fff;
+        --preloader-text-color: #000;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --preloader-background-color: #202124;
+            --preloader-text-color: #fff;
+        }
+    }
+
+    @media (prefers-color-scheme: light) {
+        :root {
+            --preloader-background-color: #fff;
+            --preloader-text-color: #000;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .ml13 {
+            font-size: 2.6rem !important; /* Adjust this value as needed */
+        }
+    }
+
+    .preloader {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem; /* Tailwind 'gap-4' is 1rem */
+        align-items: center;
+        justify-content: center;
+        position: fixed;
+        padding: 12px;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh; /* 'h-screen' is 100% of the viewport height */
+        background-color: var(--preloader-background-color);
+        z-index: 1100; /* 'z-[1100]' sets the z-index */
+        transition: opacity 0.2s ease-in-out;
+    }
+
+    .ml13 {
+        font-size: 3.2rem;
+        /* text-transform: uppercase; */
+        color: var(--preloader-text-color);
+        letter-spacing: -1px;
+        font-weight: 500;
+        font-family: 'Chillax-Variable', sans-serif;
+        text-align: center;
+    }
+
+    .ml13 .word {
+        display: inline-flex;
+        flex-wrap: wrap;
+        white-space: nowrap;
+    }
+
+    .ml13 .letter {
+        display: inline-block;
+        line-height: 1em;
+    }
+</style>
+
+<div class="preloader">
+    <h2 class="ml13">
+        Moye活着的记录
+    </h2>
+    <script>
+        var textWrapper = document.querySelector('.ml13');
+        // Split text into words
+        var words = textWrapper.textContent.trim().split(' ');
+
+        // Clear the existing content
+        textWrapper.innerHTML = '';
+
+        // Wrap each word and its letters in spans
+        words.forEach(function(word) {
+            var wordSpan = document.createElement('span');
+            wordSpan.classList.add('word');
+            wordSpan.innerHTML = word.replace(/\S/g, "<span class='letter'>$&</span>");
+            textWrapper.appendChild(wordSpan);
+            textWrapper.appendChild(document.createTextNode(' ')); // Add space between words
+        });
+
+        var animation = anime.timeline({ loop: true })
+            .add({
+                targets: '.ml13 .letter',
+                translateY: [20, 0],
+                translateZ: 0,
+                opacity: [0, 1],
+                filter: ['blur(5px)', 'blur(0px)'],
+                easing: "easeOutExpo",
+                duration: 1200,
+                delay: (el, i) => 300 + 20 * i,
+            })
+            .add({
+                targets: '.ml13 .letter',
+                translateY: [0, -20],
+                opacity: [1, 0],
+                filter: ['blur(0px)', 'blur(5px)'],
+                easing: "easeInExpo",
+                duration: 1000,
+                delay: (el, i) => 15 * i,
+                complete: function() {
+                    hidePreloader();
+                }
+            }, '-=700');
+
+
+        let themeStatus = JSON.parse(localStorage.getItem('REDEFINE-THEME-STATUS'))?.isDark;
+
+        // If the theme status is not found in local storage, check the preferred color scheme
+        if (themeStatus === undefined || themeStatus === null) {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                themeStatus = 'dark';
+            } else {
+                themeStatus = 'light';
+            }
+        }
+
+        // Now you can use the themeStatus variable in your code
+        if (themeStatus) {
+            document.documentElement.style.setProperty('--preloader-background-color', '#202124');
+            document.documentElement.style.setProperty('--preloader-text-color', '#fff');
+        } else {
+            document.documentElement.style.setProperty('--preloader-background-color', '#fff');
+            document.documentElement.style.setProperty('--preloader-text-color', '#000');
+        }
+
+        window.addEventListener('load', function () {
+            setTimeout(hidePreloader, 5000); // Call hidePreloader after 5000 milliseconds if not already called by animation
+        });
+
+        function hidePreloader() {
+            var preloader = document.querySelector('.preloader');
+            preloader.style.opacity = '0';
+            setTimeout(function () {
+                preloader.style.display = 'none';
+            }, 200);
+        }
+    </script>
+</div>
+
+<main class="page-container" id="swup">
+
+	
+
+	<div class="main-content-container flex flex-col justify-between min-h-dvh">
+		<div class="main-content-header">
+			<header class="navbar-container px-6 md:px-12">
+    <div class="navbar-content transition-navbar ">
+        <div class="left">
+            
+            <a class="logo-title" href="/">
+                
+                Moye活着的记录
+                
+            </a>
+        </div>
+
+        <div class="right">
+            <!-- PC -->
+            <div class="desktop">
+                <ul class="navbar-list">
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/"
+                                        >
+                                    <i class="fa-regular fa-house fa-fw"></i>
+                                    首页
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class="has-dropdown"
+                                   href="#"
+                                        onClick=&#34;return false;&#34;>
+                                    <i class="fa-regular fa-book fa-fw"></i>
+                                    博客
+                                    <i class="fa-solid fa-chevron-down fa-fw"></i>
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                                    <ul class="sub-menu">
+                                        
+                                            <li>
+                                                <a href="/archives/">
+                                                    全部文章
+                                                </a>
+                                            </li>
+                                        
+                                            <li>
+                                                <a href="/categories/">
+                                                    分类
+                                                </a>
+                                            </li>
+                                        
+                                            <li>
+                                                <a href="/tags/">
+                                                    标签
+                                                </a>
+                                            </li>
+                                        
+                                            <li>
+                                                <a href="/archives/">
+                                                    归档
+                                                </a>
+                                            </li>
+                                        
+                                    </ul>
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/categories/%E9%9A%8F%E7%AC%94/"
+                                        >
+                                    <i class="fa-regular fa-pen fa-fw"></i>
+                                    随笔
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/categories/AI%E6%97%A5%E6%8A%A5/"
+                                        >
+                                    <i class="fa-regular fa-newspaper fa-fw"></i>
+                                    AI日报
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/projects/"
+                                        >
+                                    <i class="fa-regular fa-folder fa-fw"></i>
+                                    项目
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/about/"
+                                        >
+                                    <i class="fa-regular fa-user fa-fw"></i>
+                                    关于
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/links/"
+                                        >
+                                    <i class="fa-regular fa-link fa-fw"></i>
+                                    友链
+                                    
+                                </a>
+
+                                <!-- Submenu -->
+                                
+                            </li>
+                    
+                    
+                        <li class="navbar-item search search-popup-trigger">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </li>
+                    
+                </ul>
+            </div>
+            <!-- Mobile -->
+            <div class="mobile">
+                
+                    <div class="icon-item search search-popup-trigger"><i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                
+                <div class="icon-item navbar-bar">
+                    <div class="navbar-bar-middle"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile sheet -->
+    <div class="navbar-drawer h-dvh w-full absolute top-0 left-0 bg-background-color flex flex-col justify-between">
+        <ul class="drawer-navbar-list flex flex-col px-4 justify-center items-start">
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/"
+                        >
+                            <span>
+                                首页
+                            </span>
+                            
+                                <i class="fa-regular fa-house fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item-sub text-base my-1.5 flex flex-col w-full">
+                        
+                        <div class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary cursor-pointer text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                             navbar-data-toggle="submenu-博客"
+                        >
+                            <span>
+                                博客
+                            </span>
+                            
+                                <i class="fa-solid fa-chevron-right fa-sm fa-fw transition-all"></i>
+                            
+                        </div>
+                        
+
+                        
+                            <div class="flex-col items-start px-2 py-2 hidden" data-target="submenu-博客">
+                                
+                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                        <a class=" text-third-text-color text-xl"
+                                           href="/archives/">全部文章</a>
+                                    </div>
+                                
+                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                        <a class=" text-third-text-color text-xl"
+                                           href="/categories/">分类</a>
+                                    </div>
+                                
+                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                        <a class=" text-third-text-color text-xl"
+                                           href="/tags/">标签</a>
+                                    </div>
+                                
+                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
+                                        <a class=" text-third-text-color text-xl"
+                                           href="/archives/">归档</a>
+                                    </div>
+                                
+                            </div>
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/categories/%E9%9A%8F%E7%AC%94/"
+                        >
+                            <span>
+                                随笔
+                            </span>
+                            
+                                <i class="fa-regular fa-pen fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/categories/AI%E6%97%A5%E6%8A%A5/"
+                        >
+                            <span>
+                                AI日报
+                            </span>
+                            
+                                <i class="fa-regular fa-newspaper fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/projects/"
+                        >
+                            <span>
+                                项目
+                            </span>
+                            
+                                <i class="fa-regular fa-folder fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/about/"
+                        >
+                            <span>
+                                关于
+                            </span>
+                            
+                                <i class="fa-regular fa-user fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/links/"
+                        >
+                            <span>
+                                友链
+                            </span>
+                            
+                                <i class="fa-regular fa-link fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
+                        
+                    </li>
+            
+
+            
+            
+                
+                    
+                    
+                    
+                    
+                    
+                    
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full active"
+                           href="/tags/"
+                        >
+                            <span>Tags</span>
+                            <i class="fa-regular fa-tags fa-sm fa-fw"></i>
+                        </a>
+                    </li>
+                
+                    
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full active"
+                           href="/categories/"
+                        >
+                            <span>Categories</span>
+                            <i class="fa-regular fa-folder fa-sm fa-fw"></i>
+                        </a>
+                    </li>
+                
+            
+        </ul>
+
+        <div class="statistics flex justify-around my-2.5">
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags/">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">76</div>
+        <div class="label text-third-text-color text-sm">标签</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories/">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">16</div>
+        <div class="label text-third-text-color text-sm">分类</div>
+    </a>
+    <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives/">
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">197</div>
+        <div class="label text-third-text-color text-sm">文章</div>
+    </a>
+</div>
+    </div>
+
+    <div class="window-mask"></div>
+
+</header>
+
+
+		</div>
+
+		<div class="main-content-body transition-fade-up">
+			
+
+			<div class="main-content">
+				<div class="post-page-container flex relative justify-between box-border w-full h-full">
+	<div class="article-content-container">
+
+		<div class="article-title relative w-full">
+			
+			<div class="w-full flex items-center pt-6 justify-start">
+				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">AI 日报 · 2026-12-12</h1>
+			</div>
+			
+		</div>
+
+		
+		<div class="article-header flex flex-row gap-2 items-center px-2 sm:px-6 md:px-8">
+			<div class="avatar w-[46px] h-[46px] flex-shrink-0 rounded-medium border border-border-color p-[1px]">
+				<img src="/images/avatar.png">
+			</div>
+			<div class="info flex flex-col justify-between">
+				<div class="author flex items-center">
+					<span class="name text-default-text-color text-lg font-semibold">moye</span>
+					
+					<span class="author-label ml-1.5 text-xs px-2 py-0.5 rounded-small text-third-text-color border border-shadow-color-1">Lv6</span>
+					
+				</div>
+				<div class="meta-info">
+					<div class="article-meta-info">
+    <span class="article-date article-meta-item">
+        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
+        <span class="desktop">2026-12-12 09:55:43</span>
+        <span class="mobile">2026-12-12 09:55:43</span>
+        <span class="hover-info">创建</span>
+    </span>
+    
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-12 09:55:43</span>
+            <span class="mobile">2026-12-12 09:55:43</span>
+            <span class="hover-info">更新</span>
+        </span>
+    
+
+    
+        <span class="article-categories article-meta-item">
+            <i class="fa-regular fa-folders"></i>&nbsp;
+            <ul>
+                
+                
+                    
+                        
+                        <li>
+                            <a href="/categories/AI%E6%97%A5%E6%8A%A5/">AI日报</a>&nbsp;
+                        </li>
+                    
+                    
+                
+            </ul>
+        </span>
+    
+    
+        <span class="article-tags article-meta-item">
+            <i class="fa-regular fa-tags"></i>&nbsp;
+            <ul>
+                
+                    <li>
+                        <a href="/tags/AI-%E6%97%A5%E6%8A%A5/">AI 日报</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E8%87%AA%E5%8A%A8%E7%94%9F%E6%88%90/">自动生成</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/Horizon/">Horizon</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E5%91%A8%E5%88%8A/">周刊</a>&nbsp;
+                    </li>
+                
+            </ul>
+        </span>
+    
+
+    
+    
+    
+    
+        <span class="article-pv article-meta-item">
+            <i class="fa-regular fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
+        </span>
+    
+</div>
+
+				</div>
+			</div>
+		</div>
+		
+
+		
+
+
+		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
+			<blockquote>
+<p>从 38 条内容中筛选出 12 条重要资讯。</p>
+</blockquote>
+<hr>
+<p><strong>AI 实战方法</strong></p>
+<ol>
+<li><a href="#item-ai-practice-1">演化策略做 LLM 微调：一条不依赖反向传播的替代路线</a> ⭐️ 7.0&#x2F;10</li>
+<li><a href="#item-ai-practice-2">datasette-graphql 3.2a0 让 Datasette Agent 协助编写 GraphQL 查询</a> ⭐️ 5.0&#x2F;10</li>
+<li><a href="#item-ai-practice-3">Crush v1.0：Charm 的终端 AI 编码代理发布 1.0</a> ⭐️ 4.0&#x2F;10</li>
+</ol>
+<p><strong>科技新闻</strong></p>
+<ol>
+<li><a href="#item-tech-news-1">Cosmopolitan Libc 5.0 发布：errno 改为常量</a> ⭐️ 8.0&#x2F;10</li>
+<li><a href="#item-tech-news-2">密码学研究者公开声明引发开放权重与国家安全讨论</a> ⭐️ 7.0&#x2F;10</li>
+<li><a href="#item-tech-news-3">RISC-V ISA 手册成为 ISO&#x2F;IEC 26791 国际标准</a> ⭐️ 7.0&#x2F;10</li>
+</ol>
+<p><strong>AI 创作者雷达</strong></p>
+<ol>
+<li><a href="#item-ai-creator-1">OpenAI 一句话发布 GPT‑6.3 Astra</a> ⭐️ 6.0&#x2F;10</li>
+</ol>
+<p><strong>中文周刊</strong></p>
+<ol>
+<li><a href="#item-weekly-1">BestBlogs.dev 第 125 期导读：递归自我改进</a> ⭐️ 6.0&#x2F;10</li>
+<li><a href="#item-weekly-2">1Link.Fun 单条分享：GitHub Sponsor 捐赠到账金额争议</a> ⭐️ 4.0&#x2F;10</li>
+<li><a href="#item-weekly-3">不死鸟每日分享 2026 年 12 月：安卓追番资源与 REIMS-VGPU</a> ⭐️ 4.0&#x2F;10</li>
+<li><a href="#item-weekly-4">1Link.Fun 单条动态：苍蝇模拟器小游戏</a> ⭐️ 2.0&#x2F;10</li>
+<li><a href="#item-weekly-5">这不是周刊正文，只是一条 Mastodon 年度总结动态</a> ⭐️ 1.0&#x2F;10</li>
+</ol>
+<hr>
+<h2 id="AI-实战方法"><a href="#AI-实战方法" class="headerlink" title="AI 实战方法"></a>AI 实战方法</h2><div id="item-ai-practice-1"></div>
+
+<h3 id="演化策略做-LLM-微调：一条不依赖反向传播的替代路线-⭐️-7-0-10"><a href="#演化策略做-LLM-微调：一条不依赖反向传播的替代路线-⭐️-7-0-10" class="headerlink" title="演化策略做 LLM 微调：一条不依赖反向传播的替代路线 ⭐️ 7.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://arxiv.org/abs/2509.24372" >演化策略做 LLM 微调：一条不依赖反向传播的替代路线<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 7.0&#x2F;10</h3><p>这是 arXiv 上的一篇论文（编号 2509.24372），提出把演化策略（ES）用于大模型微调，作为强化学习之外的一种可扩展方案；Hacker News 上的讨论围绕它的成本结构与适用范围展开。按评论者的理解，ES 通过采样扰动来估计梯度，不需要保存优化器状态，因此显存占用可能明显低于反向传播；代价是计算量大，但可以大规模并行，跨节点甚至跨机房的数据传输需求也更低。与现有 RL 微调相比，它更适合在已接近收敛的权重上做“小幅扰动＋爬山”，而不适合预训练。需要说明：所给材料中没有论文的实验设置、量化结果和硬件要求，上述收益大多属于评论者的推断而非已验证结论。</p>
+<p>hackernews · mrkn1 · 12月11日 17:12 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=50855968" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「怎么用」</strong> 现有材料不足以给出可操作的上手步骤：论文的训练硬件配置、最少需要多少路并行扰动等关键参数，评论者明确指出未被说明。可行的做法是先读原文及其实验部分，评论中提到的代码仓库 <a class="link"   target="_blank" rel="noopener" href="https://github.com/VsonicV/es-at-scale" >https://github.com/VsonicV/es-at-scale<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> 可用于核对实现细节。适用场景可先限定为“已有较好基座模型、只做微调”的情况，并把它与现有 RL 流程并行评估，而不是直接替换。</p>
+<p><strong>「为何值得注意」</strong> 讨论中的关注点在于：在 agentic RL 里梯度本来就通过采样构造，改用 ES 的路线显得顺理成章，同时它可能绕开反向传播对显存和互联的硬性要求。但目前这些仍是评论者的判断，论文能否在真实规模上兑现，尚未在材料中得到证实。另有评论指出该论文实际提交于 2025 年 9 月 29 日，并非全新工作。</p>
+<p><strong>「讨论中的共识与疑问」</strong> 较一致的看法是：ES 计算密集但易于并行，省去优化器状态后显存门槛可能下降，并且只适合微调不适合预训练。分歧与待补的部分集中在硬件需求、最少并行扰动数量，以及它相对 RL 的实际收敛效率——有评论认为 RL 需要的迭代轮次更少。这些多是基于摘要与直觉的推断，样本有限，不宜当作结论。</p>
+<p><strong>标签</strong>: <code>#LLM fine-tuning</code>, <code>#evolution strategies</code>, <code>#reinforcement learning</code>, <code>#training paradigm</code>, <code>#research paper</code></p>
+<hr>
+<div id="item-ai-practice-2"></div>
+
+<h3 id="datasette-graphql-3-2a0-让-Datasette-Agent-协助编写-GraphQL-查询-⭐️-5-0-10"><a href="#datasette-graphql-3-2a0-让-Datasette-Agent-协助编写-GraphQL-查询-⭐️-5-0-10" class="headerlink" title="datasette-graphql 3.2a0 让 Datasette Agent 协助编写 GraphQL 查询 ⭐️ 5.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/" >datasette-graphql 3.2a0 让 Datasette Agent 协助编写 GraphQL 查询<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 5.0&#x2F;10</h3><p>datasette-graphql 插件的作用是给 Datasette 增加 GraphQL 端点，让用户能对 SQLite 中的数据执行 GraphQL 查询。3.2a0 版本新增了与 Datasette Agent 的可选集成：当 datasette-graphql 与 Datasette Agent 一起安装时，Agent 会获得用于协助编写和测试 GraphQL 查询的工具（#110）。作者用一段视频演示了该插件与 Datasette Agent 的配合，其中包括模型针对他误做成反范式的鹈鹕数据给出变通方案。相对旧做法，变化在于查询构造环节可以由 Agent 参与；但这是 alpha 版本，材料未给出性能对比或可复现的评测细节。</p>
+<p>rss · Simon Willison · 12月11日 23:52</p>
+<p><strong>「怎么用」</strong> 如果你已经在 Datasette 中通过 datasette-graphql 提供 GraphQL 接口，并希望让 AI 协助编写查询，可以把 datasette-graphql 3.2a0 与 Datasette Agent 同时安装，Agent 便会在编写和测试 GraphQL 查询时提供工具支持。注意这是 alpha 版本，材料未说明具体操作步骤、模型配置要求或配额限制；首次尝试前需要自行查阅插件与 Agent 的文档确认安装细节。</p>
+<p><strong>「为何此刻值得注意」</strong> GraphQL 支持本身并非新事物，这次的变化是该项目把 AI 助手接入查询构造流程；而目前仅是 3.2a0 的 alpha 特性，实际收益尚缺少可验证数据，影响也主要限于 Datasette&#x2F;SQLite 生态的使用者。</p>
+<p><strong>标签</strong>: <code>#datasette</code>, <code>#graphql</code>, <code>#sqlite</code>, <code>#ai-assisted-coding</code>, <code>#tooling</code>, <code>#demo</code></p>
+<hr>
+<div id="item-ai-practice-3"></div>
+
+<h3 id="Crush-v1-0：Charm-的终端-AI-编码代理发布-1-0-⭐️-4-0-10"><a href="#Crush-v1-0：Charm-的终端-AI-编码代理发布-1-0-⭐️-4-0-10" class="headerlink" title="Crush v1.0：Charm 的终端 AI 编码代理发布 1.0 ⭐️ 4.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://github.com/charmbracelet/crush/releases/tag/v1.0.0" >Crush v1.0：Charm 的终端 AI 编码代理发布 1.0<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 4.0&#x2F;10</h3><p>Charm 的终端 AI 编码代理 Crush 发布了 v1.0。不过本条材料只包含仓库与发布页链接、标题和社区评论，没有附上发布说明正文，因此无法确认 v1.0 相较此前版本新增了哪些能力，也看不到版本号细节、价格、基准测试或与其他工具的对比数据。换句话说，目前能确认的只是“版本号到了 1.0”这一事实，而它相对 Claude Code、OpenCode 等同类工具的实际差异，在现有证据下仍然不明确。</p>
+<p>hackernews · andreynering · 12月11日 18:05 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=50856699" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「怎么用」</strong> 如果你已经用终端工作流跑 AI 编码代理，可以打开该发布页查看变更说明，再决定要不要替换现有工具；但本条材料没有提供安装方式、配置项或迁移步骤，首次尝试前需要自行确认这些信息。更实际的做法是先弄清楚它与你当前工具的功能差集，而不是仅凭 1.0 这个版本号切换。</p>
+<p><strong>「社区讨论」</strong> 评论里的主要疑问是“只用 Claude Code 会错过什么”：有用户直言这类工具很少讲清楚实践层面的差别。也有人称赞 Charm 的品牌与 TUI 设计风格，同时有用户表示被可爱的名字和 logo 吸引，但工具本身没能留住自己。唯一的体验性说法是一位用户称 Crush 的界面不合自己口味，但抛开界面风格，它比 OpenCode 更稳健；这属于个人感受，且评论提到 Crush 与 OpenCode 有人员与项目渊源，不宜当作结论。</p>
+<p><strong>标签</strong>: <code>#AI coding agent</code>, <code>#terminal</code>, <code>#tool release</code>, <code>#Claude Code alternative</code></p>
+<hr>
+<h2 id="科技新闻"><a href="#科技新闻" class="headerlink" title="科技新闻"></a>科技新闻</h2><div id="item-tech-news-1"></div>
+
+<h3 id="Cosmopolitan-Libc-5-0-发布：errno-改为常量-⭐️-8-0-10"><a href="#Cosmopolitan-Libc-5-0-发布：errno-改为常量-⭐️-8-0-10" class="headerlink" title="Cosmopolitan Libc 5.0 发布：errno 改为常量 ⭐️ 8.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://github.com/jart/cosmopolitan/releases/tag/5.0.0" >Cosmopolitan Libc 5.0 发布：errno 改为常量<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 8.0&#x2F;10</h3><p>Cosmopolitan Libc v5.0 已发布，一项关键变更是把 errno 值从符号形式改为常量。评论者引述发布说明称，为在 C&#x2F;C++ 中按符号进行 switch 分支而做的语言改动将在下一版本移除，并称这曾是对 Rust 支持的一大障碍。该版本还加入了纯 DSP 的音频转 MIDI 转录器。</p>
+<p>hackernews · rowbin · 12月11日 23:10 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=50860580" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景」</strong> Cosmopolitan Libc 是一个独立的 C 标准库实现，它的卖点在于让同一份编译产物跨操作系统运行，因此常被拿来与静态链接的 Musl 等替代 libc 方案比较。采用这类“自带 libc”路线的项目通常要自行替换字符串函数、内存分配器和 DNS 解析器等部件，这也是评估 Cosmopolitan 时的主要迁移成本所在。</p>
+<p><strong>「影响」</strong> 对希望用 Rust 调用 Cosmopolitan 的开发者来说，errno 常量化可减少绑定层对符号值的特殊处理，但这只是消除一个障碍，并不等同于 Rust 支持已经完成。依赖旧 errno 形式或相关 C&#x2F;C++ 分支扩展的代码在升级到 v5.0 及后续版本时需要检查兼容性。</p>
+<p><strong>「社区讨论」</strong> 有评论者赞赏“自带 libc”的路线，但表示 ClickHouse 的完全静态构建目前仍使用打过补丁的 Musl，因为 Musl 需要替换字符串函数、分配器和 DNS 解析器等才能满足需求。也有人质疑纯 DSP 音频转 MIDI 转录器为何属于 libc。</p>
+<p><strong>标签</strong>: <code>#Cosmopolitan Libc</code>, <code>#C standard library</code>, <code>#cross-platform binaries</code>, <code>#Rust support</code>, <code>#static linking</code></p>
+<hr>
+<div id="item-tech-news-2"></div>
+
+<h3 id="密码学研究者公开声明引发开放权重与国家安全讨论-⭐️-7-0-10"><a href="#密码学研究者公开声明引发开放权重与国家安全讨论-⭐️-7-0-10" class="headerlink" title="密码学研究者公开声明引发开放权重与国家安全讨论 ⭐️ 7.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://cryptography-letter.ai/" >密码学研究者公开声明引发开放权重与国家安全讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 7.0&#x2F;10</h3><p>密码学研究者发布了一份公开声明（cryptography-letter.ai），但提供的材料没有包含声明正文，因此无法核实其具体诉求、完整签署者名单或政策结论。Hacker News 的讨论主要围绕开放权重 AI、研究访问权和国家安全管制展开；有评论称签署者包括 cirg.org 半数以上成员，但该说法仅来自评论。</p>
+<p>hackernews · johnwards · 12月11日 13:13 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=50852427" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「相关背景」</strong> Horizon 12 月 1 日的日报曾报道，密码学事件审查组（CIRG）就 AI 公司 Anthropic 的格密码研究发布初步评估，认定那属于理论层面的量子密码分析进展，针对的是参数规模远大于实际部署方案的假想格基后量子系统，并非实际破解，且目前尚不存在密码学相关规模的量子计算机。该条目显示 CIRG 正在评估 AI 相关机构产出的密码学研究；本条目的讨论中也有评论者指出，此次声明的签署者中超过半数是 cirg.org 成员。不过所提供的材料没有给出这份声明本身的具体条文，其诉求只能从讨论语境（开放权重模型、研究准入与国家安全管制）推断。</p>
+<p><strong>「社区讨论」</strong> 评论者将此事与上世纪 90 年代的“加密战争”类比，认为当年曾以延缓学术界理解来维持 NSA 优势；也有人据此主张应保护开放权重模型，因为存在要求 AI 模型闭源和受控的压力。还有评论批评声明像是在乞求访问权，认为研究者可以自行合作构建模型；另一条评论则称美国政府尤其是 NSA 正在反向收紧内部使用，甚至讨论要求用 AI 做密码学研究需安全许可，但这些说法未获材料独立核实。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a class="link"   target="_blank" rel="noopener" href="https://cirg.org/statements/1/?dedupe" >2026-12-01 — CIRG 初步评估 Anthropic 格密码研究：无实际破解<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#AI policy</code>, <code>#cryptography</code>, <code>#open-weight models</code>, <code>#research access</code>, <code>#national security</code></p>
+<hr>
+<div id="item-tech-news-3"></div>
+
+<h3 id="RISC-V-ISA-手册成为-ISO-IEC-26791-国际标准-⭐️-7-0-10"><a href="#RISC-V-ISA-手册成为-ISO-IEC-26791-国际标准-⭐️-7-0-10" class="headerlink" title="RISC-V ISA 手册成为 ISO&#x2F;IEC 26791 国际标准 ⭐️ 7.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://riscv.org/blog/riscv-isa-iso-iec-26791-international-standard/" >RISC-V ISA 手册成为 ISO&#x2F;IEC 26791 国际标准<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 7.0&#x2F;10</h3><p>RISC-V ISA 手册已作为 ISO&#x2F;IEC 26791 国际标准获得批准，这是 RISC-V 生态在标准流程层面的一次进展，并未涉及指令集本身的技术变更。RISC-V 国际基金会在博客中公布了这一消息；现有材料没有说明该标准涵盖哪些手册版本、何时正式生效，也没有说明标准文本的获取与授权条件。</p>
+<p>hackernews · thebeardisred · 12月11日 18:23 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=50856949" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景」</strong> RISC-V 指令集手册原本以公开文档形式维护，社区评论提到其 GitHub 仓库仍可免费获取。此次以 ISO&#x2F;IEC 26791 编号进入 ISO&#x2F;IEC 国际标准体系后，正式标准文本通常经 ISO 渠道发布，因此有评论担心获取需付费；免费公开版本与 ISO 版本的并存关系需以官方发布方式为准。</p>
+<p><strong>「影响」</strong> 对于需要在采购、认证或合规文档中引用正式标准编号的芯片厂商与系统集成商，ISO&#x2F;IEC 26791 提供了一个可引用的国际标准编号，不必只引用基金会自行发布的规范。但现有材料未说明该编号对应哪个手册版本，也未说明标准文本是否收费，因此能否直接替代现有引用尚不明确。</p>
+<p><strong>「社区讨论」</strong> 评论者的关注点集中在获取成本上：一位评论者担心今后阅读这些手册需要支付 100 瑞士法郎，另一位则指出手册似乎仍可像以往一样从 GitHub 免费获取。这些说法属于评论者的预期与个人判断，现有材料未加以确认。</p>
+<p><strong>标签</strong>: <code>#RISC-V</code>, <code>#ISO/IEC 26791</code>, <code>#open ISA</code>, <code>#standards</code>, <code>#hardware</code></p>
+<hr>
+<h2 id="AI-创作者雷达"><a href="#AI-创作者雷达" class="headerlink" title="AI 创作者雷达"></a>AI 创作者雷达</h2><div id="item-ai-creator-1"></div>
+
+<h3 id="OpenAI-一句话发布-GPT‑6-3-Astra-⭐️-6-0-10"><a href="#OpenAI-一句话发布-GPT‑6-3-Astra-⭐️-6-0-10" class="headerlink" title="OpenAI 一句话发布 GPT‑6.3 Astra ⭐️ 6.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://openai.com/index/introducing-gpt-6-3-astra" >OpenAI 一句话发布 GPT‑6.3 Astra<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 6.0&#x2F;10</h3><p>OpenAI 官方博客于 2026 年 12 月 11 日发布一句话，宣布新旗舰模型 GPT‑6.3 Astra，称其用于“最困难的工作”。帖子未提供模型能力、基准测试、可用性、定价或发布时间等可验证细节。受影响的人群和具体使用场景尚不明确，需要等待后续官方信息或独立验证。</p>
+<p>rss · OpenAI Blog · 12月11日 19:00</p>
+<p><strong>「内容角度」</strong> 可做角度：把这篇官方发布当作信息核对清单，逐项列出 OpenAI 目前确认了什么、尚未公布什么，并说明在缺少能力、基准、可用性和定价信息时，哪些判断暂不能下。</p>
+<p><strong>标签</strong>: <code>#OpenAI</code>, <code>#GPT-6.3 Astra</code>, <code>#模型发布</code>, <code>#产品动态</code>, <code>#信息不足</code></p>
+<hr>
+<h2 id="中文周刊"><a href="#中文周刊" class="headerlink" title="中文周刊"></a>中文周刊</h2><div id="item-weekly-1"></div>
+
+<h3 id="BestBlogs-dev-第-125-期导读：递归自我改进-⭐️-6-0-10"><a href="#BestBlogs-dev-第-125-期导读：递归自我改进-⭐️-6-0-10" class="headerlink" title="BestBlogs.dev 第 125 期导读：递归自我改进 ⭐️ 6.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://dujian.net/columns/ai-featured-weekly/issues/2026-W50?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=newsletter" >BestBlogs.dev 第 125 期导读：递归自我改进<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 6.0&#x2F;10</h3><p>BestBlogs.dev 第 125 期以「递归自我改进」（RSI）为主题，从工程团队已在做的实践讲起，再讨论模型能否用一次试错的结果让下一轮学得更好，共列出本周 10 个 AI 精选亮点，并附带公开专栏的测试进展与反馈征集。</p>
+<p>本期 10 条亮点全部属于 AI 相关，其中多条落在 agent 工作流与 skill 化实践上（如 Factory 把重复评审意见写进技能和静态检查、LangChain 讨论跨对话要带回什么），也有模型选型、评测治理、多模态编辑与行业调查。本期没有专门讲 MCP 的条目，也没有独立的 Python 生态更新。</p>
+<p>rss · BestBlogs精选 · 12月11日 03:26</p>
+<p><strong>「值得点开」</strong></p>
+<ol>
+<li>Richard Socher 与阶跃星辰张祥雨谈递归自我改进：Socher 把模型修订提示词、自行提出并检验训练改动放在不同层次上；张祥雨用图像重建举例，模型比对渲染结果与原图、修正差异并把过程留作训练材料，是把「递归」讲得最具体的一条。</li>
+<li>阿里技术的代码评审工程复盘＋Anthropic 多智能体模拟实验：前者把改代码和维护测试题的权限分开，后者试了书面规则与个人配额，其中一项模拟评审里明确规则改善了紧急修复的处理，适合关注评测与规则设计的人。</li>
+<li>Factory 的约两周功能工作演示：演示如何保存计划、交接记录和界面录屏，并把反复出现的评审意见写进技能和静态检查，让下一轮更早发现同类问题——skill 化沉淀的直接案例。</li>
+<li>腾讯 Super Agent 的产品视角＋Datawhale 王大鹏的 DeepSeek Super-agent 飞书落地：前者讲用户交出任务后在哪看进度、何时接管，后者展示闲聊被过滤、有明确目标的请求进入工单并回到同一任务的实际交接。</li>
+<li>GitHub Copilot Fusion 与 MiniMax Code 的成本对照：前者为任务每一步选择模型和推理强度，后者用同一底层模型和评分器比较运行框架、看上下文保留或压缩对开销的影响，两篇口径不同，适合为下次工具选型想清楚该记哪些账。</li>
+<li>Ollama 联合创始人的团队回顾＋皮尤研究中心调查：前者讲小团队如何从 Kubernetes 基础设施转向本地推理、把客户通话需求整理成工单；后者给出 72% 美国成年人认为 AI 发展太快的数字，两者并读能看到能力与成本之外的另一种视角。</li>
+</ol>
+<p><strong>标签</strong>: <code>#AI 周刊</code>, <code>#递归自我改进</code>, <code>#智能体</code>, <code>#模型训练</code>, <code>#专栏测试</code></p>
+<hr>
+<div id="item-weekly-2"></div>
+
+<h3 id="1Link-Fun-单条分享：GitHub-Sponsor-捐赠到账金额争议-⭐️-4-0-10"><a href="#1Link-Fun-单条分享：GitHub-Sponsor-捐赠到账金额争议-⭐️-4-0-10" class="headerlink" title="1Link.Fun 单条分享：GitHub Sponsor 捐赠到账金额争议 ⭐️ 4.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://techhub.social/@1link/117765168999703485" >1Link.Fun 单条分享：GitHub Sponsor 捐赠到账金额争议<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 4.0&#x2F;10</h3><p>这条内容来自 1Link.Fun 科技周刊的社交账号，未标注期号，也不是一期完整的周刊，只是一条单条分享。内容是围绕 GitHub Sponsor 的社区质疑：OpenFreeMap 仓库作者发现自己收到的一次性捐赠金额不对，用户捐了 1060 美元，实际到账只有 60 美元，并附了一篇微信公众号文章的链接。需要说明的是，1060 与 60 这两个数字出自该条分享的转述和作者本人的观察，并非 GitHub 官方说明；原文没有给出平台规则或手续费的拆解，因此这个差额的成因目前仍不确定。</p>
+<p>按你关注的方向看，本期没有 AI 模型、Agent、AI 编程工具相关的内容，也没有 Skill、MCP 或 Python 生态的更新，AI 相关内容不多。这条内容更接近开源赞助机制与平台抽成方面的讨论，如果你的兴趣不在这里，可以直接跳过。</p>
+<p>rss · 1Link.Fun 科技周刊 · 12月11日 01:51</p>
+<p><strong>标签</strong>: <code>#GitHub Sponsor</code>, <code>#开源捐赠</code>, <code>#OpenFreeMap</code>, <code>#社区争议</code></p>
+<hr>
+<div id="item-weekly-3"></div>
+
+<h3 id="不死鸟每日分享-2026-年-12-月：安卓追番资源与-REIMS-VGPU-⭐️-4-0-10"><a href="#不死鸟每日分享-2026-年-12-月：安卓追番资源与-REIMS-VGPU-⭐️-4-0-10" class="headerlink" title="不死鸟每日分享 2026 年 12 月：安卓追番资源与 REIMS-VGPU ⭐️ 4.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://iui.su/216/" >不死鸟每日分享 2026 年 12 月：安卓追番资源与 REIMS-VGPU<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 4.0&#x2F;10</h3><p>这是「不死鸟官网」每日分享栏目 2026 年 12 月的更新页，页面本身只是栏目说明加投稿入口，并非按期编号的正式周刊。目前可见的正文只有 12 月 12 日一条：调整了安卓看漫画、追动漫新番相关的不可用链接并更新了部分内容，同时提到 REIMS-VGPU 支持。按 AI、Skill、MCP、Python 这四类来看，本期相关内容基本为零，可判断的信息也很有限，暂时没有值得单独点开的 AI 类亮点。</p>
+<p>rss · 不死鸟月刊分享 · 12月12日 01:31</p>
+<p><strong>标签</strong>: <code>#每日分享</code>, <code>#资源更新</code>, <code>#安卓应用</code>, <code>#动漫漫画</code>, <code>#VGPU</code></p>
+<hr>
+<div id="item-weekly-4"></div>
+
+<h3 id="1Link-Fun-单条动态：苍蝇模拟器小游戏-⭐️-2-0-10"><a href="#1Link-Fun-单条动态：苍蝇模拟器小游戏-⭐️-2-0-10" class="headerlink" title="1Link.Fun 单条动态：苍蝇模拟器小游戏 ⭐️ 2.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://techhub.social/@1link/117766724811126480" >1Link.Fun 单条动态：苍蝇模拟器小游戏<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 2.0&#x2F;10</h3><p>这不是一期周刊正刊，而是 1Link.Fun 科技周刊账号在 Mastodon 上发布的一条短动态：作者偶然发现一款“苍蝇模拟器”小游戏，觉得挺好玩，并附上了游戏地址（nkworks-games.com&#x2F;jugyochu&#x2F;），带上 #game 和 #长毛象安利大会 两个标签。条目没有期号，也没有周刊的栏目结构和多条资源整理，属于单条随手分享，因此无法概括本期覆盖的主题方向。</p>
+<p>本期 AI、skill、MCP、Python 相关内容为 0 条，没有任何这四类内容可以列出；这条动态本身只是一款独立小游戏的推荐，与上述方向无关。</p>
+<p>rss · 1Link.Fun 科技周刊 · 12月11日 08:26</p>
+<p><strong>标签</strong>: <code>#游戏推荐</code>, <code>#独立小游戏</code>, <code>#单条动态</code>, <code>#非周刊正文</code></p>
+<hr>
+<div id="item-weekly-5"></div>
+
+<h3 id="这不是周刊正文，只是一条-Mastodon-年度总结动态-⭐️-1-0-10"><a href="#这不是周刊正文，只是一条-Mastodon-年度总结动态-⭐️-1-0-10" class="headerlink" title="这不是周刊正文，只是一条 Mastodon 年度总结动态 ⭐️ 1.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://techhub.social/@1link/117765980771251495" >这不是周刊正文，只是一条 Mastodon 年度总结动态<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 1.0&#x2F;10</h3><p>该条目是 1Link.Fun 科技周刊作者在 Mastodon 上发布的一条短动态，并不是周刊正文，也没有期号、栏目或条目结构。内容只是作者发现 Mastodon 也推出了年底总结（标签 #wrapstodon2026），觉得好玩，建议大家查看自己的年度画像。本期没有可供挑选的 AI、skill、MCP 或 Python 相关内容，因此没有列出值得点开的条目。</p>
+<p>rss · 1Link.Fun 科技周刊 · 12月11日 05:17</p>
+<p><strong>标签</strong>: <code>#Mastodon</code>, <code>#年度总结</code>, <code>#社交媒体动态</code>, <code>#非周刊正文</code></p>
+<hr>
+<p><em>本文由 <a class="link"   target="_blank" rel="noopener" href="https://github.com/Thysrael/Horizon" >Horizon<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> 自动采集公开信息源生成，摘要与点评为机器产出，链接均指向原文。</em></p>
+<!-- flag of hidden posts -->
+		</div>
+
+		
+		<div class="post-copyright-info w-full my-8 px-2 sm:px-6 md:px-8">
+			<div class="article-copyright-info-container">
+    <ul>
+        <li><strong>标题:</strong> AI 日报 · 2026-12-12</li>
+        <li><strong>作者:</strong> moye</li>
+        <li><strong>创建于
+                :</strong> 2026-12-12 09:55:43</li>
+        
+            <li>
+                <strong>更新于
+                    :</strong> 2026-12-12 09:55:43
+            </li>
+        
+        <li>
+            <strong>链接:</strong> https://www.kanes.top/2026/12/12/ai-daily-2026-12-12/
+        </li>
+        <li>
+            <strong>
+                版权声明:
+            </strong>
+            
+
+            
+                本文章采用 <a class="license" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY-NC-SA 4.0</a> 进行许可。
+            
+        </li>
+    </ul>
+</div>
+
+		</div>
+		
+
+		
+		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/AI-%E6%97%A5%E6%8A%A5/">#AI 日报</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E8%87%AA%E5%8A%A8%E7%94%9F%E6%88%90/">#自动生成</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/Horizon/">#Horizon</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E5%91%A8%E5%88%8A/">#周刊</a>&nbsp;
+			</li>
+			
+		</ul>
+		
+
+		
+
+		
+
+
+		
+		<div class="comment-container px-2 sm:px-6 md:px-8 pb-8">
+			<div class="comments-container mt-10 w-full ">
+    <div id="comment-anchor" class="w-full h-2.5"></div>
+    <div class="comment-area-title w-full my-1.5 md:my-2.5 text-xl md:text-3xl font-bold">
+        评论
+    </div>
+    
+
+        
+            
+    <div id="giscus-container"></div>
+    <script data-swup-reload-script defer>
+        async function loadGiscus() {
+            const giscusConfig = {
+                'src': 'https://giscus.app/client.js',
+                'data-repo': 'moye12325/moye12325.github.io',
+                'data-repo-id': 'R_kgDOQMk3jQ',
+                'data-category': 'General',
+                'data-category-id': 'DIC_kwDOQMk3jc4DCzwZ',
+                'data-mapping': 'pathname',
+                'data-strict': '0',
+                'data-reactions-enabled': '1',
+                'data-emit-metadata': '1',
+                'data-theme': 'preferred_color_scheme',
+                'data-lang': 'zh-CN',
+                'data-input-position': 'bottom',
+                'data-loading': 'lazy',
+                'crossorigin': 'anonymous',
+                'async': true
+            }
+            const giscusScript = document.createElement('script');
+            for (const key in giscusConfig) {
+                giscusScript.setAttribute(key, giscusConfig[key]);
+            }
+            document.getElementById('giscus-container').appendChild(giscusScript);
+        }
+        if ('true') {
+            let loadGiscusTimeout = setTimeout(() => {
+                loadGiscus();
+                clearTimeout(loadGiscusTimeout);
+            }, 1000);
+        } else {
+            document.addEventListener('DOMContentLoaded', loadGiscus);
+        }
+    </script>
+
+
+        
+        
+    
+</div>
+
+		</div>
+		
+	</div>
+
+	
+	<div class="toc-content-container">
+		<div class="post-toc-wrap">
+	<div class="post-toc">
+		<div class="toc-title">目录</div>
+		<div class="page-title">AI 日报 · 2026-12-12</div>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#AI-%E5%AE%9E%E6%88%98%E6%96%B9%E6%B3%95"><span class="nav-number">1.</span> <span class="nav-text">AI 实战方法</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%BC%94%E5%8C%96%E7%AD%96%E7%95%A5%E5%81%9A-LLM-%E5%BE%AE%E8%B0%83%EF%BC%9A%E4%B8%80%E6%9D%A1%E4%B8%8D%E4%BE%9D%E8%B5%96%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD%E7%9A%84%E6%9B%BF%E4%BB%A3%E8%B7%AF%E7%BA%BF-%E2%AD%90%EF%B8%8F-7-0-10"><span class="nav-number">1.1.</span> <span class="nav-text">演化策略做 LLM 微调：一条不依赖反向传播的替代路线 ⭐️ 7.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#datasette-graphql-3-2a0-%E8%AE%A9-Datasette-Agent-%E5%8D%8F%E5%8A%A9%E7%BC%96%E5%86%99-GraphQL-%E6%9F%A5%E8%AF%A2-%E2%AD%90%EF%B8%8F-5-0-10"><span class="nav-number">1.2.</span> <span class="nav-text">datasette-graphql 3.2a0 让 Datasette Agent 协助编写 GraphQL 查询 ⭐️ 5.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Crush-v1-0%EF%BC%9ACharm-%E7%9A%84%E7%BB%88%E7%AB%AF-AI-%E7%BC%96%E7%A0%81%E4%BB%A3%E7%90%86%E5%8F%91%E5%B8%83-1-0-%E2%AD%90%EF%B8%8F-4-0-10"><span class="nav-number">1.3.</span> <span class="nav-text">Crush v1.0：Charm 的终端 AI 编码代理发布 1.0 ⭐️ 4.0&#x2F;10</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A7%91%E6%8A%80%E6%96%B0%E9%97%BB"><span class="nav-number">2.</span> <span class="nav-text">科技新闻</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Cosmopolitan-Libc-5-0-%E5%8F%91%E5%B8%83%EF%BC%9Aerrno-%E6%94%B9%E4%B8%BA%E5%B8%B8%E9%87%8F-%E2%AD%90%EF%B8%8F-8-0-10"><span class="nav-number">2.1.</span> <span class="nav-text">Cosmopolitan Libc 5.0 发布：errno 改为常量 ⭐️ 8.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AF%86%E7%A0%81%E5%AD%A6%E7%A0%94%E7%A9%B6%E8%80%85%E5%85%AC%E5%BC%80%E5%A3%B0%E6%98%8E%E5%BC%95%E5%8F%91%E5%BC%80%E6%94%BE%E6%9D%83%E9%87%8D%E4%B8%8E%E5%9B%BD%E5%AE%B6%E5%AE%89%E5%85%A8%E8%AE%A8%E8%AE%BA-%E2%AD%90%EF%B8%8F-7-0-10"><span class="nav-number">2.2.</span> <span class="nav-text">密码学研究者公开声明引发开放权重与国家安全讨论 ⭐️ 7.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#RISC-V-ISA-%E6%89%8B%E5%86%8C%E6%88%90%E4%B8%BA-ISO-IEC-26791-%E5%9B%BD%E9%99%85%E6%A0%87%E5%87%86-%E2%AD%90%EF%B8%8F-7-0-10"><span class="nav-number">2.3.</span> <span class="nav-text">RISC-V ISA 手册成为 ISO&#x2F;IEC 26791 国际标准 ⭐️ 7.0&#x2F;10</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#AI-%E5%88%9B%E4%BD%9C%E8%80%85%E9%9B%B7%E8%BE%BE"><span class="nav-number">3.</span> <span class="nav-text">AI 创作者雷达</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#OpenAI-%E4%B8%80%E5%8F%A5%E8%AF%9D%E5%8F%91%E5%B8%83-GPT%E2%80%916-3-Astra-%E2%AD%90%EF%B8%8F-6-0-10"><span class="nav-number">3.1.</span> <span class="nav-text">OpenAI 一句话发布 GPT‑6.3 Astra ⭐️ 6.0&#x2F;10</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%AD%E6%96%87%E5%91%A8%E5%88%8A"><span class="nav-number">4.</span> <span class="nav-text">中文周刊</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#BestBlogs-dev-%E7%AC%AC-125-%E6%9C%9F%E5%AF%BC%E8%AF%BB%EF%BC%9A%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B-%E2%AD%90%EF%B8%8F-6-0-10"><span class="nav-number">4.1.</span> <span class="nav-text">BestBlogs.dev 第 125 期导读：递归自我改进 ⭐️ 6.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1Link-Fun-%E5%8D%95%E6%9D%A1%E5%88%86%E4%BA%AB%EF%BC%9AGitHub-Sponsor-%E6%8D%90%E8%B5%A0%E5%88%B0%E8%B4%A6%E9%87%91%E9%A2%9D%E4%BA%89%E8%AE%AE-%E2%AD%90%EF%B8%8F-4-0-10"><span class="nav-number">4.2.</span> <span class="nav-text">1Link.Fun 单条分享：GitHub Sponsor 捐赠到账金额争议 ⭐️ 4.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8D%E6%AD%BB%E9%B8%9F%E6%AF%8F%E6%97%A5%E5%88%86%E4%BA%AB-2026-%E5%B9%B4-12-%E6%9C%88%EF%BC%9A%E5%AE%89%E5%8D%93%E8%BF%BD%E7%95%AA%E8%B5%84%E6%BA%90%E4%B8%8E-REIMS-VGPU-%E2%AD%90%EF%B8%8F-4-0-10"><span class="nav-number">4.3.</span> <span class="nav-text">不死鸟每日分享 2026 年 12 月：安卓追番资源与 REIMS-VGPU ⭐️ 4.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1Link-Fun-%E5%8D%95%E6%9D%A1%E5%8A%A8%E6%80%81%EF%BC%9A%E8%8B%8D%E8%9D%87%E6%A8%A1%E6%8B%9F%E5%99%A8%E5%B0%8F%E6%B8%B8%E6%88%8F-%E2%AD%90%EF%B8%8F-2-0-10"><span class="nav-number">4.4.</span> <span class="nav-text">1Link.Fun 单条动态：苍蝇模拟器小游戏 ⭐️ 2.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%BF%99%E4%B8%8D%E6%98%AF%E5%91%A8%E5%88%8A%E6%AD%A3%E6%96%87%EF%BC%8C%E5%8F%AA%E6%98%AF%E4%B8%80%E6%9D%A1-Mastodon-%E5%B9%B4%E5%BA%A6%E6%80%BB%E7%BB%93%E5%8A%A8%E6%80%81-%E2%AD%90%EF%B8%8F-1-0-10"><span class="nav-number">4.5.</span> <span class="nav-text">这不是周刊正文，只是一条 Mastodon 年度总结动态 ⭐️ 1.0&#x2F;10</span></a></li></ol></li></ol>
+
+	</div>
+</div>
+	</div>
+	
+</div>
+			</div>
+
+			
+		</div>
+
+		<div class="main-content-footer">
+			<footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
+    <div class="info-container py-3 text-center">
+        
+        <div class="text-center">
+            &copy;
+            
+              <span>2022</span>
+              -
+            
+            2026&nbsp;&nbsp;<i class="fa-solid fa-heart fa-beat" style="--fa-animation-duration: 0.5s; color: #f54545"></i>&nbsp;&nbsp;<a href="/">moye</a>
+            
+                
+                <p class="post-count space-x-0.5">
+                    <span>
+                        共撰写了 197 篇文章
+                    </span>
+                    
+                </p>
+            
+        </div>
+        
+            <script data-swup-reload-script src="https://cn.vercount.one/js"></script>
+            <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
+                
+                    <span id="busuanzi_container_site_uv" class="lg:!block">
+                        <span class="text-sm">访问人数</span>
+                        <span id="busuanzi_value_site_uv"></span>
+                    </span>
+                
+                
+                    <span id="busuanzi_container_site_pv" class="lg:!block">
+                        <span class="text-sm">总访问量</span>
+                        <span id="busuanzi_value_site_pv"></span>
+                    </span>
+                
+            </div>
+        
+        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
+            <span class="lg:block text-sm">由 <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="relative top-[2px] inline-block align-baseline" version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" class="text-base" href="https://hexo.io">Hexo</a> 驱动</span>
+            <span class="text-sm lg:block">主题&nbsp;<a class="text-base" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.8.5</a></span>
+        </div>
+        
+            <div class="icp-info my-1"><a target="_blank" rel="nofollow" href="
+                
+                    https://beian.miit.gov.cn/
+                
+                ">浙ICP备2024104483号-1</a></div>
+        
+        
+            <div>
+                博客已运行 <span class="odometer" id="runtime_days" ></span> 天 <span class="odometer" id="runtime_hours"></span> 小时 <span class="odometer" id="runtime_minutes"></span> 分钟 <span class="odometer" id="runtime_seconds"></span> 秒
+            </div>
+        
+        
+            <script data-swup-reload-script>
+                try {
+                    function odometer_init() {
+                    const elements = document.querySelectorAll('.odometer');
+                    elements.forEach(el => {
+                        new Odometer({
+                            el,
+                            format: '( ddd).dd',
+                            duration: 200
+                        });
+                    });
+                    }
+                    odometer_init();
+                } catch (error) {}
+            </script>
+        
+        
+        
+    </div>  
+</footer>
+		</div>
+	</div>
+
+	
+	<div class="post-tools">
+		<div class="post-tools-container">
+	<ul class="article-tools-list">
+		<!-- TOC aside toggle -->
+		
+		<li class="right-bottom-tools page-aside-toggle">
+			<i class="fa-regular fa-outdent"></i>
+		</li>
+		
+
+		<!-- go comment -->
+		
+		<li class="go-comment">
+			<i class="fa-regular fa-comments"></i>
+		</li>
+		
+	</ul>
+</div>
+	</div>
+	
+
+	<div class="right-side-tools-container">
+		<div class="side-tools-container">
+	<ul class="hidden-tools-list">
+		<li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-plus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-minus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
+			<i class="fa-regular fa-moon"></i>
+		</li>
+
+		<!-- rss -->
+		
+
+		
+
+		<li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
+			<i class="fa-regular fa-arrow-down"></i>
+		</li>
+	</ul>
+
+	<ul class="visible-tools-list">
+		<li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
+			<i class="fa-regular fa-cog fa-spin"></i>
+		</li>
+		
+		<li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
+			<i class="arrow-up fas fa-arrow-up"></i>
+			<span class="percent"></span>
+		</li>
+		
+		
+	</ul>
+</div>
+	</div>
+
+	<div class="image-viewer-container">
+	<img src="">
+</div>
+
+	
+	<div class="search-pop-overlay">
+	<div class="popup search-popup">
+		<div class="search-header">
+			<span class="search-input-field-pre">
+				<i class="fa-solid fa-keyboard"></i>
+			</span>
+			<div class="search-input-container">
+				<input autocomplete="off" autocorrect="off" autocapitalize="off" placeholder="站内搜索您需要的内容..." spellcheck="false" type="search" class="search-input">
+			</div>
+			<span class="popup-btn-close">
+				<i class="fa-solid fa-times"></i>
+			</span>
+		</div>
+		<div id="search-result">
+			<div id="no-result">
+				<i class="fa-solid fa-spinner fa-spin-pulse fa-5x fa-fw"></i>
+			</div>
+		</div>
+	</div>
+</div>
+	
+
+</main>
+
+
+
+<script src="/js/build/libs/Swup.min.js"></script>
+
+<script src="/js/build/libs/SwupSlideTheme.min.js"></script>
+
+<script src="/js/build/libs/SwupScriptsPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupProgressPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupScrollPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupPreloadPlugin.min.js"></script>
+
+<script>
+    const swup = new Swup({
+        plugins: [
+            new SwupScriptsPlugin({
+                optin: true,
+            }),
+            new SwupProgressPlugin(),
+            new SwupScrollPlugin({
+                offset: 80,
+            }),
+            new SwupSlideTheme({
+                mainElement: ".main-content-body",
+            }),
+            new SwupPreloadPlugin(),
+        ],
+        containers: ["#swup"],
+    });
+</script>
+
+
+
+
+	
+<script src="/js/build/tools/imageViewer.js" type="module"></script>
+
+<script src="/js/build/utils.js" type="module"></script>
+
+<script src="/js/build/main.js" type="module"></script>
+
+<script src="/js/build/layouts/navbarShrink.js" type="module"></script>
+
+<script src="/js/build/tools/scrollTopBottom.js" type="module"></script>
+
+<script src="/js/build/tools/lightDarkSwitch.js" type="module"></script>
+
+<script src="/js/build/layouts/categoryList.js" type="module"></script>
+
+
+
+    
+<script src="/js/build/tools/localSearch.js" type="module"></script>
+
+
+
+
+    
+<script src="/js/build/tools/codeBlock.js" type="module"></script>
+
+
+
+
+    
+<script src="/js/build/layouts/lazyload.js" type="module"></script>
+
+
+
+
+    
+<script src="/js/build/tools/runtime.js"></script>
+
+    
+<script src="/js/build/libs/odometer.min.js"></script>
+
+    
+<link rel="stylesheet" href="/assets/odometer-theme-minimal.css">
+
+
+
+
+  
+<script src="/js/build/libs/Typed.min.js"></script>
+
+  
+<script src="/js/build/plugins/typed.js" type="module"></script>
+
+
+
+
+
+
+
+
+
+
+
+    
+<script src="/js/build/tools/tocToggle.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/layouts/toc.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/plugins/tabs.js" type="module" data-swup-reload-script=""></script>
+
+
+
+
+<script src="/js/build/libs/moment-with-locales.min.js" data-swup-reload-script=""></script>
+
+
+<script src="/js/build/layouts/essays.js" type="module" data-swup-reload-script=""></script>
+
+
+
+
+
+	
+</body>
+
+</html>
