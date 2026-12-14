@@ -11,9 +11,9 @@
 # Docs: https://redefine-docs.ohevan.com/basic/info
 info:
   # Site title
-  title: Moye活着的记录
+  title: null # 继承 _config.yml 的站名
   # Site subtitle
-  subtitle: Python与量子计算之路上的心得与实践
+  subtitle: null
   # Author name
   author: moye
   # Site URL
@@ -37,7 +37,7 @@ defaults:
 # Docs: https://redefine-docs.ohevan.com/basic/colors
 colors:
   #Primary color
-  primary: "#A31F34"
+  primary: "#3775bb"
   # Secondary color (TBD)
   secondary:
   # Default theme mode initial value (will be overwritten by prefer-color-scheme)
@@ -68,7 +68,7 @@ global:
   # Content max width
   content_max_width: 1000px
   # Sidebar width
-  sidebar_width: 210px
+  sidebar_width: 290px
   # Effects on mouse hover
   hover:
     shadow: true # shadow effect
@@ -88,18 +88,18 @@ global:
   single_page: true
   # Whether to enable Preloader.
   preloader:
-    enable: true
+    enable: false
     custom_message: # Custom message. If empty, the site title will be displayed
   # Side tools settings
   side_tools:
     # Whether to enable gear rotation animation for settings button
-    gear_rotation: true
+    gear_rotation: false
     # Whether to auto expand tools list on page load
-    auto_expand: true
+    auto_expand: false
   # Whether to enable open graph
   open_graph:
     enable: true
-    image: /images/redefine-og.webp  # default og:image
+    image: /images/haru/coast.webp  # default og:image
     description: # 留空：使用文章级 page.description，未设置时回落到站点 config.description
   # Google Analytics
   google_analytics:
@@ -128,18 +128,18 @@ home_banner:
   # Whether to enable home banner
   enable: true
   # style of home banner
-  style: fixed # static or fixed
+  style: static # static or fixed
   # Home banner image
   image: 
-    light: /images/banner-light.webp # 亮色模式下显示第一张图片
-    dark: /images/banner-dark.webp # 暗色模式下显示另一种图片
+    light: /images/haru/coast.webp # 亮色模式下显示第一张图片
+    dark: /images/haru/coast.webp # 夜间配色由 haru.css 调整
   # Home banner title
-  title: OK, so what?
+  title: null # 使用 config.title
   # Home banner subtitle
   subtitle:
-    text: ["What matters most in life is often invisible."] # subtitle text, array
+    text: [] # subtitle text, array
     hitokoto:  # 一言配置
-      enable: true # Whether to enable hitokoto
+      enable: false # Whether to enable hitokoto
       show_author: true # Whether to show author
       api: https://v1.hitokoto.cn/?c=a&c=d&c=i&c=k # API URL, can add types, see https://developer.hitokoto.cn/sentence/#%E5%8F%A5%E5%AD%90%E7%B1%BB%E5%9E%8B-%E5%8F%82%E6%95%B0
     typing_speed: 100 # Typing speed (ms)
@@ -196,56 +196,27 @@ navbar:
   auto_hide: false
   # Navbar background color
   color:
-    left: "#f78736" #left side 
-    right: "#367df7"  #right side
+    left: "#e7f6ff" #left side
+    right: "#fff0f6"  #right side
     transparency: 35 #percent (10-99)
   # Navbar width (usually no need to modify)
   width:
     home: 1200px #home page
     pages: 1000px #other pages
-  # Navbar links
+  # 桌面、手机及侧栏共用这些链接
   links:
-    # Home link is automatically added by theme and translated to "首页" in zh-CN
-    # 主题会自动添加 Home 链接，并在中文环境下翻译为"首页"
+    Home: { path: /, icon: fa-house }
     博客:
-      icon: fa-regular fa-book # can be empty
+      icon: fa-book-open
       submenus:
-        全部文章: /archives/
+        归档: /archives/
         分类: /categories/
         标签: /tags/
-        归档: /archives/
-    随笔: 
-      path: /categories/随笔/ 
-      icon: fa-regular fa-pen # can be empty
-    AI日报:
-      path: /categories/AI日报/
-      icon: fa-regular fa-newspaper # can be empty
-    项目:
-      path: /projects/
-      icon: fa-regular fa-folder # can be empty
-    关于:
-      path: /about/
-      icon: fa-regular fa-user # can be empty
-    友链:
-      path: /links/
-      icon: fa-regular fa-link # can be empty
-    # Status: 
-    #   path: https://status.ohevan.com/
-    #   icon: fa-regular fa-chart-bar
-    # About: 
-    #   icon: fa-regular fa-user
-    #   submenus:
-    #     Me: /about
-    #     Github: https://github.com/EvanNotFound/hexo-theme-redefine
-    #     Blog: https://ohevan.com
-    #     Friends: /friends
-    # Links: 
-    #   icon: fa-regular fa-link
-    #   submenus:
-    #     Link1: /link1
-    #     Link2: /link2
-    #     Link3: /link3
-    # ...... # you can add more
+    随笔: { path: /categories/随笔/, icon: fa-pen-nib }
+    AI日报: { path: /categories/AI日报/, icon: fa-newspaper }
+    项目: { path: /projects/, icon: fa-folder }
+    友链: { path: /links/, icon: fa-link }
+    关于: { path: /about/, icon: fa-user }
   # Navbar search (local search). Requires hexo-generator-searchdb (npm i hexo-generator-searchdb). See https://github.com/theme-next/hexo-generator-searchdb
   search:
     # Whether to enable
@@ -258,40 +229,14 @@ navbar:
 # HOME PAGE ARTICLE SETTINGS >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> start
 # Docs: https://redefine-docs.ohevan.com/home/home
 home:
-  # Sidebar settings
+  # 个人信息和分类由 themes/haru/layout/pages/home/home-content.ejs 渲染
   sidebar:
-    enable: true # Whether to enable sidebar
-    position: left # Sidebar position. left, right
-    first_item: menu # First item in sidebar. menu, info
-    announcement: # Announcement text
-    show_on_mobile: true # Whether to show sidebar navigation on mobile sheet menu
-    links:
-      博客:
-        path: /archives/
-        icon: fa-regular fa-book # can be empty
-      随笔:
-        path: /notes/
-        icon: fa-regular fa-pen # can be empty
-      项目:
-        path: /projects/
-        icon: fa-regular fa-folder # can be empty
-      友链:
-        path: /links/
-        icon: fa-regular fa-link # can be empty
-      关于:
-        path: /about/
-        icon: fa-regular fa-user # can be empty
-      Tags:
-        path: /tags/
-        icon: fa-regular fa-tags # can be empty
-      Categories:
-        path: /categories/
-        icon: fa-regular fa-folder # can be empty
-      # ...... # you can add more
+    enable: false
+    links: null
   # Article date format
   article_date_format: auto # auto, relative, YYYY-MM-DD, YYYY-MM-DD HH:mm:ss etc.
   # Article excerpt length
-  excerpt_length: 200 # Max length of article excerpt
+  excerpt_length: 110 # Max length of article excerpt
   # Article categories visibility
   categories:
     enable: true  # Whether to enable
@@ -309,7 +254,7 @@ articles:
   # Set the styles of the article
   style:
     font_size: 16px # Font size
-    line_height: 1.5 # Line height
+    line_height: 1.85 # Line height
     image_border_radius: 14px # image border radius
     image_alignment: center # image alignment. left, center
     image_caption: false # Whether to display image caption
@@ -427,7 +372,7 @@ footer:
   # Show website running time
   runtime: true # show website running time or not
   # Icon in footer, write fontawesome icon code here
-  icon: "<i class=\"fa-solid fa-heart fa-beat\" style=\"--fa-animation-duration: 0.5s; color: #f54545\"></i>"
+  icon: '<img src="/images/haru/sakura.svg" alt="" width="18" height="18" style="display:inline">'
   # The start time of the website, format: YYYY/MM/DD HH:mm:ss
   start: 2022/8/17 11:45:14
   # Site statistics

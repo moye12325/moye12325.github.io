@@ -1,0 +1,15 @@
+<div class="haru-sky">
+  <picture>
+    <source media="(max-width: 700px)" srcset="/images/haru/mobile.webp">
+    <img src="<%= theme.home_banner.image.light %>" alt="" fetchpriority="high" width="2800" height="753">
+  </picture>
+  <div class="haru-sign">
+    <h1><%= config.title %></h1>
+    <p><%= config.subtitle %></p>
+  </div>
+  <div class="haru-petals" aria-hidden="true">
+    <% for (let i = 0; i < 13; i++) { %>
+      <i style="left:<%= i * 8 %>%;animation-delay:-<%= i * 3.7 %>s;animation-duration:<%= 8 + i % 5 %>s"></i>
+    <% } %>
+  </div>
+</div>

@@ -1,17 +1,17 @@
-# 码农修行手册 - Hexo Blog
+# Moye的日常 - Hexo Blog
 
-> Python与量子计算之路上的心得与实践
+> 代码写到一半，海风来了
 
-[![Hexo](https://img.shields.io/badge/Hexo-8.1.0-blue)](https://hexo.io/)
+[![Hexo](https://img.shields.io/badge/Hexo-8.1.1-blue)](https://hexo.io/)
 [![Theme](https://img.shields.io/badge/Theme-Redefine%20v2.8.5-brightgreen)](https://github.com/EvanNotFound/hexo-theme-redefine)
-[![Node.js](https://img.shields.io/badge/Node.js-18+-green)](https://nodejs.org/)
-[![Deploy](https://img.shields.io/badge/Deploy-GitHub%20Pages-orange)](https://moye12325.github.io)
+[![Node.js](https://img.shields.io/badge/Node.js-22+-green)](https://nodejs.org/)
+[![Deploy](https://img.shields.io/badge/Deploy-GitHub%20Pages-orange)](https://www.kanes.top)
 
 ## 📖 简介
 
 这是 moye12325 的个人技术博客，专注于 Python、全栈开发实战经验、编程技巧分享与深入的技术解析。
 
-**博客地址**：[https://moye12325.github.io](https://moye12325.github.io)
+**博客地址**：[https://www.kanes.top](https://www.kanes.top)
 
 ## 📚 内容分类
 
@@ -30,13 +30,13 @@
 
 ### 环境要求
 
-- Node.js 18+
+- Node.js 22+
 - Git
 
 ### 安装依赖
 
 ```bash
-npm install
+npm ci
 ```
 
 ### 本地开发
@@ -77,7 +77,7 @@ npm run vercel-build
 
 该脚本会先执行 `npm run clean` 再运行 Hexo 构建，生成的静态文件位于 `public/` 目录。仓库中的 `vercel.json` 会让 Vercel 使用此命令并将站点输出目录指向 `public/`，同时通过重写规则支持无后缀的整洁 URL。
 
-> 当前部署不需要额外的环境变量；默认的 Node.js 18 运行时即可完成构建。
+> 当前部署不需要额外的环境变量；使用 Node.js 22 构建。
 
 ## 📝 文章管理
 
@@ -115,6 +115,14 @@ summary: 文章摘要
 - `_config.yml` - Hexo 主配置
 - `_config.redefine.yml` - Redefine 主题配置
 
+### 蓝粉樱花主题
+
+站名和副标题由 `_config.yml` 统一管理，导航在 `_config.redefine.yml` 的 `navbar.links` 中维护。随笔使用自动更新的分类页，`/notes/` 保留供旧链接访问。
+
+首页文章列表默认只显示文字，摘要优先采用 `description`，缺省时自动截取文章内容。正文图片不会自动作为封面。想给某篇文章配图时，把图片放到 `source/images/`，在该篇的 Front Matter 里加一行 `cover: /images/example.webp` 即可。也兼容 `thumbnail` 和 `banner`，设置 `thumbnail: false` 可单独隐藏列表封面。
+
+`hexo-theme-redefine` 由 npm 安装。`scripts/haru.js` 在构建时用 `themes/haru/layout/` 中的同名 EJS 覆盖指定局部模板，其他页面和插件继续使用 Redefine。全站样式在 `source/css/haru.css`，插画在 `source/images/haru/`。修改模板后重启本地服务器，升级 Redefine 时检查导航、搜索、分页和明暗模式。
+
 ## 📂 项目结构
 
 ### 快速概览
@@ -127,10 +135,10 @@ summary: 文章摘要
 ├── scripts/
 │   └── migrate-drafts.js     # 文章迁移脚本
 ├── source/
-│   ├── _posts/              # 博客文章 (182篇)
+│   ├── _posts/              # 博客文章
 │   ├── _drafts/             # 草稿文件
 │   ├── _data/               # 数据文件
-│   ├── notes/               # 随笔文章 (16篇)
+│   ├── notes/               # 原随笔页面
 │   ├── about/               # 关于页面
 │   ├── projects/            # 项目页面
 │   ├── links/               # 友链页面
@@ -140,10 +148,9 @@ summary: 文章摘要
 │   └── images/              # 图片资源
 ├── public/                  # 生成的静态网站 (自动生成)
 ├── scaffolds/               # 文章模板
-├── themes/                  # 主题目录
+├── themes/                  # 本地模板覆盖目录
 ├── _config.yml             # Hexo 主配置
 ├── _config.redefine.yml    # Redefine 主题配置
-├── _config.fluid.yml       # Fluid 主题配置 (备用)
 ├── categorize_posts.py     # 文章分类脚本
 └── package.json            # 依赖和脚本
 ```
@@ -154,8 +161,8 @@ summary: 文章摘要
 
 | 目录 | 说明 | 重要性 |
 |------|------|--------|
-| **`source/_posts/`** | 📝 所有博客文章的 Markdown 源文件 (182篇) | ⭐⭐⭐ 最重要 |
-| **`source/notes/`** | 📓 随笔类文章，独立于普通博客文章 (16篇) | ⭐⭐⭐ |
+| **`source/_posts/`** | 📝 所有博客文章的 Markdown 源文件 | ⭐⭐⭐ 最重要 |
+| **`source/notes/`** | 📓 原随笔页面，保留旧链接 | ⭐⭐⭐ |
 | **`source/_drafts/`** | 📄 草稿文件夹，未发布的文章 | ⭐⭐ |
 | **`source/images/`** | 🖼️ 博客图片资源 | ⭐⭐ |
 
@@ -176,7 +183,6 @@ summary: 文章摘要
 |------|------|
 | **`_config.yml`** | 🔧 Hexo 主配置文件（站点配置） |
 | **`_config.redefine.yml`** | 🎨 Redefine 主题配置文件 |
-| **`_config.fluid.yml`** | 🌊 Fluid 主题配置文件（备用主题） |
 | **`package.json`** | 📦 Node.js 项目配置和依赖列表 |
 | **`vercel.json`** | ☁️ Vercel 部署配置 |
 
@@ -227,20 +233,14 @@ npm run migrate
 
 - **首页** `/` - 博客首页
 - **博客** - 下拉菜单
-  - 全部文章 `/archives/`
   - 分类 `/categories/`
   - 标签 `/tags/`
   - 归档 `/archives/`
 - **随笔** `/categories/随笔/` - 个人随笔
+- **AI日报** `/categories/AI日报/` - 独立资讯专栏
 - **项目** `/projects/` - 项目展示
 - **关于** `/about/` - 关于作者
 - **友链** `/links/` - 友情链接
-
-## 📊 统计信息
-
-- 博客文章: 163+ 篇
-- 随笔文章: 15+ 篇
-- 总计: 178+ 篇
 
 ## 🔄 自动部署
 
@@ -260,20 +260,20 @@ npm run migrate
 
 ## 🤝 友链交换
 
-欢迎交换友链！请在 [友链页面](https://moye12325.github.io/links/) 留言。
+欢迎交换友链！请在 [友链页面](https://www.kanes.top/links/) 留言。
 
 ### 本站信息
 
 ```
-站点名称：码农修行手册
-站点链接：https://moye12325.github.io
-站点描述：Python与量子计算之路上的心得与实践
+站点名称：Moye的日常
+站点链接：https://www.kanes.top
+站点描述：代码写到一半，海风来了
 ```
 
 ## 📧 联系方式
 
 - GitHub: [@moye12325](https://github.com/moye12325)
-- 博客: [moye12325.github.io](https://moye12325.github.io)
+- 博客: [www.kanes.top](https://www.kanes.top)
 
 ## 🙏 致谢
 
@@ -283,6 +283,6 @@ npm run migrate
 
 ---
 
-**最后更新**: 2024-11-03  
-**Hexo 版本**: 8.1.0  
+**最后更新**: 2026-12-14
+**Hexo 版本**: 8.1.1
 **主题版本**: Redefine v2.8.5

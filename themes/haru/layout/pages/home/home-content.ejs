@@ -1,0 +1,60 @@
+<% const links = theme.navbar.links;
+   const socials = theme.home_banner.social_links.links;
+   const icons = { github: 'fa-brands fa-github', bilibili: 'fa-brands fa-bilibili', music: 'fa-solid fa-music' };
+%>
+<div class="haru-home">
+  <section class="haru-feed">
+    <div class="haru-heading">
+      <h2><%= page.prev ? '往期文章' : '最新文章' %></h2>
+      <a href="<%= url_for(config.archive_dir + '/') %>">文章归档 <i class="fa-regular fa-arrow-right"></i></a>
+    </div>
+    <div class="haru-list">
+      <% page.posts.forEach((post, i) => {
+        const cover = post.thumbnail ?? post.cover ?? post.banner;
+        const description = post.description || strip_html(post.excerpt || post.content).trim();
+        const category = post.categories.last();
+      %>
+        <article class="haru-post">
+          <% if (typeof cover === 'string' && cover.trim()) { %>
+            <a class="haru-cover" href="<%= url_for(post.path) %>" tabindex="-1" aria-hidden="true">
+              <img src="<%= url_for(cover.trim()) %>" loading="<%= i < 2 ? 'eager' : 'lazy' %>" alt="" width="510" height="340">
+            </a>
+          <% } %>
+          <div class="haru-copy">
+            <h3><a href="<%= url_for(post.path) %>"><%= post.title %></a></h3>
+            <% if (description) { %><p><%= truncate(description, {length: theme.home.excerpt_length}) %></p><% } %>
+            <div class="haru-meta">
+              <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><i class="fa-regular fa-calendar-days"></i><%= date(post.date, 'YYYY-MM-DD') %></time>
+              <% if (category) { %><a href="<%= url_for(category.path) %>"><i class="fa-regular fa-folder-open"></i><%= category.name %></a><% } %>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+    <div class="home-paginator"><%- partial('utils/paginator', {pageObject: page}) %></div>
+  </section>
+  <aside class="haru-side">
+    <section class="haru-profile">
+      <a href="<%= url_for(links['关于'].path) %>"><img src="<%= theme.defaults.avatar %>" width="94" height="94" alt="关于 Moye"></a>
+      <h2>Moye</h2>
+      <p>写代码，也记录生活。</p>
+      <div class="haru-counts">
+        <% for (const [name, count] of [['归档', site.posts.length], ['分类', site.categories.length], ['标签', site.tags.length]]) { %>
+          <a href="<%= url_for(links['博客'].submenus[name]) %>"><b><%= count %></b><%= name === '归档' ? '文章' : name %></a>
+        <% } %>
+      </div>
+      <div class="haru-social">
+        <% for (const [name, icon] of Object.entries(icons)) { if (socials[name]) { %>
+          <a href="<%= socials[name] %>" aria-label="<%= name %>" target="_blank" rel="noopener"><i class="<%= icon %>"></i></a>
+        <% }} %>
+      </div>
+    </section>
+    <section class="haru-topics">
+      <h2>文章分类</h2>
+      <% site.categories.sort('length', -1).limit(7).forEach(category => { %>
+        <a href="<%= url_for(category.path) %>"><%= category.name %><span><%= category.length %></span></a>
+      <% }) %>
+      <a href="<%= url_for(links['博客'].submenus['分类']) %>">查看全部分类 <i class="fa-regular fa-arrow-right"></i></a>
+    </section>
+  </aside>
+</div>
