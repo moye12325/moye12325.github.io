@@ -1,0 +1,226 @@
+/* Spring coast — reuse Redefine's tokens in posts, archives, and search. */
+body {
+  --paper: #f5f9ff;
+  --blush: #fff1f6;
+  --pink: #e86897;
+  --mist: #e6f4ff;
+  --sea: #4278bb;
+  --muted: #586f8d;
+  --ink: #203d65;
+  --surface: white;
+  --line: #e2eaf6;
+  --soft-shadow: 0 6px 26px #486eac0d, 0 1px 4px #486eac09;
+  --flower: url('/images/haru/sakura.svg');
+  --heading: 1.375rem;
+  --small: .875rem;
+  --sans: 'Geist', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+body.dark-mode {
+  --paper: #131e35;
+  --blush: #32273f;
+  --pink: #ffabcb;
+  --mist: #243b5b;
+  --sea: #99caff;
+  --muted: #b5c5dd;
+  --ink: #ebefff;
+  --surface: #1e2c47;
+  --line: #334666;
+}
+body:is(.light-mode, .dark-mode), body {
+  --first-text-color: var(--ink);
+  --second-text-color: var(--ink);
+  --default-text-color: var(--ink);
+  --third-text-color: var(--muted);
+  --background-color: var(--surface);
+  --border-color: var(--line);
+  --primary-color: var(--sea);
+  --redefine-box-shadow: var(--soft-shadow);
+  --selection-color: #ffbad57d;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+body .page-container {
+  background: radial-gradient(ellipse 60% 600px at top right, var(--blush), transparent),
+              linear-gradient(var(--mist), transparent 700px), var(--paper);
+}
+.page-container:has(.haru-sky) { background: linear-gradient(110deg, var(--mist), transparent 27%), var(--paper); }
+.page-container .main-content-container .main-content-header { height: 66px; }
+.page-container .haru-header {
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(16px);
+  padding: 0 4%;
+  box-shadow: 0 3px 15px #34639b0a;
+}
+body:not(.navbar-shrink) .haru-sky + div .haru-header {
+  background: color-mix(in srgb, var(--surface) 76%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: none;
+}
+.haru-header .navbar-content { max-width: 1230px; gap: 3%; }
+.haru-header .logo-title, .haru-nav, .haru-actions, .haru-nav > a, .haru-nav summary {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+.haru-header .logo-title { font-size: 1.55rem; font-weight: 750; gap: 9px; letter-spacing: -.04em; }
+.haru-nav { margin-left: auto; gap: clamp(18px, 2vw, 34px); font-weight: 550; }
+.haru-nav > a, .haru-nav summary { gap: 7px; cursor: pointer; padding: 10px 0; position: relative; }
+.haru-nav i { font-size: var(--small); }
+.haru-nav summary::-webkit-details-marker { display:none; }
+.haru-nav .fa-chevron-down { font-size: .8125rem; }
+.haru-nav details { position: relative; margin: 0; }
+.haru-nav details > summary { background: transparent; border: none; font: inherit; }
+.haru-nav details[open] .fa-chevron-down { transform: rotate(180deg); }
+.haru-nav details div {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  padding: 8px; background: var(--surface); border-radius: 14px; box-shadow: 0 5px 26px #24487825;
+}
+.haru-nav details a { display: block; padding: 8px 26px; border-radius: 9px; }
+.haru-nav details a:hover { background: var(--mist); }
+.haru-nav a[aria-current], .haru-nav a:hover, .haru-nav summary:hover, .haru-actions button:hover { color: var(--sea); }
+.haru-nav a[aria-current]::after {
+  content: ''; position: absolute; bottom: 2px; left: 6%; width: 90%; height: 3px; border-radius: 100%; background: #fb92b8;
+}
+.haru-actions { gap: 4px; }
+.haru-actions button { width: 38px; height: 42px; color: inherit; cursor: pointer; font-size: 1.17rem; }
+.haru-actions .navbar-bar, .haru-mode .fa-sun, .dark-mode .haru-mode .fa-moon { display: none; }
+.dark-mode .haru-mode .fa-sun { display: inline; }
+.haru-header .navbar-drawer {
+  position: absolute; right: 0; top: 0; visibility: hidden; width: min(82%,340px); background: var(--surface);
+}
+.navbar-drawer-show .haru-header .navbar-drawer { visibility: visible; }
+.haru-header .drawer-navbar-item { display: flex; gap: 16px; align-items: center; padding: 13px 32px; font: 600 1rem var(--sans); }
+.haru-header .drawer-navbar-item i { color: var(--sea); }
+
+/* The masthead stays short enough to see the first post. */
+.haru-sky { height: clamp(350px, 30vw, 600px); overflow: hidden; position: relative; background: var(--mist); }
+.haru-sky picture, .haru-sky img, .haru-petals { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 54% top; }
+.haru-sign {
+  position: absolute; top: 54%; left: 48%; transform: translate(-50%, -50%);
+  text-align: center; white-space: nowrap; color: #214371; text-shadow: 0 1px 10px white, 0 1px 2px white;
+}
+.haru-sign h1 {
+  margin: 0; font: 700 clamp(3.3rem, 5.1vw, 6rem)/1.18 'STKaiti', 'KaiTi', 'Kaiti SC', serif;
+  letter-spacing: -.03em; transform: rotate(-3deg);
+}
+.haru-sign h1::after {
+  content: ''; position: absolute; width: 31%; left: 17%; bottom: -5px; height: 13px;
+  border-top: 5px solid #ff88b2; border-radius: 50%; transform: rotate(-3deg);
+}
+.haru-sign p { margin: 18px 0 0; font-weight: 550; font-size: clamp(1rem, 1.3vw, 1.375rem); letter-spacing: .05em; }
+.haru-sky picture { top: 39px; height: calc(100% - 39px); }
+.haru-petals { pointer-events: none; }
+body:not(.navbar-shrink) #swup:has(.haru-home) .right-side-tools-container { visibility: hidden; }
+.haru-petals i { position: absolute; top: -15px; width: 17px; height: 9px; border-radius: 100% 0 85% 10%; background: linear-gradient(140deg, #ff8db6, #fff4fc); animation: flutter linear infinite; }
+@keyframes flutter {
+  0% { transform: translate(4vw,0) rotate(60deg); }
+  40% { transform: translate(-3vw,175px) rotate(-15deg) rotateX(160deg); }
+  70% { transform: translate(-1vw,330px) rotate(135deg); }
+  100% { transform: translate(-8vw,570px) rotate(280deg) rotateX(230deg); }
+}
+.dark-mode .haru-sky picture { filter: brightness(.52) hue-rotate(10deg) saturate(1.25); }
+.dark-mode .haru-sign { color: #fff7ff; text-shadow: 0 2px 7px #132453; }
+.dark-mode .haru-cover { filter: brightness(.8); }
+.page-container .haru-sky + .main-content-container { padding-top: 0; }
+#swup .main-content-body:has(.haru-home) { padding: 34px 0 42px; }
+#swup .main-content:has(.haru-home) { max-width: 1140px; width: 91%; }
+.haru-home { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: 30px; font: 1rem/1.65 var(--sans); }
+.haru-home :is(h2,h3,p) { margin: 0; }
+.haru-home :is(h2,h3) { font-size: var(--heading); font-weight: 700; line-height: 1.42; color: var(--ink); }
+.haru-home a { color: inherit; transition: color .18s ease; }
+.haru-home a:hover { color: var(--sea); }
+.haru-heading, .haru-heading h2, .haru-topics h2, .haru-meta, .haru-profile, .haru-counts, .haru-social { display: flex; align-items: center; }
+.haru-heading { justify-content: space-between; padding: 0 4px; margin-bottom: 18px; }
+.haru-heading h2::before, .haru-topics h2::before, .page-template-content > h1:first-child::before {
+  content: ''; width: 1.18em; height: 1.18em; background: var(--flower) center / contain no-repeat; margin-right: 10px; display: inline-block; vertical-align: -.18em;
+}
+.haru-heading > a, .haru-topics > a:last-child { color: var(--sea); font-size: var(--small); }
+.haru-heading i { margin-left: 6px; }
+.haru-list, .haru-side section { overflow: hidden; border-radius: 19px; background: var(--surface); box-shadow: var(--soft-shadow); }
+.haru-list { padding: 0 30px; margin-bottom: 22px; }
+.haru-post { display: flex; gap: 24px; padding: 25px 0; }
+.haru-post + .haru-post { border-top: 1px solid var(--line); }
+.haru-cover { position: relative; width: 26%; min-height: 130px; flex: none; overflow: hidden; border-radius: 12px; }
+.haru-cover img { position: absolute; width: 100%; height: 100%; object-fit: cover; transition: transform .2s ease-out; }
+.haru-post:hover img { transform: scale(1.035); }
+.haru-copy { min-width: 0; align-self: center; overflow-wrap: anywhere; }
+.haru-meta { flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; color: var(--muted); font-size: var(--small); }
+.haru-meta i { margin-right: 7px; color: var(--sea); }
+.haru-meta a i { color: var(--pink); }
+.haru-copy p { margin-top: 9px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.haru-side { min-width: 0; }
+.haru-profile { flex-direction: column; position: relative; padding-top: 40px; }
+.haru-profile::before { content: ''; position: absolute; inset: 0 0 auto; height: 90px; background: url('/images/haru/coast.webp') left 21% / 145% auto; }
+.haru-profile img { position: relative; border-radius: 50%; border: 4px solid var(--surface); box-shadow: 0 3px 10px #37466e1a; }
+.haru-profile h2 { margin-top: 7px; }
+.haru-profile p { color: var(--muted); font-size: var(--small); margin: 4px 0 16px; }
+.haru-counts { justify-content: space-evenly; width: 100%; color: var(--muted); font-size: var(--small); }
+.haru-counts a { text-align: center; }
+.haru-counts b { display: block; font-size: var(--heading); font-weight: 650; color: var(--ink); }
+.haru-social { justify-content: center; gap: 26px; margin: 18px 0 0; padding: 12px 0; border-top: 1px dashed var(--line); width: 82%; font-size: var(--heading); }
+.haru-home .haru-social a:nth-child(2) { color: var(--pink); }
+.haru-home .haru-social a:last-child { color: var(--sea); }
+.haru-topics { padding: 23px; margin-top: 22px; }
+.haru-topics h2 { margin-bottom: 15px; }
+.haru-topics > a { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; }
+.haru-topics span { color: var(--muted); font-size: var(--small); }
+
+/* Reading pages */
+#swup .article-title-regular { font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.35; overflow-wrap: anywhere; }
+#swup .article-content-container, #swup .page-template-container { background: var(--surface); border-radius: 18px; }
+#swup .markdown-body { color: var(--ink); font-family: var(--sans); }
+#swup .markdown-body h2 { font-size: var(--heading); border-bottom: 1px solid var(--line); padding-bottom: .5em; }
+#swup .markdown-body blockquote { border-left-color: var(--pink); background: var(--blush); }
+#swup .category-name { font-size: clamp(1.65rem, 3vw, 2.35rem); border-color: var(--line); }
+#swup .category-name i { display: none; }
+#swup .category-name::before { content: ''; display: inline-block; width: 1em; height: 1em; background: var(--flower) center / contain no-repeat; vertical-align: -.12em; }
+#swup .archive-list-container .article-item::after { background: var(--flower) center / contain no-repeat; border: 0; width: 18px; height: 18px; top: 14px; left: -10px; }
+#swup .archive-list-container .article-item::before { font-size: var(--small); color: var(--sea); }
+#swup .archive-list-container .article-title { font-size: 1rem; overflow-wrap: anywhere; }
+#swup .footer { background: linear-gradient(125deg, var(--blush), var(--mist)); border: 0; font-size: var(--small); }
+#swup .side-tools-container .tool-dark-light-toggle { display: none; }
+@media (min-width: 1001px) { .haru-header .navbar-drawer { display: none; } }
+@media (max-width: 1000px) {
+  .haru-nav { display: none; }
+  .haru-actions .navbar-bar { display: block; }
+  .haru-home { grid-template-columns: minmax(0, 1fr); }
+  .haru-side { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .haru-topics { margin-top: 0; }
+  .haru-sign { left: 40%; }
+  .haru-sky img { object-position: 60% center; }
+}
+@media (max-width: 700px) {
+  body { --heading: 1.18rem; --small: .8125rem; }
+  .haru-header .logo-title { font-size: 1.2rem; gap: 5px; }
+  .haru-header .logo-title img { width: 26px; }
+  .haru-header .haru-actions { gap: 0; }
+  .haru-sky { height: clamp(292px, 74vw, 360px); }
+  .haru-sky img { object-position: 45% 25%; }
+  .haru-sign { left: 29%; top: 56%; width: 52%; white-space: normal; }
+  .haru-sign h1 { font-size: clamp(1.8rem, 8.6vw, 3rem); white-space: nowrap; }
+  .haru-sign h1::after { border-width: 3px; bottom: -10px; }
+  .haru-sign p { font-size: .8125rem; letter-spacing: 0; margin-top: 14px; text-wrap: balance; line-height: 1.55; }
+  #swup .main-content-body:has(.haru-home) { padding: 20px 0; }
+  .haru-heading { margin-bottom: 13px; }
+  .haru-list { padding: 0 18px; margin-bottom: 16px; border-radius: 15px; }
+  .haru-post { padding: 18px 0; gap: 14px; }
+  .haru-cover { width: 28%; min-height: 100px; }
+  .haru-meta { gap: 4px 14px; margin-top: 9px; }
+  .haru-meta i { margin-right: 4px; }
+  .haru-copy p { margin-top: 6px; font-size: var(--small); -webkit-line-clamp: 3; }
+  .haru-side { grid-template-columns: 1fr; }
+  #swup .main-content-body:not(:has(.haru-home)) { padding-top: 14px; }
+  #swup .right-side-tools-container { right: 3px; }
+  #swup .haru-profile::before { background-size: cover; }
+}
+@media (max-width: 365px) {
+  .haru-actions button { width: 33px; }
+  .haru-header .logo-title { font-size: 1.06rem; }
+  .haru-list { padding: 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .haru-petals { display: none; }
+  #swup *, #swup *::before, #swup *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
