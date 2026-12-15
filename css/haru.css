@@ -1,0 +1,401 @@
+/* Spring coast — reuse Redefine's tokens in posts, archives, and search. */
+body {
+  --paper: #f5f9ff;
+  --blush: #fff1f6;
+  --pink: #e86897;
+  --mist: #e6f4ff;
+  --sea: #4278bb;
+  --muted: #586f8d;
+  --ink: #203d65;
+  --surface: white;
+  --line: #e2eaf6;
+  --soft-shadow: 0 6px 26px #486eac0d, 0 1px 4px #486eac09;
+  --flower: url('/images/haru/sakura.svg');
+  --heading: 1.375rem;
+  --small: .875rem;
+  --sans: 'Geist', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+body.dark-mode {
+  --paper: #131e35;
+  --blush: #32273f;
+  --pink: #ffabcb;
+  --mist: #243b5b;
+  --sea: #99caff;
+  --muted: #b5c5dd;
+  --ink: #ebefff;
+  --surface: #1e2c47;
+  --line: #334666;
+}
+body:is(.light-mode, .dark-mode), body {
+  --first-text-color: var(--ink);
+  --second-text-color: var(--ink);
+  --default-text-color: var(--ink);
+  --third-text-color: var(--muted);
+  --background-color: var(--surface);
+  --border-color: var(--line);
+  --primary-color: var(--sea);
+  --redefine-box-shadow: var(--soft-shadow);
+  --selection-color: #ffbad57d;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+body .page-container {
+  background: radial-gradient(ellipse 60% 600px at top right, var(--blush), transparent),
+              linear-gradient(var(--mist), transparent 700px), var(--paper);
+}
+.page-container:has(.haru-sky) { background: linear-gradient(110deg, var(--mist), transparent 27%), var(--paper); }
+.page-container .main-content-container .main-content-header { height: 66px; }
+.page-container .haru-header {
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(16px);
+  padding: 0 4%;
+  box-shadow: 0 3px 15px #34639b0a;
+}
+body:not(.navbar-shrink) .haru-sky + div .haru-header {
+  background: color-mix(in srgb, var(--surface) 76%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: none;
+}
+.haru-header .navbar-content { max-width: 1230px; gap: 3%; }
+.haru-header .logo-title, .haru-nav, .haru-actions, .haru-nav > a, .haru-nav summary {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  font-family: var(--sans);
+  color: var(--ink);
+}
+.haru-header .logo-title { font-size: 1.55rem; font-weight: 750; gap: 9px; letter-spacing: -.04em; }
+.haru-nav { margin-left: auto; gap: clamp(18px, 2vw, 34px); font-weight: 550; }
+.haru-nav > a, .haru-nav summary { gap: 7px; cursor: pointer; padding: 10px 0; position: relative; }
+.haru-nav i { font-size: var(--small); }
+.haru-nav summary::-webkit-details-marker { display:none; }
+.haru-nav .fa-chevron-down { font-size: .8125rem; }
+.haru-nav details { position: relative; margin: 0; }
+.haru-nav details > summary { background: transparent; border: none; font: inherit; }
+.haru-nav details[open] .fa-chevron-down { transform: rotate(180deg); }
+.haru-nav details div {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  padding: 8px; background: var(--surface); border-radius: 14px; box-shadow: 0 5px 26px #24487825;
+}
+.haru-nav details a { display: block; padding: 8px 26px; border-radius: 9px; }
+.haru-nav details a:hover { background: var(--mist); }
+.haru-nav a[aria-current], .haru-nav a:hover, .haru-nav summary:hover, .haru-actions button:hover { color: var(--sea); }
+.haru-nav a[aria-current]::after {
+  content: ''; position: absolute; bottom: 2px; left: 6%; width: 90%; height: 3px; border-radius: 100%; background: #fb92b8;
+}
+.haru-actions { gap: 4px; }
+.haru-actions button { width: 38px; height: 42px; color: inherit; cursor: pointer; font-size: 1.17rem; }
+.haru-actions .navbar-bar, .haru-mode .fa-sun, .dark-mode .haru-mode .fa-moon { display: none; }
+.dark-mode .haru-mode .fa-sun { display: inline; }
+.haru-header .navbar-drawer {
+  position: absolute; right: 0; top: 0; visibility: hidden; width: min(82%,340px); background: var(--surface);
+  max-height: 100dvh; overscroll-behavior: contain; padding-bottom: max(16px,env(safe-area-inset-bottom));
+}
+.haru-header .window-mask { left: 0; height: 100dvh; }
+.haru-header .navbar-bar[aria-expanded=false] .fa-x, .haru-header .navbar-bar[aria-expanded=true] .fa-bars { display: none; }
+.haru-header :is(a,button,summary):focus-visible { outline: 2px solid var(--sea); outline-offset: -2px; border-radius: 6px; }
+.haru-header .drawer-navbar-item[aria-current] { background: var(--mist); color: var(--sea); }
+.navbar-drawer-show .haru-header .navbar-drawer { visibility: visible; }
+.haru-header .drawer-navbar-item { display: flex; gap: 16px; align-items: center; padding: 13px 32px; font: 600 1rem var(--sans); }
+.haru-header .drawer-navbar-item i { color: var(--sea); }
+@media (max-height: 660px) and (max-width: 1000px) {
+  .haru-header .drawer-navbar-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .haru-header .drawer-navbar-item { padding: 13px 12px; gap: 9px; min-height: 44px; }
+}
+/* Empty third-party stats should leave no dangling labels or icons. */
+#swup [id^=busuanzi_container]:has([id^=busuanzi_value]:empty),
+#swup .article-pv:has(#busuanzi_value_page_pv:empty) { display: none !important; }
+
+/* The masthead stays short enough to see the first post. */
+.haru-sky { height: clamp(350px, 30vw, 600px); overflow: hidden; position: relative; background: var(--mist); }
+.haru-scene, .haru-petals { position: absolute; inset: 0; width: 100%; height: 100%; }
+.haru-sign {
+  position: absolute; top: 54%; left: 48%; transform: translate(-50%, -50%);
+  text-align: center; white-space: nowrap; color: #214371; text-shadow: 0 1px 10px white, 0 1px 2px white;
+}
+.haru-sign h1 {
+  margin: 0; font: 700 clamp(3.3rem, 5.1vw, 6rem)/1.18 'STKaiti', 'KaiTi', 'Kaiti SC', serif;
+  letter-spacing: -.03em; transform: rotate(-3deg);
+}
+.haru-sign h1::after {
+  content: ''; position: absolute; width: 31%; left: 17%; bottom: -5px; height: 13px;
+  border-top: 5px solid #ff88b2; border-radius: 50%; transform: rotate(-3deg);
+}
+.haru-sign p { margin: 18px 0 0; font-weight: 550; font-size: clamp(1rem, 1.3vw, 1.375rem); letter-spacing: .05em; }
+.haru-scene { top: 39px; height: calc(100% - 39px); background: var(--scene) 54% top / cover no-repeat; }
+html[data-scene="coast"] { --scene: url('/images/haru/coast.webp'); }
+html[data-scene="morning"] { --scene: url('/images/haru/morning.webp'); }
+html[data-scene="dusk"] { --scene: url('/images/haru/dusk.webp'); }
+html[data-scene="night"] { --scene: url('/images/haru/night.webp'); }
+.haru-weather { position: absolute; right: max(3%, calc(50% - 596px)); bottom: 15px; background: #fffef5de; color: #234673; display: flex; align-items: center; border-radius: 20px; font-size: 13px; }
+.haru-weather i { position: absolute; left: 10px; pointer-events: none; }
+.haru-weather select { color: inherit; border: 0; background: transparent; padding: 7px 5px 7px 30px; cursor: pointer; border-radius: inherit; }
+.haru-petals { pointer-events: none; }
+body:not(.navbar-shrink) #swup:has(.haru-home) .right-side-tools-container { visibility: hidden; }
+.haru-petals i { position: absolute; top: -15px; width: 17px; height: 9px; border-radius: 100% 0 85% 10%; background: linear-gradient(140deg, #ff8db6, #fff4fc); animation: flutter linear infinite; }
+@keyframes flutter {
+  0% { transform: translate(4vw,0) rotate(60deg); }
+  40% { transform: translate(-3vw,175px) rotate(-15deg) rotateX(160deg); }
+  70% { transform: translate(-1vw,330px) rotate(135deg); }
+  100% { transform: translate(-8vw,570px) rotate(280deg) rotateX(230deg); }
+}
+html[data-scene="night"] .haru-sign { color: #fff7ff; text-shadow: 0 2px 7px #132453; }
+.dark-mode .haru-cover { filter: brightness(.8); }
+.page-container .haru-sky + .main-content-container { padding-top: 0; }
+#swup .main-content-body:has(.haru-home) { padding: 34px 0 42px; }
+#swup .main-content:has(.haru-home) { max-width: 1140px; width: 91%; }
+.haru-home { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: 30px; font: 1rem/1.65 var(--sans); }
+.haru-home :is(h1,h2,h3,p) { margin: 0; }
+.haru-home :is(h1,h2,h3) { font-size: var(--heading); font-weight: 700; line-height: 1.42; color: var(--ink); }
+.haru-home a { color: inherit; transition: color .18s ease; }
+.haru-home a:hover { color: var(--sea); }
+.haru-heading, .haru-heading :is(h1,h2), .haru-topics h2, .haru-meta, .haru-profile, .haru-counts, .haru-social { display: flex; align-items: center; }
+.haru-heading { justify-content: space-between; padding: 0 4px; margin-bottom: 18px; }
+.haru-heading :is(h1,h2)::before, .haru-topics h2::before, .page-template-content > h1:first-child::before {
+  content: ''; width: 1.18em; height: 1.18em; background: var(--flower) center / contain no-repeat; margin-right: 10px; display: inline-block; vertical-align: -.18em;
+}
+.haru-heading > a, .haru-topics > a:last-child { color: var(--sea); font-size: var(--small); }
+.haru-heading i { margin-left: 6px; }
+.haru-list, .haru-side section { overflow: hidden; border-radius: 19px; background: var(--surface); box-shadow: var(--soft-shadow); }
+.haru-list { padding: 0 30px; margin-bottom: 22px; }
+.haru-post { display: flex; gap: 24px; padding: 25px 0; }
+.haru-post + .haru-post { border-top: 1px solid var(--line); }
+.haru-cover { position: relative; width: 26%; min-height: 130px; flex: none; overflow: hidden; border-radius: 12px; }
+.haru-cover img { position: absolute; width: 100%; height: 100%; object-fit: cover; transition: transform .2s ease-out; }
+.haru-post:hover img { transform: scale(1.035); }
+.haru-copy { min-width: 0; align-self: center; overflow-wrap: anywhere; }
+.haru-meta { flex-wrap: wrap; gap: 6px 20px; margin-top: 12px; color: var(--muted); font-size: var(--small); }
+.haru-meta i { margin-right: 7px; color: var(--sea); }
+.haru-meta a i { color: var(--pink); }
+.haru-copy p { margin-top: 9px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.haru-side { min-width: 0; }
+.haru-profile { flex-direction: column; position: relative; padding-top: 40px; }
+.haru-profile::before { content: ''; position: absolute; inset: 0 0 auto; height: 90px; background: linear-gradient(135deg,var(--mist) 12%,var(--blush) 68%,var(--mist)); }
+.haru-profile img { position: relative; border-radius: 50%; border: 4px solid var(--surface); box-shadow: 0 3px 10px #37466e1a; }
+.haru-profile h2 { margin-top: 7px; }
+.haru-profile p { color: var(--muted); font-size: var(--small); margin: 4px 0 16px; }
+.haru-counts { justify-content: space-evenly; width: 100%; color: var(--muted); font-size: var(--small); }
+.haru-counts a { text-align: center; }
+.haru-counts b { display: block; font-size: var(--heading); font-weight: 650; color: var(--ink); }
+.haru-social { justify-content: center; gap: 26px; margin: 18px 0 0; padding: 12px 0; border-top: 1px dashed var(--line); width: 82%; font-size: var(--heading); }
+.haru-home .haru-social a:nth-child(2) { color: var(--pink); }
+.haru-home .haru-social a:last-child { color: var(--sea); }
+.haru-topics { padding: 23px; margin-top: 22px; }
+.haru-topics h2 { margin-bottom: 15px; }
+.haru-topics > a { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; }
+.haru-topics span { color: var(--muted); font-size: var(--small); }
+
+.haru-missing { text-align: center; padding: clamp(30px,10vh,130px) 12px; }
+.haru-missing > div { display: flex; justify-content: center; align-items: center; gap: .06em; color: var(--sea); font: 750 clamp(80px,15vw,136px)/1 var(--sans); }
+.haru-missing img { width: .73em; height: auto; transform: rotate(12deg); }
+.haru-missing h1 { margin: 24px 0 8px; font-size: clamp(24px,3vw,32px); font-weight: 700; }
+.haru-missing p { color: var(--muted); text-wrap: balance; }
+.haru-missing button { padding: 10px 18px; margin: 24px 16px 0 0; background: var(--ink); color: var(--surface); border-radius: 12px; cursor: pointer; }
+.haru-missing a { color: var(--sea); }
+
+/* Reading pages */
+#swup .article-title-regular { font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.35; overflow-wrap: anywhere; }
+#swup .article-content-container, #swup .page-template-container { background: var(--surface); border-radius: 18px; }
+#swup .markdown-body { color: var(--ink); font-family: var(--sans); }
+#swup .markdown-body h2 { font-size: var(--heading); border-bottom: 1px solid var(--line); padding-bottom: .5em; }
+#swup .markdown-body blockquote { border-left-color: var(--pink); background: var(--blush); }
+#swup .category-name { font-size: clamp(1.65rem, 3vw, 2.35rem); border-color: var(--line); }
+#swup .category-name i { display: none; }
+#swup .category-name::before { content: ''; display: inline-block; width: 1em; height: 1em; background: var(--flower) center / contain no-repeat; vertical-align: -.12em; }
+#swup .archive-list-container .article-item::after { background: var(--flower) center / contain no-repeat; border: 0; width: 18px; height: 18px; top: 14px; left: -10px; }
+#swup .archive-list-container .article-item::before { font-size: var(--small); color: var(--sea); }
+#swup .archive-list-container .article-title { font-size: 1rem; overflow-wrap: anywhere; }
+#swup .haru-archive { padding: clamp(16px,4vw,44px); background: var(--surface); border-radius: 18px; }
+.haru-archive h1 { color: var(--ink); font: 700 clamp(24px,3vw,34px)/1.4 var(--sans); }
+.haru-archive h1 small { display: inline-block; margin-left: 6px; font: 500 var(--small)/1.5 var(--sans); color: var(--muted); }
+.haru-archive nav:not(.home-paginator) { display: flex; flex-wrap: wrap; gap: 4px; margin: 12px 0; }
+.haru-archive nav:not(.home-paginator) a { font-size: 15px; color: var(--sea); padding: 7px 12px; border-radius: 10px; }
+.haru-archive nav:not(.home-paginator) a:is(:hover,[aria-current]) { background: var(--mist); color: var(--ink); }
+.haru-archive .archive-list-container { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 18px; }
+.haru-period .archive-item-header, .haru-archive .archive-year-post-count { display: none; }
+.haru-archive .home-paginator { margin-top: 22px; }
+#swup .paginator { flex-wrap: wrap; gap: 6px 0; }
+.paginator .haru-page-total { display: none; }
+.paginator .extend span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 660px) {
+  #swup .paginator { gap: 6px; align-items: center; }
+  #swup .paginator :is(a.page-number,.space) { display: none; }
+  #swup .paginator :is(.extend,.current) { display: inline-flex; align-items: center; gap: 5px; margin: 0; padding: 10px; font: 600 14px/1.5 var(--sans); }
+  .paginator .extend span { position: static; clip-path: none; width: auto; height: auto; }
+  .paginator .haru-page-total { display: inline; }
+}
+#swup .footer { background: linear-gradient(125deg, var(--blush), var(--mist)); border: 0; font-size: var(--small); }
+#swup .side-tools-container .tool-dark-light-toggle { display: none; }
+@media (min-width: 1001px) { .haru-header .navbar-drawer { display: none; } }
+@media (max-width: 1000px) {
+  .haru-nav { display: none; }
+  .haru-actions .navbar-bar { display: block; }
+  .haru-home { grid-template-columns: minmax(0, 1fr); }
+  .haru-side { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .haru-topics { margin-top: 0; }
+  .haru-sign { left: 40%; }
+  .haru-scene { background-position: 60% center; }
+}
+@media (max-width: 700px) {
+  body { --heading: 19px; --small: 13px; }
+  .haru-header .logo-title { font-size: 1.2rem; gap: 5px; }
+  .haru-header .logo-title img { width: 26px; }
+  .haru-header .haru-actions { gap: 0; }
+  .haru-sky { height: clamp(292px, 74vw, 360px); }
+  .haru-scene { background-position: 45% 25%; }
+  html[data-scene="coast"] { --scene: url('/images/haru/mobile.webp'); }
+  html[data-scene="morning"] { --scene: url('/images/haru/morning-mobile.webp'); }
+  html[data-scene="dusk"] { --scene: url('/images/haru/dusk-mobile.webp'); }
+  html[data-scene="night"] { --scene: url('/images/haru/night-mobile.webp'); }
+  .haru-weather { right: 8px; bottom: 8px; font-size: 13px; }
+  .haru-sign { left: 29%; top: 56%; width: 52%; white-space: normal; }
+  .haru-sign h1 { font-size: clamp(1.8rem, 8.6vw, 3rem); white-space: nowrap; }
+  .haru-sign h1::after { border-width: 3px; bottom: -10px; }
+  .haru-sign p { font-size: 13px; letter-spacing: 0; margin-top: 14px; text-wrap: balance; line-height: 1.55; }
+  #swup .main-content-body:has(.haru-home) { padding: 20px 0; }
+  .haru-heading { margin-bottom: 13px; }
+  .haru-list { padding: 0 18px; margin-bottom: 16px; border-radius: 15px; }
+  .haru-post { padding: 18px 0; gap: 14px; }
+  .haru-cover { width: 28%; min-height: 100px; }
+  .haru-meta { gap: 4px 14px; margin-top: 9px; }
+  .haru-meta i { margin-right: 4px; }
+  .haru-copy p { margin-top: 6px; font-size: 15px; -webkit-line-clamp: 3; }
+  .haru-side { grid-template-columns: 1fr; }
+  #swup .main-content-body:not(:has(.haru-home)) { padding-top: 14px; }
+  #swup .right-side-tools-container { right: 3px; }
+  .haru-actions button { font-size: 18px; }
+}
+@media (max-width: 365px) {
+  .haru-actions button { width: 33px; }
+  .haru-header .logo-title { font-size: 1.06rem; }
+  .haru-list { padding: 0 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .haru-petals { display: none; }
+  #swup *, #swup *::before, #swup *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* Homepage navigation and editorial picks */
+#articles, .haru-page [id], .article-content :is(h1,h2,h3,h4,h5,h6) { scroll-margin-top: 90px; }
+.haru-filters, .haru-page nav, .haru-stack { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.haru-filters { margin: -3px 0 16px; }
+.haru-filters a, .haru-page nav a, .haru-stack span {
+  padding: 6px 15px; border-radius: 18px; font-size: 14px; line-height: 1.5; color: var(--sea); background: var(--mist);
+}
+.haru-filters a:not([aria-current]) { background: none; color: var(--muted); }
+.haru-filters a[aria-current], .haru-filters a:hover, .haru-page nav a:hover { background: var(--ink); color: var(--surface); }
+.haru-picks > a { align-items: baseline; justify-content: start; gap: 12px; font-size: 15px; }
+.haru-picks > a span { color: var(--pink); font-weight: bold; }
+.haru-lock { font: 500 13px/1.6 var(--sans); display: inline-block; vertical-align: .12em; padding: 2px 8px; border-radius: 7px; color: var(--sea); background: var(--mist); margin-right: 8px; }
+.haru-header .drawer-navbar-list { max-height: 100dvh; overflow-y: auto; }
+
+/* Landing pages */
+.haru-page { max-width: 900px; margin: 0 auto; padding: clamp(20px,4vw,54px); font: 17px/1.85 var(--sans); color: var(--ink); overflow-wrap: anywhere; }
+.haru-page h1 { font-size: clamp(25px,4vw,36px); font-weight: 700; margin: 0 0 15px; }
+.haru-page h1::before { content: ''; background: var(--flower) center/contain no-repeat; width: 1em; height: 1em; display: inline-block; margin-right: .4em; vertical-align: -.1em; }
+.haru-page h2 { margin: 32px 0 13px; font-size: 23px; font-weight: 650; }
+.haru-page h3 { font-size: 19px; font-weight: 600; line-height: 1.5; }
+.haru-page p { margin: 8px 0 16px; color: var(--muted); }
+.haru-page :is(p, article) a, .haru-page article > a { color: var(--sea); }
+.haru-page a:hover, .haru-more a:hover { color: var(--pink); }
+.haru-page ol, .haru-projects ul { padding-left: 1.6em; list-style: decimal; }
+.haru-page li::marker { color: var(--sea); font-size: 14px; }
+.haru-page li { padding: 5px 0 5px 9px; }
+.haru-series li { border-bottom: 1px dashed var(--line); }
+.haru-journal article { padding: 0 0 18px 25px; border-left: 2px solid var(--mist); position: relative; }
+.haru-journal article::before { content: ''; position: absolute; width: 20px; height: 20px; left: -11px; top: 5px; background: var(--flower) center/contain; }
+.haru-journal time { font-size: 14px; color: var(--muted); }
+.haru-projects article { border-top: 1px solid var(--line); padding: 24px 0; }
+.haru-projects h2 { margin: 0 0 8px; }
+.haru-projects article > a, .haru-about img { float: right; }
+.haru-about img { width: 82px; border-radius: 50%; margin: 0 0 16px 20px; }
+.haru-projects ul { list-style: disc; font-size: 16px; margin-bottom: 20px; }
+.haru-year { display: grid; grid-template-columns: 50px 1fr 70px; gap: 10px; align-items: center; padding: 6px 0; }
+.haru-year span { height: 12px; border-radius: 10px; background: linear-gradient(90deg, #71baff, #ffaecf); }
+.haru-year b { text-align: right; font-size: 15px; }
+
+/* Search, mobile contents and full-screen code share native dialog behavior. */
+body:has(dialog[open]) { overflow: hidden; }
+.haru-search, .haru-contents, .haru-full-code {
+  inset: 0; margin: auto; width: min(650px, 93vw); max-height: 80dvh; border: 1px solid var(--line); border-radius: 19px;
+  padding: 22px; background: var(--surface); color: var(--ink); font: 16px/1.65 var(--sans); box-shadow: 0 24px 80px #12235140;
+}
+:is(.haru-search,.haru-contents,.haru-full-code)::backdrop { background: #122b536e; backdrop-filter: blur(4px); }
+.haru-search { margin-top: min(10dvh, 90px); overflow: hidden; }
+.haru-search[open] { display: flex; flex-direction: column; }
+.haru-search > section { overflow-y: auto; overscroll-behavior: contain; margin: 0 -8px; padding: 0 8px; }
+.haru-search mark { background: #ffb9d54f; color: inherit; border-radius: 3px; }
+.haru-search :is(input,a):focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+.haru-search a:focus-visible { background: var(--paper); border-radius: 8px; outline-offset: -2px; }
+.haru-search > div { display: flex; gap: 12px; }
+.haru-search input { min-width: 0; flex: 1; font-size: 16px; color: inherit; background: var(--paper); border-radius: 10px; border: 1px solid var(--line); padding: 10px; }
+.haru-search ol { margin: 0; padding: 0; list-style: none; }
+.haru-search a, .haru-contents a, .haru-more > a { display: block; border-top: 1px dashed var(--line); margin-top: 10px; padding-top: 10px; font-weight: 550; overflow-wrap: anywhere; }
+.haru-search a { padding: 10px 8px; margin: 0; }
+.haru-search a:hover, .haru-contents a:hover { color: var(--sea); }
+.haru-search p, .haru-search span { color: var(--muted); font-size: 14px; font-weight: 400; }
+.haru-search span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.haru-search .haru-more-results:not([hidden]) { display: block; margin: 12px auto 0; }
+.haru-search p { margin: 10px 0; }
+
+/* Reader */
+.haru-contents[open] { display: flex; flex-direction: column; overflow: hidden; }
+.haru-contents header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.haru-contents nav { overflow: auto; overscroll-behavior: contain; }
+.haru-contents nav a { padding: 9px 8px; margin: 0; }
+.haru-contents a[aria-current] { background: var(--blush); box-shadow: inset 3px 0 var(--pink); color: var(--ink); }
+@media (min-width: 1001px) { .haru-toc-shortcut { display: none; } }
+@media (max-width: 315px) { .haru-header:has(.haru-toc-shortcut:not([hidden])) .logo-title img { display: none; } }
+.haru-progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; transform-origin: left; background: linear-gradient(90deg,#63bfff,#f18ab7); pointer-events: none; z-index: 10001; }
+.haru-reader, .haru-resume:not([hidden]), .haru-code-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
+.haru-reader, .haru-resume, .haru-aged, .haru-more { margin: 16px clamp(10px,3vw,32px); font: 15px/1.65 var(--sans); }
+.haru-aged { border-left: 3px solid var(--pink); padding: 7px 15px; background: var(--blush); color: var(--muted); }
+:is(.haru-reader,.haru-resume,.haru-search,.haru-contents,.haru-code-tools) button {
+  font: 500 14px/1.5 var(--sans); color: var(--sea); background: var(--mist); border: 0; padding: 6px 11px; border-radius: 9px; cursor: pointer; white-space: nowrap;
+}
+:is(.haru-reader,.haru-resume,.haru-search,.haru-contents,.haru-code-tools) button:is(:hover,[aria-pressed=true]) { background: var(--ink); color: var(--surface); }
+.haru-reader button:disabled { opacity: .45; cursor: default; }
+.haru-resume button:first-child { background: var(--blush); color: var(--ink); }
+.haru-more { padding: 18px 22px; background: var(--paper); border-radius: 14px; }
+.haru-more h2 { font-size: 18px; color: var(--sea); font-weight: 650; }
+#swup .article-content.markdown-body { font-size: var(--reading-size,18px); line-height: 1.9; overflow-wrap: anywhere; }
+#swup .article-content.markdown-body :is(p,li) { font-size: inherit; line-height: 1.9; }
+#swup .article-content.haru-narrow { max-width: 680px; margin-inline: auto; }
+.haru-focus :is(.main-content-header,.main-content-footer,.right-side-tools-container,.post-tools,.toc-content-container,.comment-container,.post-copyright-info,.post-tags-box,.haru-more,.article-nav) { display:none !important; }
+.haru-focus #swup .main-content, .haru-focus #swup .article-content-container { margin-inline: auto; width: 100% !important; max-width: 940px; }
+.haru-focus .haru-reader { position: sticky; top: 0; background: var(--surface); z-index: 30; padding-block: 6px; }
+.haru-focus #swup :is(.main-content-body,.main-content,.post-page-container,.article-content-container) { overflow: visible; transform: none; }
+
+/* Keep syntax colors and line numbers from the theme. */
+body .haru-code.code-container, body .haru-code { padding: 0; min-width: 0; max-width: 100%; border: 1px solid var(--line); border-radius: 13px; overflow: hidden; margin: 20px 0; }
+body .haru-code.code-container::before, body .haru-code.code-container::after { display: none; }
+.haru-code-tools { padding: 6px 10px; background: var(--paper); }
+.haru-code-tools span { min-width: 0; flex: 1; font: 500 14px/1.5 var(--sans); color: var(--muted); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.haru-code-tools button { font-size: 13px; padding: 5px 8px; background: transparent; }
+body .haru-code figure.highlight { margin: 0; border-radius: 0; overflow: auto; font-size: 14px; }
+#swup .haru-code.is-folded figure { max-height: 19em; overflow-y: hidden; mask-image: linear-gradient(black 78%, transparent); }
+.haru-code.is-wrapped td.gutter { display: none; }
+.haru-code.is-wrapped figure.highlight table { table-layout: fixed; width: 100%; }
+.haru-code.is-wrapped figure.highlight :is(pre,.line) { white-space: pre-wrap !important; word-break: break-word; overflow-wrap: anywhere; }
+.haru-full-code { width: 96vw; max-width: 96vw; max-height: 96dvh; padding: 0; }
+.haru-full-code .haru-code { margin: 0; }
+.haru-full-code .haru-code figure.highlight { max-height: 82dvh; }
+.haru-full-code [data-code=fold] { display: none; }
+@media (max-width: 700px) {
+  .haru-home { font-size: 16px; }
+  .haru-filters { gap: 2px; justify-content: space-between; }
+  .haru-filters a { padding: 6px clamp(7px,2.2vw,14px); font-size: 14px; }
+  #swup .article-content.markdown-body { font-size: var(--reading-size,16px); }
+  .haru-reader { gap: 3px; margin-inline: 5px; }
+  #swup .article-content.haru-narrow { width: 90%; }
+  .haru-reader button, .haru-code-tools button { font-size: 13px; padding: 7px 6px; }
+  .haru-code-tools { gap: 2px; padding: 4px 6px; }
+  .haru-code-tools span { min-width: 56px; }
+  .haru-code-tools:has([data-code=fold]) span { flex-basis: 100%; }
+  .haru-page { padding: 15px 6px; font-size: 16px; }
+  .haru-about img { width: 52px; margin-left: 4px; }
+  .haru-projects article > a { float: none; font-size: 14px; }
+  .haru-projects h2 { margin-top: 8px; }
+  .haru-more { padding: 14px; }
+  .haru-search { padding: 15px; margin-top: max(3dvh, env(safe-area-inset-top)); max-height: 88dvh; }
+}
