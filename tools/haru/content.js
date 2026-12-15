@@ -89,6 +89,6 @@ function library(posts, blogPath = 'blog/') {
     }));
     return scored.filter(row => row.score > 0).sort((a,b) => b.score - a.score).slice(0, 3).map(row => row.post);
   }
-  return { collections, featured, journal, years, groups: filters, recommendations };
+  return { collections, featured, journal, notes:visible.filter(essay), years, groups: filters, recommendations };
 }
 module.exports = { indexXML, searchRows, feed, library, summary, isDaily, isPublic, essay, lockedText };
