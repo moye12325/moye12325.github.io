@@ -140,6 +140,20 @@ for (const file of html) {
     }
   }
   const parser = new Parser({onopentag(name, attrs) {
+    // Redefine 的懒加载图片用 data-src 存真实地址，src 通常是占位图。
+    if (name === 'img' || name === 'source') {
+      for (const attr of ['src', 'data-src']) {
+        if (!attrs[attr]) continue;
+        try {
+          const url = new URL(attrs[attr], base);
+          check(url.hostname !== 'qiniu.kanes.top', `${file}: 图片仍依赖旧七牛域名 ${url.pathname}`);
+          if (attr === 'data-src' && url.origin === origin && url.pathname.startsWith('/images/')) {
+            links++;
+            check(files.has(decodeURIComponent(url.pathname.slice(1))), `${file}: 懒加载图片不存在 ${url.pathname}`);
+          }
+        } catch { problems.add(`${file}: 图片地址格式错误 ${attrs[attr].slice(0,80)}`); }
+      }
+    }
     const value = name === 'a' || name === 'link' ? attrs.href :
       name === 'meta' && attrs.property === 'og:image' ? attrs.content :
         ['script','img','source'].includes(name) ? attrs.src : null;
