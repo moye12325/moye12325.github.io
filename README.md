@@ -91,6 +91,8 @@ git push origin main
 
 ### Vercel 构建与部署
 
+博客主域名 `www.kanes.top` 通过阿里云 DNS 的默认 CNAME 直接指向 Vercel。更换目标时以 Vercel 项目 Domains 中给出的值为准。电信、联通、移动线路不再单独指向腾讯云 CDN。GitHub Pages 保留独立部署，主域名不经它回源。
+
 ```bash
 npm run vercel-build
 ```
@@ -140,6 +142,8 @@ description: 文章摘要（可选）
 站名和副标题由 `_config.yml` 统一管理，导航在 `_config.redefine.yml` 的 `navbar.links` 中维护。随笔使用自动更新的分类页，`/notes/` 保留供旧链接访问。
 
 首页文章列表默认只显示文字，摘要优先采用 `description`，缺省时自动截取文章内容。正文图片不会自动作为封面。想给某篇文章配图时，把图片放到 `source/images/`，在该篇的 Front Matter 里加一行 `cover: /images/example.webp` 即可。也兼容 `thumbnail` 和 `banner`，设置 `thumbnail: false` 可单独隐藏列表封面。
+
+正文插图建议保存在 `source/images/文章目录/` 下，用 `![图片说明](/images/文章目录/示例.png)` 引用。构建时会核对 `/images/` 下的懒加载图片，并拦截仍从旧图床 `qiniu.kanes.top` 加载的图片。文章中介绍旧架构的示例文字不受影响。
 
 `hexo-theme-redefine` 由 npm 安装。`scripts/haru.js` 在构建时用 `themes/haru/layout/` 中的同名 EJS 覆盖指定局部模板，其他页面和插件继续使用 Redefine。全站样式在 `source/css/haru.css`，插画在 `source/images/haru/`。修改模板后重启本地服务器，升级 Redefine 时检查导航、搜索、分页和明暗模式。
 
