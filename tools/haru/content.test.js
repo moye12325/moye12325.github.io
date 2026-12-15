@@ -3,7 +3,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { SaxesParser } = require('saxes');
 const { decodeXML } = require('entities');
-const { library, indexXML, searchRows, feed, summary, lockedText } = require('./content');
+const { library, indexXML, searchRows, feed, summary, lockedText, listingMeta, articleHeadings } = require('./content');
 
 const config = { url:'https://example.test', title:'测试 & 日记', index_generator:{path:'blog/'} };
 const post = (title, fields = {}) => ({ title, path:title + '/', content:'<p>测试 &amp; 正文</p>',
@@ -13,6 +13,26 @@ const daily = post('日报', { hidden:true, categories:[{name:'AI日报'}] });
 const hidden = post('私人笔记', {hidden:true});
 const normal = post('测试文章');
 const all = [locked, daily, hidden, normal];
+
+test('list metadata describes the current page and omits locked titles', () => {
+  const posts = [locked, normal];
+  const meta = listingMeta({archive:true, year:2025, month:4, current:2, posts});
+  assert.match(meta.title, /2025 年 4 月.*第 2 页/);
+  assert.match(meta.description, /2025 年 4 月.*第 2 页.*测试文章/);
+  assert.doesNotMatch(meta.description, /锁定|PRIVATE_/);
+  assert.notEqual(listingMeta({tag:'Java', posts}).title, listingMeta({category:'Java', posts}).title);
+  assert.match(listingMeta({topic:'notes', title:'随笔', posts}).title, /随笔文章/);
+  assert.equal(listingMeta(normal), undefined);
+});
+
+test('article headings preserve anchors, code samples and heading hierarchy', () => {
+  const sample = '<pre>&lt;h1&gt;</pre><script>let sample = "<h1>example</h1>"</script>';
+  const headings = '<h1 id="top"><a href="#top">A</a></h1><h3 id="next">B</h3>';
+  const nested = '<h2 id="top"><a href="#top">A</a></h2><h3 id="next">B</h3>';
+  assert.equal(articleHeadings(sample + headings), sample + nested);
+  assert.equal(articleHeadings(nested), nested);
+  assert.equal(articleHeadings('<h1>A</h1><h2>B</h2>'), '<h2>A</h2><h3>B</h3>');
+});
 
 test('notes use the generated permalink and exclude hidden or locked entries', () => {
   const categories = [{name:'随笔'}];

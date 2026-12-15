@@ -163,6 +163,21 @@
       "has": [
         {
           "type": "host",
+          "value": "moye12325-github-io-uexo.vercel.app"
+        }
+      ],
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
           "value": "moye12325-github-io.vercel.app"
         }
       ],

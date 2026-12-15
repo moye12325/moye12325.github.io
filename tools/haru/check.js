@@ -87,6 +87,12 @@ for (const daily of [false,true]) {
   }
 }
 const sitemap = xmlRows('sitemap.xml', 'url').map(row => row.loc);
+const mapped = new Set(sitemap.map(loc => decodeURIComponent(new URL(loc).pathname)));
+check(mapped.size === sitemap.length, '站点地图有重复地址');
+check(!mapped.has('/404.html'), '站点地图包含 404 页面');
+for (const row of entries) {
+  check(mapped.has(decodeURIComponent(row.url)) === !row.locked, `站点地图收录规则异常 ${row.url}`);
+}
 for (const loc of sitemap) {
   const url = new URL(loc);
   const target = decodeURIComponent(url.pathname.slice(1));
@@ -112,9 +118,21 @@ const html = [...files].filter(file => file.endsWith('.html'));
 const archives = new Map();
 const publicPaths = entries.map(row => decodeURIComponent(row.url));
 const pageTitles = new Set();
+const descriptions = new Set();
+const indexedLists = /^(archives|blog|topics|tags|categories)\//;
 for (const file of html) {
   const base = new URL(file, origin);
   const source = read(file);
+  const restricted = file === '404.html' || source.includes('id="hexo-blog-encrypt"');
+  for (const bot of ['robots', 'googlebot']) {
+    const rules = [...source.matchAll(new RegExp(`<meta name="${bot}" content="([^"]+)"`, 'g'))];
+    check(restricted ? rules.length === 1 && rules[0][1] === 'noindex,follow' : rules.every(rule => !rule[1].includes('noindex')), `${file}: ${bot} 收录规则错误`);
+  }
+  if (indexedLists.test(file)) {
+    const description = source.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    check(description && description !== config.description && !descriptions.has(description), `${file}: 列表描述缺失或重复`);
+    descriptions.add(description);
+  }
   const archive = file.match(/^archives\/((?:\d{4}\/)?(?:\d{2}\/)?)(?:page\/\d+\/)?index\.html$/);
   if (archive && !archives.has(archive[1])) archives.set(archive[1], []);
   if (archive) {
@@ -128,6 +146,7 @@ for (const file of html) {
     pageTitles.add(title);
   }
   if (/^\d{4}\//.test(file)) {
+    check(source.match(/<h1\b/g)?.length === 1, `${file}: 文章应有一个主标题`);
     const schema = JSON.parse(source.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1] || '[]');
     // Existing production permalinks are based on the UTC publication date.
     const published = schema.find(row => row['@type'] === 'BlogPosting')?.datePublished;
