@@ -71,30 +71,87 @@ function setupCode(article, signal) {
   }
 }
 
+// Redefine can resize the text column after the browser has followed a hash.
+// Only correct the initial layout, never interrupt a reader's own scrolling.
+function restoreHeading(article, signal) {
+  if (!location.hash) return;
+  let id;
+  try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+  const heading = document.getElementById(id);
+  if (!article.contains(heading) || !heading.matches('h1,h2,h3,h4,h5,h6')) return;
+  const events = new AbortController();
+  const observer = new ResizeObserver(() => {
+    if (!heading.isConnected) return;
+    heading.scrollIntoView({block:'start', behavior:'instant'});
+  });
+  function stop() {
+    observer.disconnect();
+    events.abort();
+    clearTimeout(timeout);
+    signal.removeEventListener('abort', stop);
+  }
+  const timeout = setTimeout(stop, 2500);
+  for (const name of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'hashchange']) {
+    window.addEventListener(name, stop, {signal:events.signal, passive:true});
+  }
+  signal.addEventListener('abort', stop);
+  observer.observe(article);
+}
+
 function setupToc(article, button, signal) {
-  const headings = article.querySelectorAll('h2[id],h3[id],h4[id]');
+  const headings = Array.from(article.querySelectorAll(':is(h1,h2,h3,h4,h5,h6)[id]'));
   if (!headings.length) return;
+  const firstLevel = Math.min(...headings.map(h => Number(h.tagName[1])));
   button.hidden = false;
+  button.setAttribute('aria-haspopup', 'dialog');
   const dialog = document.createElement('dialog');
   dialog.className = 'haru-contents';
   dialog.setAttribute('aria-label', '文章目录');
-  dialog.innerHTML = '<button>关闭目录</button>';
+  dialog.innerHTML = '<header><strong>文章目录</strong><button>关闭目录</button></header><nav aria-label="章节"></nav>';
+  const nav = dialog.querySelector('nav');
   for (const h of headings) {
     const link = document.createElement('a');
     link.textContent = h.textContent;
     link.href = '#' + encodeURIComponent(h.id);
-    link.style.paddingLeft = `${(Number(h.tagName[1]) - 2) * 14}px`;
+    link.style.paddingLeft = `${10 + (Number(h.tagName[1]) - firstLevel) * 14}px`;
+    link.setAttribute('data-no-swup', '');
     link.addEventListener('click', event => {
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
       dialog.close();
-      h.scrollIntoView();
+      history.replaceState(history.state, '', link.hash);
+      h.tabIndex = -1;
+      h.focus({preventScroll:true});
+      h.scrollIntoView({block:'start'});
     });
-    dialog.append(link);
+    nav.append(link);
   }
   document.body.append(dialog);
   dialog.querySelector('button').onclick = () => dialog.close();
-  button.onclick = () => dialog.showModal();
-  signal.addEventListener('abort', () => dialog.remove());
+  const shortcut = document.createElement('button');
+  shortcut.className = 'haru-toc-shortcut';
+  shortcut.setAttribute('aria-label', '文章目录');
+  shortcut.setAttribute('aria-haspopup', 'dialog');
+  shortcut.innerHTML = '<i class="fa-regular fa-list-ul"></i>';
+  shortcut.hidden = true;
+  document.querySelector('.haru-actions')?.prepend(shortcut);
+  const observer = new IntersectionObserver(([entry]) => {
+    shortcut.hidden = entry.isIntersecting || entry.boundingClientRect.top > 0;
+  });
+  observer.observe(button);
+  button.onclick = shortcut.onclick = () => {
+    const current = Math.max(0, headings.findLastIndex(h => h.getBoundingClientRect().top <= 105));
+    nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
+    const active = nav.children[current];
+    active.setAttribute('aria-current', 'location');
+    dialog.showModal();
+    active.scrollIntoView({block:'center'});
+  };
+  signal.addEventListener('abort', () => {
+    observer.disconnect();
+    shortcut.remove();
+    dialog.remove();
+  });
 }
 
 export function initReader(bar, storage) {
@@ -133,6 +190,7 @@ export function initReader(bar, storage) {
   }
   setWidth(storage.get('narrow') === 'true');
   resize();
+  restoreHeading(article, signal);
   bar.addEventListener('click', event => {
     switch (event.target.dataset.read) {
       case 'smaller': case 'larger':

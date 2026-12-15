@@ -57,14 +57,26 @@ npx hexo server -p 4001
 
 页面布局参考 [sanki 的个人主页](https://sankigan.github.io/)。独立模板在 `themes/haru/layout/intro.ejs`，光波由 `source/js/intro.js` 用 Canvas 绘制。标题字体 Moye Display 是 [得意黑 Smiley Sans v2.0.1](https://github.com/atelier-anchor/smiley-sans) 的重命名子集，采用 [SIL OFL 1.1](source/fonts/moye-display/OFL.txt) 许可。
 
+### 查找文章和阅读
+
+- 按 `/` 搜索，多个关键词用空格分隔。用 `↑`、`↓` 选择结果，按 `Enter` 打开，按 `Esc` 关闭。初次打开搜索时先读取 `search.json`，输入停顿后再加载 `search.xml` 检索正文。加密文章只展示标题和密码提示。
+- [文章归档](http://localhost:4000/archives/) 可以按年份、月份浏览。标题旁的数字是所选时段的文章总数。窄屏下使用「上一页」和「下一页」翻页。
+- 在文章目录里选择章节后，复制浏览器地址就能分享该章节。手机上向下滚动后，可从顶部导航再次打开目录。
+
 ### 构建网站
 
 ```bash
 # 清理生成文件
 npm run clean
 
-# 生成静态文件
+# 测试搜索索引、订阅与文章筛选逻辑
+npm test
+
+# 生成静态文件，自动检查页面、归档、索引和站内链接
 npm run build
+
+# 对已生成的 public/ 单独运行检查
+npm run check
 ```
 
 ### 部署
@@ -240,7 +252,7 @@ description: 文章摘要（可选）
 1. **编写内容**: 在 `source/_posts/` 中创建 Markdown 文章
 2. **本地预览**: 运行 `npm run server` 在本地查看效果
 3. **生成静态文件**: 运行 `npm run build` 生成到 `public/`
-4. **部署**: 推送到 GitHub，自动部署到 GitHub Pages
+4. **部署**: 推送到 `main` 分支，自动部署到 GitHub Pages
 
 ## 🔧 可用脚本
 

@@ -12,14 +12,20 @@ const plain = html => decodeHTML(stripHTML(String(html || '')
 const summary = post => post.password ? lockedText : plain(post.description || post.excerpt || post.content).slice(0, 160);
 const xml = value => escapeHTML(String(value || '').replace(/[^\x09\x0a\x0d\x20-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu, ''));
 
-function indexXML(posts) {
-  const entries = posts.filter(isPublic).map(post => {
+function searchRows(posts, full = false) {
+  return posts.filter(isPublic).map(post => {
     const fields = { title: post.title, url: '/' + post.path, description: summary(post) };
-    if (post.password) fields.locked = 'true';
+    if (post.password) fields.locked = true;
     else {
       fields.tags = [...names(post.categories), ...names(post.tags)].join(' ');
-      fields.content = plain(post.content);
+      if (full) fields.content = plain(post.content);
     }
+    return fields;
+  });
+}
+
+function indexXML(posts) {
+  const entries = searchRows(posts, true).map(fields => {
     return '<entry>' + Object.entries(fields).map(([key, text]) => `<${key}>${xml(text)}</${key}>`).join('') + '</entry>';
   });
   return `<?xml version="1.0" encoding="UTF-8"?>\n<search>\n${entries.join('\n')}\n</search>`;
@@ -85,4 +91,4 @@ function library(posts, blogPath = 'blog/') {
   }
   return { collections, featured, journal, years, groups: filters, recommendations };
 }
-module.exports = { indexXML, feed, library, summary, isDaily, isPublic, essay, lockedText };
+module.exports = { indexXML, searchRows, feed, library, summary, isDaily, isPublic, essay, lockedText };

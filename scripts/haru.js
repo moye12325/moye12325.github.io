@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const paginate = require('hexo-pagination');
-const { library, indexXML, feed, summary, isPublic, essay } = require('../tools/haru/content');
+const { library, indexXML, searchRows, feed, summary, isPublic, essay } = require('../tools/haru/content');
 const { icons, cards, cardPath } = require('../tools/haru/assets');
 const layout = path.join(hexo.base_dir, 'themes/haru/layout');
 const theme = path.join(hexo.base_dir, 'node_modules/hexo-theme-redefine/layout');
@@ -27,6 +27,8 @@ hexo.extend.filter.register('before_generate', function () {
   extendView(this, 'components/header/head', [
     [/<!--- Fontawesome Part-->[\s\S]*?(?=<\/head>)/, '<link rel="stylesheet" href="/css/haru-icons.css">\n'],
     ["twitter_card: 'summary'", "twitter_card: 'summary_large_image'"],
+    ['title = __(page.title);', `title = page.path === '404.html' ? '没有找到这个页面' : __(page.title);`],
+    ['<title>', `<% if (page.current > 1) title = (title || '博客') + ' · 第 ' + page.current + ' 页'; %>\n    <title>`],
     ["<%- renderCSS('fonts/Chillax/chillax.css') %>", ''],
   ]);
   // Only Redefine pages need the shared navigation and reader handlers.
@@ -35,7 +37,8 @@ hexo.extend.filter.register('before_generate', function () {
   ]);
   // The standalone landing page has no #swup container.
   extendView(this, 'components/footer/footer', [
-    ['<a href="<%= config.root %>">', '<a href="<%= config.root %>" data-no-swup>']
+    ['<a href="<%= config.root %>">', '<a href="<%= config.root %>" data-no-swup>'],
+    ['<script <%= theme.global.single_page', '<script async <%= theme.global.single_page']
   ]);
   // A quick return to the blog can remove this article before the timer fires.
   extendView(this, 'components/comments/giscus', [
@@ -64,6 +67,11 @@ hexo.extend.filter.register('before_generate', function () {
   extendView(this, 'utils/posts-list', [
     ['<%= post.title %>', '<% if (post.password) { %><span class="haru-lock">加密</span><% } %>$&']
   ]);
+  for (const type of ['category', 'tag']) {
+    extendView(this, `pages/${type}/${type}-detail`, [
+      [`<div class="${type}-name">`, `<h1 class="${type}-name">`], ['</div>', '</h1>']
+    ]);
+  }
   extendView(this, 'pages/page-template', [
     ['<div class="page-template-content markdown-body">', `<% if (['series','journal','about','projects'].includes(page.haru)) { %>
       <%- partial('pages/haru/' + page.haru) %>
@@ -72,6 +80,14 @@ hexo.extend.filter.register('before_generate', function () {
   ]);
   const posts = this.locals.get('posts').sort('-date').toArray().filter(isPublic);
   catalog = library(posts, this.config.index_generator.path);
+  catalog.archiveYears = new Map();
+  for (const post of posts) {
+    const year = post.date.format('YYYY');
+    const month = post.date.format('MM');
+    if (!catalog.archiveYears.has(year)) catalog.archiveYears.set(year, new Map());
+    const months = catalog.archiveYears.get(year);
+    months.set(month, (months.get(month) || 0) + 1);
+  }
   const publicTags = new Set(posts.flatMap(post => post.tags.map(tag => tag.name)));
   catalog.tags = this.locals.get('tags').filter(tag => publicTags.has(tag.name));
   for (const post of posts) {
@@ -95,6 +111,7 @@ hexo.extend.generator.register('haru', async function (locals) {
   const routes = [
     {path:'index.html', layout:'intro', data:{title:'光波主页'}},
     {path:'css/haru-icons.css', data:icons()},
+    {path:'search.json', data:JSON.stringify(searchRows(posts))},
     {path:'search.xml', data:indexXML(posts)},
     {path:'rss.xml', data:feed(this.config, posts, false)},
     {path:'daily.xml', data:feed(this.config, all, true)}
