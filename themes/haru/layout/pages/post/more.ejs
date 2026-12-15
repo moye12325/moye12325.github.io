@@ -1,0 +1,14 @@
+<% const shelf = haru(); const related = shelf.recommendations(page); %>
+<% for (const s of shelf.collections) { const i = s.posts.findIndex(p => p.path === page.path); if (i < 0) continue; %>
+  <nav class="haru-more haru-neighbors" aria-label="专题导航">
+    <h2><a href="/series/#<%= s.id %>"><%= s.title %> · <%= i + 1 %> / <%= s.posts.length %></a></h2>
+    <% if (i > 0) { %><a href="<%= url_for(s.posts[i-1].path) %>">上一篇 · <%= s.posts[i-1].title %></a><% } %>
+    <% if (i + 1 < s.posts.length) { %><a href="<%= url_for(s.posts[i+1].path) %>">下一篇 · <%= s.posts[i+1].title %></a><% } %>
+  </nav>
+<% } %>
+<% if (related.length) { %>
+  <nav class="haru-more" aria-label="相关文章">
+    <h2>接着读</h2>
+    <% for (const p of related) { %><a href="<%= url_for(p.path) %>"><%= p.title %></a><% } %>
+  </nav>
+<% } %>

@@ -25,11 +25,11 @@ info:
 # Docs: https://redefine-docs.ohevan.com/basic/defaults
 defaults:
   # Favicon
-  favicon: /images/favicon.png
+  favicon: /images/haru/favicon.png
   # Site logo
   logo:
   # Site avatar
-  avatar: /images/avatar.png
+  avatar: /images/haru/avatar.webp
 # IMAGE CONFIGURATION <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
 
 
@@ -132,7 +132,7 @@ home_banner:
   # Home banner image
   image: 
     light: /images/haru/coast.webp # 亮色模式下显示第一张图片
-    dark: /images/haru/coast.webp # 夜间配色由 haru.css 调整
+    dark: /images/haru/night.webp
   # Home banner title
   title: null # 使用 config.title
   # Home banner subtitle
@@ -205,10 +205,13 @@ navbar:
     pages: 1000px #other pages
   # 桌面、手机及侧栏共用这些链接
   links:
-    Home: { path: /, icon: fa-house }
-    博客:
-      icon: fa-book-open
+    Home: { path: /, icon: fa-house } # 覆盖 Redefine 自带的 Home，模板显示为「首页」
+    博客: { path: /blog/, icon: fa-book-open }
+    探索:
+      icon: fa-folders
       submenus:
+        专题: /series/
+        日记: /journal/
         归档: /archives/
         分类: /categories/
         标签: /tags/
@@ -217,12 +220,10 @@ navbar:
     项目: { path: /projects/, icon: fa-folder }
     友链: { path: /links/, icon: fa-link }
     关于: { path: /about/, icon: fa-user }
-  # Navbar search (local search). Requires hexo-generator-searchdb (npm i hexo-generator-searchdb). See https://github.com/theme-next/hexo-generator-searchdb
+  # Haru loads the local index only when a visitor opens search.
   search:
-    # Whether to enable
-    enable: true
-    # Preload search data when the page loads
-    preload: true
+    enable: false
+    preload: false
 # NAVIGATION BAR <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
 
 
@@ -280,7 +281,7 @@ articles:
     list: []
   # Code block settings
   code_block:
-    copy: true # Whether to enable code block copy button
+    copy: false # Copy and wrapping are handled by Haru
     style: mac # mac | simple
     highlight_theme: # Color scheme for highlightjs code highlighting. For preview, see https://highlightjs.org/examples
       light: github # light mode theme, support: github, atom-one-light, default
@@ -370,7 +371,7 @@ comment:
 # Docs: https://redefine-docs.ohevan.com/footer
 footer:
   # Show website running time
-  runtime: true # show website running time or not
+  runtime: false # show website running time or not
   # Icon in footer, write fontawesome icon code here
   icon: '<img src="/images/haru/sakura.svg" alt="" width="18" height="18" style="display:inline">'
   # The start time of the website, format: YYYY/MM/DD HH:mm:ss

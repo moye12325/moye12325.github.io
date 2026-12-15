@@ -1,0 +1,14 @@
+<% if (!page.password) { %>
+<div class="haru-reader">
+  <button type="button" data-read="focus" aria-pressed="false">专注阅读</button>
+  <button type="button" data-read="smaller" aria-label="缩小字号">A−</button>
+  <button type="button" data-read="larger" aria-label="放大字号">A+</button>
+  <button type="button" data-read="width" aria-pressed="false">收窄正文</button>
+  <button type="button" data-read="toc" hidden>目录</button>
+</div>
+<div class="haru-resume" hidden>
+  <button type="button" data-read="resume"></button>
+  <button type="button" data-read="dismiss">从头读</button>
+</div>
+<% if (haruDated(page)) { %><p class="haru-aged">这篇笔记最后更新于 <%= date(page.updated, 'YYYY-MM-DD') %>，部分命令或配置可能随版本变化。</p><% } %>
+<% } else { %><p class="haru-aged"><%= haruSummary(page) %></p><% } %>
