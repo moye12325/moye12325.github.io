@@ -1,0 +1,54 @@
+---
+layout: false
+---
+<% const name = theme.info.author || config.author;
+   const since = Array.from(haru().years.keys()).sort()[0];
+   const blog = url_for(config.index_generator.path);
+   const links = theme.navbar.links['探索'].submenus; %>
+<!doctype html>
+<html lang="<%= config.language %>">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="canonical" href="<%= config.url %>">
+  <%- open_graph({ title: config.title, image: theme.global.open_graph.image, twitter_card: 'summary_large_image' }) %>
+  <title><%= config.title %> · <%= page.title %></title>
+  <link rel="icon" href="<%= theme.defaults.favicon %>">
+  <link rel="preload" href="/fonts/moye-display/display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/haru-icons.css">
+  <link rel="stylesheet" href="/css/intro.css">
+  <noscript><style>.command kbd { display: none; }</style></noscript>
+  <script type="module" src="/js/intro.js"></script>
+</head>
+<body class="intro">
+  <script>try { document.body.classList.toggle('day', localStorage.getItem('haru:intro') === 'day'); } catch {}</script>
+  <canvas class="tide" aria-hidden="true"></canvas>
+  <header class="dock">
+    <a href="/" class="identity" aria-label="<%= config.title %>首页" aria-current="page">
+      <img src="<%= theme.defaults.avatar %>" alt="" width="32" height="32"><%= name %>
+    </a>
+    <button class="haru-search-trigger" aria-haspopup="dialog" aria-label="搜索文章" aria-keyshortcuts="/" hidden>
+      <i class="fa-regular fa-magnifying-glass"></i><span>搜索文章</span><kbd>/</kbd>
+    </button>
+    <button class="menu-switch" aria-label="导航菜单" aria-controls="intro-links" aria-expanded="false" hidden><i class="fa-regular fa-bars"></i></button>
+    <nav id="intro-links" aria-label="主导航">
+      <a href="<%= blog %>"><i class="fa-regular fa-book-open"></i>博客</a>
+      <a href="<%= links['归档'] %>"><i class="fa-regular fa-calendar-days"></i>时间轴</a>
+      <a href="<%= links['分类'] %>"><i class="fa-regular fa-folders"></i>分类</a>
+      <a href="<%= links['标签'] %>"><i class="fa-regular fa-tag"></i>标签</a>
+      <a href="<%= theme.home_banner.social_links.links.github %>" target="_blank" rel="noopener noreferrer">GitHub<i class="fa-regular fa-arrow-up-right"></i></a>
+    </nav>
+    <button class="intro-mode" aria-label="切换明暗模式" hidden><i class="fa-regular fa-sun"></i><i class="fa-regular fa-moon"></i></button>
+  </header>
+  <main class="terminal">
+    <% if (since) { %><p class="journal-date" lang="en">Personal journal · Since <%= since %></p><% } %>
+    <h1 aria-label="<%= config.title %>"><span aria-hidden="true">&gt;</span><span class="typed" aria-hidden="true"><%= name %></span></h1>
+    <p class="hello"><span aria-hidden="true">👋🏻</span> 写程序，也写日记</p>
+    <p class="tagline"><%= config.subtitle %></p>
+    <a class="command" href="<%= blog %>" aria-label="进入博客" aria-keyshortcuts="Enter">
+      <span aria-hidden="true">$</span> cd ~/blog <span>进入博客</span> <kbd>Enter ↵</kbd>
+    </a>
+  </main>
+</body>
+</html>

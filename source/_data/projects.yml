@@ -1,0 +1,20 @@
+- id: mailmind
+  name: MailMind
+  repo: https://github.com/Vibe-Coding-X/mailmind-ai-email-copilot
+  tagline: 把几个收件箱整理成一份每日摘要
+  description: 连接 Gmail 和 IMAP 邮箱，把需要回复的邮件、建议动作和截止时间放在一起。邮件在本地同步，可切换 AI 服务，查看每次分析的记录。
+  stack: [FastAPI, SQLAlchemy, Celery, PostgreSQL, Redis, Next.js, React, TypeScript, Electron]
+  details:
+    - 后台异步同步，失败时可以重试并查看进度。
+    - 支持中英文、明暗模式和六套主题。
+    - 桌面端覆盖 Windows、macOS 和 Linux。
+- id: provider-hub
+  name: Codex Provider Hub
+  repo: https://github.com/AI-Routing-Research-Institute/codex-provider-hub
+  tagline: 在本地管理 Codex 和 Claude Code 的服务商
+  description: 一个本地服务提供两个控制台，用来切换供应商、查看 Token 用量和检查模型可用性。支持即时切换和失败重试。
+  stack: [Python, FastAPI, httpx, SQLite, tiktoken, PyInstaller]
+  details:
+    - 支持 Codex 和 Claude 两套协议，从 CC Switch 只读载入供应商。
+    - 独立状态页展示服务商和模型的健康情况。
+    - 提供命令行、图形界面和终端界面，支持 Windows 和 macOS 便携版。

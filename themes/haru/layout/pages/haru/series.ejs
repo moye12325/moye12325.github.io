@@ -1,0 +1,13 @@
+<section class="haru-page haru-series">
+  <h1>专题</h1>
+  <p>沿着一门课或一组笔记，接着往下读。</p>
+  <nav><% for (const s of haru().collections) { %><a href="#<%= s.id %>"><%= s.title %> · <%= s.posts.length %></a><% } %></nav>
+  <% for (const s of haru().collections) { %>
+    <section id="<%= s.id %>">
+      <h2><%= s.title %></h2>
+      <ol><% s.posts.forEach(post => { %>
+        <li><a href="<%= url_for(post.path) %>"><%= post.title.replace(/^深度学习-李沐-/, '') %></a></li>
+      <% }) %></ol>
+    </section>
+  <% } %>
+</section>

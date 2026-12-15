@@ -47,7 +47,7 @@ tags: []
 
 ## 系统是windows
 
-在 Windows 上安装 RabbitMQ 并启用管理插件后，如果无法访问管理界面 http://localhost:15672，请按以下步骤进行故障排除：
+在 Windows 上安装 RabbitMQ 并启用管理插件后，如果无法访问管理界面 `http://localhost:15672`，请按以下步骤进行故障排除：
 
 1. **确保 RabbitMQ 服务已启动**：
    - 打开任务管理器，查看 RabbitMQ 服务是否正在运行。

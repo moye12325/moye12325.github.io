@@ -1,0 +1,13 @@
+<section class="haru-page haru-projects">
+  <h1>正在做的项目</h1>
+  <% for (const project of site.data.projects) { %>
+    <article id="<%= project.id %>">
+      <a href="<%= project.repo %>" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> 查看源码 ↗</a>
+      <h2><%= project.name %></h2>
+      <h3><%= project.tagline %></h3>
+      <p><%= project.description %></p>
+      <ul><% for (const detail of project.details) { %><li><%= detail %></li><% } %></ul>
+      <div class="haru-stack"><% for (const tech of project.stack) { %><span><%= tech %></span><% } %></div>
+    </article>
+  <% } %>
+</section>

@@ -1,17 +1,23 @@
-<% const links = theme.navbar.links;
+<% const shelf = haru();
+   const links = theme.navbar.links;
    const socials = theme.home_banner.social_links.links;
    const icons = { github: 'fa-brands fa-github', bilibili: 'fa-brands fa-bilibili', music: 'fa-solid fa-music' };
 %>
 <div class="haru-home">
   <section class="haru-feed">
-    <div class="haru-heading">
-      <h2><%= page.prev ? '往期文章' : '最新文章' %></h2>
+    <div class="haru-heading" id="articles">
+      <h2><%= page.topic ? page.title + '文章' : page.prev ? '往期文章' : '最新文章' %></h2>
       <a href="<%= url_for(config.archive_dir + '/') %>">文章归档 <i class="fa-regular fa-arrow-right"></i></a>
     </div>
+    <nav class="haru-filters" aria-label="筛选文章">
+      <% for (const g of shelf.groups) { %>
+        <a href="<%= g.path %>#articles" <% if ((page.topic || '') === g.id) { %>aria-current="page"<% } %>><%= g.label %></a>
+      <% } %>
+    </nav>
     <div class="haru-list">
       <% page.posts.forEach((post, i) => {
-        const cover = post.thumbnail ?? post.cover ?? post.banner;
-        const description = post.description || strip_html(post.excerpt || post.content).trim();
+        const cover = !post.password && (post.thumbnail ?? post.cover ?? post.banner);
+        const description = haruSummary(post);
         const category = post.categories.last();
       %>
         <article class="haru-post">
@@ -21,7 +27,7 @@
             </a>
           <% } %>
           <div class="haru-copy">
-            <h3><a href="<%= url_for(post.path) %>"><%= post.title %></a></h3>
+            <h3><a href="<%= url_for(post.path) %>"><% if (post.password) { %><span class="haru-lock">加密</span><% } %><%= post.title %></a></h3>
             <% if (description) { %><p><%= truncate(description, {length: theme.home.excerpt_length}) %></p><% } %>
             <div class="haru-meta">
               <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><i class="fa-regular fa-calendar-days"></i><%= date(post.date, 'YYYY-MM-DD') %></time>
@@ -39,8 +45,8 @@
       <h2>Moye</h2>
       <p>写代码，也记录生活。</p>
       <div class="haru-counts">
-        <% for (const [name, count] of [['归档', site.posts.length], ['分类', site.categories.length], ['标签', site.tags.length]]) { %>
-          <a href="<%= url_for(links['博客'].submenus[name]) %>"><b><%= count %></b><%= name === '归档' ? '文章' : name %></a>
+        <% for (const [name, count] of [['归档', site.posts.length], ['分类', site.categories.length], ['标签', shelf.tags.length]]) { %>
+          <a href="<%= url_for(links['探索'].submenus[name]) %>"><b><%= count %></b><%= name === '归档' ? '文章' : name %></a>
         <% } %>
       </div>
       <div class="haru-social">
@@ -49,12 +55,31 @@
         <% }} %>
       </div>
     </section>
+    <% if (!page.prev && !page.topic) { %>
+    <section class="haru-topics haru-picks">
+      <h2>精选文章</h2>
+      <% shelf.featured.forEach((post, i) => { %>
+        <a href="<%= url_for(post.path) %>"><span>0<%= i + 1 %></span><%= post.title.replaceAll('`', '') %></a>
+      <% }) %>
+    </section>
+    <% } %>
+    <section class="haru-topics">
+      <h2>正在做</h2>
+      <% for (const project of site.data.projects) { %>
+        <a href="/projects/#<%= project.id %>"><%= project.name %><i class="fa-regular fa-arrow-right"></i></a>
+      <% } %>
+    </section>
     <section class="haru-topics">
       <h2>文章分类</h2>
       <% site.categories.sort('length', -1).limit(7).forEach(category => { %>
         <a href="<%= url_for(category.path) %>"><%= category.name %><span><%= category.length %></span></a>
       <% }) %>
-      <a href="<%= url_for(links['博客'].submenus['分类']) %>">查看全部分类 <i class="fa-regular fa-arrow-right"></i></a>
+      <a href="<%= url_for(links['探索'].submenus['分类']) %>">查看全部分类 <i class="fa-regular fa-arrow-right"></i></a>
+    </section>
+    <section class="haru-topics">
+      <h2>订阅更新</h2>
+      <a href="/rss.xml" data-no-swup>博客文章 <i class="fa-regular fa-rss"></i></a>
+      <a href="/daily.xml" data-no-swup>AI 日报 <i class="fa-regular fa-rss"></i></a>
     </section>
   </aside>
 </div>

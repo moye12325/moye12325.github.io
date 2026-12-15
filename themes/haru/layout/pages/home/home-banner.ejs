@@ -1,8 +1,13 @@
 <div class="haru-sky">
-  <picture>
-    <source media="(max-width: 700px)" srcset="/images/haru/mobile.webp">
-    <img src="<%= theme.home_banner.image.light %>" alt="" fetchpriority="high" width="2800" height="753">
-  </picture>
+  <noscript><style>.haru-scene{--scene:url('/images/haru/coast.webp')}.haru-weather{display:none}@media(max-width:700px){.haru-scene{--scene:url('/images/haru/mobile.webp')}}</style></noscript>
+  <div class="haru-scene" aria-hidden="true"></div>
+  <label class="haru-weather"><i class="fa-regular fa-sun"></i>
+    <select aria-label="首页风景">
+      <option value="auto">随时间</option><option value="morning">清晨</option>
+      <option value="coast">晴昼</option><option value="dusk">黄昏</option>
+      <option value="night">月夜</option><option value="theme">随明暗</option>
+    </select>
+  </label>
   <div class="haru-sign">
     <h1><%= config.title %></h1>
     <p><%= config.subtitle %></p>

@@ -2,7 +2,7 @@
 description: "Meta开发并发布了Llama 2系列的大型语言模型（LLMs），这是一系列预训练和微调的生成文本模型，参数规模从70亿到700亿不等。我们经过微调的LLMs称为Llama-2-Chat，专为对话场景进行了优化。"
 title: Llama 2模型细节
 date: 2023-08-16 15:02:26
-categories: [量子计算]
+categories: [AI]
 tags: ['Transformer', '性能优化', '测试']
 ---
 # **模型细节**
@@ -35,7 +35,7 @@ Meta开发并发布了Llama 2系列的大型语言模型（LLMs），这是一�
 
 **研究论文** 更多信息可以在论文 "Llama-2: Open Foundation and Fine-tuned Chat Models" 中找到，该论文可在[https://ai.meta.com/research/publications/llama-2-open-foundation-and-fine-tuned-chat-models/](https://ai.meta.com/research/publications/llama-2-open-foundation-and-fine-tuned-chat-models/)获取。
 
-**向哪里发送关于模型的问题或评论** 提供反馈或评论的说明可以在模型的[README](README.md)中找到。
+**向哪里发送关于模型的问题或评论** 提供反馈或评论的说明可以在模型的`README.md`中找到。
 
 # **使用目的**
 

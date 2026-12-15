@@ -1,0 +1,17 @@
+<% const social = theme.home_banner.social_links.links; %>
+<section class="haru-page haru-about">
+  <img src="<%= theme.defaults.avatar %>" alt="" width="94" height="94">
+  <h1>你好，我是 Moye</h1>
+  <p>在 GitHub 上，我叫 <a href="<%= social.github %>">moye12325</a>。这里放着我的 Python 开发笔记、深度学习课程记录，还有一些关于量子计算的探索。</p>
+  <p>想从头读，可以翻翻<a href="/series/">专题</a>。想看代码之外的日子，可以先读一篇<a href="/journal/">日记</a>。</p>
+  <h2>最近在做</h2>
+  <% for (const p of site.data.projects) { %><p><a href="/projects/#<%= p.id %>"><%= p.name %></a> · <%= p.tagline %>。</p><% } %>
+  <h2>在这里找到我</h2>
+  <nav><a href="<%= social.github %>">GitHub ↗</a><a href="<%= social.bilibili %>">哔哩哔哩 ↗</a><a href="<%= social.music %>">网易云音乐 ↗</a></nav>
+  <h2>每年写了多少</h2>
+  <p>按公开文章统计，不含 AI 日报和加密文章。</p>
+  <% const years = haru().years; const max = Math.max(...Array.from(years.values(), list => list.length)); %>
+  <% for (const [year, list] of years) { %>
+    <a class="haru-year" href="/archives/<%= year %>/"><%= year %><span style="width:<%= list.length / max * 100 %>%"></span><b><%= list.length %> 篇</b></a>
+  <% } %>
+</section>

@@ -11,7 +11,7 @@
 
 这是 moye12325 的个人技术博客，专注于 Python、全栈开发实战经验、编程技巧分享与深入的技术解析。
 
-**博客地址**：[https://www.kanes.top](https://www.kanes.top)
+**站点入口**：[光波主页](https://www.kanes.top/) · [樱花博客](https://www.kanes.top/blog/)
 
 ## 📚 内容分类
 
@@ -48,6 +48,14 @@ npm run server
 # 或指定端口
 npx hexo server -p 4001
 ```
+
+### 光波主页
+
+启动开发服务器后，访问 [光波主页](http://localhost:4000/)。点击「进入博客」或按 `Enter` 打开[樱花博客首页](http://localhost:4000/blog/)，点击「时间轴」查看归档。按 `/` 搜索文章，按 `Esc` 关闭弹窗或菜单。系统开启「减少动态效果」时，光波和署名会保持静止。
+
+博客内点击「首页」或左上角站名可返回光波主页，点击「博客」回到文章列表。旧地址 `/intro/` 和 `/page/2/` 等分页会自动跳转，文章链接保持不变。
+
+页面布局参考 [sanki 的个人主页](https://sankigan.github.io/)。独立模板在 `themes/haru/layout/intro.ejs`，光波由 `source/js/intro.js` 用 Canvas 绘制。标题字体 Moye Display 是 [得意黑 Smiley Sans v2.0.1](https://github.com/atelier-anchor/smiley-sans) 的重命名子集，采用 [SIL OFL 1.1](source/fonts/moye-display/OFL.txt) 许可。
 
 ### 构建网站
 
@@ -103,7 +111,7 @@ categories:
 tags:
   - 标签1
   - 标签2
-summary: 文章摘要
+description: 文章摘要（可选）
 ---
 ```
 
@@ -123,6 +131,26 @@ summary: 文章摘要
 
 `hexo-theme-redefine` 由 npm 安装。`scripts/haru.js` 在构建时用 `themes/haru/layout/` 中的同名 EJS 覆盖指定局部模板，其他页面和插件继续使用 Redefine。全站样式在 `source/css/haru.css`，插画在 `source/images/haru/`。修改模板后重启本地服务器，升级 Redefine 时检查导航、搜索、分页和明暗模式。
 
+#### 日常写作
+
+- **精选文章**在首页展示三篇。给想推荐的文章加上 `featured: true`，有空位时会用预设文章和近期文章补齐。
+- **日记**自动收录标题以「记录 2026 年第 1 天」这类日期开头的文章。用其他标题时，加上 `journal: true` 也能进入 `/journal/`。
+- **专题**按编号、课时或关键词整理算法、LeetCode、李沐的深度学习课程和量子计算笔记。在 `tools/haru/content.js` 维护识别与排序规则。项目介绍统一在 `source/_data/projects.yml` 更新。
+- **代码块**可以在语言后写文件名，例如开头写 ```` ```python example.py ````。超过 36 行的代码默认折叠，读者可以展开、换行、全屏查看或复制。
+- **分享预览**在构建时生成。没有自定义图片的公开普通文章会使用带标题的海岸插画，首页列表仍以文字为主。
+
+#### 阅读、搜索与订阅
+
+按 `/` 打开搜索，空格可分隔多个关键词。首页插画默认随本地时间和明暗模式变化，也能手动选择。风景、字号、正文宽度和阅读进度保存在当前浏览器，读完文章会清除该篇进度。
+
+普通文章和 AI 日报分别通过 `/rss.xml` 和 `/daily.xml` 订阅，各保留最近 30 篇。AI 日报使用 `categories: [AI日报]` 和 `hidden: true`，只在专栏和独立订阅中发布，不进入首页和站内搜索。
+
+加密文章的搜索结果只提供标题、链接和访问提示，不进入订阅、精选、专题或推荐。静态站点的前端密码保护无法限制源码访问，请勿在公开仓库里存放敏感信息。
+
+#### 本地检查
+
+`npm test` 运行内容规则测试。`npm run build` 生成站点后会自动执行 `npm run check`，检查文章元数据、搜索索引、订阅和页面中的站内链接与资源引用。单独运行 `npm run check` 可复查已有的 `public/`。检查范围不包括外站可用性和页内锚点。
+
 ## 📂 项目结构
 
 ### 快速概览
@@ -133,11 +161,15 @@ summary: 文章摘要
 │   └── workflows/
 │       └── deploy.yml        # GitHub Actions 部署配置
 ├── scripts/
+│   ├── haru.js              # 主题扩展和页面生成器
 │   └── migrate-drafts.js     # 文章迁移脚本
+├── tools/haru/              # 内容规则、分享图和构建检查
 ├── source/
 │   ├── _posts/              # 博客文章
 │   ├── _drafts/             # 草稿文件
 │   ├── _data/               # 数据文件
+│   ├── series/              # 专题索引
+│   ├── journal/             # 日记时间线
 │   ├── notes/               # 原随笔页面
 │   ├── about/               # 关于页面
 │   ├── projects/            # 项目页面
@@ -231,8 +263,11 @@ npm run migrate
 
 ## 🌐 导航结构
 
-- **首页** `/` - 博客首页
-- **博客** - 下拉菜单
+- **首页** `/` - 光波主页
+- **博客** `/blog/` - 樱花海岸与文章列表，分页位于 `/blog/page/2/` 等地址
+- **探索** - 下拉菜单
+  - 专题 `/series/`
+  - 日记 `/journal/`
   - 分类 `/categories/`
   - 标签 `/tags/`
   - 归档 `/archives/`
@@ -283,6 +318,6 @@ npm run migrate
 
 ---
 
-**最后更新**: 2026-12-14
+**最后更新**: 2026-12-15
 **Hexo 版本**: 8.1.1
 **主题版本**: Redefine v2.8.5
