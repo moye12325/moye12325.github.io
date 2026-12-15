@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const paginate = require('hexo-pagination');
-const { library, indexXML, searchRows, feed, summary, isPublic, essay } = require('../tools/haru/content');
+const { library, indexXML, searchRows, feed, summary, isPublic, essay, listingMeta, articleHeadings } = require('../tools/haru/content');
 const { icons, cards, cardPath } = require('../tools/haru/assets');
 const layout = path.join(hexo.base_dir, 'themes/haru/layout');
 const theme = path.join(hexo.base_dir, 'node_modules/hexo-theme-redefine/layout');
@@ -34,8 +34,14 @@ hexo.extend.filter.register('before_generate', function () {
   extendView(this, 'components/header/head', [
     [/<!--- Fontawesome Part-->[\s\S]*?(?=<\/head>)/, '<link rel="stylesheet" href="/css/haru-icons.css">\n'],
     ["twitter_card: 'summary'", "twitter_card: 'summary_large_image'"],
-    ['title = __(page.title);', `title = page.path === '404.html' ? '没有找到这个页面' : __(page.title);`],
-    ['<title>', `<% if (page.current > 1) title = (title || '博客') + ' · 第 ' + page.current + ' 页'; %>\n    <title>`],
+    ['<%- generateMeta(theme, page) %>', `<% const listing = haruListingMeta(page);
+        const missing = page.path === '404.html';
+        const restricted = page.password || missing; %>
+    <% if (!restricted) { %>$&<% } %>`],
+    [/content="index,follow"/g, `content="<%= restricted ? 'noindex,follow' : 'index,follow' %>"`],
+    ['description: ogDescription,', `title: listing?.title || (missing ? '没有找到这个页面' : page.title),
+            description: listing?.description || (missing ? '这个地址没有对应的页面，可以返回博客或搜索文章。' : ogDescription),`],
+    [/let title = page.title;[\s\S]*?(?=\s*%>\s*<title>)/, `const title = listing?.title || (missing ? '没有找到这个页面' : __(page.title));`],
     ["<%- renderCSS('fonts/Chillax/chillax.css') %>", ''],
   ]);
   // Only Redefine pages need the shared navigation and reader handlers.
@@ -65,6 +71,7 @@ hexo.extend.filter.register('before_generate', function () {
   ]);
   extendView(this, 'pages/post/article-content', [
     tags, endTag,
+    ['<%- page.content %>', '<%- haruArticleHeadings(page.content) %>'],
     ['<div class="article-content markdown-body', `<%- partial('pages/post/reader') %>\n\t\t$&`],
     ['<%- articleRecommendationGenerator(page) %>', `<%- partial('pages/post/more') %>`],
   ]);
@@ -99,6 +106,7 @@ hexo.extend.filter.register('before_generate', function () {
   catalog.tags = this.locals.get('tags').filter(tag => publicTags.has(tag.name));
   for (const post of posts) {
     if (post.password) {
+      post.sitemap = false;
       post.description = post.og_description = summary(post);
       post.og_image = '/images/haru/coast.webp';
     } else {
@@ -109,6 +117,8 @@ hexo.extend.filter.register('before_generate', function () {
 }, 30);
 hexo.extend.helper.register('haru', () => catalog);
 hexo.extend.helper.register('haruSummary', summary);
+hexo.extend.helper.register('haruListingMeta', listingMeta);
+hexo.extend.helper.register('haruArticleHeadings', articleHeadings);
 hexo.extend.helper.register('haruDated', p => !p.password && isPublic(p) && !essay(p) && !p.expires &&
   Date.now() - +p.updated > 2 * 365.25 * 86400000 && /配置|部署|安装|教程|环境|版本|开发|迁移|报错|实战|API/i.test(p.title));
 

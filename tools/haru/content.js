@@ -1,6 +1,7 @@
 'use strict';
 const { stripHTML, escapeHTML } = require('hexo-util');
 const { decodeHTML } = require('entities');
+const { Parser } = require('htmlparser2');
 
 const lockedText = '这篇文章需要密码才能阅读。';
 const names = list => list?.map(item => item.name) || [];
@@ -11,6 +12,50 @@ const plain = html => decodeHTML(stripHTML(String(html || '')
   .replace(/<\/(p|li|h[1-6]|pre|tr)>/gi, ' '))).replace(/\s+/g, ' ').trim();
 const summary = post => post.password ? lockedText : plain(post.description || post.excerpt || post.content).slice(0, 160);
 const xml = value => escapeHTML(String(value || '').replace(/[^\x09\x0a\x0d\x20-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu, ''));
+
+function listingMeta(page) {
+  if (!page.posts) return;
+  let title = '博客';
+  if (page.tag) title = `标签「${page.tag}」`;
+  else if (page.category) title = `分类「${page.category}」`;
+  else if (page.topic) title = `${page.title}文章`;
+  else if (page.archive) {
+    const period = [page.year && `${page.year} 年`, page.month && `${page.month} 月`].filter(Boolean);
+    title = [...period, '文章归档'].join(' ');
+  }
+  if (page.current > 1) title += ` · 第 ${page.current} 页`;
+  const titles = page.posts.filter(p => !p.password).slice(0, 3).map(p => `《${plain(p.title)}》`);
+  const description = titles.length ? `${title}，本页收录${titles.join('、')}。` : `${title}，按发布时间浏览文章。`;
+  return {title, description};
+}
+
+// The post title already occupies h1. Shift contiguous levels into the first
+// available gap without reserializing the HTML or changing any fragment IDs.
+function articleHeadings(html) {
+  if (!/<h1\b/i.test(html)) return html;
+  const offsets = [];
+  const levels = new Set();
+  function record(name, prefix) {
+    if (!/^h[1-6]$/.test(name)) return;
+    const level = Number(name[1]);
+    levels.add(level);
+    offsets.push([parser.startIndex + prefix, level]);
+  }
+  const parser = new Parser({
+    onopentag(name) { record(name, 2); },
+    onclosetag(name, implied) { if (!implied) record(name, 3); }
+  });
+  parser.end(html);
+  let gap = 1;
+  while (gap < 6 && levels.has(gap)) gap++;
+  let result = '', start = 0;
+  for (const [index, level] of offsets) {
+    if (level >= gap) continue;
+    result += html.slice(start, index) + (level + 1);
+    start = index + 1;
+  }
+  return result + html.slice(start);
+}
 
 function searchRows(posts, full = false) {
   return posts.filter(isPublic).map(post => {
@@ -91,4 +136,4 @@ function library(posts, blogPath = 'blog/') {
   }
   return { collections, featured, journal, notes:visible.filter(essay), years, groups: filters, recommendations };
 }
-module.exports = { indexXML, searchRows, feed, library, summary, isDaily, isPublic, essay, lockedText };
+module.exports = { indexXML, searchRows, feed, library, summary, isDaily, isPublic, essay, lockedText, listingMeta, articleHeadings };
