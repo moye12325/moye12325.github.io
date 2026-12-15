@@ -18,16 +18,16 @@
       <% } %>
     </nav>
     <div class="haru-actions">
-      <button class="haru-search-trigger" aria-haspopup="dialog" aria-label="搜索文章"><i class="fa-regular fa-magnifying-glass"></i></button>
+      <button class="haru-search-trigger" aria-haspopup="dialog" aria-keyshortcuts="/" aria-label="搜索文章"><i class="fa-regular fa-magnifying-glass"></i></button>
       <button class="haru-mode" aria-label="切换明暗模式"><i class="fa-regular fa-moon"></i><i class="fa-regular fa-sun"></i></button>
-      <button class="navbar-bar" aria-label="切换导航菜单"><i class="fa-solid fa-bars"></i></button>
+      <button class="navbar-bar" aria-label="切换导航菜单" aria-controls="mobile-navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i><i class="fa-solid fa-x"></i></button>
     </div>
   </div>
-  <nav class="navbar-drawer" aria-label="移动导航">
+  <nav class="navbar-drawer" id="mobile-navigation" aria-label="移动导航">
     <div class="drawer-navbar-list">
       <% for (const [name, link] of Object.entries(theme.navbar.links)) { %>
         <% for (const [label, href] of Object.entries(link.submenus || { [name]: link.path })) { %>
-          <a class="drawer-navbar-item" href="<%= url_for(href) %>"<% if (href === config.root) { %> data-no-swup<% } %>><i class="fa-regular <%= link.icon %> fa-fw"></i><%= label === 'Home' ? '首页' : label %></a>
+          <a class="drawer-navbar-item" href="<%= url_for(href) %>"<% if (href === config.root) { %> data-no-swup<% } %><% if (is_current(href) || (label === '博客' && is_home())) { %> aria-current="page"<% } %>><i class="fa-regular <%= link.icon %> fa-fw"></i><%= label === 'Home' ? '首页' : label %></a>
         <% } %>
       <% } %>
     </div>

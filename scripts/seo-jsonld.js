@@ -77,15 +77,10 @@ hexo.extend.filter.register("after_render:html", function (str, data) {
     if (keywords.length) blogPosting.keywords = keywords.join(", ");
     schemas.push(blogPosting);
 
-    const crumbs = [{ name: "首页", item: siteUrl + "/" }];
-    const firstCat =
-      typeof page.categories === "string" ? page.categories
-      : Array.isArray(page.categories) && page.categories.length
-        ? (typeof page.categories[0] === "string" ? page.categories[0] : (page.categories[0] && page.categories[0].name) || null)
-        : null;
-    if (firstCat) {
-      crumbs.push({ name: firstCat, item: siteUrl + "/categories/" + encodeURIComponent(firstCat) + "/" });
-    }
+    const crumbs = [{ name: "首页", item: siteUrl + "/" },
+      { name: "博客", item: absUrl(ctx.config.index_generator.path) }];
+    const category = page.categories?.first?.() || page.categories?.[0];
+    if (category?.name && category.path) crumbs.push({ name: category.name, item: absUrl(category.path) });
     crumbs.push({ name: title, item: canonical });
     schemas.push({
       "@context": "https://schema.org",

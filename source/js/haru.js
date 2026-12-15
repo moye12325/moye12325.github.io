@@ -34,8 +34,33 @@
     }
   });
 
+  // Redefine owns the drawer's open class. Keep keyboard navigation and ARIA in sync.
+  const drawerOpen = () => document.body.classList.contains('navbar-drawer-show');
+  function closeDrawer() {
+    document.body.classList.remove('navbar-drawer-show');
+  }
+  function syncDrawer() {
+    const button = document.querySelector('.navbar-bar');
+    const drawer = document.querySelector('#mobile-navigation');
+    if (!button || !drawer) return;
+    const open = drawerOpen();
+    if (button.getAttribute('aria-expanded') === String(open)) return;
+    button.setAttribute('aria-expanded', String(open));
+    if (open) {
+      drawer.scrollTop = 0;
+      drawer.querySelector('a')?.focus({preventScroll:true});
+    } else if (drawer.contains(document.activeElement)) button.focus({preventScroll:true});
+  }
+  new MutationObserver(syncDrawer).observe(document.body, {attributes:true, attributeFilter:['class']});
+  matchMedia('(min-width: 1001px)').addEventListener('change', closeDrawer);
+  document.addEventListener('focusin', event => {
+    const menu = document.querySelector('.haru-nav details[open]');
+    if (menu && !menu.contains(event.target)) menu.open = false;
+  });
+
   let search;
   async function openSearch() {
+    closeDrawer();
     try {
       search ||= import('/js/haru-search.js');
       (await search).openSearch();
@@ -51,7 +76,14 @@
     if (menu && !event.target.closest('.haru-nav summary')) menu.open = false;
   });
   document.addEventListener('keydown', event => {
-    if (document.querySelector('dialog[open]')) return;
+    if (event.defaultPrevented || event.isComposing || document.querySelector('dialog[open]')) return;
+    if (event.key === 'Tab' && drawerOpen()) {
+      const button = document.querySelector('.navbar-bar');
+      const last = document.querySelector('#mobile-navigation a:last-child');
+      if (event.shiftKey && event.target === button) { event.preventDefault(); last.focus(); }
+      if (!event.shiftKey && event.target === last) { event.preventDefault(); button.focus(); }
+      return;
+    }
     if (event.key === '/' && !event.ctrlKey && !event.altKey && !event.metaKey &&
       !event.target.closest('input,textarea,select,[contenteditable]')) {
       event.preventDefault();
@@ -62,11 +94,12 @@
     if (menu) {
       menu.open = false;
       menu.querySelector('summary').focus();
-    } else if (document.body.classList.contains('navbar-drawer-show')) document.querySelector('.navbar-bar').click();
+    } else if (drawerOpen()) closeDrawer();
   });
 
   let dispose;
   function leave() {
+    closeDrawer();
     dispose?.();
     dispose = null;
     document.querySelector('.haru-search[open]')?.close();

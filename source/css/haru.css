@@ -89,10 +89,22 @@ body:not(.navbar-shrink) .haru-sky + div .haru-header {
 .dark-mode .haru-mode .fa-sun { display: inline; }
 .haru-header .navbar-drawer {
   position: absolute; right: 0; top: 0; visibility: hidden; width: min(82%,340px); background: var(--surface);
+  max-height: 100dvh; overscroll-behavior: contain; padding-bottom: max(16px,env(safe-area-inset-bottom));
 }
+.haru-header .window-mask { left: 0; height: 100dvh; }
+.haru-header .navbar-bar[aria-expanded=false] .fa-x, .haru-header .navbar-bar[aria-expanded=true] .fa-bars { display: none; }
+.haru-header :is(a,button,summary):focus-visible { outline: 2px solid var(--sea); outline-offset: -2px; border-radius: 6px; }
+.haru-header .drawer-navbar-item[aria-current] { background: var(--mist); color: var(--sea); }
 .navbar-drawer-show .haru-header .navbar-drawer { visibility: visible; }
 .haru-header .drawer-navbar-item { display: flex; gap: 16px; align-items: center; padding: 13px 32px; font: 600 1rem var(--sans); }
 .haru-header .drawer-navbar-item i { color: var(--sea); }
+@media (max-height: 660px) and (max-width: 1000px) {
+  .haru-header .drawer-navbar-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .haru-header .drawer-navbar-item { padding: 13px 12px; gap: 9px; min-height: 44px; }
+}
+/* Empty third-party stats should leave no dangling labels or icons. */
+#swup [id^=busuanzi_container]:has([id^=busuanzi_value]:empty),
+#swup .article-pv:has(#busuanzi_value_page_pv:empty) { display: none !important; }
 
 /* The masthead stays short enough to see the first post. */
 .haru-sky { height: clamp(350px, 30vw, 600px); overflow: hidden; position: relative; background: var(--mist); }
@@ -133,13 +145,13 @@ html[data-scene="night"] .haru-sign { color: #fff7ff; text-shadow: 0 2px 7px #13
 #swup .main-content-body:has(.haru-home) { padding: 34px 0 42px; }
 #swup .main-content:has(.haru-home) { max-width: 1140px; width: 91%; }
 .haru-home { display: grid; grid-template-columns: minmax(0, 1fr) 288px; gap: 30px; font: 1rem/1.65 var(--sans); }
-.haru-home :is(h2,h3,p) { margin: 0; }
-.haru-home :is(h2,h3) { font-size: var(--heading); font-weight: 700; line-height: 1.42; color: var(--ink); }
+.haru-home :is(h1,h2,h3,p) { margin: 0; }
+.haru-home :is(h1,h2,h3) { font-size: var(--heading); font-weight: 700; line-height: 1.42; color: var(--ink); }
 .haru-home a { color: inherit; transition: color .18s ease; }
 .haru-home a:hover { color: var(--sea); }
-.haru-heading, .haru-heading h2, .haru-topics h2, .haru-meta, .haru-profile, .haru-counts, .haru-social { display: flex; align-items: center; }
+.haru-heading, .haru-heading :is(h1,h2), .haru-topics h2, .haru-meta, .haru-profile, .haru-counts, .haru-social { display: flex; align-items: center; }
 .haru-heading { justify-content: space-between; padding: 0 4px; margin-bottom: 18px; }
-.haru-heading h2::before, .haru-topics h2::before, .page-template-content > h1:first-child::before {
+.haru-heading :is(h1,h2)::before, .haru-topics h2::before, .page-template-content > h1:first-child::before {
   content: ''; width: 1.18em; height: 1.18em; background: var(--flower) center / contain no-repeat; margin-right: 10px; display: inline-block; vertical-align: -.18em;
 }
 .haru-heading > a, .haru-topics > a:last-child { color: var(--sea); font-size: var(--small); }
@@ -173,6 +185,14 @@ html[data-scene="night"] .haru-sign { color: #fff7ff; text-shadow: 0 2px 7px #13
 .haru-topics > a { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; }
 .haru-topics span { color: var(--muted); font-size: var(--small); }
 
+.haru-missing { text-align: center; padding: clamp(30px,10vh,130px) 12px; }
+.haru-missing > div { display: flex; justify-content: center; align-items: center; gap: .06em; color: var(--sea); font: 750 clamp(80px,15vw,136px)/1 var(--sans); }
+.haru-missing img { width: .73em; height: auto; transform: rotate(12deg); }
+.haru-missing h1 { margin: 24px 0 8px; font-size: clamp(24px,3vw,32px); font-weight: 700; }
+.haru-missing p { color: var(--muted); text-wrap: balance; }
+.haru-missing button { padding: 10px 18px; margin: 24px 16px 0 0; background: var(--ink); color: var(--surface); border-radius: 12px; cursor: pointer; }
+.haru-missing a { color: var(--sea); }
+
 /* Reading pages */
 #swup .article-title-regular { font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.35; overflow-wrap: anywhere; }
 #swup .article-content-container, #swup .page-template-container { background: var(--surface); border-radius: 18px; }
@@ -185,6 +205,25 @@ html[data-scene="night"] .haru-sign { color: #fff7ff; text-shadow: 0 2px 7px #13
 #swup .archive-list-container .article-item::after { background: var(--flower) center / contain no-repeat; border: 0; width: 18px; height: 18px; top: 14px; left: -10px; }
 #swup .archive-list-container .article-item::before { font-size: var(--small); color: var(--sea); }
 #swup .archive-list-container .article-title { font-size: 1rem; overflow-wrap: anywhere; }
+#swup .haru-archive { padding: clamp(16px,4vw,44px); background: var(--surface); border-radius: 18px; }
+.haru-archive h1 { color: var(--ink); font: 700 clamp(24px,3vw,34px)/1.4 var(--sans); }
+.haru-archive h1 small { display: inline-block; margin-left: 6px; font: 500 var(--small)/1.5 var(--sans); color: var(--muted); }
+.haru-archive nav:not(.home-paginator) { display: flex; flex-wrap: wrap; gap: 4px; margin: 12px 0; }
+.haru-archive nav:not(.home-paginator) a { font-size: 15px; color: var(--sea); padding: 7px 12px; border-radius: 10px; }
+.haru-archive nav:not(.home-paginator) a:is(:hover,[aria-current]) { background: var(--mist); color: var(--ink); }
+.haru-archive .archive-list-container { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 18px; }
+.haru-period .archive-item-header, .haru-archive .archive-year-post-count { display: none; }
+.haru-archive .home-paginator { margin-top: 22px; }
+#swup .paginator { flex-wrap: wrap; gap: 6px 0; }
+.paginator .haru-page-total { display: none; }
+.paginator .extend span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 660px) {
+  #swup .paginator { gap: 6px; align-items: center; }
+  #swup .paginator :is(a.page-number,.space) { display: none; }
+  #swup .paginator :is(.extend,.current) { display: inline-flex; align-items: center; gap: 5px; margin: 0; padding: 10px; font: 600 14px/1.5 var(--sans); }
+  .paginator .extend span { position: static; clip-path: none; width: auto; height: auto; }
+  .paginator .haru-page-total { display: inline; }
+}
 #swup .footer { background: linear-gradient(125deg, var(--blush), var(--mist)); border: 0; font-size: var(--small); }
 #swup .side-tools-container .tool-dark-light-toggle { display: none; }
 @media (min-width: 1001px) { .haru-header .navbar-drawer { display: none; } }
@@ -208,7 +247,7 @@ html[data-scene="night"] .haru-sign { color: #fff7ff; text-shadow: 0 2px 7px #13
   html[data-scene="morning"] { --scene: url('/images/haru/morning-mobile.webp'); }
   html[data-scene="dusk"] { --scene: url('/images/haru/dusk-mobile.webp'); }
   html[data-scene="night"] { --scene: url('/images/haru/night-mobile.webp'); }
-  .haru-weather { right: 8px; bottom: 8px; font-size: 12px; }
+  .haru-weather { right: 8px; bottom: 8px; font-size: 13px; }
   .haru-sign { left: 29%; top: 56%; width: 52%; white-space: normal; }
   .haru-sign h1 { font-size: clamp(1.8rem, 8.6vw, 3rem); white-space: nowrap; }
   .haru-sign h1::after { border-width: 3px; bottom: -10px; }
@@ -237,7 +276,7 @@ html[data-scene="night"] .haru-sign { color: #fff7ff; text-shadow: 0 2px 7px #13
 }
 
 /* Homepage navigation and editorial picks */
-#articles, .haru-page [id], .article-content :is(h2,h3,h4) { scroll-margin-top: 90px; }
+#articles, .haru-page [id], .article-content :is(h1,h2,h3,h4,h5,h6) { scroll-margin-top: 90px; }
 .haru-filters, .haru-page nav, .haru-stack { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .haru-filters { margin: -3px 0 16px; }
 .haru-filters a, .haru-page nav a, .haru-stack span {
@@ -282,18 +321,31 @@ body:has(dialog[open]) { overflow: hidden; }
   padding: 22px; background: var(--surface); color: var(--ink); font: 16px/1.65 var(--sans); box-shadow: 0 24px 80px #12235140;
 }
 :is(.haru-search,.haru-contents,.haru-full-code)::backdrop { background: #122b536e; backdrop-filter: blur(4px); }
-.haru-search { margin-top: min(14vh, 112px); }
+.haru-search { margin-top: min(10dvh, 90px); overflow: hidden; }
+.haru-search[open] { display: flex; flex-direction: column; }
+.haru-search > section { overflow-y: auto; overscroll-behavior: contain; margin: 0 -8px; padding: 0 8px; }
+.haru-search mark { background: #ffb9d54f; color: inherit; border-radius: 3px; }
+.haru-search :is(input,a):focus-visible { outline: 2px solid var(--sea); outline-offset: 2px; }
+.haru-search a:focus-visible { background: var(--paper); border-radius: 8px; outline-offset: -2px; }
 .haru-search > div { display: flex; gap: 12px; }
 .haru-search input { min-width: 0; flex: 1; font-size: 16px; color: inherit; background: var(--paper); border-radius: 10px; border: 1px solid var(--line); padding: 10px; }
 .haru-search ol { margin: 0; padding: 0; list-style: none; }
-.haru-search p { margin: 12px 0 0; }
 .haru-search a, .haru-contents a, .haru-more > a { display: block; border-top: 1px dashed var(--line); margin-top: 10px; padding-top: 10px; font-weight: 550; overflow-wrap: anywhere; }
+.haru-search a { padding: 10px 8px; margin: 0; }
 .haru-search a:hover, .haru-contents a:hover { color: var(--sea); }
 .haru-search p, .haru-search span { color: var(--muted); font-size: 14px; font-weight: 400; }
 .haru-search span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.haru-search .haru-more-results { margin: 16px auto 0; }
+.haru-search .haru-more-results:not([hidden]) { display: block; margin: 12px auto 0; }
+.haru-search p { margin: 10px 0; }
 
 /* Reader */
+.haru-contents[open] { display: flex; flex-direction: column; overflow: hidden; }
+.haru-contents header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.haru-contents nav { overflow: auto; overscroll-behavior: contain; }
+.haru-contents nav a { padding: 9px 8px; margin: 0; }
+.haru-contents a[aria-current] { background: var(--blush); box-shadow: inset 3px 0 var(--pink); color: var(--ink); }
+@media (min-width: 1001px) { .haru-toc-shortcut { display: none; } }
+@media (max-width: 315px) { .haru-header:has(.haru-toc-shortcut:not([hidden])) .logo-title img { display: none; } }
 .haru-progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; transform-origin: left; background: linear-gradient(90deg,#63bfff,#f18ab7); pointer-events: none; z-index: 10001; }
 .haru-reader, .haru-resume:not([hidden]), .haru-code-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; }
 .haru-reader, .haru-resume, .haru-aged, .haru-more { margin: 16px clamp(10px,3vw,32px); font: 15px/1.65 var(--sans); }
@@ -345,5 +397,5 @@ body .haru-code figure.highlight { margin: 0; border-radius: 0; overflow: auto; 
   .haru-projects article > a { float: none; font-size: 14px; }
   .haru-projects h2 { margin-top: 8px; }
   .haru-more { padding: 14px; }
-  .haru-search { padding: 15px; }
+  .haru-search { padding: 15px; margin-top: max(3dvh, env(safe-area-inset-top)); max-height: 88dvh; }
 }

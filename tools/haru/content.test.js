@@ -3,7 +3,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { SaxesParser } = require('saxes');
 const { decodeXML } = require('entities');
-const { library, indexXML, feed, summary, lockedText } = require('./content');
+const { library, indexXML, searchRows, feed, summary, lockedText } = require('./content');
 
 const config = { url:'https://example.test', title:'测试 & 日记', index_generator:{path:'blog/'} };
 const post = (title, fields = {}) => ({ title, path:title + '/', content:'<p>测试 &amp; 正文</p>',
@@ -36,6 +36,15 @@ test('locked entries never use excerpts, tags or content', () => {
   const shelf = library(all);
   assert.deepEqual(shelf.featured, [normal]);
   assert.deepEqual(shelf.recommendations(normal), []);
+});
+test('quick search keeps public URLs without downloading article bodies', () => {
+  const article = post('快速检索', {description:'简短摘要', content:'<p>正文里的关键词</p>', tags:[{name:'检索'}]});
+  const quick = searchRows([...all, article]);
+  assert.deepEqual(quick.map(p => p.url), ['/锁定/', '/测试文章/', '/快速检索/']);
+  assert.deepEqual(quick[0], {title:'锁定', url:'/锁定/', description:lockedText, locked:true});
+  assert.equal(quick[2].tags, 'AI 检索');
+  assert.doesNotMatch(JSON.stringify(quick), /正文里的关键词|PRIVATE_|日报|私人笔记|"content"/);
+  assert.match(indexXML([article]), /正文里的关键词/);
 });
 test('RSS streams are independent and exclude locked and private posts', () => {
   const blog = feed(config, all, false);

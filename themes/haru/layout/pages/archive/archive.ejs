@@ -1,0 +1,28 @@
+<% const root = config.archive_dir + '/';
+   const years = haru().archiveYears;
+   const year = String(page.year || '');
+   const months = years.get(year);
+   const count = !months ? site.posts.length : page.month ? months.get(String(page.month).padStart(2, '0'))
+     : [...months.values()].reduce((sum, n) => sum + n, 0);
+   const label = year ? `${year} 年${page.month ? ` ${page.month} 月` : ''}` : '文章归档';
+%>
+<section class="archive-container haru-archive<%= year ? ' haru-period' : '' %>">
+  <h1><%= label %> <small>共 <%= count %> 篇</small></h1>
+  <nav aria-label="按年份浏览">
+    <a href="<%= url_for(root) %>"<% if (!year) { %> aria-current="page"<% } %>>全部</a>
+    <% for (const y of years.keys()) { %>
+      <a href="<%= url_for(root + y + '/') %>"<% if (year === y) { %> aria-current="page"<% } %>><%= y %></a>
+    <% } %>
+  </nav>
+  <% if (months) { %>
+    <nav aria-label="按月份浏览">
+      <% for (const m of months.keys()) { %>
+        <a href="<%= url_for(root + year + '/' + m + '/') %>"<% if (+m === page.month) { %> aria-current="page"<% } %>><%= +m %> 月</a>
+      <% } %>
+    </nav>
+  <% } %>
+  <%- partial('utils/posts-list', {posts: page.posts}) %>
+  <% if (page.total > 1) { %>
+    <nav class="home-paginator" aria-label="归档分页"><%- partial('utils/paginator') %></nav>
+  <% } %>
+</section>

@@ -1,4 +1,6 @@
 <% const shelf = haru();
+   const heading = page.prev ? 'h1' : 'h2';
+   const postHeading = page.prev ? 'h2' : 'h3';
    const links = theme.navbar.links;
    const socials = theme.home_banner.social_links.links;
    const icons = { github: 'fa-brands fa-github', bilibili: 'fa-brands fa-bilibili', music: 'fa-solid fa-music' };
@@ -6,7 +8,7 @@
 <div class="haru-home">
   <section class="haru-feed">
     <div class="haru-heading" id="articles">
-      <h2><%= page.topic ? page.title + '文章' : page.prev ? '往期文章' : '最新文章' %></h2>
+      <<%= heading %>><%= page.topic ? page.title + '文章' : page.prev ? '往期文章' : '最新文章' %></<%= heading %>>
       <a href="<%= url_for(config.archive_dir + '/') %>">文章归档 <i class="fa-regular fa-arrow-right"></i></a>
     </div>
     <nav class="haru-filters" aria-label="筛选文章">
@@ -27,7 +29,7 @@
             </a>
           <% } %>
           <div class="haru-copy">
-            <h3><a href="<%= url_for(post.path) %>"><% if (post.password) { %><span class="haru-lock">加密</span><% } %><%= post.title %></a></h3>
+            <<%= postHeading %>><a href="<%= url_for(post.path) %>"><% if (post.password) { %><span class="haru-lock">加密</span><% } %><%= post.title %></a></<%= postHeading %>>
             <% if (description) { %><p><%= truncate(description, {length: theme.home.excerpt_length}) %></p><% } %>
             <div class="haru-meta">
               <time datetime="<%= date(post.date, 'YYYY-MM-DD') %>"><i class="fa-regular fa-calendar-days"></i><%= date(post.date, 'YYYY-MM-DD') %></time>
@@ -37,7 +39,9 @@
         </article>
       <% }) %>
     </div>
-    <div class="home-paginator"><%- partial('utils/paginator', {pageObject: page}) %></div>
+    <% if (page.total > 1) { %>
+      <nav class="home-paginator" aria-label="文章分页"><%- partial('utils/paginator') %></nav>
+    <% } %>
   </section>
   <aside class="haru-side">
     <section class="haru-profile">

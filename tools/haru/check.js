@@ -54,6 +54,14 @@ function xmlRows(file, rowName) {
 }
 
 const entries = xmlRows('search.xml', 'entry');
+const quick = JSON.parse(read('search.json'));
+assert.deepEqual(quick.map(p => p.url), entries.map(p => p.url), '快速搜索与全文搜索文章列表不一致');
+for (const [i, row] of quick.entries()) {
+  check(!('content' in row), `快速索引包含正文 ${row.url}`);
+  if (entries[i].locked) {
+    check(row.locked === true && !row.tags && row.description === lockedText, `快速索引包含加密内容 ${row.url}`);
+  }
+}
 const visible = posts.filter(p => !p.hidden);
 assert.deepEqual(entries.map(p => p.title).sort(), visible.map(p => p.title).sort(), '索引与公开文章不一致');
 assert.equal(new Set(entries.map(p => p.url)).size, entries.length, '搜索中出现重复地址');
@@ -79,10 +87,17 @@ for (const daily of [false,true]) {
   }
 }
 const sitemap = xmlRows('sitemap.xml', 'url').map(row => row.loc);
+for (const loc of sitemap) {
+  const url = new URL(loc);
+  const target = decodeURIComponent(url.pathname.slice(1));
+  check(url.origin === origin && (files.has(target) || files.has(target + 'index.html')), `站点地图包含失效地址 ${loc}`);
+}
 for (const url of ['/', '/blog/']) {
   check(sitemap.includes(origin + url), `站点地图缺少 ${url}`);
 }
 const home = read('index.html');
+const missing = read('404.html');
+check(missing.includes('haru-missing') && missing.includes('href="/blog/"') && missing.includes('haru-search-trigger'), '404 页面缺少返回博客或搜索入口');
 check(home.includes('class="tide"') && home.includes('class="command" href="/blog/"'), '光波主页应直接进入博客');
 if (files.has('blog/index.html')) {
   const blog = read('blog/index.html');
@@ -94,8 +109,36 @@ if (files.has('blog/index.html')) {
 }
 let links = 0;
 const html = [...files].filter(file => file.endsWith('.html'));
+const archives = new Map();
+const publicPaths = entries.map(row => decodeURIComponent(row.url));
+const pageTitles = new Set();
 for (const file of html) {
   const base = new URL(file, origin);
+  const source = read(file);
+  const archive = file.match(/^archives\/((?:\d{4}\/)?(?:\d{2}\/)?)(?:page\/\d+\/)?index\.html$/);
+  if (archive && !archives.has(archive[1])) archives.set(archive[1], []);
+  if (archive) {
+    const count = publicPaths.filter(url => url.startsWith('/' + archive[1])).length;
+    check(source.includes(`<small>共 ${count} 篇</small>`), `${file}: 归档文章总数错误`);
+  }
+  if (archive || /^(blog|topics)\//.test(file)) {
+    check(source.match(/<h1\b/g)?.length === 1, `${file}: 应有一个主标题`);
+    const title = source.match(/<title>\s*([^<]+?)\s*<\/title>/)?.[1];
+    check(title && !pageTitles.has(title), `${file}: 分页标题缺失或重复`);
+    pageTitles.add(title);
+  }
+  if (/^\d{4}\//.test(file)) {
+    const schema = JSON.parse(source.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1] || '[]');
+    const crumbs = schema.find(row => row['@type'] === 'BreadcrumbList')?.itemListElement;
+    check(crumbs?.[1]?.item === origin + '/blog/', `${file}: 缺少博客面包屑`);
+    if (source.includes('class="article-categories ')) {
+      check(crumbs?.[2]?.item?.startsWith(`${origin}/${config.category_dir}/`), `${file}: 缺少分类面包屑`);
+    }
+    for (const {item} of crumbs || []) {
+      const target = decodeURIComponent(new URL(item).pathname.slice(1));
+      check(files.has(target + 'index.html'), `${file}: 面包屑链接失效 ${target}`);
+    }
+  }
   const parser = new Parser({onopentag(name, attrs) {
     const value = name === 'a' || name === 'link' ? attrs.href :
       name === 'meta' && attrs.property === 'og:image' ? attrs.content :
@@ -108,9 +151,20 @@ for (const file of html) {
       href = decodeURIComponent(url.pathname.slice(1));
     } catch { problems.add(`${file}: 地址格式错误 ${value.slice(0,80)}`); return; }
     links++;
+    if (archive && name === 'a' && /^\d{4}\//.test(href)) archives.get(archive[1]).push('/' + href);
     check(files.has(href) || files.has((href && !href.endsWith('/') ? href + '/' : href) + 'index.html'), `${file} → /${href}`);
   }});
-  parser.end(read(file));
+  parser.end(source);
+}
+check(archives.has(''), '缺少文章归档');
+for (const url of publicPaths) {
+  const [, year, month] = url.split('/');
+  check(archives.has(`${year}/`), `缺少 ${year} 年归档`);
+  check(archives.has(`${year}/${month}/`), `缺少 ${year} 年 ${month} 月归档`);
+}
+for (const [period, paths] of archives) {
+  const expected = publicPaths.filter(url => url.startsWith('/' + period));
+  assert.deepEqual(paths.sort(), expected.sort(), `归档 ${period || '全部'} 有遗漏、重复或日期错误`);
 }
 for (const file of ['index.html','blog/index.html','intro/index.html','journal/index.html','series/index.html','projects/index.html','about/index.html','js/haru-search.js','js/haru-reader.js']) {
   check(files.has(file), `缺少 ${file}`);
