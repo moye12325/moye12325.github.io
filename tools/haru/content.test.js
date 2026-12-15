@@ -14,6 +14,13 @@ const hidden = post('私人笔记', {hidden:true});
 const normal = post('测试文章');
 const all = [locked, daily, hidden, normal];
 
+test('notes use the generated permalink and exclude hidden or locked entries', () => {
+  const categories = [{name:'随笔'}];
+  const note = post('我回来了', {categories, path:'2025/10/29/notes/我回来了/'});
+  const shelf = library([normal, note, {...hidden, categories}, {...locked, categories}]);
+  assert.deepEqual(shelf.notes, [note]);
+});
+
 test('article filters and RSS point to the blog, not the landing page', () => {
   const shelf = library(all, config.index_generator.path);
   assert.equal(shelf.groups.find(group => !group.id).path, '/blog/');

@@ -8,6 +8,13 @@ const layout = path.join(hexo.base_dir, 'themes/haru/layout');
 const theme = path.join(hexo.base_dir, 'node_modules/hexo-theme-redefine/layout');
 let catalog;
 
+// Production URLs were created on UTC builders. Only give the permalink
+// formatter a UTC date, leaving the article and its display timezone intact.
+hexo.extend.filter.register('post_permalink', post => {
+  if (post.__permalink || post.date.isUTC()) return post;
+  return Object.create(post, {date: {value: post.date.clone().utc()}});
+}, 5);
+
 // Keep upstream article markup, comments, TOC and plugins. Fail loudly if a
 // Redefine update moves one of the places where Haru inserts a partial.
 function extendView(hexo, name, edits) {
@@ -73,7 +80,7 @@ hexo.extend.filter.register('before_generate', function () {
     ]);
   }
   extendView(this, 'pages/page-template', [
-    ['<div class="page-template-content markdown-body">', `<% if (['series','journal','about','projects'].includes(page.haru)) { %>
+    ['<div class="page-template-content markdown-body">', `<% if (['series','journal','notes','about','projects'].includes(page.haru)) { %>
       <%- partial('pages/haru/' + page.haru) %>
     <% } else { %>$&`],
     ['<div class="page-template-comments">', '<% } %>\n\t$&']

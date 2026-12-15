@@ -129,6 +129,9 @@ for (const file of html) {
   }
   if (/^\d{4}\//.test(file)) {
     const schema = JSON.parse(source.match(/<script type="application\/ld\+json">(.*?)<\/script>/)?.[1] || '[]');
+    // Existing production permalinks are based on the UTC publication date.
+    const published = schema.find(row => row['@type'] === 'BlogPosting')?.datePublished;
+    check(published && file.startsWith(published.slice(0, 10).replaceAll('-', '/') + '/'), `${file}: 网址与线上 UTC 发布日期不一致`);
     const crumbs = schema.find(row => row['@type'] === 'BreadcrumbList')?.itemListElement;
     check(crumbs?.[1]?.item === origin + '/blog/', `${file}: 缺少博客面包屑`);
     if (source.includes('class="article-categories ')) {
