@@ -126,7 +126,7 @@
   --second-background-color: #fafafa;
   --third-background-color: #f7f7f7;
   --third-background-color-transparent: rgba(241,241,241,0.6);
-  --primary-color: #a31f34;
+  --primary-color: #3775bb;
   --first-text-color: #323739;
   --second-text-color: #343a3c;
   --third-text-color: #5c6669;
@@ -134,7 +134,7 @@
   --default-text-color: #373d3f;
   --invert-text-color: #bebec6;
   --border-color: rgba(0,0,0,0.08);
-  --selection-color: #be243c;
+  --selection-color: #4582c8;
   --shadow-color-1: rgba(0,0,0,0.08);
   --shadow-color-2: rgba(0,0,0,0.05);
   --shadow-hover-color: rgba(0,0,0,0.28);
@@ -173,7 +173,7 @@
   --second-background-color: #fafafa;
   --third-background-color: #f7f7f7;
   --third-background-color-transparent: rgba(241,241,241,0.6);
-  --primary-color: #a31f34;
+  --primary-color: #3775bb;
   --first-text-color: #323739;
   --second-text-color: #343a3c;
   --third-text-color: #5c6669;
@@ -181,7 +181,7 @@
   --default-text-color: #373d3f;
   --invert-text-color: #bebec6;
   --border-color: rgba(0,0,0,0.08);
-  --selection-color: #be243c;
+  --selection-color: #4582c8;
   --shadow-color-1: rgba(0,0,0,0.08);
   --shadow-color-2: rgba(0,0,0,0.05);
   --shadow-hover-color: rgba(0,0,0,0.28);
@@ -220,7 +220,7 @@
   --second-background-color: #242529;
   --third-background-color: #292b2f;
   --third-background-color-transparent: rgba(32,33,36,0.6);
-  --primary-color: #a31f34;
+  --primary-color: #3775bb;
   --first-text-color: #d2d2d7;
   --second-text-color: #cbcbd1;
   --third-text-color: #9595a2;
@@ -228,7 +228,7 @@
   --default-text-color: #bebec6;
   --invert-text-color: #373d3f;
   --border-color: rgba(255,255,255,0.08);
-  --selection-color: #be243c;
+  --selection-color: #4582c8;
   --shadow-color-1: rgba(255,255,255,0.08);
   --shadow-color-2: rgba(255,255,255,0.05);
   --shadow-hover-color: rgba(69,69,69,0.28);
@@ -296,7 +296,7 @@ body {
   font-family: Geist Variable, Noto Sans SC, -apple-system, system-ui, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif, BlinkMacSystemFont, Helvetica Neue, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial;
   font-weight: 400;
   font-size: 16px;
-  line-height: 1.5;
+  line-height: 1.85;
   --navbar-height: 70px;
 }
 html::-webkit-scrollbar,
@@ -329,14 +329,14 @@ body::-webkit-scrollbar-thumb:hover {
   html,
   body {
     font-size: 15.36px;
-    line-height: 1.44;
+    line-height: 1.776;
   }
 }
 @media (max-width: 640px) {
   html,
   body {
     font-size: 14.4px;
-    line-height: 1.35;
+    line-height: 1.665;
   }
 }
 html .navbar-shrink,
@@ -476,7 +476,7 @@ button {
   padding: 5px 5px 5px 10px;
 }
 .markdown-body p {
-  line-height: 1.5;
+  line-height: 1.85;
   color: var(--default-text-color);
   font-weight: 400;
   margin-bottom: 1rem;
@@ -585,7 +585,7 @@ button {
 .markdown-body .h6 {
   font-family: 'Geist Variable', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Heiti SC', 'WenQuanYi Micro Hei', sans-serif, sans-serif;
   color: var(--second-text-color);
-  line-height: 1.5;
+  line-height: 1.85;
 }
 @media (max-width: 768px) {
   .markdown-body h1,
@@ -600,7 +600,7 @@ button {
   .markdown-body .h4,
   .markdown-body .h5,
   .markdown-body .h6 {
-    line-height: 1.44;
+    line-height: 1.776;
   }
 }
 .markdown-body h1,
@@ -1735,7 +1735,7 @@ pre .deletion {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(120deg, rgba(247,135,54,0.208) 0%, rgba(54,125,247,0.208) 100%);
+  background: linear-gradient(120deg, rgba(231,246,255,0.208) 0%, rgba(255,240,246,0.208) 100%);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   padding-top: 2px;
@@ -4256,19 +4256,6 @@ html.is-animating .transition-fade-down {
   overflow: hidden;
   transition: all 0.2s ease;
 }
-.home-content-container {
-  margin-right: 38px;
-}
-@media (max-width: 768px) {
-  .home-content-container {
-    margin-right: 0;
-  }
-}
-@media (max-width: 640px) {
-  .home-content-container {
-    margin-right: 0;
-  }
-}
 .home-content-container .seo-reader-text {
   border: 0;
   clip: rect(1px, 1px, 1px, 1px);
@@ -4444,7 +4431,7 @@ html.is-animating .transition-fade-down {
   display: block;
   opacity: 1;
   transition: opacity 0.2s ease-in 0.2s;
-  width: 210px;
+  width: 290px;
 }
 .post-page-container.show-toc .toc-content-container:hover::-webkit-scrollbar-thumb {
   border: 3px solid rgba(183,183,183,0.3);
@@ -4809,153 +4796,4 @@ html.is-animating .transition-fade-down {
   .tag-container .tag-name {
     font-size: 2.4rem;
   }
-}
-.home-sidebar-container {
-  width: 240px;
-  height: auto;
-  margin: 0 38px;
-}
-@media (max-width: 768px) {
-  .home-sidebar-container {
-    margin: 0 19px;
-  }
-}
-@media (max-width: 640px) {
-  .home-sidebar-container {
-    display: none;
-  }
-}
-.home-sidebar-container .sticky-container {
-  top: 70px;
-}
-.home-sidebar-container .sidebar-content {
-  padding: 20px;
-  border-radius: 18px;
-  box-sizing: border-box;
-  background: var(--background-color);
-  box-shadow: var(--redefine-box-shadow);
-}
-.home-sidebar-container .sidebar-content:hover {
-  box-shadow: var(--redefine-box-shadow-hover);
-}
-@media (max-width: 768px) {
-  .home-sidebar-container .sidebar-content {
-    padding: 16px;
-    border-radius: 18px;
-  }
-}
-@media (max-width: 640px) {
-  .home-sidebar-container .sidebar-content {
-    padding: 12px;
-    border-radius: 18px;
-  }
-}
-.home-sidebar-container .sidebar-content[marginTop] {
-  margin-top: 22.8px;
-}
-.home-sidebar-container .sidebar-content .avatar img {
-  width: 80px;
-  height: 80px;
-  border-radius: 18px;
-  box-shadow: var(--redefine-box-shadow-flat);
-  border: 1px solid var(--border-color);
-  padding: 1px;
-}
-.home-sidebar-container .sidebar-content .avatar img:hover {
-  box-shadow: var(--redefine-box-shadow);
-}
-.home-sidebar-container .sidebar-content .author .name {
-  text-align: center;
-  font-size: 1.2rem;
-  font-weight: 600;
-  color: var(--second-text-color);
-}
-.home-sidebar-container .sidebar-content .author .label {
-  text-align: center;
-  font-size: 0.8rem;
-  color: var(--third-text-color);
-}
-.home-sidebar-container .sidebar-links {
-  overflow: hidden;
-  padding: 15px;
-  border-radius: 18px;
-  box-sizing: border-box;
-  background: var(--background-color);
-  box-shadow: var(--redefine-box-shadow);
-}
-.home-sidebar-container .sidebar-links:hover {
-  box-shadow: var(--redefine-box-shadow-hover);
-}
-@media (max-width: 768px) {
-  .home-sidebar-container .sidebar-links {
-    padding: 11px;
-    border-radius: 18px;
-  }
-}
-@media (max-width: 640px) {
-  .home-sidebar-container .sidebar-links {
-    padding: 7px;
-    border-radius: 18px;
-  }
-}
-.home-sidebar-container .sidebar-links[marginTop] {
-  margin-top: 22.8px;
-}
-.home-sidebar-container .sidebar-links .site-info {
-  background-color: var(--second-background-color);
-  margin: -15px -15px 10px -15px;
-  border-radius: 18px 18px 0px 0px;
-  padding: 15px;
-  border-bottom: 1px solid var(--border-color);
-}
-.home-sidebar-container .sidebar-links .site-info .site-name {
-  font-size: 1.2rem;
-  font-weight: 500;
-  color: var(--second-text-color);
-  font-family: 'Chillax-Variable', sans-serif;
-  text-align: center;
-}
-.home-sidebar-container .sidebar-links .site-info .announcement {
-  font-size: 0.9rem;
-  color: var(--third-text-color);
-  text-align: center;
-  margin-top: 10px;
-  margin-bottom: 5px;
-}
-.home-sidebar-container .sidebar-links .links {
-  padding: 5px 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: var(--second-text-color);
-  text-align: left;
-  border-radius: 9px;
-  cursor: pointer;
-  font-family: Geist Variable, Noto Sans SC, -apple-system, system-ui, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif, BlinkMacSystemFont, Helvetica Neue, PingFang SC, Hiragino Sans GB, Microsoft YaHei, Arial;
-}
-.home-sidebar-container .sidebar-links .links .link-name {
-  font-weight: 500;
-}
-.home-sidebar-container .sidebar-links .links .icon-space {
-  margin-right: 5px;
-}
-.home-sidebar-container .sidebar-links .links:hover {
-  color: var(--primary-color);
-  background-color: var(--second-background-color);
-}
-.home-sidebar-container .sidebar-links .links .icon {
-  font-size: 1.2rem;
-}
-.home-sidebar-container .sidebar-links .links .label {
-  font-size: 0.8rem;
-}
-.home-sidebar-container .sidebar-links .announcement-outside {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-top: 10px;
-  margin-bottom: 5px;
-  padding: 5px 0;
-  color: var(--second-text-color);
-  text-align: center;
 }
