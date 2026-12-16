@@ -64,6 +64,27 @@
         })();
     </script>
     
+    <script>
+  // Swup can enter the blog from a page without a banner.
+  function haruScene(mode) {
+    if (!mode) {
+      try { mode = localStorage.getItem('haru:scene'); } catch {}
+    }
+    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
+    const root = document.documentElement;
+    const dark = root.classList.contains('dark');
+    const hour = new Date().getHours();
+    let scene = mode;
+    if (mode === 'theme') scene = dark ? 'night' : 'coast';
+    if (mode === 'auto') {
+      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
+    }
+    root.dataset.scene = scene;
+    return mode;
+  }
+</script>
+
+
     <!-- Critical CSS to prevent flash -->
     <style>
         :root[data-theme="dark"] {
@@ -132,12 +153,12 @@
     
     
         
-        <meta name="description" content="标签「PyTorch」，本页收录《PyTorch &#96;.pth&#96; 转 ONNX：从模型训练到跨平台部署》、《图像分割代码分析》、《深度学习-李沐-第七节-Residual Networks》。">
+        <meta name="description" content="标签「PyTorch」，本页收录《PyTorch &#96;.pth&#96; 转 ONNX：从模型训练到跨平台部署》、《图像分割代码分析》、《深度学习-李沐-第七节-ResNet》。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="标签「PyTorch」">
 <meta property="og:url" content="https://www.kanes.top/tags/PyTorch/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="标签「PyTorch」，本页收录《PyTorch &#96;.pth&#96; 转 ONNX：从模型训练到跨平台部署》、《图像分割代码分析》、《深度学习-李沐-第七节-Residual Networks》。">
+<meta property="og:description" content="标签「PyTorch」，本页收录《PyTorch &#96;.pth&#96; 转 ONNX：从模型训练到跨平台部署》、《图像分割代码分析》、《深度学习-李沐-第七节-ResNet》。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/haru/coast.webp">
 <meta property="article:author" content="moye12325">

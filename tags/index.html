@@ -64,6 +64,27 @@
         })();
     </script>
     
+    <script>
+  // Swup can enter the blog from a page without a banner.
+  function haruScene(mode) {
+    if (!mode) {
+      try { mode = localStorage.getItem('haru:scene'); } catch {}
+    }
+    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
+    const root = document.documentElement;
+    const dark = root.classList.contains('dark');
+    const hour = new Date().getHours();
+    let scene = mode;
+    if (mode === 'theme') scene = dark ? 'night' : 'coast';
+    if (mode === 'auto') {
+      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
+    }
+    root.dataset.scene = scene;
+    return mode;
+  }
+</script>
+
+
     <!-- Critical CSS to prevent flash -->
     <style>
         :root[data-theme="dark"] {
@@ -361,14 +382,8 @@
 		<ul class="tag-list" data-show-value="true">
 			
 				<li>
-					<a data-weight="51" href="/tags/Python/">
-						<i class="fa-solid fa-hashtag"></i>Python
-					</a>
-				</li>
-			
-				<li>
-					<a data-weight="30" href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
-						<i class="fa-solid fa-hashtag"></i>性能优化
+					<a data-weight="37" href="/tags/Java/">
+						<i class="fa-solid fa-hashtag"></i>Java
 					</a>
 				</li>
 			
@@ -379,8 +394,14 @@
 				</li>
 			
 				<li>
-					<a data-weight="37" href="/tags/Java/">
-						<i class="fa-solid fa-hashtag"></i>Java
+					<a data-weight="51" href="/tags/Python/">
+						<i class="fa-solid fa-hashtag"></i>Python
+					</a>
+				</li>
+			
+				<li>
+					<a data-weight="30" href="/tags/%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/">
+						<i class="fa-solid fa-hashtag"></i>性能优化
 					</a>
 				</li>
 			
@@ -421,20 +442,14 @@
 				</li>
 			
 				<li>
-					<a data-weight="23" href="/tags/%E6%B5%8B%E8%AF%95/">
-						<i class="fa-solid fa-hashtag"></i>测试
-					</a>
-				</li>
-			
-				<li>
 					<a data-weight="10" href="/tags/Transformer/">
 						<i class="fa-solid fa-hashtag"></i>Transformer
 					</a>
 				</li>
 			
 				<li>
-					<a data-weight="14" href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/">
-						<i class="fa-solid fa-hashtag"></i>机器学习
+					<a data-weight="23" href="/tags/%E6%B5%8B%E8%AF%95/">
+						<i class="fa-solid fa-hashtag"></i>测试
 					</a>
 				</li>
 			
@@ -463,6 +478,12 @@
 				</li>
 			
 				<li>
+					<a data-weight="1" href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/">
+						<i class="fa-solid fa-hashtag"></i>命令行
+					</a>
+				</li>
+			
+				<li>
 					<a data-weight="1" href="/tags/%E9%97%AE%E9%A2%98%E8%A7%A3%E5%86%B3/">
 						<i class="fa-solid fa-hashtag"></i>问题解决
 					</a>
@@ -481,8 +502,8 @@
 				</li>
 			
 				<li>
-					<a data-weight="1" href="/tags/%E5%91%BD%E4%BB%A4%E8%A1%8C/">
-						<i class="fa-solid fa-hashtag"></i>命令行
+					<a data-weight="14" href="/tags/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/">
+						<i class="fa-solid fa-hashtag"></i>机器学习
 					</a>
 				</li>
 			
