@@ -3,7 +3,6 @@
   {% for path in ['', config.index_generator.path] %}
   <url>
     <loc>{{ config.url | uriencode }}{{ path }}</loc>
-    <lastmod>{{ sNow | formatDate }}</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
