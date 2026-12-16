@@ -226,7 +226,7 @@
     <link rel="stylesheet" href="/css/haru-icons.css">
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
-<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Moye的日常","url":"https://www.kanes.top/"},{"@context":"https://schema.org","@type":"BlogPosting","headline":"深度学习-李沐-第五节-自定义层、读写文件、GPU","description":"深度学习成功背后的一个因素是神经网络的灵活性： 我们可以用创造性的方式组合不同的层，从而设计出适用于各种任务的架构。 例如，研究人员发明了专门用于处理图像、文本、序列数据和执行动态规划的层。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%94%E8%8A%82-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%B1%82%E3%80%81%E8%AF%BB%E5%86%99%E6%96%87%E4%BB%B6%E3%80%81GPU/"},"author":{"@type":"Person","name":"moye12325"},"publisher":{"@type":"Organization","name":"Moye的日常","url":"https://www.kanes.top/"},"datePublished":"2022-08-16T07:00:46.000Z","dateModified":"2022-08-16T07:00:46.000Z","image":"https://www.kanes.top/images/share/bbc018a03aa84668.jpg","keywords":"Python, 测试, 计算机视觉, 神经网络, PyTorch, 深度学习"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"深度学习","item":"https://www.kanes.top/categories/深度学习/"},{"@type":"ListItem","position":4,"name":"深度学习-李沐-第五节-自定义层、读写文件、GPU","item":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%94%E8%8A%82-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%B1%82%E3%80%81%E8%AF%BB%E5%86%99%E6%96%87%E4%BB%B6%E3%80%81GPU/"}]}]</script></head>
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Moye的日常","url":"https://www.kanes.top/"},{"@context":"https://schema.org","@type":"BlogPosting","headline":"深度学习-李沐-第五节-自定义层、读写文件、GPU","description":"深度学习成功背后的一个因素是神经网络的灵活性： 我们可以用创造性的方式组合不同的层，从而设计出适用于各种任务的架构。 例如，研究人员发明了专门用于处理图像、文本、序列数据和执行动态规划的层。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%94%E8%8A%82-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%B1%82%E3%80%81%E8%AF%BB%E5%86%99%E6%96%87%E4%BB%B6%E3%80%81GPU/"},"author":{"@type":"Person","name":"moye12325"},"publisher":{"@type":"Organization","name":"Moye的日常","url":"https://www.kanes.top/"},"datePublished":"2022-08-16T07:00:46.000Z","dateModified":"2022-08-16T07:00:46.000Z","image":"https://www.kanes.top/images/share/bbc018a03aa84668.jpg","keywords":"Python, 测试, 神经网络, 计算机视觉, PyTorch, 深度学习"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"深度学习","item":"https://www.kanes.top/categories/深度学习/"},{"@type":"ListItem","position":4,"name":"深度学习-李沐-第五节-自定义层、读写文件、GPU","item":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%94%E8%8A%82-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%B1%82%E3%80%81%E8%AF%BB%E5%86%99%E6%96%87%E4%BB%B6%E3%80%81GPU/"}]}]</script></head>
 
 
 
@@ -437,11 +437,11 @@
                     </li>
                 
                     <li>
-                        | <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/">计算机视觉</a>&nbsp;
+                        | <a href="/tags/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/">神经网络</a>&nbsp;
                     </li>
                 
                     <li>
-                        | <a href="/tags/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/">神经网络</a>&nbsp;
+                        | <a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/">计算机视觉</a>&nbsp;
                     </li>
                 
                     <li>
@@ -608,11 +608,11 @@
 			</li>
 			
 			<li class="tag-item mx-0.5">
-				<a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/">#计算机视觉</a>&nbsp;
+				<a href="/tags/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/">#神经网络</a>&nbsp;
 			</li>
 			
 			<li class="tag-item mx-0.5">
-				<a href="/tags/%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/">#神经网络</a>&nbsp;
+				<a href="/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/">#计算机视觉</a>&nbsp;
 			</li>
 			
 			<li class="tag-item mx-0.5">
