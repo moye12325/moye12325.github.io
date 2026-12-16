@@ -123,6 +123,7 @@ body:not(.navbar-shrink) .haru-sky + div .haru-header {
 }
 .haru-sign p { margin: 18px 0 0; font-weight: 550; font-size: clamp(1rem, 1.3vw, 1.375rem); letter-spacing: .05em; }
 .haru-scene { top: 39px; height: calc(100% - 39px); background: var(--scene) 54% top / cover no-repeat; }
+html:not([data-scene]) { --scene: url('/images/haru/coast.webp'); }
 html[data-scene="coast"] { --scene: url('/images/haru/coast.webp'); }
 html[data-scene="morning"] { --scene: url('/images/haru/morning.webp'); }
 html[data-scene="dusk"] { --scene: url('/images/haru/dusk.webp'); }
@@ -243,6 +244,7 @@ html[data-scene="night"] .haru-sign { color: #fff7ff; text-shadow: 0 2px 7px #13
   .haru-header .haru-actions { gap: 0; }
   .haru-sky { height: clamp(292px, 74vw, 360px); }
   .haru-scene { background-position: 45% 25%; }
+  html:not([data-scene]) { --scene: url('/images/haru/mobile.webp'); }
   html[data-scene="coast"] { --scene: url('/images/haru/mobile.webp'); }
   html[data-scene="morning"] { --scene: url('/images/haru/morning-mobile.webp'); }
   html[data-scene="dusk"] { --scene: url('/images/haru/dusk-mobile.webp'); }

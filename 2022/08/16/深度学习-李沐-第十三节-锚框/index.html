@@ -64,6 +64,27 @@
         })();
     </script>
     
+    <script>
+  // Swup can enter the blog from a page without a banner.
+  function haruScene(mode) {
+    if (!mode) {
+      try { mode = localStorage.getItem('haru:scene'); } catch {}
+    }
+    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
+    const root = document.documentElement;
+    const dark = root.classList.contains('dark');
+    const hour = new Date().getHours();
+    let scene = mode;
+    if (mode === 'theme') scene = dark ? 'night' : 'coast';
+    if (mode === 'auto') {
+      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
+    }
+    root.dataset.scene = scene;
+    return mode;
+  }
+</script>
+
+
     <!-- Critical CSS to prevent flash -->
     <style>
         :root[data-theme="dark"] {
@@ -613,7 +634,7 @@
   <nav class="haru-more haru-neighbors" aria-label="专题导航">
     <h2><a href="/series/#deep-learning">跟李沐学深度学习 · 51 / 53</a></h2>
     <a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E8%BD%AC%E7%BD%AE%E5%8D%B7%E7%A7%AF/">上一篇 · 深度学习-李沐-第十三节-转置卷积</a>
-    <a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-%E5%BE%AE%E8%B0%83BERT/">下一篇 · 深度学习-李沐-第十四节-微调BERT</a>
+    <a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-BERT_%20Bidirectional%20Encoder%20Representations%20from%20Transformers/">下一篇 · 深度学习-李沐-第十四节-BERT_ Bidirectional Encoder Representations from Transformers</a>
   </nav>
 
 

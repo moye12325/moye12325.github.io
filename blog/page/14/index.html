@@ -64,6 +64,27 @@
         })();
     </script>
     
+    <script>
+  // Swup can enter the blog from a page without a banner.
+  function haruScene(mode) {
+    if (!mode) {
+      try { mode = localStorage.getItem('haru:scene'); } catch {}
+    }
+    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
+    const root = document.documentElement;
+    const dark = root.classList.contains('dark');
+    const hour = new Date().getHours();
+    let scene = mode;
+    if (mode === 'theme') scene = dark ? 'night' : 'coast';
+    if (mode === 'auto') {
+      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
+    }
+    root.dataset.scene = scene;
+    return mode;
+  }
+</script>
+
+
     <!-- Critical CSS to prevent flash -->
     <style>
         :root[data-theme="dark"] {
@@ -454,8 +475,8 @@
         <article class="haru-post">
           
           <div class="haru-copy">
-            <h2><a href="/2022/08/16/hw12/">HW12</a></h2>
-            <p>对于实现这个方法，宏毅老师也在课堂上讲过，当产生一个Action的时候，当前的Action会对未来的一些Action产生一定的影响，假设现在产生了三个动作每个Action记a1,a2,a3，所得到的分数是r1,r2...</p>
+            <h2><a href="/2022/08/16/hw11/">HW11</a></h2>
+            <p>- 通过使用Domain Adaptation的方法将有label的真实照片（5000）来预测没有label的黑白的图案（100000）物体的类别。</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>机器学习</a>
@@ -466,8 +487,8 @@
         <article class="haru-post">
           
           <div class="haru-copy">
-            <h2><a href="/2022/08/16/hw11/">HW11</a></h2>
-            <p>- 通过使用Domain Adaptation的方法将有label的真实照片（5000）来预测没有label的黑白的图案（100000）物体的类别。</p>
+            <h2><a href="/2022/08/16/hw12/">HW12</a></h2>
+            <p>对于实现这个方法，宏毅老师也在课堂上讲过，当产生一个Action的时候，当前的Action会对未来的一些Action产生一定的影响，假设现在产生了三个动作每个Action记a1,a2,a3，所得到的分数是r1,r2...</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>机器学习</a>

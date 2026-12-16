@@ -64,6 +64,27 @@
         })();
     </script>
     
+    <script>
+  // Swup can enter the blog from a page without a banner.
+  function haruScene(mode) {
+    if (!mode) {
+      try { mode = localStorage.getItem('haru:scene'); } catch {}
+    }
+    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
+    const root = document.documentElement;
+    const dark = root.classList.contains('dark');
+    const hour = new Date().getHours();
+    let scene = mode;
+    if (mode === 'theme') scene = dark ? 'night' : 'coast';
+    if (mode === 'auto') {
+      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
+    }
+    root.dataset.scene = scene;
+    return mode;
+  }
+</script>
+
+
     <!-- Critical CSS to prevent flash -->
     <style>
         :root[data-theme="dark"] {
@@ -132,12 +153,12 @@
     
     
         
-        <meta name="description" content="标签「计算机视觉」 · 第 2 页，本页收录《深度学习-李沐-第五节-自定义层、读写文件、GPU》、《深度学习-李沐-第六节-从全连接层到卷积》、《深度学习-李沐-第六节-图像卷积》。">
+        <meta name="description" content="标签「计算机视觉」 · 第 2 页，本页收录《深度学习-李沐-第五节-自定义层、读写文件、GPU》、《深度学习-李沐-第六节-图像卷积》、《深度学习-李沐-第六节-从全连接层到卷积》。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="标签「计算机视觉」 · 第 2 页">
 <meta property="og:url" content="https://www.kanes.top/tags/%E8%AE%A1%E7%AE%97%E6%9C%BA%E8%A7%86%E8%A7%89/page/2/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="标签「计算机视觉」 · 第 2 页，本页收录《深度学习-李沐-第五节-自定义层、读写文件、GPU》、《深度学习-李沐-第六节-从全连接层到卷积》、《深度学习-李沐-第六节-图像卷积》。">
+<meta property="og:description" content="标签「计算机视觉」 · 第 2 页，本页收录《深度学习-李沐-第五节-自定义层、读写文件、GPU》、《深度学习-李沐-第六节-图像卷积》、《深度学习-李沐-第六节-从全连接层到卷积》。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/haru/coast.webp">
 <meta property="article:author" content="moye12325">

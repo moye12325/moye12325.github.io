@@ -64,6 +64,27 @@
         })();
     </script>
     
+    <script>
+  // Swup can enter the blog from a page without a banner.
+  function haruScene(mode) {
+    if (!mode) {
+      try { mode = localStorage.getItem('haru:scene'); } catch {}
+    }
+    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
+    const root = document.documentElement;
+    const dark = root.classList.contains('dark');
+    const hour = new Date().getHours();
+    let scene = mode;
+    if (mode === 'theme') scene = dark ? 'night' : 'coast';
+    if (mode === 'auto') {
+      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
+    }
+    root.dataset.scene = scene;
+    return mode;
+  }
+</script>
+
+
     <!-- Critical CSS to prevent flash -->
     <style>
         :root[data-theme="dark"] {
@@ -132,12 +153,12 @@
     
     
         
-        <meta name="description" content="2022 年 文章归档，本页收录《Domain Adaptation》、《Chinese Extractive Question Answering》、《Explainable AI》。">
+        <meta name="description" content="2022 年 文章归档，本页收录《Chinese Extractive Question Answering》、《Domain Adaptation》、《HW10 Attact》。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="2022 年 文章归档">
 <meta property="og:url" content="https://www.kanes.top/archives/2022/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="2022 年 文章归档，本页收录《Domain Adaptation》、《Chinese Extractive Question Answering》、《Explainable AI》。">
+<meta property="og:description" content="2022 年 文章归档，本页收录《Chinese Extractive Question Answering》、《Domain Adaptation》、《HW10 Attact》。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/haru/coast.webp">
 <meta property="article:author" content="moye12325">
