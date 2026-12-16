@@ -1,7 +1,6 @@
 // This script lives outside #swup. One set of handlers serves every visit.
 (() => {
   const root = document.documentElement;
-  const choices = ['auto', 'morning', 'coast', 'dusk', 'night', 'theme'];
   const storage = {
     get(key) { try { return localStorage.getItem(`haru:${key}`); } catch { return null; } },
     set(key, value) {
@@ -11,25 +10,18 @@
       } catch { /* Private browsing can disable persistence. */ }
     }
   };
+  let sceneMode;
   function scenery() {
     const select = document.querySelector('.haru-weather select');
     if (!select) return;
-    const saved = storage.get('scene');
-    select.value = choices.includes(saved) ? saved : 'auto';
-    const hour = new Date().getHours();
-    const dark = root.classList.contains('dark');
-    let scene = select.value;
-    if (scene === 'theme') scene = dark ? 'night' : 'coast';
-    if (scene === 'auto') {
-      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
-    }
-    root.dataset.scene = scene;
+    select.value = haruScene(sceneMode);
   }
   new MutationObserver(scenery).observe(root, { attributes:true, attributeFilter:['class'] });
   setInterval(scenery, 60000);
   document.addEventListener('change', event => {
     if (event.target.matches('.haru-weather select')) {
-      storage.set('scene', event.target.value);
+      sceneMode = event.target.value;
+      storage.set('scene', sceneMode);
       scenery();
     }
   });

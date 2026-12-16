@@ -1,0 +1,35 @@
+<script>
+  // Swup can enter the blog from a page without a banner.
+  function haruScene(mode) {
+    if (!mode) {
+      try { mode = localStorage.getItem('haru:scene'); } catch {}
+    }
+    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
+    const root = document.documentElement;
+    const dark = root.classList.contains('dark');
+    const hour = new Date().getHours();
+    let scene = mode;
+    if (mode === 'theme') scene = dark ? 'night' : 'coast';
+    if (mode === 'auto') {
+      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
+    }
+    root.dataset.scene = scene;
+    return mode;
+  }
+</script>
+<% if (theme.home_banner.enable === true && is_home() && !page.prev) { %>
+<script id="haru-scene-preload">
+  (() => {
+    haruScene();
+    const scene = document.documentElement.dataset.scene;
+    const mobile = matchMedia('(max-width: 700px)').matches;
+    const file = mobile ? (scene === 'coast' ? 'mobile' : scene + '-mobile') : scene;
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'image';
+    link.fetchPriority = 'high';
+    link.href = '/images/haru/' + file + '.webp';
+    document.head.append(link);
+  })();
+</script>
+<% } %>
