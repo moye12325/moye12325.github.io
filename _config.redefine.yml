@@ -382,7 +382,7 @@ footer:
   customize:
   # ICP record number. See https://beian.miit.gov.cn/
   icp:
-    enable: false # 恢复展示前重新核实备案状态
+    enable: true # 已通过工信部官方查询确认备案有效
     number: "浙ICP备2024104483号-1" # ICP record number
     url: https://beian.miit.gov.cn/ # ICP record url
 # FOOTER <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
