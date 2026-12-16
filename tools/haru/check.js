@@ -103,6 +103,13 @@ for (const url of ['/', '/blog/']) {
 }
 const home = read('index.html');
 const missing = read('404.html');
+const sceneCSS = read('css/haru.css');
+for (const scene of ['morning','coast','dusk','night']) {
+  for (const stem of [scene, scene === 'coast' ? 'mobile' : scene + '-mobile']) {
+    const file = `images/haru/${stem}.webp`;
+    check(files.has(file) && sceneCSS.includes('/' + file), `首页风景图片或样式缺失 ${file}`);
+  }
+}
 check(missing.includes('haru-missing') && missing.includes('href="/blog/"') && missing.includes('haru-search-trigger'), '404 页面缺少返回博客或搜索入口');
 check(home.includes('class="tide"') && home.includes('class="command" href="/blog/"'), '光波主页应直接进入博客');
 if (files.has('blog/index.html')) {
@@ -123,6 +130,10 @@ const indexedLists = /^(archives|blog|topics|tags|categories)\//;
 for (const file of html) {
   const base = new URL(file, origin);
   const source = read(file);
+  const banner = source.includes('class="haru-sky"');
+  const preload = source.indexOf('id="haru-scene-preload"');
+  check(banner ? preload > 0 && preload < source.indexOf('<link rel="stylesheet"') : preload === -1,
+    `${file}: 仅有风景横幅的页面应在样式表前预加载当前插画`);
   const restricted = file === '404.html' || source.includes('id="hexo-blog-encrypt"');
   for (const bot of ['robots', 'googlebot']) {
     const rules = [...source.matchAll(new RegExp(`<meta name="${bot}" content="([^"]+)"`, 'g'))];

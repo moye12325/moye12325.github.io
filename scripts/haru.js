@@ -32,6 +32,7 @@ hexo.extend.filter.register('before_generate', function () {
     this.theme.setView(file.replaceAll('\\', '/'), fs.readFileSync(path.join(layout, file), 'utf8'));
   }
   extendView(this, 'components/header/head', [
+    ['<!-- Critical CSS to prevent flash -->', `<%- partial('components/header/scene') %>\n    $&`],
     [/<!--- Fontawesome Part-->[\s\S]*?(?=<\/head>)/, '<link rel="stylesheet" href="/css/haru-icons.css">\n'],
     ["twitter_card: 'summary'", "twitter_card: 'summary_large_image'"],
     ['<%- generateMeta(theme, page) %>', `<% const listing = haruListingMeta(page);
