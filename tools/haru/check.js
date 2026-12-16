@@ -86,7 +86,8 @@ for (const daily of [false,true]) {
     check(eligible.some(p => p.title === item.title), `${feed}: 包含不可见的文章`);
   }
 }
-const sitemap = xmlRows('sitemap.xml', 'url').map(row => row.loc);
+const sitemapRows = xmlRows('sitemap.xml', 'url');
+const sitemap = sitemapRows.map(row => row.loc);
 const mapped = new Set(sitemap.map(loc => decodeURIComponent(new URL(loc).pathname)));
 check(mapped.size === sitemap.length, '站点地图有重复地址');
 check(!mapped.has('/404.html'), '站点地图包含 404 页面');
@@ -99,7 +100,9 @@ for (const loc of sitemap) {
   check(url.origin === origin && (files.has(target) || files.has(target + 'index.html')), `站点地图包含失效地址 ${loc}`);
 }
 for (const url of ['/', '/blog/']) {
-  check(sitemap.includes(origin + url), `站点地图缺少 ${url}`);
+  const entry = sitemapRows.find(row => new URL(row.loc).pathname === url);
+  check(Boolean(entry), `站点地图缺少 ${url}`);
+  check(Boolean(entry) && !entry.lastmod, `站点地图不应以构建时间冒充 ${url} 的更新时间`);
 }
 const home = read('index.html');
 const missing = read('404.html');
