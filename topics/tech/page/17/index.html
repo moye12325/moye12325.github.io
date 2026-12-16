@@ -153,12 +153,12 @@
     
     
         
-        <meta name="description" content="技术文章 · 第 17 页，本页收录《深度学习-李沐-第十节-注意力提示》、《深度学习-李沐-第十节-注意力汇聚：Nadaraya-Watson核回归》、《深度学习-李沐-第十节-注意力评分函数》。">
+        <meta name="description" content="技术文章 · 第 17 页，本页收录《深度学习-李沐-第十节-BahdanauAttention》、《深度学习-李沐-第十节-注意力汇聚：Nadaraya-Watson核回归》、《深度学习-李沐-第十节-注意力评分函数》。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="技术文章 · 第 17 页">
 <meta property="og:url" content="https://www.kanes.top/topics/tech/page/17/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="技术文章 · 第 17 页，本页收录《深度学习-李沐-第十节-注意力提示》、《深度学习-李沐-第十节-注意力汇聚：Nadaraya-Watson核回归》、《深度学习-李沐-第十节-注意力评分函数》。">
+<meta property="og:description" content="技术文章 · 第 17 页，本页收录《深度学习-李沐-第十节-BahdanauAttention》、《深度学习-李沐-第十节-注意力汇聚：Nadaraya-Watson核回归》、《深度学习-李沐-第十节-注意力评分函数》。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/haru/coast.webp">
 <meta property="article:author" content="moye12325">
@@ -391,8 +391,8 @@
         <article class="haru-post">
           
           <div class="haru-copy">
-            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E8%8A%82-%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%8F%90%E7%A4%BA/">深度学习-李沐-第十节-注意力提示</a></h2>
-            <p>非自主性提示和自主性提示</p>
+            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E8%8A%82-BahdanauAttention/">深度学习-李沐-第十节-BahdanauAttention</a></h2>
+            <p>一个没有严格单向对齐限制的可微注意力模型。在预测词元时，如果不是所有输入词元都相关，模型将仅对齐（或参与）输入序列中与当前预测相关的部分。这是通过将上下文变量视为注意力集中的输出来实现的。</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
@@ -427,6 +427,18 @@
         <article class="haru-post">
           
           <div class="haru-copy">
+            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E8%8A%82-%E8%87%AA%E8%BA%AB%E4%BD%8D%E7%BD%AE%E5%92%8C%E6%B3%A8%E6%84%8F%E5%8A%9B%E7%BC%96%E7%A0%81/">深度学习-李沐-第十节-自身位置和注意力编码</a></h2>
+            <p>有了注意力机制之后，我们将词元序列输入注意力池化中， 以便同一组词元同时充当查询、键和值。 具体来说，每个查询都会关注所有的键－值对并生成一个注意力输出。</p>
+            <div class="haru-meta">
+              <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
+              <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
+            </div>
+          </div>
+        </article>
+      
+        <article class="haru-post">
+          
+          <div class="haru-copy">
             <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%9B%9B%E8%8A%82-Dropout%E6%9A%82%E9%80%80%E6%B3%95/">深度学习-李沐-第四节-Dropout暂退法</a></h2>
             <p>暂退法的思想是在隐藏层中丢弃某些单元，以减少模型对某些特征的依赖。 删除了h2和h5，因此输出的计算不再依赖于h2或h5，并且它们各⾃的梯度在执⾏反向传播时也会消失。</p>
             <div class="haru-meta">
@@ -441,18 +453,6 @@
           <div class="haru-copy">
             <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%9B%9B%E8%8A%82-%E5%89%8D%E5%90%91%E4%BC%A0%E6%92%AD%E3%80%81%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD/">深度学习-李沐-第四节-前向传播、反向传播</a></h2>
             <p>前向传播过程，即神经网络从输入层到输出层的计算过程。 前向传播过程</p>
-            <div class="haru-meta">
-              <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
-              <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
-            </div>
-          </div>
-        </article>
-      
-        <article class="haru-post">
-          
-          <div class="haru-copy">
-            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E8%8A%82-%E8%87%AA%E8%BA%AB%E4%BD%8D%E7%BD%AE%E5%92%8C%E6%B3%A8%E6%84%8F%E5%8A%9B%E7%BC%96%E7%A0%81/">深度学习-李沐-第十节-自身位置和注意力编码</a></h2>
-            <p>有了注意力机制之后，我们将词元序列输入注意力池化中， 以便同一组词元同时充当查询、键和值。 具体来说，每个查询都会关注所有的键－值对并生成一个注意力输出。</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
