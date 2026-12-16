@@ -99,6 +99,9 @@
 .dock .menu-switch, .intro:not(.day) .fa-moon, .day .fa-sun { display: none; }
 .dock a:hover, .dock button:hover { color: var(--accent); }
 .terminal { margin-left: 9vw; padding: 135px 0 124px; max-width: 82vw; }
+.intro-icp { position: fixed; z-index: 5; inset-inline: 0; bottom: max(8px, env(safe-area-inset-bottom)); text-align: center; color: var(--quiet); font: 12px/1.5 var(--sans); }
+.intro-icp a { padding: 4px 8px; border-radius: 8px; }
+.intro-icp a:hover { color: var(--accent); }
 .terminal p, .terminal h1 { margin: 0; }
 .journal-date { font: 13px/32px var(--mono); color: var(--quiet); letter-spacing: .18em; text-transform: uppercase; }
 .terminal h1 {
