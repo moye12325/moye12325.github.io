@@ -50,5 +50,10 @@ layout: false
       <span aria-hidden="true">$</span> cd ~/blog <span>进入博客</span> <kbd>Enter ↵</kbd>
     </a>
   </main>
+  <% if (theme.footer.icp.enable && theme.footer.icp.number) { %>
+    <footer class="intro-icp">
+      <a href="<%= theme.footer.icp.url || 'https://beian.miit.gov.cn/' %>" target="_blank" rel="nofollow noopener noreferrer"><%= theme.footer.icp.number %></a>
+    </footer>
+  <% } %>
 </body>
 </html>
