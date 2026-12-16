@@ -186,6 +186,7 @@ async function main() {
   }
 
   log(`IndexNow accepted ${urls.length} URL(s) (HTTP ${response.status}).`);
+  finish(0);
 }
 
 main().catch((error) => {
