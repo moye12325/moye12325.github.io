@@ -79,3 +79,11 @@ jobs:
         github_token: ${{ secrets.GITHUB_TOKEN }}
         publish_dir: ./public
         publish_branch: gh-pages
+
+    - name: Notify IndexNow about changed posts
+      if: github.ref == 'refs/heads/main'
+      continue-on-error: true
+      env:
+        BASE_SHA: ${{ github.event.before }}
+        HEAD_SHA: ${{ github.sha }}
+      run: node scripts/submit-indexnow.js
