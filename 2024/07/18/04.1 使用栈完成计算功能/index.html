@@ -222,7 +222,7 @@
     <link rel="stylesheet" href="/css/haru-icons.css">
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
-<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Moye的日常","url":"https://www.kanes.top/"},{"@context":"https://schema.org","@type":"BlogPosting","headline":"04.1 使用栈完成计算功能","description":"思路分析： 1. 通过一个index索引遍历表达式 2. 发现数字，入数字栈 3. 发现是符号： 3.1 如果当前的符号栈为空，则直接入栈 3.2 符号栈不为空，有操作符，则进行比较。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2024/07/18/04.1%20%E4%BD%BF%E7%94%A8%E6%A0%88%E5%AE%8C%E6%88%90%E8%AE%A1%E7%AE%97%E5%8A%9F%E8%83%BD/"},"author":{"@type":"Person","name":"moye12325"},"publisher":{"@type":"Organization","name":"Moye的日常","url":"https://www.kanes.top/"},"datePublished":"2024-07-18T06:32:54.000Z","dateModified":"2024-07-18T06:32:54.000Z","image":"https://www.kanes.top/images/share/c8cc31483afe4124.jpg","keywords":"Java, 数据结构"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"数据结构与算法","item":"https://www.kanes.top/categories/数据结构与算法/"},{"@type":"ListItem","position":4,"name":"04.1 使用栈完成计算功能","item":"https://www.kanes.top/2024/07/18/04.1%20%E4%BD%BF%E7%94%A8%E6%A0%88%E5%AE%8C%E6%88%90%E8%AE%A1%E7%AE%97%E5%8A%9F%E8%83%BD/"}]}]</script></head>
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Moye的日常","url":"https://www.kanes.top/"},{"@context":"https://schema.org","@type":"BlogPosting","headline":"04.1 使用栈完成计算功能","description":"思路分析： 1. 通过一个index索引遍历表达式 2. 发现数字，入数字栈 3. 发现是符号： 3.1 如果当前的符号栈为空，则直接入栈 3.2 符号栈不为空，有操作符，则进行比较。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2024/07/18/04.1%20%E4%BD%BF%E7%94%A8%E6%A0%88%E5%AE%8C%E6%88%90%E8%AE%A1%E7%AE%97%E5%8A%9F%E8%83%BD/"},"author":{"@type":"Person","name":"moye12325"},"publisher":{"@type":"Organization","name":"Moye的日常","url":"https://www.kanes.top/"},"datePublished":"2024-07-18T06:32:54.000Z","dateModified":"2024-07-18T06:32:54.000Z","image":"https://www.kanes.top/images/share/c8cc31483afe4124.jpg","keywords":"数据结构, Java"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"数据结构与算法","item":"https://www.kanes.top/categories/数据结构与算法/"},{"@type":"ListItem","position":4,"name":"04.1 使用栈完成计算功能","item":"https://www.kanes.top/2024/07/18/04.1%20%E4%BD%BF%E7%94%A8%E6%A0%88%E5%AE%8C%E6%88%90%E8%AE%A1%E7%AE%97%E5%8A%9F%E8%83%BD/"}]}]</script></head>
 
 
 
@@ -425,11 +425,11 @@
             <ul>
                 
                     <li>
-                        <a href="/tags/Java/">Java</a>&nbsp;
+                        <a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a>&nbsp;
                     </li>
                 
                     <li>
-                        | <a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">数据结构</a>&nbsp;
+                        | <a href="/tags/Java/">Java</a>&nbsp;
                     </li>
                 
             </ul>
@@ -527,11 +527,11 @@
 		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
 			
 			<li class="tag-item mx-0.5">
-				<a href="/tags/Java/">#Java</a>&nbsp;
+				<a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">#数据结构</a>&nbsp;
 			</li>
 			
 			<li class="tag-item mx-0.5">
-				<a href="/tags/%E6%95%B0%E6%8D%AE%E7%BB%93%E6%9E%84/">#数据结构</a>&nbsp;
+				<a href="/tags/Java/">#Java</a>&nbsp;
 			</li>
 			
 		</ul>
@@ -703,6 +703,12 @@
             <span class="lg:block text-sm">由 <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="relative top-[2px] inline-block align-baseline" version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" class="text-base" href="https://hexo.io">Hexo</a> 驱动</span>
             <span class="text-sm lg:block">主题&nbsp;<a class="text-base" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.8.5</a></span>
         </div>
+        
+            <div class="icp-info my-1"><a target="_blank" rel="nofollow" href="
+                
+                    https://beian.miit.gov.cn/
+                
+                ">浙ICP备2024104483号-1</a></div>
         
         
         
