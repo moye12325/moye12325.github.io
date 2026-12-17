@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="keywords" content="Python, 全栈开发, 编程学习, 技术分享, moye12325">
+    <meta name="keywords" content="Python, 人工智能, 深度学习, 量子计算, 软件工程, moye12325">
     
-    <meta name="author" content="moye">
+    <meta name="author" content="Moye">
     
     <!-- Completely eliminate flash of wrong theme -->
     <script>
@@ -153,18 +153,22 @@
     
     
         
-        <meta name="description" content="VS Code 清理缓存的几种方法:">
+        <meta name="description" content="VS Code 窗口空白、GPU 渲染异常或启动故障时，如何区分可重建缓存和用户数据？本文说明 Windows、macOS、Linux 的缓存路径与安全边界，避免误删设置、扩展和工作区状态。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="VSCode清理缓存完全指南">
 <meta property="og:url" content="https://www.kanes.top/2025/11/25/vscode%E6%B8%85%E7%90%86%E7%BC%93%E5%AD%98/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="VS Code 清理缓存的几种方法:">
+<meta property="og:description" content="VS Code 窗口空白、GPU 渲染异常或启动故障时，如何区分可重建缓存和用户数据？本文说明 Windows、macOS、Linux 的缓存路径与安全边界，避免误删设置、扩展和工作区状态。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/4c0e2d8b0422aee1.jpg">
 <meta property="article:published_time" content="2025-11-25T06:15:07.000Z">
-<meta property="article:modified_time" content="2025-11-25T06:15:07.000Z">
-<meta property="article:author" content="moye12325">
+<meta property="article:modified_time" content="2026-12-17T04:00:00.000Z">
+<meta property="article:author" content="Moye">
+<meta property="article:tag" content="Linux">
 <meta property="article:tag" content="VSCode">
+<meta property="article:tag" content="Windows">
+<meta property="article:tag" content="macOS">
+<meta property="article:tag" content="缓存">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.kanes.top/images/share/4c0e2d8b0422aee1.jpg">
     
@@ -213,7 +217,7 @@
 
     <script id="hexo-configurations">
     window.config = {"hostname":"www.kanes.top","root":"/","language":"zh-CN"};
-    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.85,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":false,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":true,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#3775bb","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"290px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":false,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/haru/coast.webp","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/haru/coast.webp","dark":"/images/haru/night.webp"},"title":null,"subtitle":{"text":[],"hitokoto":{"enable":false,"show_author":true,"api":"https://v1.hitokoto.cn/?c=a&c=d&c=i&c=k"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/moye12325","instagram":null,"zhihu":null,"twitter":null,"email":null,"music":"https://music.163.com/#/user/home?id=609685181","bilibili":"https://space.bilibili.com/180380237"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","style":{"light":"neutral","dark":"dark"}}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#e7f6ff","right":"#fff0f6","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-house"},"博客":{"path":"/blog/","icon":"fa-book-open"},"探索":{"icon":"fa-folders","submenus":{"专题":"/series/","日记":"/journal/","归档":"/archives/","分类":"/categories/","标签":"/tags/"}},"随笔":{"path":"/categories/随笔/","icon":"fa-pen-nib"},"AI日报":{"path":"/categories/AI日报/","icon":"fa-newspaper"},"项目":{"path":"/projects/","icon":"fa-folder"},"友链":{"path":"/links/","icon":"fa-link"},"关于":{"path":"/about/","icon":"fa-user"}},"search":{"enable":false,"preload":false}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":false,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":110,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.85,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":false,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":true,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#3775bb","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"290px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":false,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/haru/coast.webp","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/haru/coast.webp","dark":"/images/haru/night.webp"},"title":null,"subtitle":{"text":[],"hitokoto":{"enable":false,"show_author":true,"api":"https://v1.hitokoto.cn/?c=a&c=d&c=i&c=k"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/moye12325","instagram":null,"zhihu":null,"twitter":null,"email":null,"music":"https://music.163.com/#/user/home?id=609685181","bilibili":"https://space.bilibili.com/180380237"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","style":{"light":"neutral","dark":"dark"}}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#e7f6ff","right":"#fff0f6","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-house"},"博客":{"path":"/blog/","icon":"fa-book-open"},"探索":{"icon":"fa-folders","submenus":{"专题":"/series/","日记":"/journal/","归档":"/archives/","分类":"/categories/","标签":"/tags/"}},"随笔":{"path":"/categories/随笔/","icon":"fa-pen-nib"},"AI日报":{"path":"/categories/AI日报/","icon":"fa-newspaper"},"项目":{"path":"/projects/","icon":"fa-folder"},"友链":{"path":"/links/","icon":"fa-link"},"关于":{"path":"/about/","icon":"fa-user"},"联系":{"path":"/contact/","icon":"fa-envelope"}},"search":{"enable":false,"preload":false}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":false,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":110,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
     window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
     window.data = {"masonry":false};
   </script>
@@ -221,7 +225,7 @@
     <link rel="stylesheet" href="/css/haru-icons.css">
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
-<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Moye的日常","url":"https://www.kanes.top/"},{"@context":"https://schema.org","@type":"BlogPosting","headline":"VSCode清理缓存完全指南","description":"VS Code 清理缓存的几种方法:","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2025/11/25/vscode%E6%B8%85%E7%90%86%E7%BC%93%E5%AD%98/"},"author":{"@type":"Person","name":"moye12325"},"publisher":{"@type":"Organization","name":"Moye的日常","url":"https://www.kanes.top/"},"datePublished":"2025-11-25T06:15:07.000Z","dateModified":"2025-11-25T06:15:07.000Z","image":"https://www.kanes.top/images/share/4c0e2d8b0422aee1.jpg","keywords":"VSCode"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"开发工具","item":"https://www.kanes.top/categories/开发工具/"},{"@type":"ListItem","position":4,"name":"VSCode清理缓存完全指南","item":"https://www.kanes.top/2025/11/25/vscode%E6%B8%85%E7%90%86%E7%BC%93%E5%AD%98/"}]}]</script></head>
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Moye的日常","url":"https://www.kanes.top/"},{"@context":"https://schema.org","@type":"BlogPosting","headline":"VSCode清理缓存完全指南","description":"VS Code 窗口空白、GPU 渲染异常或启动故障时，如何区分可重建缓存和用户数据？本文说明 Windows、macOS、Linux 的缓存路径与安全边界，避免误删设置、扩展和工作区状态。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2025/11/25/vscode%E6%B8%85%E7%90%86%E7%BC%93%E5%AD%98/"},"author":{"@type":"Person","name":"Moye"},"publisher":{"@type":"Organization","name":"Moye的日常","url":"https://www.kanes.top/"},"datePublished":"2025-11-25T06:15:07.000Z","dateModified":"2026-12-17T04:00:00.000Z","image":"https://www.kanes.top/images/share/4c0e2d8b0422aee1.jpg","keywords":"VSCode, Windows, macOS, Linux, 缓存"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"开发工具","item":"https://www.kanes.top/categories/开发工具/"},{"@type":"ListItem","position":4,"name":"VSCode清理缓存完全指南","item":"https://www.kanes.top/2025/11/25/vscode%E6%B8%85%E7%90%86%E7%BC%93%E5%AD%98/"}]}]</script></head>
 
 
 
@@ -307,6 +311,12 @@
           </a>
         
       
+        
+          <a href="/contact/">
+            <i class="fa-regular fa-envelope"></i>联系
+          </a>
+        
+      
     </nav>
     <div class="haru-actions">
       <button class="haru-search-trigger" aria-haspopup="dialog" aria-keyshortcuts="/" aria-label="搜索文章"><i class="fa-regular fa-magnifying-glass"></i></button>
@@ -357,6 +367,10 @@
           <a class="drawer-navbar-item" href="/about/"><i class="fa-regular fa-user fa-fw"></i>关于</a>
         
       
+        
+          <a class="drawer-navbar-item" href="/contact/"><i class="fa-regular fa-envelope fa-fw"></i>联系</a>
+        
+      
     </div>
   </nav>
   <div class="window-mask"></div>
@@ -386,7 +400,7 @@
 			</div>
 			<div class="info flex flex-col justify-between">
 				<div class="author flex items-center">
-					<span class="name text-default-text-color text-lg font-semibold">moye</span>
+					<span class="name text-default-text-color text-lg font-semibold">Moye</span>
 					
 					<span class="author-label ml-1.5 text-xs px-2 py-0.5 rounded-small text-third-text-color border border-shadow-color-1">Lv6</span>
 					
@@ -399,6 +413,13 @@
         <span class="mobile">2025-11-25 14:15:07</span>
         <span class="hover-info">创建</span>
     </span>
+    
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-17 12:00</span>
+            <span class="mobile">2026-12-17 12:00</span>
+            <span class="hover-info">更新</span>
+        </span>
     
 
     
@@ -425,6 +446,22 @@
                 
                     <li>
                         <a href="/tags/VSCode/">VSCode</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/Windows/">Windows</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/macOS/">macOS</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/Linux/">Linux</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E7%BC%93%E5%AD%98/">缓存</a>&nbsp;
                     </li>
                 
             </ul>
@@ -465,37 +502,51 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<p>VS Code 清理缓存的几种方法:</p>
-<h2 id="1-通过命令行清理-最彻底"><a href="#1-通过命令行清理-最彻底" class="headerlink" title="1. 通过命令行清理(最彻底)"></a>1. 通过命令行清理(最彻底)</h2><p>关闭 VS Code 后,手动删除以下目录:</p>
-<p><strong>Windows:</strong></p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">%APPDATA%\Code\Cache</span><br><span class="line">%APPDATA%\Code\CachedData</span><br><span class="line">%APPDATA%\Code\Code Cache</span><br><span class="line">%APPDATA%\Code\GPUCache</span><br></pre></td></tr></table></figure></div>
-
-<p><strong>macOS:</strong></p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">~/Library/Application Support/Code/Cache</span><br><span class="line">~/Library/Application Support/Code/CachedData</span><br><span class="line">~/Library/Application Support/Code/Code Cache</span><br><span class="line">~/Library/Application Support/Code/GPUCache</span><br></pre></td></tr></table></figure></div>
-
-<p><strong>Linux:</strong></p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">~/.config/Code/Cache</span><br><span class="line">~/.config/Code/CachedData</span><br><span class="line">~/.config/Code/Code Cache</span><br><span class="line">~/.config/Code/GPUCache</span><br></pre></td></tr></table></figure></div>
-
-<h2 id="2-使用内置命令"><a href="#2-使用内置命令" class="headerlink" title="2. 使用内置命令"></a>2. 使用内置命令</h2><p>在 VS Code 中按 <code>F1</code> 或 <code>Ctrl/Cmd + Shift + P</code>,输入并执行:</p>
+			<p>VS Code 窗口卡顿或升级后显示异常时，先试命令面板中的 <code>Developer: Reload Window</code>。如果是升级后的空白窗口，可以用 <code>code --disable-gpu</code> 检查 GPU 加速是否相关。确认要清理前，先保存文件并完全退出 VS Code。</p>
+<p><strong>缓存和用户数据不是一回事。</strong> <code>Cache</code>、<code>Code Cache</code> 等通常可再生成；设置、扩展、工作区状态和扩展数据不应统称“缓存”。不要删除整个 <code>Code</code>、<code>User</code>、<code>.vscode</code> 或扩展目录来尝试提速。</p>
+<h2 id="按症状选择最小措施"><a href="#按症状选择最小措施" class="headerlink" title="按症状选择最小措施"></a>按症状选择最小措施</h2><table>
+<thead>
+<tr>
+<th>情况</th>
+<th>建议操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一个窗口或扩展暂时无响应</td>
+<td>运行 <code>Developer: Reload Window</code>；检查开发者工具错误</td>
+</tr>
+<tr>
+<td>更新后窗口空白或渲染异常</td>
+<td>重启；用 <code>code --disable-gpu</code> 作对照；确认后才单独检查 <code>GPUCache</code></td>
+</tr>
+<tr>
+<td>启动异常且已排除扩展</td>
+<td>完全退出程序后，逐个检查下面列出的应用缓存目录</td>
+</tr>
+<tr>
+<td>怀疑扩展问题</td>
+<td>暂时运行 <code>code --disable-extensions</code>，再逐个排查扩展；不删除整个扩展安装目录</td>
+</tr>
+</tbody></table>
+<p>VS Code 官方 FAQ 提到：若升级后窗口空白，可以检查并删除 <code>GPUCache</code>，也可尝试 <code>--disable-gpu</code>。<a class="link"   target="_blank" rel="noopener" href="https://code.visualstudio.com/docs/supporting/faq" >VS Code 官方 FAQ<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> 清缓存不是所有卡顿问题的通用解法。</p>
+<h2 id="各平台缓存目录"><a href="#各平台缓存目录" class="headerlink" title="各平台缓存目录"></a>各平台缓存目录</h2><p>请先完全退出 VS Code，在文件管理器中打开对应位置，并只删除确认存在且与故障相关的缓存子目录。Stable、Insiders、便携模式或使用 <code>--user-data-dir</code> 的实例可能使用不同目录。</p>
 <ul>
-<li><code>Developer: Reload Window</code> - 重新加载窗口</li>
-<li><code>Preferences: Clear Editor History</code> - 清除编辑器历史</li>
+<li><strong>Windows</strong>：<code>%APPDATA%\Code\Cache</code>、<code>%APPDATA%\Code\CachedData</code>、<code>%APPDATA%\Code\Code Cache</code>、<code>%APPDATA%\Code\GPUCache</code>。</li>
+<li><strong>macOS</strong>：<code>~/Library/Application Support/Code/Cache</code>、<code>CachedData</code>、<code>Code Cache</code>、<code>GPUCache</code>。</li>
+<li><strong>Linux</strong>：<code>~/.config/Code/Cache</code>、<code>CachedData</code>、<code>Code Cache</code>、<code>GPUCache</code>。</li>
 </ul>
-<h2 id="3-清理扩展缓存"><a href="#3-清理扩展缓存" class="headerlink" title="3. 清理扩展缓存"></a>3. 清理扩展缓存</h2><p>删除扩展目录下的缓存:</p>
-<ul>
-<li><strong>Windows:</strong> <code>%USERPROFILE%\.vscode\extensions</code></li>
-<li><strong>macOS&#x2F;Linux:</strong> <code>~/.vscode/extensions</code></li>
+<p>若只怀疑 GPU 渲染，先只处理 <code>GPUCache</code>。如不确定数据目录，先在 VS Code 执行 <code>code --locate-user-data-dir</code> 查看目录，再核对其用途；不要假定自定义启动方式也使用默认路径。<a class="link"   target="_blank" rel="noopener" href="https://code.visualstudio.com/docs/configure/command-line" >VS Code 命令行文档<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<h2 id="不要误删的目录"><a href="#不要误删的目录" class="headerlink" title="不要误删的目录"></a>不要误删的目录</h2><ul>
+<li><code>User/settings.json</code>、键盘快捷键、代码片段和用户配置不是临时缓存。</li>
+<li><code>User/workspaceStorage</code> 保存工作区关联状态；<code>User/globalStorage</code> 可能包含扩展数据和本地状态。随意清理可能丢失工作区信息、扩展数据或会话状态。</li>
+<li><code>%USERPROFILE%\.vscode\extensions</code>（macOS&#x2F;Linux：<code>~/.vscode/extensions</code>）是已安装扩展，不是通用缓存目录；先禁用扩展定位问题。</li>
+<li>项目里的 <code>.vscode/</code> 常包含调试配置、任务和工作区设置，删除它不会清理全局应用缓存。</li>
+<li>删除完整用户数据目录可能造成设置、配置、状态或扩展丢失。确需重置时先按官方说明备份。<a class="link"   target="_blank" rel="noopener" href="https://code.visualstudio.com/docs/configure/settings-sync" >VS Code 备份与同步文档<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
 </ul>
-<p>可以选择性删除不需要的扩展文件夹。</p>
-<h2 id="4-重置所有设置-谨慎使用"><a href="#4-重置所有设置-谨慎使用" class="headerlink" title="4. 重置所有设置(谨慎使用)"></a>4. 重置所有设置(谨慎使用)</h2><p>如果想完全重置 VS Code,可以删除整个用户数据目录:</p>
-<ul>
-<li><strong>Windows:</strong> <code>%APPDATA%\Code</code></li>
-<li><strong>macOS:</strong> <code>~/Library/Application Support/Code</code></li>
-<li><strong>Linux:</strong> <code>~/.config/Code</code></li>
+<p>清理后重启并检查原问题是否仍能复现。如没有改善，记录 VS Code 版本、系统、复现步骤和启用的扩展，再按问题调查；不要反复清空所有目录。</p>
+<h2 id="延伸阅读"><a href="#延伸阅读" class="headerlink" title="延伸阅读"></a>延伸阅读</h2><ul>
+<li><a href="/2025/06/09/WSL2%20%E4%B8%AD%20%60git%20pull%60%20%E5%A4%B1%E8%B4%A5%E7%9A%84%20TLS%20%E6%8F%A1%E6%89%8B%E9%94%99%E8%AF%AF%E6%8E%92%E6%9F%A5%E4%B8%8E%E8%A7%A3%E5%86%B3/">WSL2 中 Git TLS 握手失败的排查指南</a></li>
 </ul>
-<p><strong>注意:</strong> 这会删除所有设置、扩展和数据,建议先备份。</p>
-<h2 id="5-工作区缓存"><a href="#5-工作区缓存" class="headerlink" title="5. 工作区缓存"></a>5. 工作区缓存</h2><p>删除项目中的 <code>.vscode</code> 文件夹(如果存在),可以清除项目特定的缓存设置。</p>
-<p>清理缓存后重启 VS Code 即可生效。如果遇到 VS Code 运行缓慢或异常,清理缓存通常能解决问题。</p>
 
 		</div>
 
@@ -504,13 +555,13 @@
 			<div class="article-copyright-info-container">
     <ul>
         <li><strong>标题:</strong> VSCode清理缓存完全指南</li>
-        <li><strong>作者:</strong> moye</li>
+        <li><strong>作者:</strong> Moye</li>
         <li><strong>创建于
                 :</strong> 2025-11-25 14:15:07</li>
         
             <li>
                 <strong>更新于
-                    :</strong> 2025-11-25 14:15:07
+                    :</strong> 2026-12-17 12:00:00
             </li>
         
         <li>
@@ -539,6 +590,22 @@
 				<a href="/tags/VSCode/">#VSCode</a>&nbsp;
 			</li>
 			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/Windows/">#Windows</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/macOS/">#macOS</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/Linux/">#Linux</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E7%BC%93%E5%AD%98/">#缓存</a>&nbsp;
+			</li>
+			
 		</ul>
 		
 
@@ -547,7 +614,7 @@
 
   <nav class="haru-more" aria-label="相关文章">
     <h2>接着读</h2>
-    <a href="/2025/12/12/Git%20Commit%20Plugin%20for%20VSCode%20%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/">Git Commit Plugin for VSCode 使用教程</a><a href="/2025/12/04/Git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/">Git常用命令速查手册</a><a href="/2025/12/04/Git%E9%97%AE%E9%A2%98%E8%A7%A3%E6%9E%90/">Git Remote Fetch 配置详解：从原理到实战</a>
+    <a href="/2025/12/12/Git%20Commit%20Plugin%20for%20VSCode%20%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/">Git Commit Plugin for VSCode 使用教程</a><a href="/2025/12/04/Git%E9%97%AE%E9%A2%98%E8%A7%A3%E6%9E%90/">Git Remote Fetch 配置详解：从原理到实战</a><a href="/2025/12/04/Git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/">Git常用命令速查手册</a>
   </nav>
 
 
@@ -648,7 +715,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">VSCode清理缓存完全指南</div>
-		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E9%80%9A%E8%BF%87%E5%91%BD%E4%BB%A4%E8%A1%8C%E6%B8%85%E7%90%86-%E6%9C%80%E5%BD%BB%E5%BA%95"><span class="nav-number">1.</span> <span class="nav-text">1. 通过命令行清理(最彻底)</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E4%BD%BF%E7%94%A8%E5%86%85%E7%BD%AE%E5%91%BD%E4%BB%A4"><span class="nav-number">2.</span> <span class="nav-text">2. 使用内置命令</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E6%B8%85%E7%90%86%E6%89%A9%E5%B1%95%E7%BC%93%E5%AD%98"><span class="nav-number">3.</span> <span class="nav-text">3. 清理扩展缓存</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E9%87%8D%E7%BD%AE%E6%89%80%E6%9C%89%E8%AE%BE%E7%BD%AE-%E8%B0%A8%E6%85%8E%E4%BD%BF%E7%94%A8"><span class="nav-number">4.</span> <span class="nav-text">4. 重置所有设置(谨慎使用)</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5-%E5%B7%A5%E4%BD%9C%E5%8C%BA%E7%BC%93%E5%AD%98"><span class="nav-number">5.</span> <span class="nav-text">5. 工作区缓存</span></a></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8C%89%E7%97%87%E7%8A%B6%E9%80%89%E6%8B%A9%E6%9C%80%E5%B0%8F%E6%8E%AA%E6%96%BD"><span class="nav-number">1.</span> <span class="nav-text">按症状选择最小措施</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%84%E5%B9%B3%E5%8F%B0%E7%BC%93%E5%AD%98%E7%9B%AE%E5%BD%95"><span class="nav-number">2.</span> <span class="nav-text">各平台缓存目录</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8D%E8%A6%81%E8%AF%AF%E5%88%A0%E7%9A%84%E7%9B%AE%E5%BD%95"><span class="nav-number">3.</span> <span class="nav-text">不要误删的目录</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%BB%B6%E4%BC%B8%E9%98%85%E8%AF%BB"><span class="nav-number">4.</span> <span class="nav-text">延伸阅读</span></a></li></ol>
 
 	</div>
 </div>
@@ -670,7 +737,7 @@
               <span>2022</span>
               -
             
-            2026&nbsp;&nbsp;<img src="/images/haru/sakura.svg" alt="" width="18" height="18" style="display:inline">&nbsp;&nbsp;<a href="/" data-no-swup>moye</a>
+            2026&nbsp;&nbsp;<img src="/images/haru/sakura.svg" alt="" width="18" height="18" style="display:inline">&nbsp;&nbsp;<a href="/" data-no-swup>Moye</a>
             
                 
                 <p class="post-count space-x-0.5">
