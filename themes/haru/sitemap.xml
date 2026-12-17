@@ -7,6 +7,11 @@
     <priority>1.0</priority>
   </url>
   {% endfor %}
+  {% for tag, guide in config.tag_guides %}
+  <url>
+    <loc>{{ (config.url + '/' + config.tag_dir + '/' + tag + '/') | uriencode }}</loc>
+  </url>
+  {% endfor %}
   {% for post in posts %}
   <url>
     <loc>{{ post.permalink | uriencode }}</loc>

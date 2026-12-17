@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const paginate = require('hexo-pagination');
-const { library, indexXML, searchRows, feed, summary, isPublic, essay, listingMeta, articleHeadings } = require('../tools/haru/content');
+const { library, indexXML, searchRows, feed, summary, isPublic, essay, tagGuides, listingMeta, articleHeadings } = require('../tools/haru/content');
 const { icons, cards, cardPath } = require('../tools/haru/assets');
 const layout = path.join(hexo.base_dir, 'themes/haru/layout');
 const theme = path.join(hexo.base_dir, 'node_modules/hexo-theme-redefine/layout');
@@ -84,7 +84,10 @@ hexo.extend.filter.register('before_generate', function () {
   ]);
   for (const type of ['category', 'tag']) {
     extendView(this, `pages/${type}/${type}-detail`, [
-      [`<div class="${type}-name">`, `<h1 class="${type}-name">`], ['</div>', '</h1>']
+      [`<div class="${type}-name">`, `<h1 class="${type}-name">`], ['</div>', `</h1>
+      <% if (page.tag && page.current === 1 && Object.hasOwn(haru().guides, page.tag)) { %>
+        <%- partial('pages/haru/guide', {guide:haru().guides[page.tag]}) %>
+      <% } %>`]
     ]);
   }
   extendView(this, 'pages/page-template', [
@@ -95,6 +98,7 @@ hexo.extend.filter.register('before_generate', function () {
   ]);
   const posts = this.locals.get('posts').sort('-date').toArray().filter(isPublic);
   catalog = library(posts, this.config.index_generator.path);
+  catalog.guides = tagGuides(this.config.tag_guides, posts);
   catalog.archiveYears = new Map();
   for (const post of posts) {
     const year = post.date.format('YYYY');
@@ -118,7 +122,7 @@ hexo.extend.filter.register('before_generate', function () {
 }, 30);
 hexo.extend.helper.register('haru', () => catalog);
 hexo.extend.helper.register('haruSummary', summary);
-hexo.extend.helper.register('haruListingMeta', listingMeta);
+hexo.extend.helper.register('haruListingMeta', page => listingMeta(page, catalog.guides));
 hexo.extend.helper.register('haruArticleHeadings', articleHeadings);
 hexo.extend.helper.register('haruDated', p => !p.password && isPublic(p) && !essay(p) && !p.expires &&
   Date.now() - +p.updated > 2 * 365.25 * 86400000 && /配置|部署|安装|教程|环境|版本|开发|迁移|报错|实战|API/i.test(p.title));

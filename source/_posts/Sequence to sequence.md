@@ -1,5 +1,6 @@
 ---
-description: "Transformer和Bert有很大联系"
+description: "从语音识别和翻译理解 Seq2Seq：编码器如何表示输入，解码器如何逐步生成输出，以及掩码自注意力为什么要挡住未来的词。"
+updated: 2026-12-17 11:50:00
 title: Sequence to sequence
 date: 2022-08-16 15:01:08
 categories: [深度学习]
@@ -7,11 +8,9 @@ tags: ['NLP', 'Transformer']
 ---
 # Sequence to sequence
 
-## Batch Normalization
+把“早上好”译成“Good morning”，输入的字数和输出的单词数并不相同。编码器可以先读完中文，解码器却要一个词一个词地生成英文。训练时即使已经有了完整译文，预测“morning”的位置也不能提前看到答案。
 
-## Transformer 
-
-Transformer和Bert有很大联系
+## Transformer
 
 ### Sequence-to-sequence (Seq2seq)
 
@@ -50,7 +49,7 @@ Transformer和Bert有很大联系
 
 #### Decoder
 
-（预测下一个输入）
+（预测下一个输出词元）
 先给特殊符号作为开始，decoder吐出一个很长的向量 
 
 ![Sequence to sequen 配图 10](/images/qiniu/5ff79802.png)

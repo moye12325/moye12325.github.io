@@ -200,6 +200,13 @@ html[data-scene="night"] .haru-sign { color: #fff7ff; text-shadow: 0 2px 7px #13
 #swup .markdown-body { color: var(--ink); font-family: var(--sans); }
 #swup .markdown-body h2 { font-size: var(--heading); border-bottom: 1px solid var(--line); padding-bottom: .5em; }
 #swup .markdown-body blockquote { border-left-color: var(--pink); background: var(--blush); }
+.haru-guide { margin: 20px 0 32px; padding: clamp(16px, 3vw, 28px); border-radius: 18px; background: var(--surface); color: var(--ink); line-height: 1.8; }
+.haru-guide h2 { font: 700 var(--heading)/1.5 var(--sans); }
+.haru-guide p { margin: 10px 0; color: var(--muted); }
+.haru-guide ol { list-style: decimal; padding-left: 1.6em; }
+.haru-guide li::marker { color: var(--pink); }
+.haru-guide a { display: inline-block; padding-block: 4px; color: var(--sea); }
+.haru-guide a:hover { text-decoration: underline; }
 #swup .category-name { font-size: clamp(1.65rem, 3vw, 2.35rem); border-color: var(--line); }
 #swup .category-name i { display: none; }
 #swup .category-name::before { content: ''; display: inline-block; width: 1em; height: 1em; background: var(--flower) center / contain no-repeat; vertical-align: -.12em; }

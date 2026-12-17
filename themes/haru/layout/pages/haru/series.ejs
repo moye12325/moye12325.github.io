@@ -1,6 +1,9 @@
 <section class="haru-page haru-series">
   <h1>专题</h1>
   <p>沿着一门课或一组笔记，接着往下读。</p>
+  <% for (const [tag, guide] of Object.entries(haru().guides)) { %>
+    <p><a href="<%= url_for(config.tag_dir + '/' + tag + '/') %>"><%= guide.title %> →</a></p>
+  <% } %>
   <nav><% for (const s of haru().collections) { %><a href="#<%= s.id %>"><%= s.title %> · <%= s.posts.length %></a><% } %></nav>
   <% for (const s of haru().collections) { %>
     <section id="<%= s.id %>">
