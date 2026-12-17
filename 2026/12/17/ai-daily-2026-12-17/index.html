@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Python, 全栈开发, 编程学习, 技术分享, moye12325">
+    
+    <meta name="author" content="moye">
+    
+    <!-- Completely eliminate flash of wrong theme -->
+    <script>
+        (function() {
+            const THEME_KEY = "REDEFINE-THEME-STATUS";
+            const DARK = "dark", LIGHT = "light";
+            
+            // Get preferred theme
+            function getTheme() {
+                try {
+                    const saved = localStorage.getItem(THEME_KEY);
+                    if (saved) {
+                        const { isDark } = JSON.parse(saved);
+                        return isDark ? DARK : LIGHT;
+                    }
+                } catch (e) {}
+                
+                return matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
+            }
+            
+            // Apply theme to document
+            function applyTheme(theme) {
+                const isDark = theme === DARK;
+                const root = document.documentElement;
+                
+                // Set data attribute for CSS variables
+                root.setAttribute("data-theme", theme);
+                
+                // Set classes for compatibility
+                root.classList.add(theme);
+                root.classList.remove(isDark ? LIGHT : DARK);
+                root.style.colorScheme = theme;
+            }
+            
+            // Initial application
+            const theme = getTheme();
+            applyTheme(theme);
+            
+            // Listen for system preference changes
+            matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
+                // Only update if using system preference (no localStorage entry)
+                if (!localStorage.getItem(THEME_KEY)) {
+                    applyTheme(matches ? DARK : LIGHT);
+                }
+            });
+            
+            // Set body classes once DOM is ready
+            if (document.readyState !== "loading") {
+                document.body.classList.add(theme + "-mode");
+            } else {
+                document.addEventListener("DOMContentLoaded", () => {
+                    document.body.classList.add(theme + "-mode");
+                    document.body.classList.remove((theme === DARK ? LIGHT : DARK) + "-mode");
+                });
+            }
+        })();
+    </script>
+    
+    <script>
+  // Swup can enter the blog from a page without a banner.
+  function haruScene(mode) {
+    if (!mode) {
+      try { mode = localStorage.getItem('haru:scene'); } catch {}
+    }
+    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
+    const root = document.documentElement;
+    const dark = root.classList.contains('dark');
+    const hour = new Date().getHours();
+    let scene = mode;
+    if (mode === 'theme') scene = dark ? 'night' : 'coast';
+    if (mode === 'auto') {
+      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
+    }
+    root.dataset.scene = scene;
+    return mode;
+  }
+</script>
+
+
+    <!-- Critical CSS to prevent flash -->
+    <style>
+        :root[data-theme="dark"] {
+            --background-color: #202124;
+            --background-color-transparent: rgba(32, 33, 36, 0.6);
+            --second-background-color: #2d2e32;
+            --third-background-color: #34353a;
+            --third-background-color-transparent: rgba(32, 33, 36, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #ffffff;
+            --second-text-color: #eeeeee;
+            --third-text-color: #bebec6;
+            --fourth-text-color: #999999;
+            --default-text-color: #bebec6;
+            --invert-text-color: #373D3F;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(255, 255, 255, 0.08);
+            --shadow-color-2: rgba(255, 255, 255, 0.05);
+        }
+        
+        :root[data-theme="light"] {
+            --background-color: #fff;
+            --background-color-transparent: rgba(255, 255, 255, 0.6);
+            --second-background-color: #f8f8f8;
+            --third-background-color: #f2f2f2;
+            --third-background-color-transparent: rgba(241, 241, 241, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #16171a;
+            --second-text-color: #2f3037;
+            --third-text-color: #5e5e5e;
+            --fourth-text-color: #eeeeee;
+            --default-text-color: #373D3F;
+            --invert-text-color: #bebec6;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(0, 0, 0, 0.08);
+            --shadow-color-2: rgba(0, 0, 0, 0.05);
+        }
+        
+        body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+        
+        /* Apply body classes as soon as DOM is ready */
+        :root[data-theme="dark"] body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+    </style>
+    
+    <!-- preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    
+    <!--- Seo Part-->
+    
+    
+    <link rel="canonical" href="https://www.kanes.top/2026/12/17/ai-daily-2026-12-17/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+    
+    
+    
+        
+        <meta name="description" content="从 33 条内容中筛选出 8 条重要资讯。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 日报 · 2026-12-17">
+<meta property="og:url" content="https://www.kanes.top/2026/12/17/ai-daily-2026-12-17/">
+<meta property="og:site_name" content="Moye的日常">
+<meta property="og:description" content="从 33 条内容中筛选出 8 条重要资讯。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.kanes.top/images/haru/coast.webp">
+<meta property="article:published_time" content="2026-12-17T01:07:49.000Z">
+<meta property="article:modified_time" content="2026-12-17T01:07:49.000Z">
+<meta property="article:author" content="moye12325">
+<meta property="article:tag" content="AI 日报">
+<meta property="article:tag" content="Horizon">
+<meta property="article:tag" content="周刊">
+<meta property="article:tag" content="自动生成">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kanes.top/images/haru/coast.webp">
+    
+    
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="/images/haru/favicon.png" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/haru/favicon.png">
+    <meta name="theme-color" content="#3775bb">
+    <link rel="shortcut icon" href="/images/haru/favicon.png">
+    <!--- Page Info-->
+    
+    <title>
+        
+            AI 日报 · 2026-12-17 | Moye的日常
+        
+    </title>
+
+    
+
+    <!--- Inject Part-->
+    
+
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    
+        
+<link rel="stylesheet" href="/css/build/tailwind.css">
+
+    
+
+    
+<link rel="stylesheet" href="/fonts/GeistMono/geist-mono.css">
+
+    
+<link rel="stylesheet" href="/fonts/Geist/geist.css">
+
+    <!--- Font Part-->
+    
+    
+    
+    
+    
+    
+
+    <script id="hexo-configurations">
+    window.config = {"hostname":"www.kanes.top","root":"/","language":"zh-CN"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.85,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":false,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":true,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#3775bb","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"290px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":false,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/haru/coast.webp","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/haru/coast.webp","dark":"/images/haru/night.webp"},"title":null,"subtitle":{"text":[],"hitokoto":{"enable":false,"show_author":true,"api":"https://v1.hitokoto.cn/?c=a&c=d&c=i&c=k"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/moye12325","instagram":null,"zhihu":null,"twitter":null,"email":null,"music":"https://music.163.com/#/user/home?id=609685181","bilibili":"https://space.bilibili.com/180380237"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","style":{"light":"neutral","dark":"dark"}}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#e7f6ff","right":"#fff0f6","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-house"},"博客":{"path":"/blog/","icon":"fa-book-open"},"探索":{"icon":"fa-folders","submenus":{"专题":"/series/","日记":"/journal/","归档":"/archives/","分类":"/categories/","标签":"/tags/"}},"随笔":{"path":"/categories/随笔/","icon":"fa-pen-nib"},"AI日报":{"path":"/categories/AI日报/","icon":"fa-newspaper"},"项目":{"path":"/projects/","icon":"fa-folder"},"友链":{"path":"/links/","icon":"fa-link"},"关于":{"path":"/about/","icon":"fa-user"}},"search":{"enable":false,"preload":false}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":false,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":110,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
+    window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
+    window.data = {"masonry":false};
+  </script>
+    
+    <link rel="stylesheet" href="/css/haru-icons.css">
+<!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
+<link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Moye的日常","url":"https://www.kanes.top/"},{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI 日报 · 2026-12-17","description":"从 33 条内容中筛选出 8 条重要资讯。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2026/12/17/ai-daily-2026-12-17/"},"author":{"@type":"Person","name":"moye12325"},"publisher":{"@type":"Organization","name":"Moye的日常","url":"https://www.kanes.top/"},"datePublished":"2026-12-17T01:07:49.000Z","dateModified":"2026-12-17T01:07:49.000Z","image":"https://www.kanes.top/images/haru/coast.webp","keywords":"AI 日报, 自动生成, Horizon, 周刊"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"AI日报","item":"https://www.kanes.top/categories/AI日报/"},{"@type":"ListItem","position":4,"name":"AI 日报 · 2026-12-17","item":"https://www.kanes.top/2026/12/17/ai-daily-2026-12-17/"}]}]</script></head>
+
+
+
+<body>
+	<div class="progress-bar-container">
+	
+
+	
+	<span class="pjax-progress-bar"></span>
+	<!--        <span class="swup-progress-icon">-->
+	<!--            <i class="fa-solid fa-circle-notch fa-spin"></i>-->
+	<!--        </span>-->
+	
+</div>
+
+<main class="page-container" id="swup">
+
+	
+
+	<div class="main-content-container flex flex-col justify-between min-h-dvh">
+		<div class="main-content-header">
+			<header class="navbar-container haru-header">
+  <div class="navbar-content">
+    <a class="logo-title" href="/" data-no-swup><img src="/images/haru/sakura.svg" alt="" width="33" height="33">Moye的日常</a>
+    <nav class="haru-nav" aria-label="主导航">
+      
+        
+          <a href="/" data-no-swup>
+            <i class="fa-regular fa-house"></i>首页
+          </a>
+        
+      
+        
+          <a href="/blog/">
+            <i class="fa-regular fa-book-open"></i>博客
+          </a>
+        
+      
+        
+          <details>
+            <summary><i class="fa-regular fa-folders"></i>探索<i class="fa-solid fa-chevron-down"></i></summary>
+            <div>
+              <a href="/series/">专题</a>
+            
+              <a href="/journal/">日记</a>
+            
+              <a href="/archives/">归档</a>
+            
+              <a href="/categories/">分类</a>
+            
+              <a href="/tags/">标签</a>
+            </div>
+          </details>
+        
+      
+        
+          <a href="/categories/%E9%9A%8F%E7%AC%94/">
+            <i class="fa-regular fa-pen-nib"></i>随笔
+          </a>
+        
+      
+        
+          <a href="/categories/AI%E6%97%A5%E6%8A%A5/">
+            <i class="fa-regular fa-newspaper"></i>AI日报
+          </a>
+        
+      
+        
+          <a href="/projects/">
+            <i class="fa-regular fa-folder"></i>项目
+          </a>
+        
+      
+        
+          <a href="/links/">
+            <i class="fa-regular fa-link"></i>友链
+          </a>
+        
+      
+        
+          <a href="/about/">
+            <i class="fa-regular fa-user"></i>关于
+          </a>
+        
+      
+    </nav>
+    <div class="haru-actions">
+      <button class="haru-search-trigger" aria-haspopup="dialog" aria-keyshortcuts="/" aria-label="搜索文章"><i class="fa-regular fa-magnifying-glass"></i></button>
+      <button class="haru-mode" aria-label="切换明暗模式"><i class="fa-regular fa-moon"></i><i class="fa-regular fa-sun"></i></button>
+      <button class="navbar-bar" aria-label="切换导航菜单" aria-controls="mobile-navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i><i class="fa-solid fa-x"></i></button>
+    </div>
+  </div>
+  <nav class="navbar-drawer" id="mobile-navigation" aria-label="移动导航">
+    <div class="drawer-navbar-list">
+      
+        
+          <a class="drawer-navbar-item" href="/" data-no-swup><i class="fa-regular fa-house fa-fw"></i>首页</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/blog/"><i class="fa-regular fa-book-open fa-fw"></i>博客</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/series/"><i class="fa-regular fa-folders fa-fw"></i>专题</a>
+        
+          <a class="drawer-navbar-item" href="/journal/"><i class="fa-regular fa-folders fa-fw"></i>日记</a>
+        
+          <a class="drawer-navbar-item" href="/archives/"><i class="fa-regular fa-folders fa-fw"></i>归档</a>
+        
+          <a class="drawer-navbar-item" href="/categories/"><i class="fa-regular fa-folders fa-fw"></i>分类</a>
+        
+          <a class="drawer-navbar-item" href="/tags/"><i class="fa-regular fa-folders fa-fw"></i>标签</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/categories/%E9%9A%8F%E7%AC%94/"><i class="fa-regular fa-pen-nib fa-fw"></i>随笔</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/categories/AI%E6%97%A5%E6%8A%A5/"><i class="fa-regular fa-newspaper fa-fw"></i>AI日报</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/projects/"><i class="fa-regular fa-folder fa-fw"></i>项目</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/links/"><i class="fa-regular fa-link fa-fw"></i>友链</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/about/"><i class="fa-regular fa-user fa-fw"></i>关于</a>
+        
+      
+    </div>
+  </nav>
+  <div class="window-mask"></div>
+</header>
+
+		</div>
+
+		<div class="main-content-body transition-fade-up">
+			
+
+			<div class="main-content">
+				<div class="post-page-container flex relative justify-between box-border w-full h-full">
+	<div class="article-content-container">
+
+		<div class="article-title relative w-full">
+			
+			<div class="w-full flex items-center pt-6 justify-start">
+				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">AI 日报 · 2026-12-17</h1>
+			</div>
+			
+		</div>
+
+		
+		<div class="article-header flex flex-row gap-2 items-center px-2 sm:px-6 md:px-8">
+			<div class="avatar w-[46px] h-[46px] flex-shrink-0 rounded-medium border border-border-color p-[1px]">
+				<img src="/images/haru/avatar.webp">
+			</div>
+			<div class="info flex flex-col justify-between">
+				<div class="author flex items-center">
+					<span class="name text-default-text-color text-lg font-semibold">moye</span>
+					
+					<span class="author-label ml-1.5 text-xs px-2 py-0.5 rounded-small text-third-text-color border border-shadow-color-1">Lv6</span>
+					
+				</div>
+				<div class="meta-info">
+					<div class="article-meta-info">
+    <span class="article-date article-meta-item">
+        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
+        <span class="desktop">2026-12-17 09:07:49</span>
+        <span class="mobile">2026-12-17 09:07:49</span>
+        <span class="hover-info">创建</span>
+    </span>
+    
+
+    
+        <span class="article-categories article-meta-item">
+            <i class="fa-regular fa-folders"></i>&nbsp;
+            <ul>
+                
+                
+                    
+                        
+                        <li>
+                            <a href="/categories/AI%E6%97%A5%E6%8A%A5/">AI日报</a>&nbsp;
+                        </li>
+                    
+                    
+                
+            </ul>
+        </span>
+    
+    
+        <span class="article-tags article-meta-item">
+            <i class="fa-regular fa-tags"></i>&nbsp;
+            <ul>
+                
+                    <li>
+                        <span>AI 日报</span>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <span>自动生成</span>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <span>Horizon</span>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <span>周刊</span>&nbsp;
+                    </li>
+                
+            </ul>
+        </span>
+    
+
+    
+    
+    
+    
+        <span class="article-pv article-meta-item">
+            <i class="fa-regular fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
+        </span>
+    
+</div>
+
+				</div>
+			</div>
+		</div>
+		
+
+		
+
+
+		
+<div class="haru-reader">
+  <button type="button" data-read="focus" aria-pressed="false">专注阅读</button>
+  <button type="button" data-read="smaller" aria-label="缩小字号">A−</button>
+  <button type="button" data-read="larger" aria-label="放大字号">A+</button>
+  <button type="button" data-read="width" aria-pressed="false">收窄正文</button>
+  <button type="button" data-read="toc" hidden>目录</button>
+</div>
+<div class="haru-resume" hidden>
+  <button type="button" data-read="resume"></button>
+  <button type="button" data-read="dismiss">从头读</button>
+</div>
+
+
+
+		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
+			<blockquote>
+<p>从 33 条内容中筛选出 8 条重要资讯。</p>
+</blockquote>
+<hr>
+<p><strong>AI 实战方法</strong></p>
+<ol>
+<li><a href="#item-ai-practice-1">datasette-enrichments 0.7a0：富化界面改为弹窗并接入 Datasette Agent</a> ⭐️ 4.0&#x2F;10</li>
+</ol>
+<p><strong>科技新闻</strong></p>
+<ol>
+<li><a href="#item-tech-news-1">CVE-2026-86990：iOS 上点“不允许”仍可访问摄像头</a> ⭐️ 8.0&#x2F;10</li>
+<li><a href="#item-tech-news-2">Own Your Phone 倡议：主张购机后代码执行控制权与反歧视保护</a> ⭐️ 7.0&#x2F;10</li>
+<li><a href="#item-tech-news-3">加拿大 C-22 法案引争议，VPN 服务商 Windscribe 宣布撤出</a> ⭐️ 7.0&#x2F;10</li>
+<li><a href="#item-tech-news-4">Redis 确认 26 个客户数据库的 8.4 MB 备份遭窃取</a> ⭐️ 7.0&#x2F;10</li>
+<li><a href="#item-tech-news-5">Xorg-Server 26.1.0 发布，旧版 NVIDIA 驱动兼容性受关注</a> ⭐️ 7.0&#x2F;10</li>
+<li><a href="#item-tech-news-6">Alpöge–Anon–Claude 之后：更多 Lean 已验证定理列出</a> ⭐️ 7.0&#x2F;10</li>
+</ol>
+<p><strong>中文周刊</strong></p>
+<ol>
+<li><a href="#item-weekly-1">不死鸟 2026 年 12 月每日分享（12 月 16 日条目摘录）</a> ⭐️ 5.0&#x2F;10</li>
+</ol>
+<hr>
+<h2 id="AI-实战方法"><a href="#AI-实战方法" class="headerlink" title="AI 实战方法"></a>AI 实战方法</h2><div id="item-ai-practice-1"></div>
+
+<h3 id="datasette-enrichments-0-7a0：富化界面改为弹窗并接入-Datasette-Agent-⭐️-4-0-10"><a href="#datasette-enrichments-0-7a0：富化界面改为弹窗并接入-Datasette-Agent-⭐️-4-0-10" class="headerlink" title="datasette-enrichments 0.7a0：富化界面改为弹窗并接入 Datasette Agent ⭐️ 4.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://simonwillison.net/2026/Dec/16/datasette-enrichments/" >datasette-enrichments 0.7a0：富化界面改为弹窗并接入 Datasette Agent<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 4.0&#x2F;10</h3><p>这是一个 alpha 版本（0.7a0）的发布说明。datasette-enrichments 为 Datasette 中的整表或筛选后的表逐行执行操作，例如地理编码、用正则表达式提取数据。本次将它升级以适配新版 Datasette 设计，主要一处改动是：把界面从内嵌页面移入弹窗（modal dialog），做法与 Datasette 核心的插入、更新、改表操作一致。另新增 Datasette Agent 集成：你让 agent 帮忙改表时，如果它找到合适的富化插件，会替你预填表单，最后由你自己点“Enrich data”应用；发布说明没有给出性能或效率数字。</p>
+<p>rss · Simon Willison · 12月16日 22:37</p>
+<p><strong>「怎么用」</strong> 已在用 Datasette 加 enrichments 的人可以升级到该 alpha 版本体验新的弹窗界面；若同时使用 Datasette Agent，让其建议并配置富化后仍会自动填好表单（例如 OpenCage 地理编码指向地址字段），你需自行核对字段和参数后再点击应用。由于是 alpha，建议先在数据副本上试，配套的 advent calendar 视频有完整演示。</p>
+<p><strong>「为什么值得注意」</strong> 值得注意的已发生事实是：Datasette 本身改版后，enrichments 的交互与核心表的插入、更新操作统一为弹窗，同时开始与 Datasette Agent 联动；至于带 agent 的富化流程在实际使用中是否更省事，目前只有发布说明和演示视频，尚无独立验证。</p>
+<p><strong>标签</strong>: <code>#datasette</code>, <code>#batch-enrichment</code>, <code>#release-note</code>, <code>#agents</code></p>
+<hr>
+<h2 id="科技新闻"><a href="#科技新闻" class="headerlink" title="科技新闻"></a>科技新闻</h2><div id="item-tech-news-1"></div>
+
+<h3 id="CVE-2026-86990：iOS-上点“不允许”仍可访问摄像头-⭐️-8-0-10"><a href="#CVE-2026-86990：iOS-上点“不允许”仍可访问摄像头-⭐️-8-0-10" class="headerlink" title="CVE-2026-86990：iOS 上点“不允许”仍可访问摄像头 ⭐️ 8.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://dbg.re/posts/cve-2026-86990-cmcapture-camera-permission-bypass/" >CVE-2026-86990：iOS 上点“不允许”仍可访问摄像头<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 8.0&#x2F;10</h3><p>一篇技术文章披露了 CVE-2026-86990：在受影响的 iOS 版本中，用户在相机权限提示上点击“不允许”后，应用依然能够访问摄像头。据评论区读者引用的文章内容，苹果已于 2026 年 10 月 26 日修复该问题，涉及 iOS 与 iPadOS 27.2、26.7.2 和 18.7.11，macOS 27.2 与 26.7.2，以及 visionOS 27.2。由于所提供的原文正文不可用，漏洞的具体触发机制、攻击是否需要额外前提以及应用层面的影响范围均无法从现有材料核实。仍停留在上述修复版本之前系统的用户应升级到文中列出的已修复版本。</p>
+<p>hackernews · MrFinch · 12月16日 19:19 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=50924548" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景」</strong> 在 iOS 的隐私模型中，应用访问摄像头前必须获得用户授权；系统权限提示中的“不允许”选项本应使应用无法取得摄像头输入。这一授权决定通常被视为应用与摄像头之间的强制访问边界。</p>
+<p><strong>「影响与应对」</strong> 在安装修复版本前，运行受影响系统的 iPhone、iPad、Mac 与 Vision Pro 设备仍可能让应用绕过相机权限提示。据评论中引述的修复信息，Apple 已在 iOS&#x2F;iPadOS 27.2、26.7.2、18.7.11，macOS 27.2、26.7.2 以及 visionOS 27.2 中修复该问题，因此无法升级到最新大版本的旧设备也能通过对应的 18.7.11 等维护版本获得补丁；用户应核对并升级到这些版本，而非仅依赖“不允许”弹窗来判断相机是否被调用。</p>
+<p><strong>「社区讨论」</strong> 讨论的焦点是系统指示器与权限提示是否可信：一位自称曾在 Apple FaceTime 团队工作的读者称，摄像头绿点是否显示由使用摄像头的应用自身控制，并认为具备相应权限级别的进程即可访问摄像头（此为个人经历陈述，并非对本次漏洞的验证）；另一位读者则对摄像头指示灯并非由硬件强制执行表示惊讶，并称只有 iPhone 18 和 Duo 才实现硬件级强制。还有读者批评文章未把修复版本信息放在显眼位置，也有人反映在 iOS 上对“是否打开某应用”的提示点击拒绝后应用仍被拉起，怀疑存在更广泛的问题。</p>
+<p><strong>标签</strong>: <code>#iOS security</code>, <code>#privacy</code>, <code>#permission bypass</code>, <code>#CVE</code>, <code>#Apple</code></p>
+<hr>
+<div id="item-tech-news-2"></div>
+
+<h3 id="Own-Your-Phone-倡议：主张购机后代码执行控制权与反歧视保护-⭐️-7-0-10"><a href="#Own-Your-Phone-倡议：主张购机后代码执行控制权与反歧视保护-⭐️-7-0-10" class="headerlink" title="Own Your Phone 倡议：主张购机后代码执行控制权与反歧视保护 ⭐️ 7.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://www.ownyourphone.org/" >Own Your Phone 倡议：主张购机后代码执行控制权与反歧视保护<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 7.0&#x2F;10</h3><p>Own Your Phone 是一项倡导性倡议，核心主张有两点：一是“权力对称”，即手机售出后，用户对代码执行的控制权应不低于制造商；二是“非歧视”，即用户行使这项控制权时，不应因使用应用或服务而受到区别对待。目前该项目以政策立场的表述为主，尚无具体技术方案、标准或可执行机制。</p>
+<p>hackernews · todsacerdoti · 12月16日 19:58 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=50925154" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景」</strong> 该倡议的核心主张是两项原则：用户购机后对代码执行应拥有不弱于厂商的控制权（评论者称为“权力对称”），以及行使这种控制权时不应被应用和服务歧视。讨论中也指出两个使该主张更复杂的现实条件：许多手机通过运营商分期融资、用户尚未付清硬件款，以及车辆钥匙、网约车和停车等日常应用被私有厂商控制、缺乏适配第三方 Android 系统（如 Lineage、GrapheneOS）的动力。</p>
+<p><strong>「实际影响」</strong> 由于该倡议目前只是立场表述，尚无厂商承诺或法规支撑，用户在解锁设备或改用第三方系统时仍无保障。评论区指出，车辆数字钥匙、网约车、停车等日常必需的私有应用缺乏动机适配 LineageOS、GrapheneOS 等其他 Android 发行版，用户行使控制权时可能直接失去这些服务。</p>
+<p><strong>「社区讨论」</strong> 多数评论者赞同两项原则，有人称“权力对称”与“非歧视”是最重要的核心观点，也有人认为在 LLM 降低开发门槛的当下，防止厂商封堵创新尤其关键。反对意见提出两点现实问题：不少手机通过运营商分期付款购买，用户事实上尚未完全拥有硬件；而且必需应用的私有供应商没有动力兼容第三方 Android 系统或其他 Linux 手机系统。另有评论注意到网站底部的 Analytics 链接是自托管的 Rybbit 公开统计面板，而非 Cookie 设置。</p>
+<p><strong>标签</strong>: <code>#digital ownership</code>, <code>#software freedom</code>, <code>#mobile devices</code>, <code>#tech policy</code>, <code>#right to repair</code></p>
+<hr>
+<div id="item-tech-news-3"></div>
+
+<h3 id="加拿大-C-22-法案引争议，VPN-服务商-Windscribe-宣布撤出-⭐️-7-0-10"><a href="#加拿大-C-22-法案引争议，VPN-服务商-Windscribe-宣布撤出-⭐️-7-0-10" class="headerlink" title="加拿大 C-22 法案引争议，VPN 服务商 Windscribe 宣布撤出 ⭐️ 7.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=50927980" >加拿大 C-22 法案引争议，VPN 服务商 Windscribe 宣布撤出<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 7.0&#x2F;10</h3><p>提交到 Hacker News 的帖子称加拿大已通过 Bill C-22（C-22 法案）。根据加拿大公民自由协会（CCLA）的说法，该法案允许政府在没有司法授权的情况下，命令任何数字服务（包括消息应用、智能家居设备、笔记本电脑和手机）为产品内置监控工具，并可强制企业追踪个人的位置、互动对象和所用应用，且将这些数据保留最长 6 个月；此类义务还可以秘密方式下达。作为回应，加拿大 VPN 服务商 Windscribe 宣布不遵守该要求并撤出加拿大。帖文还称所有反对党在立法机构中均反对该法案，但法案的具体范围与通过状态主要来自倡导组织和服务商的公开表态，而非对法案条文的独立分析。</p>
+<p>hackernews · slopinthebag · 12月16日 23:44</p>
+<p><strong>「背景：C-22 与“合法访问”义务」</strong> 所谓 lawful access（合法访问），通常指政府要求通信与网络服务商为执法部门保留拦截或调取通信的能力；加拿大公民自由协会（CCLA）在其警报中称，C-22 将这类义务从传统电信运营商扩展到任意数字服务——消息应用、智能家居设备乃至个人电脑和手机。据该协会的描述，相关命令无需司法授权即可下达、可以秘密施加，并可要求企业保存位置、交往对象和应用使用记录最长 6 个月。需要说明的是，上述具体条款来自倡议组织的总结，而非独立核实的法条文本；同一来源还提到该法案在加拿大立法机构中遭到所有反对党反对。</p>
+<p><strong>「影响」</strong> 在加拿大运营或向加拿大用户提供服务的通信、VPN 和联网设备厂商，需要评估是否必须按要求内置 lawful-access 能力、承担最长 6 个月的元数据留存义务，或像 Windscribe 一样迁出；对依赖此类服务的加拿大用户来说，这意味着可能面临服务可用性下降与更强的数据留存风险。由于相关义务可无司法授权且可秘密施加，企业很难提前向用户说明自己是否需要配合。</p>
+<p><strong>「社区讨论」</strong> 评论者 kimos 表示，如果 Signal 真的撤出加拿大，他几乎找不到替代品，并称自己联系了议员但未获回复——这是个人担忧与经历，Installer 也尚未宣布任何退出决定。另有评论者提醒 1Password 同样由加拿大公司开发，并追问 Tailscale 是否也会受影响（jcstryker、jimbobbam），Bender 则称若美国效仿，他会考虑把隐私相关的部署放到冰岛、瑞士或巴拿马，代价是更高延迟。</p>
+<p><strong>标签</strong>: <code>#privacy</code>, <code>#surveillance</code>, <code>#canada</code>, <code>#tech-policy</code>, <code>#vpn</code></p>
+<hr>
+<div id="item-tech-news-4"></div>
+
+<h3 id="Redis-确认-26-个客户数据库的-8-4-MB-备份遭窃取-⭐️-7-0-10"><a href="#Redis-确认-26-个客户数据库的-8-4-MB-备份遭窃取-⭐️-7-0-10" class="headerlink" title="Redis 确认 26 个客户数据库的 8.4 MB 备份遭窃取 ⭐️ 7.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://redis.io/blog/security-incident-redis-development-systems-122026/" >Redis 确认 26 个客户数据库的 8.4 MB 备份遭窃取<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 7.0&#x2F;10</h3><p>Redis 披露，26 个客户数据库的备份在一场安全事件中被窃取，外泄数据量为 8.4 MB。Redis 确认了备份外泄的规模与受影响数据库数量，但本条材料未提供更多攻击路径或受影响客户身份的信息。</p>
+<p>hackernews · wondersky · 12月16日 18:45 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=50923985" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景」</strong> Redis 官方博客将此次事件称为开发系统（Redis development systems）安全事故，主要影响其作为托管服务方替客户保存的数据库备份，而非公开发布的 Redis 服务器版本。Hacker News 讨论中，有评论者提到访问令牌的权限范围，认为这类突发事件的规模提示，除读写权限和有效期外，还需要按数据量限制令牌。</p>
+<p><strong>「影响与应对」</strong> 对备份被窃取的 26 家客户来说，这些数据库中的内容应被视为已经外泄：Redis 实例里常存放会话数据、缓存对象乃至凭据，受影响方需要清点受影响备份包含的数据范围，并在确认存在敏感信息时轮换相关密钥与令牌。对于更广泛的用户，事件也说明仅按读&#x2F;写来划分令牌权限可能不够，需要进一步评估令牌可访问的数据量与范围。</p>
+<p><strong>「社区讨论」</strong> 有评论者认为，访问密钥的权限设计除了读写范围和有效期，还应增加可读取数据量的上限，例如临时令牌不应能下载全部历史数据，但也承认实现起来更复杂。另有评论称赞 Redis 对此次事件的披露清晰透明，并以 HashiCorp（IBM）作对比。</p>
+<p><strong>标签</strong>: <code>#redis</code>, <code>#security incident</code>, <code>#data breach</code>, <code>#access control</code></p>
+<hr>
+<div id="item-tech-news-5"></div>
+
+<h3 id="Xorg-Server-26-1-0-发布，旧版-NVIDIA-驱动兼容性受关注-⭐️-7-0-10"><a href="#Xorg-Server-26-1-0-发布，旧版-NVIDIA-驱动兼容性受关注-⭐️-7-0-10" class="headerlink" title="Xorg-Server 26.1.0 发布，旧版 NVIDIA 驱动兼容性受关注 ⭐️ 7.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://lists.x.org/archives/xorg-announce/2026-December/003775.html" >Xorg-Server 26.1.0 发布，旧版 NVIDIA 驱动兼容性受关注<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 7.0&#x2F;10</h3><p>Xorg-Server 26.1.0 已作为 X 显示服务器的新主要版本发布，但现有材料未提供具体技术变更或正式兼容性说明。社区讨论称该版本似乎破坏了与 470xx、390xx 等旧版专有 NVIDIA 驱动的二进制兼容性，相关影响仍待官方确认。</p>
+<p>hackernews · marmight · 12月16日 19:55 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=50925118" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景：Xorg 服务器与闭源驱动的 ABI 依赖」</strong> Xorg-Server 是 X Window 系统的参考显示服务器实现，大多数 Linux 发行版的 X11 桌面会话依赖它运行。NVIDIA 等厂商的闭源图形驱动以预编译的 X 驱动模块形式发布，需要与服务器端的二进制接口（ABI）匹配，因此服务器端接口一旦变动，旧驱动模块就可能无法加载。本条目的源内容未提供 26.1.0 的具体技术细节，关于旧版 NVIDIA 驱动（470xx、390xx 等）兼容性中断的说法目前仅来自社区评论，而非发布公告本身。</p>
+<p><strong>「影响」</strong> 依赖 470xx、390xx 等旧版驱动运行 Kepler 及更早 GPU 的用户，若该报告属实，升级后可能面临驱动无法继续使用的兼容性问题，需要暂缓升级或评估改用 XLibre 等分支。</p>
+<p><strong>「社区讨论」</strong> 评论者 OleksandrC 报告旧版专有 NVIDIA 驱动似乎出现二进制兼容性破坏，并建议需要这些驱动的 Kepler 及更早硬件用户考虑 XLibre 分支；这是社区观察，而非官方确认。另有评论称 macOS 的 XQuartz 2.8.7 和 2.9.0 beta1 似乎也基于 xorg-server 26.1 分支。</p>
+<p><strong>标签</strong>: <code>#Xorg</code>, <code>#Linux graphics</code>, <code>#display server</code>, <code>#release</code>, <code>#binary compatibility</code></p>
+<hr>
+<div id="item-tech-news-6"></div>
+
+<h3 id="Alpoge–Anon–Claude-之后：更多-Lean-已验证定理列出-⭐️-7-0-10"><a href="#Alpoge–Anon–Claude-之后：更多-Lean-已验证定理列出-⭐️-7-0-10" class="headerlink" title="Alpöge–Anon–Claude 之后：更多 Lean 已验证定理列出 ⭐️ 7.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html" >Alpöge–Anon–Claude 之后：更多 Lean 已验证定理列出<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 7.0&#x2F;10</h3><p>在 Alpöge–Anon–Claude 发布 41 条结果之后，一个网页进一步列出了经 Lean 验证的定理，面向关注大模型数学证明与形式化验证的读者。该页面目前只是验证结果的条目列表，没有配套的解释性文章，因此仅从页面本身无法判断这些定理相对既有数学结果的具体增量或原创程度。</p>
+<p>hackernews · throwway262515 · 12月16日 19:15 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=50924467" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景」</strong> 该页面接续的是 Alpöge–Anon–Claude 此前公布的一批结果。据 Horizon 2026 年 11 月 28 日日报报道，Levent Alpöge 与 Claude 合作完成了黎曼猜想的证明，并进行了 Lean 形式化核验；Lean 这类证明助手会用内核逐步检查证明项。此次页面将范围延伸到标题所称的 41 项之外，列出更多经 Lean 核验的定理。</p>
+<p><strong>「影响」</strong> 这页只是新增 Lean 验证定理的清单，本身只能说明形式化证明通过了检查，不能说明相关命题是否首次被解决，或是否提出了新猜想。因此，研究者若要评估其实际意义，仍需逐条核对定理陈述与既有文献，而不能仅凭验证页面判断进展的新颖性。</p>
+<p><strong>「社区讨论」</strong> 评论中，jbirnick 质疑这类验证页面为何被反复分享和点赞，认为在提示得当且实验室自行检查 Lean 证明的情况下，前沿模型不太可能提交错误证明或利用内核漏洞；VladVladikoff 则追问这些 AI 数学工作是提出新猜想，还是只求解已有定理。gavinray 声称 Neon（xhigh）已提前预测了其中若干结果（例如 Artin）并贴出截图，djoldman 则注意到 EllipticTorsionPolyBound 的界 T_4(64^300)·[K:ℚ]^1080 表明巨大数字在纯数学证明中并不罕见。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a class="link"   target="_blank" rel="noopener" href="https://www.bestblogs.dev/newsletter/issue123?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=newsletter" >2026-11-28 — BestBlogs.dev 第 123 期导读：答案先到了<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#AI for mathematics</code>, <code>#automated theorem proving</code>, <code>#Lean formal verification</code>, <code>#LLM reasoning</code>, <code>#open-source AI research</code></p>
+<hr>
+<h2 id="中文周刊"><a href="#中文周刊" class="headerlink" title="中文周刊"></a>中文周刊</h2><div id="item-weekly-1"></div>
+
+<h3 id="不死鸟-2026-年-12-月每日分享（12-月-16-日条目摘录）-⭐️-5-0-10"><a href="#不死鸟-2026-年-12-月每日分享（12-月-16-日条目摘录）-⭐️-5-0-10" class="headerlink" title="不死鸟 2026 年 12 月每日分享（12 月 16 日条目摘录） ⭐️ 5.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://iui.su/216/" >不死鸟 2026 年 12 月每日分享（12 月 16 日条目摘录）<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 5.0&#x2F;10</h3><p>这是不死鸟「每日分享」栏目 2026 年 12 月的汇总页，用于收录读者投稿的资源与零散工具推荐，页面无固定期号，按日期逐条累积。当前可见的摘录仅包含 12 月 16 日的两条投稿：宋超的 Dimble（用不到的 Mac 图标收起来）和一个只显示了开头的 vivyTV。就目前能看到的条目而言，本期可摘录的内容很少，没有发现 AI、skill、MCP 或 Python 相关的条目；更多条目需要打开原页面查看。</p>
+<p>rss · 不死鸟月刊分享 · 12月16日 04:25</p>
+<p><strong>标签</strong>: <code>#每日分享</code>, <code>#资源推荐</code>, <code>#Mac工具</code>, <code>#独立开发</code>, <code>#投稿精选</code></p>
+<hr>
+<p><em>本文由 <a class="link"   target="_blank" rel="noopener" href="https://github.com/Thysrael/Horizon" >Horizon<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> 自动采集公开信息源生成，摘要与点评为机器产出，链接均指向原文。</em></p>
+<!-- flag of hidden posts -->
+		</div>
+
+		
+		<div class="post-copyright-info w-full my-8 px-2 sm:px-6 md:px-8">
+			<div class="article-copyright-info-container">
+    <ul>
+        <li><strong>标题:</strong> AI 日报 · 2026-12-17</li>
+        <li><strong>作者:</strong> moye</li>
+        <li><strong>创建于
+                :</strong> 2026-12-17 09:07:49</li>
+        
+            <li>
+                <strong>更新于
+                    :</strong> 2026-12-17 09:07:49
+            </li>
+        
+        <li>
+            <strong>链接:</strong> https://www.kanes.top/2026/12/17/ai-daily-2026-12-17/
+        </li>
+        <li>
+            <strong>
+                版权声明:
+            </strong>
+            
+
+            
+                本文章采用 <a class="license" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY-NC-SA 4.0</a> 进行许可。
+            
+        </li>
+    </ul>
+</div>
+
+		</div>
+		
+
+		
+		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
+			
+			<li class="tag-item mx-0.5">
+				<span>#AI 日报</span>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<span>#自动生成</span>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<span>#Horizon</span>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<span>#周刊</span>&nbsp;
+			</li>
+			
+		</ul>
+		
+
+		
+
+
+
+
+		
+
+
+		
+		<div class="comment-container px-2 sm:px-6 md:px-8 pb-8">
+			<div class="comments-container mt-10 w-full ">
+    <div id="comment-anchor" class="w-full h-2.5"></div>
+    <div class="comment-area-title w-full my-1.5 md:my-2.5 text-xl md:text-3xl font-bold">
+        评论
+    </div>
+    
+
+        
+            
+    <div id="giscus-container"></div>
+    <script data-swup-reload-script defer>
+        async function loadGiscus() {
+            const giscusConfig = {
+                'src': 'https://giscus.app/client.js',
+                'data-repo': 'moye12325/moye12325.github.io',
+                'data-repo-id': 'R_kgDOQMk3jQ',
+                'data-category': 'General',
+                'data-category-id': 'DIC_kwDOQMk3jc4DCzwZ',
+                'data-mapping': 'pathname',
+                'data-strict': '0',
+                'data-reactions-enabled': '1',
+                'data-emit-metadata': '1',
+                'data-theme': 'preferred_color_scheme',
+                'data-lang': 'zh-CN',
+                'data-input-position': 'bottom',
+                'data-loading': 'lazy',
+                'crossorigin': 'anonymous',
+                'async': true
+            }
+            const giscusScript = document.createElement('script');
+            for (const key in giscusConfig) {
+                giscusScript.setAttribute(key, giscusConfig[key]);
+            }
+            document.getElementById('giscus-container').appendChild(giscusScript);
+        }
+        if ('true') {
+            const container = document.getElementById('giscus-container');
+            let loadGiscusTimeout = setTimeout(() => {
+                if (container?.isConnected) loadGiscus();
+                clearTimeout(loadGiscusTimeout);
+            }, 1000);
+        } else {
+            document.addEventListener('DOMContentLoaded', loadGiscus);
+        }
+    </script>
+
+
+        
+        
+    
+</div>
+
+		</div>
+		
+	</div>
+
+	
+	<div class="toc-content-container">
+		<div class="post-toc-wrap">
+	<div class="post-toc">
+		<div class="toc-title">目录</div>
+		<div class="page-title">AI 日报 · 2026-12-17</div>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#AI-%E5%AE%9E%E6%88%98%E6%96%B9%E6%B3%95"><span class="nav-number">1.</span> <span class="nav-text">AI 实战方法</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#datasette-enrichments-0-7a0%EF%BC%9A%E5%AF%8C%E5%8C%96%E7%95%8C%E9%9D%A2%E6%94%B9%E4%B8%BA%E5%BC%B9%E7%AA%97%E5%B9%B6%E6%8E%A5%E5%85%A5-Datasette-Agent-%E2%AD%90%EF%B8%8F-4-0-10"><span class="nav-number">1.1.</span> <span class="nav-text">datasette-enrichments 0.7a0：富化界面改为弹窗并接入 Datasette Agent ⭐️ 4.0&#x2F;10</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A7%91%E6%8A%80%E6%96%B0%E9%97%BB"><span class="nav-number">2.</span> <span class="nav-text">科技新闻</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#CVE-2026-86990%EF%BC%9AiOS-%E4%B8%8A%E7%82%B9%E2%80%9C%E4%B8%8D%E5%85%81%E8%AE%B8%E2%80%9D%E4%BB%8D%E5%8F%AF%E8%AE%BF%E9%97%AE%E6%91%84%E5%83%8F%E5%A4%B4-%E2%AD%90%EF%B8%8F-8-0-10"><span class="nav-number">2.1.</span> <span class="nav-text">CVE-2026-86990：iOS 上点“不允许”仍可访问摄像头 ⭐️ 8.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Own-Your-Phone-%E5%80%A1%E8%AE%AE%EF%BC%9A%E4%B8%BB%E5%BC%A0%E8%B4%AD%E6%9C%BA%E5%90%8E%E4%BB%A3%E7%A0%81%E6%89%A7%E8%A1%8C%E6%8E%A7%E5%88%B6%E6%9D%83%E4%B8%8E%E5%8F%8D%E6%AD%A7%E8%A7%86%E4%BF%9D%E6%8A%A4-%E2%AD%90%EF%B8%8F-7-0-10"><span class="nav-number">2.2.</span> <span class="nav-text">Own Your Phone 倡议：主张购机后代码执行控制权与反歧视保护 ⭐️ 7.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8A%A0%E6%8B%BF%E5%A4%A7-C-22-%E6%B3%95%E6%A1%88%E5%BC%95%E4%BA%89%E8%AE%AE%EF%BC%8CVPN-%E6%9C%8D%E5%8A%A1%E5%95%86-Windscribe-%E5%AE%A3%E5%B8%83%E6%92%A4%E5%87%BA-%E2%AD%90%EF%B8%8F-7-0-10"><span class="nav-number">2.3.</span> <span class="nav-text">加拿大 C-22 法案引争议，VPN 服务商 Windscribe 宣布撤出 ⭐️ 7.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Redis-%E7%A1%AE%E8%AE%A4-26-%E4%B8%AA%E5%AE%A2%E6%88%B7%E6%95%B0%E6%8D%AE%E5%BA%93%E7%9A%84-8-4-MB-%E5%A4%87%E4%BB%BD%E9%81%AD%E7%AA%83%E5%8F%96-%E2%AD%90%EF%B8%8F-7-0-10"><span class="nav-number">2.4.</span> <span class="nav-text">Redis 确认 26 个客户数据库的 8.4 MB 备份遭窃取 ⭐️ 7.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Xorg-Server-26-1-0-%E5%8F%91%E5%B8%83%EF%BC%8C%E6%97%A7%E7%89%88-NVIDIA-%E9%A9%B1%E5%8A%A8%E5%85%BC%E5%AE%B9%E6%80%A7%E5%8F%97%E5%85%B3%E6%B3%A8-%E2%AD%90%EF%B8%8F-7-0-10"><span class="nav-number">2.5.</span> <span class="nav-text">Xorg-Server 26.1.0 发布，旧版 NVIDIA 驱动兼容性受关注 ⭐️ 7.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Alpoge%E2%80%93Anon%E2%80%93Claude-%E4%B9%8B%E5%90%8E%EF%BC%9A%E6%9B%B4%E5%A4%9A-Lean-%E5%B7%B2%E9%AA%8C%E8%AF%81%E5%AE%9A%E7%90%86%E5%88%97%E5%87%BA-%E2%AD%90%EF%B8%8F-7-0-10"><span class="nav-number">2.6.</span> <span class="nav-text">Alpöge–Anon–Claude 之后：更多 Lean 已验证定理列出 ⭐️ 7.0&#x2F;10</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%AD%E6%96%87%E5%91%A8%E5%88%8A"><span class="nav-number">3.</span> <span class="nav-text">中文周刊</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8D%E6%AD%BB%E9%B8%9F-2026-%E5%B9%B4-12-%E6%9C%88%E6%AF%8F%E6%97%A5%E5%88%86%E4%BA%AB%EF%BC%8812-%E6%9C%88-16-%E6%97%A5%E6%9D%A1%E7%9B%AE%E6%91%98%E5%BD%95%EF%BC%89-%E2%AD%90%EF%B8%8F-5-0-10"><span class="nav-number">3.1.</span> <span class="nav-text">不死鸟 2026 年 12 月每日分享（12 月 16 日条目摘录） ⭐️ 5.0&#x2F;10</span></a></li></ol></li></ol>
+
+	</div>
+</div>
+	</div>
+	
+</div>
+			</div>
+
+			
+		</div>
+
+		<div class="main-content-footer">
+			<footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
+    <div class="info-container py-3 text-center">
+        
+        <div class="text-center">
+            &copy;
+            
+              <span>2022</span>
+              -
+            
+            2026&nbsp;&nbsp;<img src="/images/haru/sakura.svg" alt="" width="18" height="18" style="display:inline">&nbsp;&nbsp;<a href="/" data-no-swup>moye</a>
+            
+                
+                <p class="post-count space-x-0.5">
+                    <span>
+                        共撰写了 197 篇文章
+                    </span>
+                    
+                </p>
+            
+        </div>
+        
+            <script async data-swup-reload-script src="https://cn.vercount.one/js"></script>
+            <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
+                
+                    <span id="busuanzi_container_site_uv" class="lg:!block">
+                        <span class="text-sm">访问人数</span>
+                        <span id="busuanzi_value_site_uv"></span>
+                    </span>
+                
+                
+                    <span id="busuanzi_container_site_pv" class="lg:!block">
+                        <span class="text-sm">总访问量</span>
+                        <span id="busuanzi_value_site_pv"></span>
+                    </span>
+                
+            </div>
+        
+        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
+            <span class="lg:block text-sm">由 <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="relative top-[2px] inline-block align-baseline" version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" class="text-base" href="https://hexo.io">Hexo</a> 驱动</span>
+            <span class="text-sm lg:block">主题&nbsp;<a class="text-base" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.8.5</a></span>
+        </div>
+        
+            <div class="icp-info my-1"><a target="_blank" rel="nofollow" href="
+                
+                    https://beian.miit.gov.cn/
+                
+                ">浙ICP备2024104483号-1</a></div>
+        
+        
+        
+        
+        
+    </div>  
+</footer>
+		</div>
+	</div>
+
+	
+	<div class="post-tools">
+		<div class="post-tools-container">
+	<ul class="article-tools-list">
+		<!-- TOC aside toggle -->
+		
+		<li class="right-bottom-tools page-aside-toggle">
+			<i class="fa-regular fa-outdent"></i>
+		</li>
+		
+
+		<!-- go comment -->
+		
+		<li class="go-comment">
+			<i class="fa-regular fa-comments"></i>
+		</li>
+		
+	</ul>
+</div>
+	</div>
+	
+
+	<div class="right-side-tools-container">
+		<div class="side-tools-container">
+	<ul class="hidden-tools-list">
+		<li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-plus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-minus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
+			<i class="fa-regular fa-moon"></i>
+		</li>
+
+		<!-- rss -->
+		
+
+		
+
+		<li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
+			<i class="fa-regular fa-arrow-down"></i>
+		</li>
+	</ul>
+
+	<ul class="visible-tools-list">
+		<li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
+			<i class="fa-regular fa-cog "></i>
+		</li>
+		
+		<li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
+			<i class="arrow-up fas fa-arrow-up"></i>
+			<span class="percent"></span>
+		</li>
+		
+		
+	</ul>
+</div>
+	</div>
+
+	<div class="image-viewer-container">
+	<img src="">
+</div>
+
+	
+
+</main>
+
+
+
+<script src="/js/build/libs/Swup.min.js"></script>
+
+<script src="/js/build/libs/SwupSlideTheme.min.js"></script>
+
+<script src="/js/build/libs/SwupScriptsPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupProgressPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupScrollPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupPreloadPlugin.min.js"></script>
+
+<script>
+    const swup = new Swup({
+        plugins: [
+            new SwupScriptsPlugin({
+                optin: true,
+            }),
+            new SwupProgressPlugin(),
+            new SwupScrollPlugin({
+                offset: 80,
+            }),
+            new SwupSlideTheme({
+                mainElement: ".main-content-body",
+            }),
+            new SwupPreloadPlugin(),
+        ],
+        containers: ["#swup"],
+    });
+</script>
+
+
+
+
+	
+<script src="/js/build/tools/imageViewer.js" type="module"></script>
+
+<script src="/js/build/utils.js" type="module"></script>
+
+<script src="/js/build/main.js" type="module"></script>
+
+<script src="/js/build/layouts/navbarShrink.js" type="module"></script>
+
+<script src="/js/build/tools/scrollTopBottom.js" type="module"></script>
+
+<script src="/js/build/tools/lightDarkSwitch.js" type="module"></script>
+
+<script src="/js/build/layouts/categoryList.js" type="module"></script>
+
+
+
+
+
+
+
+    
+<script src="/js/build/layouts/lazyload.js" type="module"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+    
+<script src="/js/build/libs/anime.min.js"></script>
+
+
+
+
+
+    
+<script src="/js/build/tools/tocToggle.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/layouts/toc.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/plugins/tabs.js" type="module" data-swup-reload-script=""></script>
+
+
+
+
+
+
+
+
+
+	
+<script src="/js/haru.js" defer></script>
+</body>
+
+</html>
