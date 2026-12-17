@@ -153,16 +153,16 @@
     
     
         
-        <meta name="description" content="Transformer和Bert有很大联系">
+        <meta name="description" content="从语音识别和翻译理解 Seq2Seq：编码器如何表示输入，解码器如何逐步生成输出，以及掩码自注意力为什么要挡住未来的词。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Sequence to sequence">
 <meta property="og:url" content="https://www.kanes.top/2022/08/16/Sequence%20to%20sequence/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="Transformer和Bert有很大联系">
+<meta property="og:description" content="从语音识别和翻译理解 Seq2Seq：编码器如何表示输入，解码器如何逐步生成输出，以及掩码自注意力为什么要挡住未来的词。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/b7de0096b53cc381.jpg">
 <meta property="article:published_time" content="2022-08-16T07:01:08.000Z">
-<meta property="article:modified_time" content="2022-08-16T07:01:08.000Z">
+<meta property="article:modified_time" content="2026-12-17T03:50:00.000Z">
 <meta property="article:author" content="moye12325">
 <meta property="article:tag" content="NLP">
 <meta property="article:tag" content="Transformer">
@@ -222,7 +222,7 @@
     <link rel="stylesheet" href="/css/haru-icons.css">
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
-<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Moye的日常","url":"https://www.kanes.top/"},{"@context":"https://schema.org","@type":"BlogPosting","headline":"Sequence to sequence","description":"Transformer和Bert有很大联系","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/Sequence%20to%20sequence/"},"author":{"@type":"Person","name":"moye12325"},"publisher":{"@type":"Organization","name":"Moye的日常","url":"https://www.kanes.top/"},"datePublished":"2022-08-16T07:01:08.000Z","dateModified":"2022-08-16T07:01:08.000Z","image":"https://www.kanes.top/images/share/b7de0096b53cc381.jpg","keywords":"Transformer, NLP"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"深度学习","item":"https://www.kanes.top/categories/深度学习/"},{"@type":"ListItem","position":4,"name":"Sequence to sequence","item":"https://www.kanes.top/2022/08/16/Sequence%20to%20sequence/"}]}]</script></head>
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Moye的日常","url":"https://www.kanes.top/"},{"@context":"https://schema.org","@type":"BlogPosting","headline":"Sequence to sequence","description":"从语音识别和翻译理解 Seq2Seq：编码器如何表示输入，解码器如何逐步生成输出，以及掩码自注意力为什么要挡住未来的词。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/Sequence%20to%20sequence/"},"author":{"@type":"Person","name":"moye12325"},"publisher":{"@type":"Organization","name":"Moye的日常","url":"https://www.kanes.top/"},"datePublished":"2022-08-16T07:01:08.000Z","dateModified":"2026-12-17T03:50:00.000Z","image":"https://www.kanes.top/images/share/b7de0096b53cc381.jpg","keywords":"Transformer, NLP"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"深度学习","item":"https://www.kanes.top/categories/深度学习/"},{"@type":"ListItem","position":4,"name":"Sequence to sequence","item":"https://www.kanes.top/2022/08/16/Sequence%20to%20sequence/"}]}]</script></head>
 
 
 
@@ -401,6 +401,13 @@
         <span class="hover-info">创建</span>
     </span>
     
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-17 11:50</span>
+            <span class="mobile">2026-12-17 11:50</span>
+            <span class="hover-info">更新</span>
+        </span>
+    
 
     
         <span class="article-categories article-meta-item">
@@ -470,8 +477,8 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h2 id="Sequence-to-sequence"><a href="#Sequence-to-sequence" class="headerlink" title="Sequence to sequence"></a>Sequence to sequence</h2><h3 id="Batch-Normalization"><a href="#Batch-Normalization" class="headerlink" title="Batch Normalization"></a>Batch Normalization</h3><h3 id="Transformer"><a href="#Transformer" class="headerlink" title="Transformer"></a>Transformer</h3><p>Transformer和Bert有很大联系</p>
-<h4 id="Sequence-to-sequence-Seq2seq"><a href="#Sequence-to-sequence-Seq2seq" class="headerlink" title="Sequence-to-sequence (Seq2seq)"></a>Sequence-to-sequence (Seq2seq)</h4><p>不知道output的长度，需要机器自行决定，例如语音辨识输入语音信号，输出是语音辨识的结果  </p>
+			<h2 id="Sequence-to-sequence"><a href="#Sequence-to-sequence" class="headerlink" title="Sequence to sequence"></a>Sequence to sequence</h2><p>把“早上好”译成“Good morning”，输入的字数和输出的单词数并不相同。编码器可以先读完中文，解码器却要一个词一个词地生成英文。训练时即使已经有了完整译文，预测“morning”的位置也不能提前看到答案。</p>
+<h3 id="Transformer"><a href="#Transformer" class="headerlink" title="Transformer"></a>Transformer</h3><h4 id="Sequence-to-sequence-Seq2seq"><a href="#Sequence-to-sequence-Seq2seq" class="headerlink" title="Sequence-to-sequence (Seq2seq)"></a>Sequence-to-sequence (Seq2seq)</h4><p>不知道output的长度，需要机器自行决定，例如语音辨识输入语音信号，输出是语音辨识的结果  </p>
 <p><img  
                      lazyload
                      src="/images/loading.svg"
@@ -525,7 +532,7 @@
                      data-src="/images/qiniu/74329b5b.png"
                       alt="Sequence to sequen 配图 9"
                 ></p>
-<h5 id="Decoder"><a href="#Decoder" class="headerlink" title="Decoder"></a>Decoder</h5><p>（预测下一个输入）<br>先给特殊符号作为开始，decoder吐出一个很长的向量 </p>
+<h5 id="Decoder"><a href="#Decoder" class="headerlink" title="Decoder"></a>Decoder</h5><p>（预测下一个输出词元）<br>先给特殊符号作为开始，decoder吐出一个很长的向量 </p>
 <p><img  
                      lazyload
                      src="/images/loading.svg"
@@ -574,7 +581,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2022-08-16 15:01:08
+                    :</strong> 2026-12-17 11:50:00
             </li>
         
         <li>
@@ -716,7 +723,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">Sequence to sequence</div>
-		<ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Sequence-to-sequence"><span class="nav-number">1.</span> <span class="nav-text">Sequence to sequence</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Batch-Normalization"><span class="nav-number">1.1.</span> <span class="nav-text">Batch Normalization</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Transformer"><span class="nav-number">1.2.</span> <span class="nav-text">Transformer</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Sequence-to-sequence-Seq2seq"><span class="nav-number">1.2.1.</span> <span class="nav-text">Sequence-to-sequence (Seq2seq)</span></a></li></ol></li></ol></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Sequence-to-sequence"><span class="nav-number">1.</span> <span class="nav-text">Sequence to sequence</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Transformer"><span class="nav-number">1.1.</span> <span class="nav-text">Transformer</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Sequence-to-sequence-Seq2seq"><span class="nav-number">1.1.1.</span> <span class="nav-text">Sequence-to-sequence (Seq2seq)</span></a></li></ol></li></ol></li></ol>
 
 	</div>
 </div>
