@@ -153,16 +153,16 @@
     
     
         
-        <meta name="description" content="1. 在预训练之后，输出可以被认为是一个矩阵，其中每一行都是一个表示预定义词表中词的向量。事实上，这些词嵌入模型都是与上下文无关的。">
+        <meta name="description" content="同一个词在不同句子里如何得到不同的表示？比较静态词向量与 BERT 的上下文表示，梳理输入嵌入、掩码语言模型和下一句预测。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="深度学习-李沐-第十四节-BERT_ Bidirectional Encoder Representations from Transformers">
 <meta property="og:url" content="https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-BERT_%20Bidirectional%20Encoder%20Representations%20from%20Transformers/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="1. 在预训练之后，输出可以被认为是一个矩阵，其中每一行都是一个表示预定义词表中词的向量。事实上，这些词嵌入模型都是与上下文无关的。">
+<meta property="og:description" content="同一个词在不同句子里如何得到不同的表示？比较静态词向量与 BERT 的上下文表示，梳理输入嵌入、掩码语言模型和下一句预测。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/0ddad5bb7ecc1c05.jpg">
 <meta property="article:published_time" content="2022-08-16T07:00:46.000Z">
-<meta property="article:modified_time" content="2022-08-16T07:00:46.000Z">
+<meta property="article:modified_time" content="2026-12-17T03:50:00.000Z">
 <meta property="article:author" content="moye12325">
 <meta property="article:tag" content="NLP">
 <meta property="article:tag" content="Transformer">
@@ -223,7 +223,7 @@
     <link rel="stylesheet" href="/css/haru-icons.css">
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
-<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Moye的日常","url":"https://www.kanes.top/"},{"@context":"https://schema.org","@type":"BlogPosting","headline":"深度学习-李沐-第十四节-BERT_ Bidirectional Encoder Representations from Transformers","description":"1. 在预训练之后，输出可以被认为是一个矩阵，其中每一行都是一个表示预定义词表中词的向量。事实上，这些词嵌入模型都是与上下文无关的。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-BERT_%20Bidirectional%20Encoder%20Representations%20from%20Transformers/"},"author":{"@type":"Person","name":"moye12325"},"publisher":{"@type":"Organization","name":"Moye的日常","url":"https://www.kanes.top/"},"datePublished":"2022-08-16T07:00:46.000Z","dateModified":"2022-08-16T07:00:46.000Z","image":"https://www.kanes.top/images/share/0ddad5bb7ecc1c05.jpg","keywords":"Transformer, NLP, 深度学习"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"深度学习","item":"https://www.kanes.top/categories/深度学习/"},{"@type":"ListItem","position":4,"name":"深度学习-李沐-第十四节-BERT_ Bidirectional Encoder Representations from Transformers","item":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-BERT_%20Bidirectional%20Encoder%20Representations%20from%20Transformers/"}]}]</script></head>
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Moye的日常","url":"https://www.kanes.top/"},{"@context":"https://schema.org","@type":"BlogPosting","headline":"深度学习-李沐-第十四节-BERT_ Bidirectional Encoder Representations from Transformers","description":"同一个词在不同句子里如何得到不同的表示？比较静态词向量与 BERT 的上下文表示，梳理输入嵌入、掩码语言模型和下一句预测。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-BERT_%20Bidirectional%20Encoder%20Representations%20from%20Transformers/"},"author":{"@type":"Person","name":"moye12325"},"publisher":{"@type":"Organization","name":"Moye的日常","url":"https://www.kanes.top/"},"datePublished":"2022-08-16T07:00:46.000Z","dateModified":"2026-12-17T03:50:00.000Z","image":"https://www.kanes.top/images/share/0ddad5bb7ecc1c05.jpg","keywords":"Transformer, NLP, 深度学习"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"深度学习","item":"https://www.kanes.top/categories/深度学习/"},{"@type":"ListItem","position":4,"name":"深度学习-李沐-第十四节-BERT_ Bidirectional Encoder Representations from Transformers","item":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-BERT_%20Bidirectional%20Encoder%20Representations%20from%20Transformers/"}]}]</script></head>
 
 
 
@@ -402,6 +402,13 @@
         <span class="hover-info">创建</span>
     </span>
     
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-17 11:50</span>
+            <span class="mobile">2026-12-17 11:50</span>
+            <span class="hover-info">更新</span>
+        </span>
+    
 
     
         <span class="article-categories article-meta-item">
@@ -475,8 +482,9 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h2 id="BERT来自Transformers的双向编码器表示"><a href="#BERT来自Transformers的双向编码器表示" class="headerlink" title="BERT来自Transformers的双向编码器表示"></a>BERT来自Transformers的双向编码器表示</h2><ol>
-<li>在预训练之后，输出可以被认为是一个矩阵，其中每一行都是一个表示预定义词表中词的向量。事实上，这些词嵌入模型都是与上下文无关的。</li>
+			<h2 id="BERT来自Transformers的双向编码器表示"><a href="#BERT来自Transformers的双向编码器表示" class="headerlink" title="BERT来自Transformers的双向编码器表示"></a>BERT来自Transformers的双向编码器表示</h2><p>“苹果发布了新手机”和“他削了一个苹果”中的“苹果”指的不是同一种东西。静态词向量查表时给出相同的结果，而 BERT 编码后的表示还取决于周围的词。理解这一点，先要把输入的嵌入向量和编码器输出的上下文表示区分开。</p>
+<ol>
+<li>以 word2vec 为例，训练得到的词向量可以排成一个矩阵，每一行对应词表中的一个词。查表得到的向量与当前句子的上下文无关。</li>
 <li>BERT 是“Bidirectional Encoder Representations from Transformers”的首字母缩写，整体是一个自编码语言模型（Autoencoder LM），并且其设计了两个任务来预训练该模型。</li>
 </ol>
 <ul>
@@ -543,7 +551,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2022-08-16 15:00:46
+                    :</strong> 2026-12-17 11:50:00
             </li>
         
         <li>
@@ -587,7 +595,7 @@
 
   <nav class="haru-more haru-neighbors" aria-label="专题导航">
     <h2><a href="/series/#deep-learning">跟李沐学深度学习 · 52 / 53</a></h2>
-    <a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E8%BD%AC%E7%BD%AE%E5%8D%B7%E7%A7%AF/">上一篇 · 深度学习-李沐-第十三节-转置卷积</a>
+    <a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E9%94%9A%E6%A1%86/">上一篇 · 深度学习-李沐-第十三节-锚框</a>
     <a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-%E5%BE%AE%E8%B0%83BERT/">下一篇 · 深度学习-李沐-第十四节-微调BERT</a>
   </nav>
 
@@ -616,9 +624,9 @@
 			
 			
 			<div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
-				<a class="next" rel="next" href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%BA%8C%E8%8A%82-%E7%A1%AC%E4%BB%B6%E3%80%81CPU%E3%80%81GPU/">
+				<a class="next" rel="next" href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-%E5%BE%AE%E8%B0%83BERT/">
 					<span class="title flex justify-center items-center">
-						<span class="post-nav-title-item truncate max-w-48">深度学习-李沐-第十二节-硬件、CPU、GPU</span>
+						<span class="post-nav-title-item truncate max-w-48">深度学习-李沐-第十四节-微调BERT</span>
 						<span class="post-nav-item">下一篇</span>
 					</span>
 					<span class="right arrow-icon flex justify-center items-center">
