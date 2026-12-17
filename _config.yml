@@ -109,6 +109,18 @@ deploy:
   repo: git@github.com:moye12325/moye12325.github.io.git
   branch: gh-pages
 
+# 只将有独立导读的标签页加入站点地图，步骤按源文件名匹配公开文章。
+tag_guides:
+  NLP:
+    title: 自然语言处理（NLP）学习路线：从语言模型到 BERT 微调
+    description: 同一句话，模型可以预测下一个词，也可以填补中间的空白。这两种任务能看到的上下文有什么不同？按下面的顺序读完五篇笔记，再看 BERT 怎样用同一套编码器完成分类、标注和问答。
+    steps:
+      - [深度学习-李沐-第八节-语言模型和数据集.md, 语言模型怎样给一句话打分？]
+      - [Sequence to sequence.md, 翻译时，解码器为什么要遮住后面的词？]
+      - [NLP自监督学习.md, 没有人工标注，训练目标从哪里来？]
+      - [深度学习-李沐-第十四节-BERT_ Bidirectional Encoder Representations from Transformers.md, BERT 怎样利用左右两边的上下文？]
+      - [深度学习-李沐-第十四节-微调BERT.md, 分类和问答分别要从 BERT 取出什么？]
+
 # Sitemap for SEO (hexo-generator-sitemap)
 sitemap:
   path: sitemap.xml

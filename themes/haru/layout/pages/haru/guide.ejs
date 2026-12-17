@@ -1,0 +1,9 @@
+<nav class="haru-guide" aria-labelledby="guide-title">
+  <h2 id="guide-title"><%= guide.title %></h2>
+  <p><%= guide.description %></p>
+  <ol>
+    <% for (const link of guide.links) { %>
+      <li><a href="<%= url_for(link.path) %>"><%= link.label %></a></li>
+    <% } %>
+  </ol>
+</nav>

@@ -104,6 +104,20 @@ for (const url of ['/', '/blog/']) {
   check(Boolean(entry), `站点地图缺少 ${url}`);
   check(Boolean(entry) && !entry.lastmod, `站点地图不应以构建时间冒充 ${url} 的更新时间`);
 }
+// Vercel matches paths case-sensitively, even when building on Windows.
+const redirects = require('../../vercel.json').redirects;
+const legacyPaths = new Set(redirects.map(rule => decodeURIComponent(rule.source)));
+check(legacyPaths.size === redirects.length, '存在重复的历史网址跳转');
+for (const rule of redirects) {
+  const from = decodeURIComponent(rule.source);
+  const to = decodeURIComponent(rule.destination);
+  check(!mapped.has(from) && !files.has(from.slice(1).replace(/\/?$/, '/index.html')), `跳转覆盖了现有页面 ${from}`);
+  check(rule.permanent && !legacyPaths.has(to) && files.has(to.slice(1) + 'index.html'), `无效的永久跳转 ${from} → ${to}`);
+}
+for (const tag of Object.keys(config.tag_guides || {})) {
+  const route = `${config.tag_dir}/${tag}/`;
+  check(mapped.has('/' + route) && read(route + 'index.html').includes('class="haru-guide"'), `专题导读缺失 ${route}`);
+}
 const home = read('index.html');
 const missing = read('404.html');
 const sceneCSS = read('css/haru.css');
@@ -175,7 +189,9 @@ for (const file of html) {
       check(files.has(target + 'index.html'), `${file}: 面包屑链接失效 ${target}`);
     }
   }
+  const canonical = [];
   const parser = new Parser({onopentag(name, attrs) {
+    if (name === 'link' && attrs.rel === 'canonical') canonical.push(attrs.href);
     // Redefine 的懒加载图片用 data-src 存真实地址，src 通常是占位图。
     if (name === 'img' || name === 'source') {
       for (const attr of ['src', 'data-src']) {
@@ -205,6 +221,10 @@ for (const file of html) {
     check(files.has(href) || files.has((href && !href.endsWith('/') ? href + '/' : href) + 'index.html'), `${file} → /${href}`);
   }});
   parser.end(source);
+  if (file.endsWith('index.html') && !/^(intro|page\/\d+)\/index\.html$/.test(file)) {
+    const expected = origin + '/' + file.slice(0, -'index.html'.length);
+    check(canonical.length === 1 && decodeURIComponent(canonical[0]) === expected, `${file}: 规范网址缺失、重复或与实际路径不一致`);
+  }
 }
 check(archives.has(''), '缺少文章归档');
 for (const url of publicPaths) {

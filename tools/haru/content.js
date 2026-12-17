@@ -13,8 +13,21 @@ const plain = html => decodeHTML(stripHTML(String(html || '')
 const summary = post => post.password ? lockedText : plain(post.description || post.excerpt || post.content).slice(0, 160);
 const xml = value => escapeHTML(String(value || '').replace(/[^\x09\x0a\x0d\x20-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu, ''));
 
-function listingMeta(page) {
+function tagGuides(guides = {}, posts) {
+  const sources = new Map(posts.filter(p => isPublic(p) && !p.password).map(p => [p.source, p]));
+  return Object.fromEntries(Object.entries(guides).map(([tag, guide]) => {
+    const links = guide.steps.map(([file, label]) => {
+      const post = sources.get('_posts/' + file);
+      if (!post || !names(post.tags).includes(tag)) throw Error(`${tag} 导读缺少公开文章：${file}`);
+      return { label, path:post.path };
+    });
+    return [tag, { ...guide, links }];
+  }));
+}
+
+function listingMeta(page, guides = {}) {
   if (!page.posts) return;
+  if (page.tag && Object.hasOwn(guides, page.tag) && !(page.current > 1)) return guides[page.tag];
   let title = '博客';
   if (page.tag) title = `标签「${page.tag}」`;
   else if (page.category) title = `分类「${page.category}」`;
@@ -136,4 +149,4 @@ function library(posts, blogPath = 'blog/') {
   }
   return { collections, featured, journal, notes:visible.filter(essay), years, groups: filters, recommendations };
 }
-module.exports = { indexXML, searchRows, feed, library, summary, isDaily, isPublic, essay, lockedText, listingMeta, articleHeadings };
+module.exports = { indexXML, searchRows, feed, library, summary, isDaily, isPublic, essay, lockedText, tagGuides, listingMeta, articleHeadings };

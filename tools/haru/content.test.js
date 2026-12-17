@@ -3,7 +3,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { SaxesParser } = require('saxes');
 const { decodeXML } = require('entities');
-const { library, indexXML, searchRows, feed, summary, lockedText, listingMeta, articleHeadings } = require('./content');
+const { library, indexXML, searchRows, feed, summary, lockedText, tagGuides, listingMeta, articleHeadings } = require('./content');
 
 const config = { url:'https://example.test', title:'测试 & 日记', index_generator:{path:'blog/'} };
 const post = (title, fields = {}) => ({ title, path:title + '/', content:'<p>测试 &amp; 正文</p>',
@@ -23,6 +23,20 @@ test('list metadata describes the current page and omits locked titles', () => {
   assert.notEqual(listingMeta({tag:'Java', posts}).title, listingMeta({category:'Java', posts}).title);
   assert.match(listingMeta({topic:'notes', title:'随笔', posts}).title, /随笔文章/);
   assert.equal(listingMeta(normal), undefined);
+});
+
+test('curated tags link to public articles in reading order, not date order', () => {
+  const guides = { NLP:{ title:'语言模型', description:'入门导读', steps:[['a.md','起点'],['b.md','下一篇']] } };
+  const first = {...normal, source:'_posts/a.md', tags:[{name:'NLP'}]};
+  const second = {...first, source:'_posts/b.md', path:'second/'};
+  const posts = [second, first];
+  const guide = tagGuides(guides, posts).NLP;
+  assert.deepEqual(guide.links.map(link => link.path), [first.path, second.path]);
+  assert.equal(listingMeta({tag:'NLP', posts}, guides).title, '语言模型');
+  assert.match(listingMeta({tag:'NLP', posts, current:2}, guides).title, /第 2 页/);
+  for (const invalid of [{hidden:true}, {password:true}, {tags:[]}]) {
+    assert.throws(() => tagGuides(guides, [second, {...first, ...invalid}]), /a.md/);
+  }
 });
 
 test('article headings preserve anchors, code samples and heading hierarchy', () => {
