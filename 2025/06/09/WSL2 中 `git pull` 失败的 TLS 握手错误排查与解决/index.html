@@ -3,9 +3,9 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="keywords" content="Python, 全栈开发, 编程学习, 技术分享, moye12325">
+    <meta name="keywords" content="Python, 人工智能, 深度学习, 量子计算, 软件工程, moye12325">
     
-    <meta name="author" content="moye">
+    <meta name="author" content="Moye">
     
     <!-- Completely eliminate flash of wrong theme -->
     <script>
@@ -153,18 +153,22 @@
     
     
         
-        <meta name="description" content="在使用 WSL2 环境执行 git pull 操作时，可能遇到因 TLS&#x2F;SSL 握手失败导致的连接错误。常见的错误信息包括 gnutls_handshake() failed: The TLS connection was">
+        <meta name="description" content="WSL2 执行 git pull 时遇到 gnutls_handshake、SSL_ERROR_SYSCALL 或超时？依次检查 DNS、Git 代理、NAT&#x2F;mirrored 网络和证书信任；不要仅凭握手错误判断中间人拦截或关闭 TLS 校验。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="WSL2 中 &#96;git pull&#96; 失败的 TLS 握手错误排查与解决">
 <meta property="og:url" content="https://www.kanes.top/2025/06/09/WSL2%20%E4%B8%AD%20%60git%20pull%60%20%E5%A4%B1%E8%B4%A5%E7%9A%84%20TLS%20%E6%8F%A1%E6%89%8B%E9%94%99%E8%AF%AF%E6%8E%92%E6%9F%A5%E4%B8%8E%E8%A7%A3%E5%86%B3/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="在使用 WSL2 环境执行 git pull 操作时，可能遇到因 TLS&#x2F;SSL 握手失败导致的连接错误。常见的错误信息包括 gnutls_handshake() failed: The TLS connection was">
+<meta property="og:description" content="WSL2 执行 git pull 时遇到 gnutls_handshake、SSL_ERROR_SYSCALL 或超时？依次检查 DNS、Git 代理、NAT&#x2F;mirrored 网络和证书信任；不要仅凭握手错误判断中间人拦截或关闭 TLS 校验。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/c06d30cce4277213.jpg">
 <meta property="article:published_time" content="2025-06-09T17:39:31.000Z">
-<meta property="article:modified_time" content="2025-06-09T17:39:31.000Z">
-<meta property="article:author" content="moye12325">
+<meta property="article:modified_time" content="2026-12-17T04:00:00.000Z">
+<meta property="article:author" content="Moye">
 <meta property="article:tag" content="Git">
+<meta property="article:tag" content="TLS">
+<meta property="article:tag" content="WSL2">
+<meta property="article:tag" content="代理">
+<meta property="article:tag" content="网络排查">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.kanes.top/images/share/c06d30cce4277213.jpg">
     
@@ -213,7 +217,7 @@
 
     <script id="hexo-configurations">
     window.config = {"hostname":"www.kanes.top","root":"/","language":"zh-CN"};
-    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.85,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":false,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":true,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#3775bb","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"290px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":false,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/haru/coast.webp","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/haru/coast.webp","dark":"/images/haru/night.webp"},"title":null,"subtitle":{"text":[],"hitokoto":{"enable":false,"show_author":true,"api":"https://v1.hitokoto.cn/?c=a&c=d&c=i&c=k"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/moye12325","instagram":null,"zhihu":null,"twitter":null,"email":null,"music":"https://music.163.com/#/user/home?id=609685181","bilibili":"https://space.bilibili.com/180380237"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","style":{"light":"neutral","dark":"dark"}}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#e7f6ff","right":"#fff0f6","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-house"},"博客":{"path":"/blog/","icon":"fa-book-open"},"探索":{"icon":"fa-folders","submenus":{"专题":"/series/","日记":"/journal/","归档":"/archives/","分类":"/categories/","标签":"/tags/"}},"随笔":{"path":"/categories/随笔/","icon":"fa-pen-nib"},"AI日报":{"path":"/categories/AI日报/","icon":"fa-newspaper"},"项目":{"path":"/projects/","icon":"fa-folder"},"友链":{"path":"/links/","icon":"fa-link"},"关于":{"path":"/about/","icon":"fa-user"}},"search":{"enable":false,"preload":false}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":false,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":110,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.85,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":false,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":true,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#3775bb","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"290px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":false,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/haru/coast.webp","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/haru/coast.webp","dark":"/images/haru/night.webp"},"title":null,"subtitle":{"text":[],"hitokoto":{"enable":false,"show_author":true,"api":"https://v1.hitokoto.cn/?c=a&c=d&c=i&c=k"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/moye12325","instagram":null,"zhihu":null,"twitter":null,"email":null,"music":"https://music.163.com/#/user/home?id=609685181","bilibili":"https://space.bilibili.com/180380237"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","style":{"light":"neutral","dark":"dark"}}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#e7f6ff","right":"#fff0f6","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-house"},"博客":{"path":"/blog/","icon":"fa-book-open"},"探索":{"icon":"fa-folders","submenus":{"专题":"/series/","日记":"/journal/","归档":"/archives/","分类":"/categories/","标签":"/tags/"}},"随笔":{"path":"/categories/随笔/","icon":"fa-pen-nib"},"AI日报":{"path":"/categories/AI日报/","icon":"fa-newspaper"},"项目":{"path":"/projects/","icon":"fa-folder"},"友链":{"path":"/links/","icon":"fa-link"},"关于":{"path":"/about/","icon":"fa-user"},"联系":{"path":"/contact/","icon":"fa-envelope"}},"search":{"enable":false,"preload":false}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":false,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":110,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
     window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
     window.data = {"masonry":false};
   </script>
@@ -221,7 +225,7 @@
     <link rel="stylesheet" href="/css/haru-icons.css">
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
-<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Moye的日常","url":"https://www.kanes.top/"},{"@context":"https://schema.org","@type":"BlogPosting","headline":"WSL2 中 `git pull` 失败的 TLS 握手错误排查与解决","description":"在使用 WSL2 环境执行 git pull 操作时，可能遇到因 TLS/SSL 握手失败导致的连接错误。常见的错误信息包括 gnutls_handshake() failed: The TLS connection was","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2025/06/09/WSL2%20%E4%B8%AD%20%60git%20pull%60%20%E5%A4%B1%E8%B4%A5%E7%9A%84%20TLS%20%E6%8F%A1%E6%89%8B%E9%94%99%E8%AF%AF%E6%8E%92%E6%9F%A5%E4%B8%8E%E8%A7%A3%E5%86%B3/"},"author":{"@type":"Person","name":"moye12325"},"publisher":{"@type":"Organization","name":"Moye的日常","url":"https://www.kanes.top/"},"datePublished":"2025-06-09T17:39:31.000Z","dateModified":"2025-06-09T17:39:31.000Z","image":"https://www.kanes.top/images/share/c06d30cce4277213.jpg","keywords":"Git"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"开发工具","item":"https://www.kanes.top/categories/开发工具/"},{"@type":"ListItem","position":4,"name":"WSL2 中 `git pull` 失败的 TLS 握手错误排查与解决","item":"https://www.kanes.top/2025/06/09/WSL2%20%E4%B8%AD%20%60git%20pull%60%20%E5%A4%B1%E8%B4%A5%E7%9A%84%20TLS%20%E6%8F%A1%E6%89%8B%E9%94%99%E8%AF%AF%E6%8E%92%E6%9F%A5%E4%B8%8E%E8%A7%A3%E5%86%B3/"}]}]</script></head>
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Moye的日常","url":"https://www.kanes.top/"},{"@context":"https://schema.org","@type":"BlogPosting","headline":"WSL2 中 `git pull` 失败的 TLS 握手错误排查与解决","description":"WSL2 执行 git pull 时遇到 gnutls_handshake、SSL_ERROR_SYSCALL 或超时？依次检查 DNS、Git 代理、NAT/mirrored 网络和证书信任；不要仅凭握手错误判断中间人拦截或关闭 TLS 校验。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2025/06/09/WSL2%20%E4%B8%AD%20%60git%20pull%60%20%E5%A4%B1%E8%B4%A5%E7%9A%84%20TLS%20%E6%8F%A1%E6%89%8B%E9%94%99%E8%AF%AF%E6%8E%92%E6%9F%A5%E4%B8%8E%E8%A7%A3%E5%86%B3/"},"author":{"@type":"Person","name":"Moye"},"publisher":{"@type":"Organization","name":"Moye的日常","url":"https://www.kanes.top/"},"datePublished":"2025-06-09T17:39:31.000Z","dateModified":"2026-12-17T04:00:00.000Z","image":"https://www.kanes.top/images/share/c06d30cce4277213.jpg","keywords":"Git, 代理, 网络排查, WSL2, TLS"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"开发工具","item":"https://www.kanes.top/categories/开发工具/"},{"@type":"ListItem","position":4,"name":"WSL2 中 `git pull` 失败的 TLS 握手错误排查与解决","item":"https://www.kanes.top/2025/06/09/WSL2%20%E4%B8%AD%20%60git%20pull%60%20%E5%A4%B1%E8%B4%A5%E7%9A%84%20TLS%20%E6%8F%A1%E6%89%8B%E9%94%99%E8%AF%AF%E6%8E%92%E6%9F%A5%E4%B8%8E%E8%A7%A3%E5%86%B3/"}]}]</script></head>
 
 
 
@@ -307,6 +311,12 @@
           </a>
         
       
+        
+          <a href="/contact/">
+            <i class="fa-regular fa-envelope"></i>联系
+          </a>
+        
+      
     </nav>
     <div class="haru-actions">
       <button class="haru-search-trigger" aria-haspopup="dialog" aria-keyshortcuts="/" aria-label="搜索文章"><i class="fa-regular fa-magnifying-glass"></i></button>
@@ -357,6 +367,10 @@
           <a class="drawer-navbar-item" href="/about/"><i class="fa-regular fa-user fa-fw"></i>关于</a>
         
       
+        
+          <a class="drawer-navbar-item" href="/contact/"><i class="fa-regular fa-envelope fa-fw"></i>联系</a>
+        
+      
     </div>
   </nav>
   <div class="window-mask"></div>
@@ -386,7 +400,7 @@
 			</div>
 			<div class="info flex flex-col justify-between">
 				<div class="author flex items-center">
-					<span class="name text-default-text-color text-lg font-semibold">moye</span>
+					<span class="name text-default-text-color text-lg font-semibold">Moye</span>
 					
 					<span class="author-label ml-1.5 text-xs px-2 py-0.5 rounded-small text-third-text-color border border-shadow-color-1">Lv6</span>
 					
@@ -399,6 +413,13 @@
         <span class="mobile">2025-06-10 01:39:31</span>
         <span class="hover-info">创建</span>
     </span>
+    
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-17 12:00</span>
+            <span class="mobile">2026-12-17 12:00</span>
+            <span class="hover-info">更新</span>
+        </span>
     
 
     
@@ -425,6 +446,22 @@
                 
                     <li>
                         <a href="/tags/Git/">Git</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E4%BB%A3%E7%90%86/">代理</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E7%BD%91%E7%BB%9C%E6%8E%92%E6%9F%A5/">网络排查</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/WSL2/">WSL2</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/TLS/">TLS</a>&nbsp;
                     </li>
                 
             </ul>
@@ -465,68 +502,46 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h2 id="WSL2-中-git-pull-失败的-TLS-握手错误排查与解决"><a href="#WSL2-中-git-pull-失败的-TLS-握手错误排查与解决" class="headerlink" title="WSL2 中 git pull 失败的 TLS 握手错误排查与解决"></a>WSL2 中 <code>git pull</code> 失败的 TLS 握手错误排查与解决</h2><p>在使用 WSL2 环境执行 <code>git pull</code> 操作时，可能遇到因 TLS&#x2F;SSL 握手失败导致的连接错误。常见的错误信息包括 <code>gnutls_handshake() failed: The TLS connection was non-properly terminated.</code> 或 <code>OpenSSL SSL_connect: SSL_ERROR_SYSCALL</code>。此类问题通常与网络代理、SSL 证书信任链或底层 TLS 库兼容性相关。</p>
-<hr>
-<h3 id="问题定位"><a href="#问题定位" class="headerlink" title="问题定位"></a>问题定位</h3><p>错误消息直接指示 TLS&#x2F;SSL 握手过程异常终止。在深入排查前，建议进行基础连通性与配置检查：</p>
-<ol>
-<li><strong>系统时间同步：</strong> 通过 <code>date -R</code> 命令验证 WSL2 系统时间是否与实际时间一致。时间不同步可能导致证书验证失败。</li>
-<li><strong>网络可达性：</strong> 使用 <code>ping your-repo-domain.com</code> 确认目标代码仓库域名可解析且网络可达。</li>
-<li><strong>Git 代理配置：</strong> 执行 <code>git config --global http.proxy</code> 和 <code>git config --global https.proxy</code> 检查 Git 全局代理设置。如存在配置，可尝试使用 <code>git config --global --unset http.proxy</code> 临时移除。</li>
-</ol>
-<p>若基础检查无异常，且问题依旧，则需进一步分析 TLS 握手过程。通过 <code>curl -v</code> 命令可获取详细的连接日志：</p>
-<div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">curl -v https://your-repo-domain.com/path/to/repo.git/info/refs?service=git-upload-pack</span><br></pre></td></tr></table></figure></div>
+			<p>在 WSL2 执行 <code>git pull</code>，如果出现 <code>gnutls_handshake() failed</code>、<code>OpenSSL SSL_connect: SSL_ERROR_SYSCALL</code> 或连接超时，错误本身<strong>不能证明证书错误，更不能证明代理在做 TLS 中间人拦截</strong>。先保留完整错误和发生时间，再逐步检查网络路径。</p>
+<h2 id="先区分-DNS、HTTPS-和-Git"><a href="#先区分-DNS、HTTPS-和-Git" class="headerlink" title="先区分 DNS、HTTPS 和 Git"></a>先区分 DNS、HTTPS 和 Git</h2><p>在仓库目录运行：</p>
+<div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">git remote -v</span><br><span class="line"><span class="built_in">date</span> -Is</span><br><span class="line">getent hosts github.com</span><br><span class="line">curl -Iv --connect-timeout 10 https://github.com/</span><br><span class="line">git ls-remote origin HEAD</span><br></pre></td></tr></table></figure></div>
 
-<p><code>curl -v</code> 输出中若包含 <code>Uses proxy env variable https_proxy == &#39;http://X.X.X.X:YYYY&#39;</code>，且代理连接成功 (<code>CONNECT tunnel established, response 200</code>)，但最终因 <code>OpenSSL SSL_connect: SSL_ERROR_SYSCALL</code> 失败，则高度指向代理对 TLS 流量的拦截。代理通常运行在 Windows 宿主机上，并通过其 IP 地址（例如 WSL2 的默认网关 IP）提供服务。此类代理进行 HTTPS 流量拦截时，会使用自身生成的 SSL 证书充当中间人，而 WSL2 默认不信任此证书。</p>
-<p>例如，若证书颁发者显示为非公共信任的机构（如 <code>WR2</code>），则进一步证实代理拦截是核心问题。</p>
-<hr>
-<h3 id="解决方案：信任代理根证书"><a href="#解决方案：信任代理根证书" class="headerlink" title="解决方案：信任代理根证书"></a>解决方案：信任代理根证书</h3><p>核心解决方案是使 WSL2 信任代理服务器所使用的根证书。</p>
-<h4 id="步骤一：获取代理根证书"><a href="#步骤一：获取代理根证书" class="headerlink" title="步骤一：获取代理根证书"></a>步骤一：获取代理根证书</h4><ol>
-<li><strong>从 Windows 浏览器导出证书：</strong><ul>
-<li>在 Windows 宿主机浏览器中，访问任意 HTTPS 网站（例如 <code>https://www.baidu.com</code>）。</li>
-<li>点击地址栏左侧的<strong>锁图标</strong>，查看<strong>证书信息</strong>。</li>
-<li>在证书路径或认证路径中，查找由**非公共信任机构（如 <code>WR2</code>）**颁发的根证书。</li>
-<li>选中该证书，点击**“查看证书”<strong>，切换至</strong>“详细信息”**选项卡。</li>
-<li>点击**“复制到文件…”**按钮，选择 <strong>“Base-64 编码 X.509 (.CER)”</strong> 格式。</li>
-<li>将文件保存至 Windows 的<strong>下载文件夹</strong>，文件名示例：<code>my_proxy_root.crt</code>。</li>
-</ul>
-</li>
-</ol>
-<h4 id="步骤二：复制证书至-WSL2"><a href="#步骤二：复制证书至-WSL2" class="headerlink" title="步骤二：复制证书至 WSL2"></a>步骤二：复制证书至 WSL2</h4><p>假设 Windows 用户名为 <code>YourWindowsUsername</code>：</p>
-<div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">cp</span> <span class="string">&quot;/mnt/c/Users/YourWindowsUsername/Downloads/my_proxy_root.crt&quot;</span> ~/</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="步骤三：将证书添加至-WSL2-信任存储"><a href="#步骤三：将证书添加至-WSL2-信任存储" class="headerlink" title="步骤三：将证书添加至 WSL2 信任存储"></a>步骤三：将证书添加至 WSL2 信任存储</h4><div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> <span class="built_in">cp</span> ~/my_proxy_root.crt /usr/local/share/ca-certificates/my_proxy_root.crt</span><br><span class="line"><span class="built_in">sudo</span> update-ca-certificates</span><br></pre></td></tr></table></figure></div>
-
-<p>执行 <code>update-ca-certificates</code> 命令后，系统将更新其信任证书列表，并报告证书已成功添加。</p>
-<h4 id="步骤四：验证并重试-Git-操作"><a href="#步骤四：验证并重试-Git-操作" class="headerlink" title="步骤四：验证并重试 Git 操作"></a>步骤四：验证并重试 Git 操作</h4><p>确认 WSL2 会话中代理环境变量已正确设置（例如 <code>https_proxy</code>）。必要时可手动设置：</p>
-<div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 验证代理环境变量</span></span><br><span class="line"><span class="built_in">echo</span> <span class="variable">$https_proxy</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 必要时手动设置</span></span><br><span class="line"><span class="comment"># export https_proxy=&#x27;http://[代理IP]:[代理端口]&#x27;</span></span><br><span class="line"><span class="comment"># export http_proxy=&#x27;http://[代理IP]:[代理端口]&#x27;</span></span><br><span class="line"><span class="comment"># export no_proxy=&#x27;localhost,127.0.0.1,::1,[内部IP范围]&#x27;</span></span><br><span class="line"></span><br><span class="line">git pull</span><br></pre></td></tr></table></figure></div>
-
-<hr>
-<h3 id="推荐替代方案：切换至-SSH-协议"><a href="#推荐替代方案：切换至-SSH-协议" class="headerlink" title="推荐替代方案：切换至 SSH 协议"></a>推荐替代方案：切换至 SSH 协议</h3><p>若 HTTPS 代理配置复杂或稳定性不足，<strong>SSH 协议</strong>是更简洁、更可靠的解决方案。SSH 连接不依赖 HTTP&#x2F;HTTPS 代理，从而规避了 SSL 拦截及证书信任问题。</p>
-<ol>
-<li><p><strong>生成 SSH 密钥对：</strong></p>
- <div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh-keygen -t ed25519 -C <span class="string">&quot;user_email@example.com&quot;</span></span><br></pre></td></tr></table></figure></div>
-<p> 接受默认路径及空密码短语（实现免密）。</p>
-</li>
-<li><p><strong>配置公钥至代码托管平台：</strong></p>
 <ul>
-<li>复制公钥内容：<code>cat ~/.ssh/id_ed25519.pub</code>。</li>
-<li>登录目标代码托管平台（如 GitLab、GitHub），在用户设置中添加此公钥。</li>
+<li><code>getent hosts</code> 失败：先排查 DNS 和网络。</li>
+<li><code>curl</code> 无法建立 HTTPS：检查路由、VPN、防火墙和代理。</li>
+<li><code>curl</code> 正常但 <code>git ls-remote</code> 失败：重点检查 Git 单独设置的代理、远程地址和具体 Git 错误。</li>
+<li><code>ping</code> 不通不等于 HTTPS 一定不通，目标可能屏蔽 ICMP。</li>
 </ul>
-</li>
-<li><p><strong>测试 SSH 连接：</strong></p>
- <div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh -T git@your-repo-domain.com</span><br></pre></td></tr></table></figure></div>
-<p> 首次连接将触发<strong>主机指纹验证</strong>提示。务必<strong>核对指纹</strong>（例如，咨询管理员获取官方指纹），确认无误后<strong>输入 <code>yes</code> 并回车</strong>。成功后，将显示欢迎信息。</p>
-</li>
-<li><p>修改本地仓库远程 URL：</p>
-<p> 进入本地仓库目录：</p>
- <div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git remote set-url origin git@your-repo-domain.com:your_group/your_repo.git</span><br></pre></td></tr></table></figure></div>
-</li>
-<li><p><strong>执行 <code>git pull</code>：</strong></p>
- <div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">git pull</span><br></pre></td></tr></table></figure></div>
-<p> 此时，Git 将通过 SSH 协议拉取代码，绕过 HTTPS 代理及证书信任问题。</p>
-</li>
-</ol>
-<hr>
+<p>分享诊断日志前，先删除仓库私有地址、访问令牌和代理账号密码。</p>
+<h2 id="检查-Git-代理，但先不改全局设置"><a href="#检查-Git-代理，但先不改全局设置" class="headerlink" title="检查 Git 代理，但先不改全局设置"></a>检查 Git 代理，但先不改全局设置</h2><p>查看环境变量和 Git 配置来源：</p>
+<div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">printf</span> <span class="string">&#x27;http_proxy=%s\nhttps_proxy=%s\n&#x27;</span> <span class="string">&quot;<span class="variable">$http_proxy</span>&quot;</span> <span class="string">&quot;<span class="variable">$https_proxy</span>&quot;</span></span><br><span class="line">git config --show-origin --get-regexp <span class="string">&#x27;http\..*proxy|http.proxy&#x27;</span> || <span class="literal">true</span></span><br></pre></td></tr></table></figure></div>
+
+<p>Git 的 <code>http.proxy</code> 选项用于配置 Git 通过代理访问；代理需正确转发 HTTP 请求。<a target="_blank" rel="noopener" href="https://git-scm.com/docs/git-config#Documentation/git-config.txt-httpproxy">Git 官方 <code>http.proxy</code> 配置</a></p>
+<p>为了只对一次测试指定代理：</p>
+<div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">proxy=<span class="string">&quot;http://WINDOWS_HOST:PORT&quot;</span></span><br><span class="line">git -c http.proxy=<span class="string">&quot;<span class="variable">$proxy</span>&quot;</span> ls-remote origin HEAD</span><br></pre></td></tr></table></figure></div>
+
+<p>将 <code>WINDOWS_HOST</code> 和 <code>PORT</code> 替换成当前网络下可访问的地址和实际 HTTP 代理端口。<code>7890</code>、<code>7897</code> 都只是示例，不保证在你的电脑上可用。只改变一个变量，再比较 <code>curl</code> 和 <code>git ls-remote</code> 的结果。</p>
+<h2 id="WSL2-网络模式会影响-Windows-主机地址"><a href="#WSL2-网络模式会影响-Windows-主机地址" class="headerlink" title="WSL2 网络模式会影响 Windows 主机地址"></a>WSL2 网络模式会影响 Windows 主机地址</h2><p>WSL2 默认网络模式是 NAT。NAT 下，WSL 里的 <code>127.0.0.1</code> 通常指向 Linux 自己；如代理运行在 Windows 主机，可先查询默认网关：</p>
+<div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ip route show | awk <span class="string">&#x27;/default/ &#123;print $3; exit&#125;&#x27;</span></span><br></pre></td></tr></table></figure></div>
+
+<p>确认 Windows 代理应用允许该地址和端口接入后，再通过 <code>git -c http.proxy=...</code> 做单次测试。网关地址存在并不代表代理端口已开放，仍需检查代理监听与 Windows 防火墙。</p>
+<p>微软文档说明 Windows 11 22H2 及以上支持 mirrored 网络。在 <code>%USERPROFILE%\.wslconfig</code> 中：</p>
+<div class="code-container" data-rel="Ini"><figure class="iseeu highlight ini"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[wsl2]</span></span><br><span class="line"><span class="attr">networkingMode</span>=mirrored</span><br><span class="line"><span class="attr">autoProxy</span>=<span class="literal">true</span></span><br></pre></td></tr></table></figure></div>
+
+<p>修改后，在 Windows PowerShell 执行 <code>wsl --shutdown</code> 并重新启动发行版；这会关闭运行中的 WSL 实例，请先保存工作。mirrored 模式可使 Windows 与 WSL 通过 localhost 互访，<code>autoProxy</code> 则将 Windows HTTP 代理设置提供给 WSL。细节及支持版本请以 <a class="link"   target="_blank" rel="noopener" href="https://learn.microsoft.com/windows/wsl/networking" >Microsoft WSL 网络文档<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> 和 <a class="link"   target="_blank" rel="noopener" href="https://learn.microsoft.com/windows/wsl/wsl-config" >WSL 高级配置文档<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> 为准。</p>
+<h2 id="何时才需要调查证书链"><a href="#何时才需要调查证书链" class="headerlink" title="何时才需要调查证书链"></a>何时才需要调查证书链</h2><p>标准 HTTP CONNECT 代理可以建立到 HTTPS 站点的加密隧道。握手错误和超时本身不表示该代理伪造证书。应先判断失败发生在哪个阶段，并确认是否出现明确的证书校验错误，或证书颁发者确实是企业 HTTPS 解密设备。</p>
+<p>如果设备由公司、学校或安全软件管理，只有在确认需要后，才向管理员索取根证书及其官方验证方式。不要导入来源不明的证书，也不要设置 <code>http.sslVerify=false</code>：关闭校验会失去对服务器证书的验证，可能暴露于中间人攻击。</p>
+<h2 id="HTTPS-代理不可用时再考虑-SSH"><a href="#HTTPS-代理不可用时再考虑-SSH" class="headerlink" title="HTTPS 代理不可用时再考虑 SSH"></a>HTTPS 代理不可用时再考虑 SSH</h2><p>若已经在 GitHub 配置 SSH key，可以检查网络是否允许 SSH。防火墙阻止 22 端口时，GitHub 文档提供了 SSH over 443 的方式：</p>
+<div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">ssh -T -p 443 git@ssh.github.com</span><br></pre></td></tr></table></figure></div>
+
+<p>连接前核对 <a class="link"   target="_blank" rel="noopener" href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints" >GitHub 官方 SSH 主机指纹<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>。SSH over 443 使用 <code>ssh.github.com</code>，不是 <code>github.com</code>，且也可能被防火墙或代理限制；若 SSH 不适合，继续修复 HTTPS&#x2F;DNS&#x2F;代理路径。<a class="link"   target="_blank" rel="noopener" href="https://docs.github.com/en/authentication/troubleshooting-ssh/using-ssh-over-the-https-port" >GitHub 官方 SSH over HTTPS 端口文档<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p>另有一篇关于 GitHub HTTPS 连接与代理的<a href="/2024/07/22/Github%E4%B8%8A%E4%BC%A0%E4%B8%8B%E8%BD%BD%E7%BD%91%E7%BB%9C%E9%97%AE%E9%A2%98/">排查笔记</a>。</p>
+<h2 id="排查安全边界"><a href="#排查安全边界" class="headerlink" title="排查安全边界"></a>排查安全边界</h2><ul>
+<li>不要通过关闭 TLS 校验来“修好”连接。</li>
+<li>不要把代理密钥、密码、访问令牌、内网 IP 或私有 URL 发到公开讨论区。</li>
+<li>不要因为 <code>SSL_ERROR_SYSCALL</code> 就下载并信任某个陌生根证书。</li>
+<li>NAT 与 mirrored 的代理主机地址不同；先确认模式再选地址。</li>
+</ul>
 
 		</div>
 
@@ -535,13 +550,13 @@
 			<div class="article-copyright-info-container">
     <ul>
         <li><strong>标题:</strong> WSL2 中 `git pull` 失败的 TLS 握手错误排查与解决</li>
-        <li><strong>作者:</strong> moye</li>
+        <li><strong>作者:</strong> Moye</li>
         <li><strong>创建于
                 :</strong> 2025-06-10 01:39:31</li>
         
             <li>
                 <strong>更新于
-                    :</strong> 2025-06-10 01:39:31
+                    :</strong> 2026-12-17 12:00:00
             </li>
         
         <li>
@@ -570,6 +585,22 @@
 				<a href="/tags/Git/">#Git</a>&nbsp;
 			</li>
 			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E4%BB%A3%E7%90%86/">#代理</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E7%BD%91%E7%BB%9C%E6%8E%92%E6%9F%A5/">#网络排查</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/WSL2/">#WSL2</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/TLS/">#TLS</a>&nbsp;
+			</li>
+			
 		</ul>
 		
 
@@ -578,7 +609,7 @@
 
   <nav class="haru-more" aria-label="相关文章">
     <h2>接着读</h2>
-    <a href="/2025/12/04/Git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/">Git常用命令速查手册</a><a href="/2025/12/04/Git%E9%97%AE%E9%A2%98%E8%A7%A3%E6%9E%90/">Git Remote Fetch 配置详解：从原理到实战</a><a href="/2024/07/22/Windows%20Server%E5%AE%89%E8%A3%85Docker%20Compose/">Windows Server安装Docker Compose</a>
+    <a href="/2024/07/22/Github%E4%B8%8A%E4%BC%A0%E4%B8%8B%E8%BD%BD%E7%BD%91%E7%BB%9C%E9%97%AE%E9%A2%98/">GitHub HTTPS 连接超时：Git 代理与网络排查</a><a href="/2025/12/04/Git%E9%97%AE%E9%A2%98%E8%A7%A3%E6%9E%90/">Git Remote Fetch 配置详解：从原理到实战</a><a href="/2025/12/04/Git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/">Git常用命令速查手册</a>
   </nav>
 
 
@@ -679,7 +710,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">WSL2 中 `git pull` 失败的 TLS 握手错误排查与解决</div>
-		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#WSL2-%E4%B8%AD-git-pull-%E5%A4%B1%E8%B4%A5%E7%9A%84-TLS-%E6%8F%A1%E6%89%8B%E9%94%99%E8%AF%AF%E6%8E%92%E6%9F%A5%E4%B8%8E%E8%A7%A3%E5%86%B3"><span class="nav-number">1.</span> <span class="nav-text">WSL2 中 git pull 失败的 TLS 握手错误排查与解决</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%97%AE%E9%A2%98%E5%AE%9A%E4%BD%8D"><span class="nav-number">1.1.</span> <span class="nav-text">问题定位</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88%EF%BC%9A%E4%BF%A1%E4%BB%BB%E4%BB%A3%E7%90%86%E6%A0%B9%E8%AF%81%E4%B9%A6"><span class="nav-number">1.2.</span> <span class="nav-text">解决方案：信任代理根证书</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%A8%E8%8D%90%E6%9B%BF%E4%BB%A3%E6%96%B9%E6%A1%88%EF%BC%9A%E5%88%87%E6%8D%A2%E8%87%B3-SSH-%E5%8D%8F%E8%AE%AE"><span class="nav-number">1.3.</span> <span class="nav-text">推荐替代方案：切换至 SSH 协议</span></a></li></ol></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E5%8C%BA%E5%88%86-DNS%E3%80%81HTTPS-%E5%92%8C-Git"><span class="nav-number">1.</span> <span class="nav-text">先区分 DNS、HTTPS 和 Git</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A3%80%E6%9F%A5-Git-%E4%BB%A3%E7%90%86%EF%BC%8C%E4%BD%86%E5%85%88%E4%B8%8D%E6%94%B9%E5%85%A8%E5%B1%80%E8%AE%BE%E7%BD%AE"><span class="nav-number">2.</span> <span class="nav-text">检查 Git 代理，但先不改全局设置</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#WSL2-%E7%BD%91%E7%BB%9C%E6%A8%A1%E5%BC%8F%E4%BC%9A%E5%BD%B1%E5%93%8D-Windows-%E4%B8%BB%E6%9C%BA%E5%9C%B0%E5%9D%80"><span class="nav-number">3.</span> <span class="nav-text">WSL2 网络模式会影响 Windows 主机地址</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BD%95%E6%97%B6%E6%89%8D%E9%9C%80%E8%A6%81%E8%B0%83%E6%9F%A5%E8%AF%81%E4%B9%A6%E9%93%BE"><span class="nav-number">4.</span> <span class="nav-text">何时才需要调查证书链</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#HTTPS-%E4%BB%A3%E7%90%86%E4%B8%8D%E5%8F%AF%E7%94%A8%E6%97%B6%E5%86%8D%E8%80%83%E8%99%91-SSH"><span class="nav-number">5.</span> <span class="nav-text">HTTPS 代理不可用时再考虑 SSH</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8E%92%E6%9F%A5%E5%AE%89%E5%85%A8%E8%BE%B9%E7%95%8C"><span class="nav-number">6.</span> <span class="nav-text">排查安全边界</span></a></li></ol>
 
 	</div>
 </div>
@@ -701,7 +732,7 @@
               <span>2022</span>
               -
             
-            2026&nbsp;&nbsp;<img src="/images/haru/sakura.svg" alt="" width="18" height="18" style="display:inline">&nbsp;&nbsp;<a href="/" data-no-swup>moye</a>
+            2026&nbsp;&nbsp;<img src="/images/haru/sakura.svg" alt="" width="18" height="18" style="display:inline">&nbsp;&nbsp;<a href="/" data-no-swup>Moye</a>
             
                 
                 <p class="post-count space-x-0.5">
