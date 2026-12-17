@@ -1,66 +1,47 @@
 ---
-description: "VS Code 清理缓存的几种方法:"
+description: "VS Code 窗口空白、GPU 渲染异常或启动故障时，如何区分可重建缓存和用户数据？本文说明 Windows、macOS、Linux 的缓存路径与安全边界，避免误删设置、扩展和工作区状态。"
 title: VSCode清理缓存完全指南
 date: 2025-11-25 14:15:07
+updated: 2026-12-17 12:00:00
 categories: [开发工具]
-tags: ['VSCode']
+tags: ['VSCode', 'Windows', 'macOS', 'Linux', '缓存']
 ---
 
-VS Code 清理缓存的几种方法:
+VS Code 窗口卡顿或升级后显示异常时，先试命令面板中的 `Developer: Reload Window`。如果是升级后的空白窗口，可以用 `code --disable-gpu` 检查 GPU 加速是否相关。确认要清理前，先保存文件并完全退出 VS Code。
 
-## 1. 通过命令行清理(最彻底)
+**缓存和用户数据不是一回事。** `Cache`、`Code Cache` 等通常可再生成；设置、扩展、工作区状态和扩展数据不应统称“缓存”。不要删除整个 `Code`、`User`、`.vscode` 或扩展目录来尝试提速。
 
-关闭 VS Code 后,手动删除以下目录:
+## 按症状选择最小措施
 
-**Windows:**
-```
-%APPDATA%\Code\Cache
-%APPDATA%\Code\CachedData
-%APPDATA%\Code\Code Cache
-%APPDATA%\Code\GPUCache
-```
+| 情况 | 建议操作 |
+| --- | --- |
+| 一个窗口或扩展暂时无响应 | 运行 `Developer: Reload Window`；检查开发者工具错误 |
+| 更新后窗口空白或渲染异常 | 重启；用 `code --disable-gpu` 作对照；确认后才单独检查 `GPUCache` |
+| 启动异常且已排除扩展 | 完全退出程序后，逐个检查下面列出的应用缓存目录 |
+| 怀疑扩展问题 | 暂时运行 `code --disable-extensions`，再逐个排查扩展；不删除整个扩展安装目录 |
 
-**macOS:**
-```
-~/Library/Application Support/Code/Cache
-~/Library/Application Support/Code/CachedData
-~/Library/Application Support/Code/Code Cache
-~/Library/Application Support/Code/GPUCache
-```
+VS Code 官方 FAQ 提到：若升级后窗口空白，可以检查并删除 `GPUCache`，也可尝试 `--disable-gpu`。[VS Code 官方 FAQ](https://code.visualstudio.com/docs/supporting/faq) 清缓存不是所有卡顿问题的通用解法。
 
-**Linux:**
-```
-~/.config/Code/Cache
-~/.config/Code/CachedData
-~/.config/Code/Code Cache
-~/.config/Code/GPUCache
-```
+## 各平台缓存目录
 
-## 2. 使用内置命令
+请先完全退出 VS Code，在文件管理器中打开对应位置，并只删除确认存在且与故障相关的缓存子目录。Stable、Insiders、便携模式或使用 `--user-data-dir` 的实例可能使用不同目录。
 
-在 VS Code 中按 `F1` 或 `Ctrl/Cmd + Shift + P`,输入并执行:
-- `Developer: Reload Window` - 重新加载窗口
-- `Preferences: Clear Editor History` - 清除编辑器历史
+- **Windows**：`%APPDATA%\Code\Cache`、`%APPDATA%\Code\CachedData`、`%APPDATA%\Code\Code Cache`、`%APPDATA%\Code\GPUCache`。
+- **macOS**：`~/Library/Application Support/Code/Cache`、`CachedData`、`Code Cache`、`GPUCache`。
+- **Linux**：`~/.config/Code/Cache`、`CachedData`、`Code Cache`、`GPUCache`。
 
-## 3. 清理扩展缓存
+若只怀疑 GPU 渲染，先只处理 `GPUCache`。如不确定数据目录，先在 VS Code 执行 `code --locate-user-data-dir` 查看目录，再核对其用途；不要假定自定义启动方式也使用默认路径。[VS Code 命令行文档](https://code.visualstudio.com/docs/configure/command-line)
 
-删除扩展目录下的缓存:
-- **Windows:** `%USERPROFILE%\.vscode\extensions`
-- **macOS/Linux:** `~/.vscode/extensions`
+## 不要误删的目录
 
-可以选择性删除不需要的扩展文件夹。
+- `User/settings.json`、键盘快捷键、代码片段和用户配置不是临时缓存。
+- `User/workspaceStorage` 保存工作区关联状态；`User/globalStorage` 可能包含扩展数据和本地状态。随意清理可能丢失工作区信息、扩展数据或会话状态。
+- `%USERPROFILE%\.vscode\extensions`（macOS/Linux：`~/.vscode/extensions`）是已安装扩展，不是通用缓存目录；先禁用扩展定位问题。
+- 项目里的 `.vscode/` 常包含调试配置、任务和工作区设置，删除它不会清理全局应用缓存。
+- 删除完整用户数据目录可能造成设置、配置、状态或扩展丢失。确需重置时先按官方说明备份。[VS Code 备份与同步文档](https://code.visualstudio.com/docs/configure/settings-sync)
 
-## 4. 重置所有设置(谨慎使用)
+清理后重启并检查原问题是否仍能复现。如没有改善，记录 VS Code 版本、系统、复现步骤和启用的扩展，再按问题调查；不要反复清空所有目录。
 
-如果想完全重置 VS Code,可以删除整个用户数据目录:
-- **Windows:** `%APPDATA%\Code`
-- **macOS:** `~/Library/Application Support/Code`
-- **Linux:** `~/.config/Code`
+## 延伸阅读
 
-**注意:** 这会删除所有设置、扩展和数据,建议先备份。
-
-## 5. 工作区缓存
-
-删除项目中的 `.vscode` 文件夹(如果存在),可以清除项目特定的缓存设置。
-
-清理缓存后重启 VS Code 即可生效。如果遇到 VS Code 运行缓慢或异常,清理缓存通常能解决问题。
+- [WSL2 中 Git TLS 握手失败的排查指南](</2025/06/09/WSL2 中 `git pull` 失败的 TLS 握手错误排查与解决/>)

@@ -5,9 +5,9 @@
 # Site
 title: Moye的日常
 subtitle: 代码写到一半，海风来了
-description: Moye 的个人博客。这里有 Python 和深度学习的实践笔记、量子计算的学习记录，也有写完代码后的生活随笔。
-keywords: Python, 全栈开发, 编程学习, 技术分享, moye12325
-author: moye12325
+description: Moye（GitHub @moye12325）的个人博客，记录 Python 工程与问题排查、人工智能和深度学习实践、量子计算学习笔记，以及开源项目进展。
+keywords: Python, 人工智能, 深度学习, 量子计算, 软件工程, moye12325
+author: Moye
 language: zh-CN
 timezone: Asia/Shanghai
 

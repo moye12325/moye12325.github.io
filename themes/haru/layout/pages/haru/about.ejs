@@ -2,16 +2,19 @@
 <section class="haru-page haru-about">
   <img src="<%= theme.defaults.avatar %>" alt="" width="94" height="94">
   <h1>你好，我是 Moye</h1>
-  <p>在 GitHub 上，我叫 <a href="<%= social.github %>">moye12325</a>。这里放着我的 Python 开发笔记、深度学习课程记录，还有一些关于量子计算的探索。</p>
-  <p>想从头读，可以翻翻<a href="/series/">专题</a>。想看代码之外的日子，可以先读一篇<a href="/journal/">日记</a>。</p>
-  <h2>最近在做</h2>
-  <% for (const p of site.data.projects) { %><p><a href="/projects/#<%= p.id %>"><%= p.name %></a> · <%= p.tagline %>。</p><% } %>
+  <p>我使用网名 Moye，GitHub 账号是 <a href="<%= social.github %>" target="_blank" rel="noopener noreferrer">@moye12325</a>。这个博客整理我在 Python 工程与开发问题排查、人工智能和深度学习课程、量子计算学习中的笔记，也记录正在做的开源项目。</p>
+  <p>课程笔记是个人学习整理，不代表课程作者或官方文档；排错文章会尽量区分实际观察、可复现步骤与可能原因。部分旧笔记需要随软件版本更新，我会在重新核实后标注更新时间。</p>
+  <h2>学习与项目</h2>
+  <p>深度学习与算法笔记可从<a href="/series/">专题</a>开始；自然语言处理有一条<a href="/tags/NLP/">从语言模型到 BERT 微调的阅读路线</a>。AI 邮件工作流可看 <a href="/projects/#mailmind">MailMind</a>；Python 工具实践可看 <a href="/projects/#provider-hub">Codex Provider Hub</a>。项目状态和代码以对应仓库为准。</p>
   <h2>在这里找到我</h2>
-  <nav><a href="<%= social.github %>">GitHub ↗</a><a href="<%= social.bilibili %>">哔哩哔哩 ↗</a><a href="<%= social.music %>">网易云音乐 ↗</a></nav>
+  <nav><a href="<%= social.github %>" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="<%= social.bilibili %>" target="_blank" rel="noopener noreferrer">哔哩哔哩 ↗</a><a href="<%= social.music %>" target="_blank" rel="noopener noreferrer">网易云音乐 ↗</a><a href="/contact/">联系与合作 ↗</a></nav>
+  <h2>写作范围</h2>
+  <p>博客包含项目实践、课程笔记、个人随笔，以及标明原作者与来源的翻译整理。学习笔记不是课程授权或专业认证；日记主要是个人记录，并非技术教程。</p>
   <h2>每年写了多少</h2>
   <p>按公开文章统计，不含 AI 日报和加密文章。</p>
   <% const years = haru().years; const max = Math.max(...Array.from(years.values(), list => list.length)); %>
   <% for (const [year, list] of years) { %>
     <a class="haru-year" href="/archives/<%= year %>/"><%= year %><span style="width:<%= list.length / max * 100 %>%"></span><b><%= list.length %> 篇</b></a>
   <% } %>
+<p>关于作者、博客主题及联系渠道的说明，也可以通过 <a href="/contact/">联系页面</a> 查看。</p>
 </section>

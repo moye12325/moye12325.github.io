@@ -91,7 +91,7 @@ hexo.extend.filter.register('before_generate', function () {
     ]);
   }
   extendView(this, 'pages/page-template', [
-    ['<div class="page-template-content markdown-body">', `<% if (['series','journal','notes','about','projects'].includes(page.haru)) { %>
+    ['<div class="page-template-content markdown-body">', `<% if (['series','journal','notes','about','projects','contact'].includes(page.haru)) { %>
       <%- partial('pages/haru/' + page.haru) %>
     <% } else { %>$&`],
     ['<div class="page-template-comments">', '<% } %>\n\t$&']
