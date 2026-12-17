@@ -15,7 +15,7 @@ info:
   # Site subtitle
   subtitle: null
   # Author name
-  author: moye
+  author: Moye
   # Site URL
   url: https://www.kanes.top
 # BASIC INFORMATION <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< end
@@ -220,6 +220,7 @@ navbar:
     项目: { path: /projects/, icon: fa-folder }
     友链: { path: /links/, icon: fa-link }
     关于: { path: /about/, icon: fa-user }
+    联系: { path: /contact/, icon: fa-envelope }
   # Haru loads the local index only when a visitor opens search.
   search:
     enable: false

@@ -228,6 +228,7 @@ description: 文章摘要（可选）
 | 目录 | 说明 |
 |------|------|
 | **`source/about/`** | 👤 关于页面 |
+| **`source/contact/`** | 📬 公开联系与合作方式 |
 | **`source/archives/`** | 📚 归档页面 |
 | **`source/categories/`** | 🏷️ 分类页面 |
 | **`source/tags/`** | 🔖 标签页面 |
@@ -334,6 +335,7 @@ npm run migrate
 
 - GitHub: [@moye12325](https://github.com/moye12325)
 - 博客: [www.kanes.top](https://www.kanes.top)
+- 文章反馈、项目交流与合作沟通: [联系页面](/contact/)（通过博客仓库的 GitHub Discussions 公开联系；目前没有公布商务邮箱或可核验的流量报价）
 
 ## 🙏 致谢
 

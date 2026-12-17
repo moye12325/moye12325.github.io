@@ -47,7 +47,7 @@
     <section class="haru-profile">
       <a href="<%= url_for(links['关于'].path) %>"><img src="<%= theme.defaults.avatar %>" width="94" height="94" alt="关于 Moye"></a>
       <h2>Moye</h2>
-      <p>写代码，也记录生活。</p>
+      <p>Python、AI 与量子计算实践</p>
       <div class="haru-counts">
         <% for (const [name, count] of [['归档', site.posts.length], ['分类', site.categories.length], ['标签', shelf.tags.length]]) { %>
           <a href="<%= url_for(links['探索'].submenus[name]) %>"><b><%= count %></b><%= name === '归档' ? '文章' : name %></a>

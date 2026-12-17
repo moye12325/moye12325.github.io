@@ -129,6 +129,23 @@ for (const scene of ['morning','coast','dusk','night']) {
 }
 check(missing.includes('haru-missing') && missing.includes('href="/blog/"') && missing.includes('haru-search-trigger'), '404 页面缺少返回博客或搜索入口');
 check(home.includes('class="tide"') && home.includes('class="command" href="/blog/"'), '光波主页应直接进入博客');
+check(home.includes('href="/about/"') && home.includes('href="/contact/"'), '入口页应提供作者和联系页面入口');
+const blogProfile = read('blog/index.html');
+check(blogProfile.includes('Python、AI 与量子计算实践'), '博客侧栏定位应与作者介绍相符');
+const about = read('about/index.html');
+const contact = read('contact/index.html');
+check(about.includes('href="/contact/"') && about.includes('Python') && about.includes('AI'), '关于页面应说明定位并提供联系入口');
+check(about.includes('href="/projects/#mailmind"') && about.includes('深度学习') && about.includes('量子计算'), '作者简介应将真实项目和主要主题相连');
+check(contact.includes('GitHub Discussions') && contact.includes('公开') && contact.includes('商务'), '联系页面应说明公开渠道和合作方式');
+check(contact.includes('href="https://github.com/moye12325/moye12325.github.io/discussions/categories/q-a"'), '联系页应提供可核验的公开渠道');
+const vscodeGuide = fs.readFileSync(path.join(source, 'vscode清理缓存.md'), 'utf8');
+check(vscodeGuide.includes('CachedData') && vscodeGuide.includes('workspaceStorage') && vscodeGuide.includes('不应统称'), 'VS Code 清理指南应区分缓存和用户数据');
+const wslGuide = fs.readFileSync(path.join(source, 'WSL2 中 `git pull` 失败的 TLS 握手错误排查与解决.md'), 'utf8');
+check(wslGuide.includes('NAT') && wslGuide.includes('中间人') && wslGuide.includes('不能证明'), 'WSL2 TLS 指南应区分网络模式和证书拦截证据');
+check(wslGuide.includes('networking') && wslGuide.includes('git-scm.com/docs/git-config'), 'WSL2 TLS 指南应引用官方配置文档');
+const githubGuide = fs.readFileSync(path.join(source, 'Github上传下载网络问题.md'), 'utf8');
+check(githubGuide.includes('git config --show-origin') && githubGuide.includes('http.sslVerify=false') && githubGuide.includes('git-scm.com/docs/git-config'), 'GitHub 网络指南应避免危险操作并提供官方依据');
+check(githubGuide.includes('slug: Github上传下载网络问题') && githubGuide.includes('WSL2 中 Git TLS 失败'), 'GitHub 网络指南应保留原有网址并链接到 WSL2 排错文');
 if (files.has('blog/index.html')) {
   const blog = read('blog/index.html');
   check(blog.includes('class="haru-sky"') && blog.includes('class="haru-list"'), '博客首页缺少樱花海岸或文章列表');
@@ -221,7 +238,7 @@ for (const file of html) {
     check(files.has(href) || files.has((href && !href.endsWith('/') ? href + '/' : href) + 'index.html'), `${file} → /${href}`);
   }});
   parser.end(source);
-  if (file.endsWith('index.html') && !/^(intro|page\/\d+)\/index\.html$/.test(file)) {
+  if (file.endsWith('index.html') && !/^(intro\/index\.html|page\/\d+\/index\.html|index\.html)$/.test(file)) {
     const expected = origin + '/' + file.slice(0, -'index.html'.length);
     check(canonical.length === 1 && decodeURIComponent(canonical[0]) === expected, `${file}: 规范网址缺失、重复或与实际路径不一致`);
   }
@@ -236,7 +253,7 @@ for (const [period, paths] of archives) {
   const expected = publicPaths.filter(url => url.startsWith('/' + period));
   assert.deepEqual(paths.sort(), expected.sort(), `归档 ${period || '全部'} 有遗漏、重复或日期错误`);
 }
-for (const file of ['index.html','blog/index.html','intro/index.html','journal/index.html','series/index.html','projects/index.html','about/index.html','js/haru-search.js','js/haru-reader.js']) {
+for (const file of ['index.html','blog/index.html','intro/index.html','journal/index.html','series/index.html','projects/index.html','about/index.html','contact/index.html','js/haru-search.js','js/haru-reader.js']) {
   check(files.has(file), `缺少 ${file}`);
 }
 assert.equal(problems.size, 0, [...problems].slice(0, 15).join('\n'));
