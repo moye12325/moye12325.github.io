@@ -188,14 +188,14 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2025/12/04/Git%E9%97%AE%E9%A2%98%E8%A7%A3%E6%9E%90/</loc>
+    <loc>https://www.kanes.top/2025/12/04/Git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/</loc>
     <lastmod>2025-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2025/12/04/Git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/</loc>
+    <loc>https://www.kanes.top/2025/12/04/Git%E9%97%AE%E9%A2%98%E8%A7%A3%E6%9E%90/</loc>
     <lastmod>2025-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -349,13 +349,6 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/archives/</loc>
-    <lastmod>2024-10-31</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://www.kanes.top/about/</loc>
     <lastmod>2024-10-31</lastmod>
     <changefreq>monthly</changefreq>
@@ -364,6 +357,13 @@
   
   <url>
     <loc>https://www.kanes.top/categories/</loc>
+    <lastmod>2024-10-31</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.kanes.top/archives/</loc>
     <lastmod>2024-10-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1014,13 +1014,6 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/HW8/</loc>
-    <lastmod>2022-08-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://www.kanes.top/2022/08/16/HW9/</loc>
     <lastmod>2022-08-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -1028,7 +1021,7 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/Introduction%20of%20Deep%20Reinforcement%20Learning%20(RL)/</loc>
+    <loc>https://www.kanes.top/2022/08/16/HW8/</loc>
     <lastmod>2022-08-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1036,6 +1029,13 @@
   
   <url>
     <loc>https://www.kanes.top/2022/08/16/Homework%206%20-%20Generative%20Adversarial%20Network/</loc>
+    <lastmod>2022-08-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.kanes.top/2022/08/16/Introduction%20of%20Deep%20Reinforcement%20Learning%20(RL)/</loc>
     <lastmod>2022-08-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1133,13 +1133,6 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-%E6%B7%B1%E5%BA%A6%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88AlexNet%EF%BC%89/</loc>
-    <lastmod>2022-08-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-%E6%89%B9%E9%87%8F%E8%A7%84%E8%8C%83%E5%8C%96/</loc>
     <lastmod>2022-08-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -1154,7 +1147,7 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%89%E8%8A%82-SoftMax/</loc>
+    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-%E6%B7%B1%E5%BA%A6%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88AlexNet%EF%BC%89/</loc>
     <lastmod>2022-08-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1162,6 +1155,13 @@
   
   <url>
     <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%89%E8%8A%82-%E6%84%9F%E7%9F%A5%E6%9C%BA/</loc>
+    <lastmod>2022-08-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%89%E8%8A%82-SoftMax/</loc>
     <lastmod>2022-08-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1308,13 +1308,6 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E5%8D%95%E5%8F%91%E5%A4%9A%E6%A1%86%E6%A3%80%E6%B5%8B%EF%BC%88SSD%EF%BC%89%E4%B8%8Eyolo/</loc>
-    <lastmod>2022-08-16</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  
-  <url>
     <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E5%B8%B8%E7%94%A8%E5%9B%BE%E5%83%8F%E5%A2%9E%E5%B9%BF%E6%96%B9%E6%B3%95/</loc>
     <lastmod>2022-08-16</lastmod>
     <changefreq>monthly</changefreq>
@@ -1322,7 +1315,7 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E5%BE%AE%E8%B0%83/</loc>
+    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E5%8D%95%E5%8F%91%E5%A4%9A%E6%A1%86%E6%A3%80%E6%B5%8B%EF%BC%88SSD%EF%BC%89%E4%B8%8Eyolo/</loc>
     <lastmod>2022-08-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1330,6 +1323,13 @@
   
   <url>
     <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E6%A0%B7%E5%BC%8F%E8%BF%81%E7%A7%BB/</loc>
+    <lastmod>2022-08-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  
+  <url>
+    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E5%BE%AE%E8%B0%83/</loc>
     <lastmod>2022-08-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
@@ -1364,14 +1364,14 @@
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%BA%8C%E8%8A%82-%E7%A1%AC%E4%BB%B6%E3%80%81CPU%E3%80%81GPU/</loc>
+    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%BA%8C%E8%8A%82-%E5%8F%82%E6%95%B0%E6%9C%8D%E5%8A%A1%E5%99%A8-%E5%88%86%E5%B8%83%E5%BC%8F%E8%AE%A1%E7%AE%97/</loc>
     <lastmod>2022-08-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   
   <url>
-    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%BA%8C%E8%8A%82-%E5%8F%82%E6%95%B0%E6%9C%8D%E5%8A%A1%E5%99%A8-%E5%88%86%E5%B8%83%E5%BC%8F%E8%AE%A1%E7%AE%97/</loc>
+    <loc>https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%BA%8C%E8%8A%82-%E7%A1%AC%E4%BB%B6%E3%80%81CPU%E3%80%81GPU/</loc>
     <lastmod>2022-08-16</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>

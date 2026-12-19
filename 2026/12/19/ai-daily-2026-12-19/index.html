@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Python, 人工智能, 深度学习, 量子计算, 软件工程, moye12325">
+    
+    <meta name="author" content="Moye">
+    
+    <!-- Completely eliminate flash of wrong theme -->
+    <script>
+        (function() {
+            const THEME_KEY = "REDEFINE-THEME-STATUS";
+            const DARK = "dark", LIGHT = "light";
+            
+            // Get preferred theme
+            function getTheme() {
+                try {
+                    const saved = localStorage.getItem(THEME_KEY);
+                    if (saved) {
+                        const { isDark } = JSON.parse(saved);
+                        return isDark ? DARK : LIGHT;
+                    }
+                } catch (e) {}
+                
+                return matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
+            }
+            
+            // Apply theme to document
+            function applyTheme(theme) {
+                const isDark = theme === DARK;
+                const root = document.documentElement;
+                
+                // Set data attribute for CSS variables
+                root.setAttribute("data-theme", theme);
+                
+                // Set classes for compatibility
+                root.classList.add(theme);
+                root.classList.remove(isDark ? LIGHT : DARK);
+                root.style.colorScheme = theme;
+            }
+            
+            // Initial application
+            const theme = getTheme();
+            applyTheme(theme);
+            
+            // Listen for system preference changes
+            matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
+                // Only update if using system preference (no localStorage entry)
+                if (!localStorage.getItem(THEME_KEY)) {
+                    applyTheme(matches ? DARK : LIGHT);
+                }
+            });
+            
+            // Set body classes once DOM is ready
+            if (document.readyState !== "loading") {
+                document.body.classList.add(theme + "-mode");
+            } else {
+                document.addEventListener("DOMContentLoaded", () => {
+                    document.body.classList.add(theme + "-mode");
+                    document.body.classList.remove((theme === DARK ? LIGHT : DARK) + "-mode");
+                });
+            }
+        })();
+    </script>
+    
+    <script>
+  // Swup can enter the blog from a page without a banner.
+  function haruScene(mode) {
+    if (!mode) {
+      try { mode = localStorage.getItem('haru:scene'); } catch {}
+    }
+    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
+    const root = document.documentElement;
+    const dark = root.classList.contains('dark');
+    const hour = new Date().getHours();
+    let scene = mode;
+    if (mode === 'theme') scene = dark ? 'night' : 'coast';
+    if (mode === 'auto') {
+      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
+    }
+    root.dataset.scene = scene;
+    return mode;
+  }
+</script>
+
+
+    <!-- Critical CSS to prevent flash -->
+    <style>
+        :root[data-theme="dark"] {
+            --background-color: #202124;
+            --background-color-transparent: rgba(32, 33, 36, 0.6);
+            --second-background-color: #2d2e32;
+            --third-background-color: #34353a;
+            --third-background-color-transparent: rgba(32, 33, 36, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #ffffff;
+            --second-text-color: #eeeeee;
+            --third-text-color: #bebec6;
+            --fourth-text-color: #999999;
+            --default-text-color: #bebec6;
+            --invert-text-color: #373D3F;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(255, 255, 255, 0.08);
+            --shadow-color-2: rgba(255, 255, 255, 0.05);
+        }
+        
+        :root[data-theme="light"] {
+            --background-color: #fff;
+            --background-color-transparent: rgba(255, 255, 255, 0.6);
+            --second-background-color: #f8f8f8;
+            --third-background-color: #f2f2f2;
+            --third-background-color-transparent: rgba(241, 241, 241, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #16171a;
+            --second-text-color: #2f3037;
+            --third-text-color: #5e5e5e;
+            --fourth-text-color: #eeeeee;
+            --default-text-color: #373D3F;
+            --invert-text-color: #bebec6;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(0, 0, 0, 0.08);
+            --shadow-color-2: rgba(0, 0, 0, 0.05);
+        }
+        
+        body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+        
+        /* Apply body classes as soon as DOM is ready */
+        :root[data-theme="dark"] body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+    </style>
+    
+    <!-- preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    
+    <!--- Seo Part-->
+    
+    
+    <link rel="canonical" href="https://www.kanes.top/2026/12/19/ai-daily-2026-12-19/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+    
+    
+    
+        
+        <meta name="description" content="从 52 条内容中筛选出 12 条重要资讯。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 日报 · 2026-12-19">
+<meta property="og:url" content="https://www.kanes.top/2026/12/19/ai-daily-2026-12-19/">
+<meta property="og:site_name" content="Moye的日常">
+<meta property="og:description" content="从 52 条内容中筛选出 12 条重要资讯。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.kanes.top/images/haru/coast.webp">
+<meta property="article:published_time" content="2026-12-19T01:05:45.000Z">
+<meta property="article:modified_time" content="2026-12-19T01:05:45.000Z">
+<meta property="article:author" content="Moye">
+<meta property="article:tag" content="AI 日报">
+<meta property="article:tag" content="Horizon">
+<meta property="article:tag" content="周刊">
+<meta property="article:tag" content="自动生成">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kanes.top/images/haru/coast.webp">
+    
+    
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="/images/haru/favicon.png" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/haru/favicon.png">
+    <meta name="theme-color" content="#3775bb">
+    <link rel="shortcut icon" href="/images/haru/favicon.png">
+    <!--- Page Info-->
+    
+    <title>
+        
+            AI 日报 · 2026-12-19 | Moye的日常
+        
+    </title>
+
+    
+
+    <!--- Inject Part-->
+    
+
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    
+        
+<link rel="stylesheet" href="/css/build/tailwind.css">
+
+    
+
+    
+<link rel="stylesheet" href="/fonts/GeistMono/geist-mono.css">
+
+    
+<link rel="stylesheet" href="/fonts/Geist/geist.css">
+
+    <!--- Font Part-->
+    
+    
+    
+    
+    
+    
+
+    <script id="hexo-configurations">
+    window.config = {"hostname":"www.kanes.top","root":"/","language":"zh-CN"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.85,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":false,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":true,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#3775bb","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"290px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":false,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/haru/coast.webp","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/haru/coast.webp","dark":"/images/haru/night.webp"},"title":null,"subtitle":{"text":[],"hitokoto":{"enable":false,"show_author":true,"api":"https://v1.hitokoto.cn/?c=a&c=d&c=i&c=k"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/moye12325","instagram":null,"zhihu":null,"twitter":null,"email":null,"music":"https://music.163.com/#/user/home?id=609685181","bilibili":"https://space.bilibili.com/180380237"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","style":{"light":"neutral","dark":"dark"}}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#e7f6ff","right":"#fff0f6","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-house"},"博客":{"path":"/blog/","icon":"fa-book-open"},"探索":{"icon":"fa-folders","submenus":{"专题":"/series/","日记":"/journal/","归档":"/archives/","分类":"/categories/","标签":"/tags/"}},"随笔":{"path":"/categories/随笔/","icon":"fa-pen-nib"},"AI日报":{"path":"/categories/AI日报/","icon":"fa-newspaper"},"项目":{"path":"/projects/","icon":"fa-folder"},"友链":{"path":"/links/","icon":"fa-link"},"关于":{"path":"/about/","icon":"fa-user"},"联系":{"path":"/contact/","icon":"fa-envelope"}},"search":{"enable":false,"preload":false}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":false,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":110,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
+    window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
+    window.data = {"masonry":false};
+  </script>
+    
+    <link rel="stylesheet" href="/css/haru-icons.css">
+<!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
+<link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Moye的日常","url":"https://www.kanes.top/"},{"@context":"https://schema.org","@type":"BlogPosting","headline":"AI 日报 · 2026-12-19","description":"从 52 条内容中筛选出 12 条重要资讯。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2026/12/19/ai-daily-2026-12-19/"},"author":{"@type":"Person","name":"Moye"},"publisher":{"@type":"Organization","name":"Moye的日常","url":"https://www.kanes.top/"},"datePublished":"2026-12-19T01:05:45.000Z","dateModified":"2026-12-19T01:05:45.000Z","image":"https://www.kanes.top/images/haru/coast.webp","keywords":"AI 日报, 自动生成, Horizon, 周刊"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"AI日报","item":"https://www.kanes.top/categories/AI日报/"},{"@type":"ListItem","position":4,"name":"AI 日报 · 2026-12-19","item":"https://www.kanes.top/2026/12/19/ai-daily-2026-12-19/"}]}]</script></head>
+
+
+
+<body>
+	<div class="progress-bar-container">
+	
+
+	
+	<span class="pjax-progress-bar"></span>
+	<!--        <span class="swup-progress-icon">-->
+	<!--            <i class="fa-solid fa-circle-notch fa-spin"></i>-->
+	<!--        </span>-->
+	
+</div>
+
+<main class="page-container" id="swup">
+
+	
+
+	<div class="main-content-container flex flex-col justify-between min-h-dvh">
+		<div class="main-content-header">
+			<header class="navbar-container haru-header">
+  <div class="navbar-content">
+    <a class="logo-title" href="/" data-no-swup><img src="/images/haru/sakura.svg" alt="" width="33" height="33">Moye的日常</a>
+    <nav class="haru-nav" aria-label="主导航">
+      
+        
+          <a href="/" data-no-swup>
+            <i class="fa-regular fa-house"></i>首页
+          </a>
+        
+      
+        
+          <a href="/blog/">
+            <i class="fa-regular fa-book-open"></i>博客
+          </a>
+        
+      
+        
+          <details>
+            <summary><i class="fa-regular fa-folders"></i>探索<i class="fa-solid fa-chevron-down"></i></summary>
+            <div>
+              <a href="/series/">专题</a>
+            
+              <a href="/journal/">日记</a>
+            
+              <a href="/archives/">归档</a>
+            
+              <a href="/categories/">分类</a>
+            
+              <a href="/tags/">标签</a>
+            </div>
+          </details>
+        
+      
+        
+          <a href="/categories/%E9%9A%8F%E7%AC%94/">
+            <i class="fa-regular fa-pen-nib"></i>随笔
+          </a>
+        
+      
+        
+          <a href="/categories/AI%E6%97%A5%E6%8A%A5/">
+            <i class="fa-regular fa-newspaper"></i>AI日报
+          </a>
+        
+      
+        
+          <a href="/projects/">
+            <i class="fa-regular fa-folder"></i>项目
+          </a>
+        
+      
+        
+          <a href="/links/">
+            <i class="fa-regular fa-link"></i>友链
+          </a>
+        
+      
+        
+          <a href="/about/">
+            <i class="fa-regular fa-user"></i>关于
+          </a>
+        
+      
+        
+          <a href="/contact/">
+            <i class="fa-regular fa-envelope"></i>联系
+          </a>
+        
+      
+    </nav>
+    <div class="haru-actions">
+      <button class="haru-search-trigger" aria-haspopup="dialog" aria-keyshortcuts="/" aria-label="搜索文章"><i class="fa-regular fa-magnifying-glass"></i></button>
+      <button class="haru-mode" aria-label="切换明暗模式"><i class="fa-regular fa-moon"></i><i class="fa-regular fa-sun"></i></button>
+      <button class="navbar-bar" aria-label="切换导航菜单" aria-controls="mobile-navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i><i class="fa-solid fa-x"></i></button>
+    </div>
+  </div>
+  <nav class="navbar-drawer" id="mobile-navigation" aria-label="移动导航">
+    <div class="drawer-navbar-list">
+      
+        
+          <a class="drawer-navbar-item" href="/" data-no-swup><i class="fa-regular fa-house fa-fw"></i>首页</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/blog/"><i class="fa-regular fa-book-open fa-fw"></i>博客</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/series/"><i class="fa-regular fa-folders fa-fw"></i>专题</a>
+        
+          <a class="drawer-navbar-item" href="/journal/"><i class="fa-regular fa-folders fa-fw"></i>日记</a>
+        
+          <a class="drawer-navbar-item" href="/archives/"><i class="fa-regular fa-folders fa-fw"></i>归档</a>
+        
+          <a class="drawer-navbar-item" href="/categories/"><i class="fa-regular fa-folders fa-fw"></i>分类</a>
+        
+          <a class="drawer-navbar-item" href="/tags/"><i class="fa-regular fa-folders fa-fw"></i>标签</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/categories/%E9%9A%8F%E7%AC%94/"><i class="fa-regular fa-pen-nib fa-fw"></i>随笔</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/categories/AI%E6%97%A5%E6%8A%A5/"><i class="fa-regular fa-newspaper fa-fw"></i>AI日报</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/projects/"><i class="fa-regular fa-folder fa-fw"></i>项目</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/links/"><i class="fa-regular fa-link fa-fw"></i>友链</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/about/"><i class="fa-regular fa-user fa-fw"></i>关于</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/contact/"><i class="fa-regular fa-envelope fa-fw"></i>联系</a>
+        
+      
+    </div>
+  </nav>
+  <div class="window-mask"></div>
+</header>
+
+		</div>
+
+		<div class="main-content-body transition-fade-up">
+			
+
+			<div class="main-content">
+				<div class="post-page-container flex relative justify-between box-border w-full h-full">
+	<div class="article-content-container">
+
+		<div class="article-title relative w-full">
+			
+			<div class="w-full flex items-center pt-6 justify-start">
+				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">AI 日报 · 2026-12-19</h1>
+			</div>
+			
+		</div>
+
+		
+		<div class="article-header flex flex-row gap-2 items-center px-2 sm:px-6 md:px-8">
+			<div class="avatar w-[46px] h-[46px] flex-shrink-0 rounded-medium border border-border-color p-[1px]">
+				<img src="/images/haru/avatar.webp">
+			</div>
+			<div class="info flex flex-col justify-between">
+				<div class="author flex items-center">
+					<span class="name text-default-text-color text-lg font-semibold">Moye</span>
+					
+					<span class="author-label ml-1.5 text-xs px-2 py-0.5 rounded-small text-third-text-color border border-shadow-color-1">Lv6</span>
+					
+				</div>
+				<div class="meta-info">
+					<div class="article-meta-info">
+    <span class="article-date article-meta-item">
+        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
+        <span class="desktop">2026-12-19 09:05:45</span>
+        <span class="mobile">2026-12-19 09:05:45</span>
+        <span class="hover-info">创建</span>
+    </span>
+    
+
+    
+        <span class="article-categories article-meta-item">
+            <i class="fa-regular fa-folders"></i>&nbsp;
+            <ul>
+                
+                
+                    
+                        
+                        <li>
+                            <a href="/categories/AI%E6%97%A5%E6%8A%A5/">AI日报</a>&nbsp;
+                        </li>
+                    
+                    
+                
+            </ul>
+        </span>
+    
+    
+        <span class="article-tags article-meta-item">
+            <i class="fa-regular fa-tags"></i>&nbsp;
+            <ul>
+                
+                    <li>
+                        <span>AI 日报</span>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <span>自动生成</span>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <span>Horizon</span>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <span>周刊</span>&nbsp;
+                    </li>
+                
+            </ul>
+        </span>
+    
+
+    
+    
+    
+    
+        <span class="article-pv article-meta-item">
+            <i class="fa-regular fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
+        </span>
+    
+</div>
+
+				</div>
+			</div>
+		</div>
+		
+
+		
+
+
+		
+<div class="haru-reader">
+  <button type="button" data-read="focus" aria-pressed="false">专注阅读</button>
+  <button type="button" data-read="smaller" aria-label="缩小字号">A−</button>
+  <button type="button" data-read="larger" aria-label="放大字号">A+</button>
+  <button type="button" data-read="width" aria-pressed="false">收窄正文</button>
+  <button type="button" data-read="toc" hidden>目录</button>
+</div>
+<div class="haru-resume" hidden>
+  <button type="button" data-read="resume"></button>
+  <button type="button" data-read="dismiss">从头读</button>
+</div>
+
+
+
+		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
+			<blockquote>
+<p>从 52 条内容中筛选出 12 条重要资讯。</p>
+</blockquote>
+<hr>
+<p><strong>AI 实战方法</strong></p>
+<ol>
+<li><a href="#item-ai-practice-1">llm-openai-via-codex 0.1a1：通过 Codex&#x2F;ChatGPT 会话调用模型的 LLM 插件</a> ⭐️ 7.0&#x2F;10</li>
+<li><a href="#item-ai-practice-2">ChatGPT 智能界面的架构拆解：目前只有一句预告</a> ⭐️ 4.0&#x2F;10</li>
+</ol>
+<p><strong>科技新闻</strong></p>
+<ol>
+<li><a href="#item-tech-news-1">CockroachDB 新版本将转为闭源</a> ⭐️ 8.0&#x2F;10</li>
+<li><a href="#item-tech-news-2">Show HN：chonk.cpp 称单张 RTX 3090 上达到 107.9 tok&#x2F;s</a> ⭐️ 8.0&#x2F;10</li>
+<li><a href="#item-tech-news-3">Anthropic 发布研究型编程语言 Rattle</a> ⭐️ 8.0&#x2F;10</li>
+<li><a href="#item-tech-news-4">Redis 确认 GitHub 账号被劫持并涉及包签名密钥</a> ⭐️ 7.0&#x2F;10</li>
+<li><a href="#item-tech-news-5">Immich 发布 v4.0 大版本，社区聚焦备份与远程访问</a> ⭐️ 7.0&#x2F;10</li>
+</ol>
+<p><strong>AI 创作者雷达</strong></p>
+<ol>
+<li><a href="#item-ai-creator-1">Google 发布 Gemini Helium 模型，社区讨论集中在命名混乱</a> ⭐️ 8.0&#x2F;10</li>
+<li><a href="#item-ai-creator-2">OpenAI 发布 GPT-Live-1.2，为 ChatGPT 与 API 加入全双工视频</a> ⭐️ 8.0&#x2F;10</li>
+<li><a href="#item-ai-creator-3">OpenAI 发文：如何衡量人类对 Codex 科研决策的监督</a> ⭐️ 6.0&#x2F;10</li>
+</ol>
+<p><strong>中文周刊</strong></p>
+<ol>
+<li><a href="#item-weekly-1">BestBlogs.dev 第 126 期导读：判断力泡沫</a> ⭐️ 6.0&#x2F;10</li>
+<li><a href="#item-weekly-2">不死鸟 2026 年 12 月每日分享：安卓工具合集</a> ⭐️ 5.0&#x2F;10</li>
+</ol>
+<hr>
+<h2 id="AI-实战方法"><a href="#AI-实战方法" class="headerlink" title="AI 实战方法"></a>AI 实战方法</h2><div id="item-ai-practice-1"></div>
+
+<h3 id="llm-openai-via-codex-0-1a1：通过-Codex-ChatGPT-会话调用模型的-LLM-插件-⭐️-7-0-10"><a href="#llm-openai-via-codex-0-1a1：通过-Codex-ChatGPT-会话调用模型的-LLM-插件-⭐️-7-0-10" class="headerlink" title="llm-openai-via-codex 0.1a1：通过 Codex&#x2F;ChatGPT 会话调用模型的 LLM 插件 ⭐️ 7.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/" >llm-openai-via-codex 0.1a1：通过 Codex&#x2F;ChatGPT 会话调用模型的 LLM 插件<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 7.0&#x2F;10</h3><p>Simon Willison 发布了 LLM 命令行工具的插件 llm-openai-via-codex 0.1a1，这是一个 alpha 版本。该插件借助你已有的 OpenAI Codex&#x2F;ChatGPT 登录会话访问模型，使调用产生的用量计入现有订阅，而不是依赖 API 密钥计费。作者表示，这次发布主要是修复与最新 LLM 版本的兼容性。材料没有给出价格对比、性能数据或完整使用步骤，因此其实际成本效果与稳定性尚未得到验证。</p>
+<p>rss · Simon Willison · 12月18日 07:10</p>
+<p><strong>「怎么用」</strong> 该插件面向已经使用 LLM CLI、并且拥有 ChatGPT&#x2F;Codex 订阅和已登录会话的用户；如果你的日常调用原本依赖 API 密钥计费，可把本插件作为替代接入方式。具体安装命令、支持的模型和配置方式需以 GitHub 仓库及 release 说明为准，本文材料未提供相关内容。由于目前是 0.1a1 alpha 版本，建议先在非关键任务上试用，并留意它与 LLM 当前版本的兼容情况。</p>
+<p><strong>「为什么值得注意」</strong> 对已订阅 ChatGPT 的用户来说，这种省去 API 密钥、直接复用订阅使用额度的路径此前并不常见，因此有实际尝试价值。不过本次更新只是一次兼容性修复，没有新的能力或基准对比；能省多少钱、能否长期稳定使用，目前都还没有证据支持。</p>
+<p><strong>标签</strong>: <code>#llm-cli</code>, <code>#openai</code>, <code>#codex</code>, <code>#chatgpt-subscription</code>, <code>#plugin</code>, <code>#cost-saving</code></p>
+<hr>
+<div id="item-ai-practice-2"></div>
+
+<h3 id="ChatGPT-智能界面的架构拆解：目前只有一句预告-⭐️-4-0-10"><a href="#ChatGPT-智能界面的架构拆解：目前只有一句预告-⭐️-4-0-10" class="headerlink" title="ChatGPT 智能界面的架构拆解：目前只有一句预告 ⭐️ 4.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://openai.com/index/how-we-built-intelligent-ui" >ChatGPT 智能界面的架构拆解：目前只有一句预告<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 4.0&#x2F;10</h3><p>OpenAI 工程博客发布了一条关于 ChatGPT 中 Intelligent UI（智能界面）的链接，正文只有一句话摘要：该功能由四种组件组成：新的响应格式、服务端编译器、客户端运行时和平台原生渲染器。除此之外，链接指向的正文没有实现细节、代码、版本信息、与旧做法的对比或性能数据，因此目前无法判断这套生成式 UI 方案对开发者的实际价值。</p>
+<p>rss · OpenAI Blog · 12月18日 08:00</p>
+<p><strong>「怎么用」</strong> 目前还没有可复用的上手路径：看不到接口形态、SDK 或示例代码，也无法判断它是否对外部开发者开放。若想评估，需要获取该文章正文，重点看新的响应格式规范、服务端编译器如何把模型输出转成界面描述，以及客户端运行时如何调用平台原生渲染器。</p>
+<p><strong>标签</strong>: <code>#openai</code>, <code>#chatgpt</code>, <code>#generative-ui</code>, <code>#architecture</code>, <code>#insufficient-content</code></p>
+<hr>
+<h2 id="科技新闻"><a href="#科技新闻" class="headerlink" title="科技新闻"></a>科技新闻</h2><div id="item-tech-news-1"></div>
+
+<h3 id="CockroachDB-新版本将转为闭源-⭐️-8-0-10"><a href="#CockroachDB-新版本将转为闭源-⭐️-8-0-10" class="headerlink" title="CockroachDB 新版本将转为闭源 ⭐️ 8.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://www.cockroachlabs.com/blog/source-code-protection/" >CockroachDB 新版本将转为闭源<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 8.0&#x2F;10</h3><p>Cockroach Labs 计划将 CockroachDB 的新版本转为闭源，不再以开源形式发布。此举直接影响依赖其源码进行部署、审计和分支维护的用户与厂商。现有材料未说明首个闭源版本、适用许可证及发布时间。</p>
+<p>hackernews · aghuang · 12月18日 20:50 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=50957123" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「先前的许可安排」</strong> 按社区讨论中的梳理，CockroachDB 新版本此前一直以 Business Source License（BSL）发布，其中 23.1.28 被视为最后一个 BSL 版本，并已于 2026 年 4 月重新以 Apache 2.0 授权。此次变更意味着后续新版本将不再沿用“先按 BSL 发布、日后转为开源许可”的路径。</p>
+<p><strong>「对下游用户和分叉维护者的影响」</strong> 对于依赖开源代码而非商业授权的用户，最直接的后果是无法再跟随官方新版本获得可审查、可修改的代码，只能停留在最后的可重新授权版本或转向自行维护的分叉；社区讨论提到 Oxide 仍维护 22.1 分支，Cloudflare 也在为其 Durable Objects 等产品维护 CockroachDB 分叉，这些分支能否持续合入修复将直接影响使用者的安全更新能力。</p>
+<p><strong>「社区讨论」</strong> 有评论者称，23.1.28 是最后一个 Business Source 版本，并于 2026 年 4 月改以 Apache-2.0 授权；Oxide 维护 22.1 分支，Cloudflare 也维护内部 fork 并招聘相关工程师。另有评论将此举归因于商业利益，并争论闭源能否改善安全：一方认为 AI 让逆向分析更容易，另一方则以实践经验反驳，认为源码本身也可能误导漏洞研究。</p>
+<p><strong>标签</strong>: <code>#CockroachDB</code>, <code>#open source licensing</code>, <code>#databases</code>, <code>#software industry</code>, <code>#source-available software</code></p>
+<hr>
+<div id="item-tech-news-2"></div>
+
+<h3 id="Show-HN：chonk-cpp-称单张-RTX-3090-上达到-107-9-tok-s-⭐️-8-0-10"><a href="#Show-HN：chonk-cpp-称单张-RTX-3090-上达到-107-9-tok-s-⭐️-8-0-10" class="headerlink" title="Show HN：chonk.cpp 称单张 RTX 3090 上达到 107.9 tok&#x2F;s ⭐️ 8.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://github.com/V3sr/chonk.cpp" >Show HN：chonk.cpp 称单张 RTX 3090 上达到 107.9 tok&#x2F;s<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 8.0&#x2F;10</h3><p>Show HN 项目 chonk.cpp 是一个开源 LLM 推理引擎，作者报告 Mistral 5 Nano（95B 的 MoE 模型）在单张 RTX 3090 上达到 107.9 tok&#x2F;s。作者在评论区追加了 v1.1：在 32K 上下文下，prefill 从 412.51 提升到 1,625.37 tok&#x2F;s，decode 从 67.63 提升到 79.33 tok&#x2F;s，两次运行均使用 Q8_0 量化与 MTP-2。他还在 Q6_K 下用 4K 混合散文输入测得 prefill 约 1,605 tok&#x2F;s。这些数字均为作者在特定硬件、量化和测试提示下的自测结果，项目仍处于早期阶段，尚无独立复现。</p>
+<p>hackernews · V3sr · 12月18日 19:57 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=50956530" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景」</strong> 像 Mistral 5 Nano 这类 95B 参数的混合专家（MoE）模型，每个 token 只激活部分专家，因此可以借助量化，并把专家权重卸载到系统内存，让模型在只有 24GB 显存的消费级显卡上运行；评论中提到的 Qwen3.8、Inkling-2-Mini（Q4）也属于在 24GB 显存预算下进行本地推理的方案。由于模型规模远超单张显卡的显存，实际吞吐量高度依赖量化位宽（如 Q8_0、Q6_K）以及专家权重在显存和系统内存之间的搬运方式，这也是本地推理引擎比较性能时的常见前提。</p>
+<p><strong>「影响」</strong> 早期第三方报告比作者数据更保守：有用户在单张 RTX 4090 上得到约 70 tok&#x2F;s，在 R9700 上得到约 60 tok&#x2F;s 的 decode 和约 3.2k tok&#x2F;s 的 prefill，并称还需要调优。打算在消费级显卡上本地运行 95B MoE 模型的用户，应先在自己的显卡、后端和量化配置上验证，而不是直接套用作者数字。</p>
+<p><strong>「社区讨论」</strong> 讨论集中在硬件适配与真实体验：有用户询问两张 RTX 5060 Ti 16GB（共 32GB）加 64GB DDR5 的配置能否容纳 95B 模型；另一位在 24GB 显存预算下使用 Qwen3.8 和 Inkling-2-Mini(Q4) 的用户表示，自己目前的 tok&#x2F;s 远低于这一数字，对 Mistral 5 Nano 将 MoE 卸载到系统内存、并支持视觉投影的说法很感兴趣，但更想知道实际使用感受。</p>
+<p><strong>标签</strong>: <code>#LLM inference</code>, <code>#local AI</code>, <code>#GPU optimization</code>, <code>#Mixture-of-Experts</code>, <code>#open-source software</code></p>
+<hr>
+<div id="item-tech-news-3"></div>
+
+<h3 id="Anthropic-发布研究型编程语言-Rattle-⭐️-8-0-10"><a href="#Anthropic-发布研究型编程语言-Rattle-⭐️-8-0-10" class="headerlink" title="Anthropic 发布研究型编程语言 Rattle ⭐️ 8.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://github.com/anthropics/rattle" >Anthropic 发布研究型编程语言 Rattle<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 8.0&#x2F;10</h3><p>Anthropic 已在 GitHub 发布 Rattle，一个处于早期阶段的研究型编程语言及编译器。项目作者在讨论中表示，此次以研究工件形式提前公开，意在分享设计思路并征求语言反馈；现有材料没有说明其生产可用性或适用范围。</p>
+<p>hackernews · guybedo · 12月18日 16:15 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=50953345" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景」</strong> Rattle 是 Anthropic 发布的一门处于早期阶段的研究型编程语言及编译器，其作者在讨论中表示，团队是把它作为研究产物提前公开，以分享设计思路并征求反馈。讨论集中在该语言验证方法所依赖的精化定理（refinement theorem）及其前提假设上，有评论者追问其假定的公平性属于强公平还是弱公平。</p>
+<p><strong>「影响」</strong> 对潜在使用者而言，Rattle 目前更适合作为可供评审和反馈的设计样本，而不是可直接投入生产环境的语言；在验证假设与支持范围尚不清晰前，评估其保证能力需要额外谨慎。</p>
+<p><strong>「社区讨论」</strong> 评论者 johnbender 认为，refinement theorem 的适用性难以评估，尤其文档未清楚说明采用何种公平性假设，而是列出了零散的不支持示例。评论者 nyc_pizzadev 则主张，AI 时代的新语言还应把“人类理解”作为设计支柱，以降低接受阻力；也有开发者借帖发布或提及类似的语言项目。</p>
+<p><strong>标签</strong>: <code>#programming languages</code>, <code>#formal verification</code>, <code>#compilers</code>, <code>#Anthropic</code>, <code>#research artifacts</code></p>
+<hr>
+<div id="item-tech-news-4"></div>
+
+<h3 id="Redis-确认-GitHub-账号被劫持并涉及包签名密钥-⭐️-7-0-10"><a href="#Redis-确认-GitHub-账号被劫持并涉及包签名密钥-⭐️-7-0-10" class="headerlink" title="Redis 确认 GitHub 账号被劫持并涉及包签名密钥 ⭐️ 7.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://knoxcall.com/blog/article/redis-github-breach-package-signing-key" >Redis 确认 GitHub 账号被劫持并涉及包签名密钥<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 7.0&#x2F;10</h3><p>Redis 确认其 GitHub 环境发生安全事件：账号遭到劫持，并涉及一个用于软件包签名的密钥。该消息关系到使用 Redis 软件包及其发布流程的开发者和运维人员，但现有材料未说明受影响的是哪些账号、密钥或制品，也未说明是否已有恶意包发布。Redis 将其描述为一次已确认的入侵，但当前信息不足以核实签名验证或影响范围。</p>
+<p>hackernews · MadrasThorn · 12月18日 20:56 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=50957204" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景」</strong> Horizon 12 月 17 日的日报曾报道，Redis 披露有 26 个客户数据库的 8.4 MB 备份被盗。软件包签名密钥通常用于证明发布包来自项目方，因此一旦 GitHub 账号或 CI&#x2F;CD 凭据被劫持，攻击者可能接触签名流程；当前报道称 Redis 确认了此类 GitHub 入侵，但现有材料未说明它与前述备份失窃是否属于同一事件，也未提供密钥类型或受影响范围。</p>
+<p><strong>「影响」</strong> 包签名密钥决定下游能否把 Redis 发布的制品确认为官方版本；在 Redis 说明受影响密钥与制品范围前，依赖 Redis 包的组织无法仅凭现有信息判断是否需要重新验证签名或锁定版本。</p>
+<p><strong>「社区讨论」</strong> 有评论者认为 CI&#x2F;CD 中的密钥是反复出现的薄弱环节，主张对发布软件包、部署基础设施等敏感读写操作引入第二重认证；也有人报告自己的服务器构建脚本本周失败，直到 Redis 公钥下载地址发生变化才恢复。另有评论指出，GitHub 上的工作流和测试是常见攻击面。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a class="link"   target="_blank" rel="noopener" href="https://redis.io/blog/security-incident-redis-development-systems-122026/" >2026-12-17 — Redis 确认 26 个客户数据库的 8.4 MB 备份遭窃取<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#supply-chain-security</code>, <code>#GitHub</code>, <code>#Redis</code>, <code>#CI/CD</code>, <code>#package-signing</code></p>
+<hr>
+<div id="item-tech-news-5"></div>
+
+<h3 id="Immich-发布-v4-0-大版本，社区聚焦备份与远程访问-⭐️-7-0-10"><a href="#Immich-发布-v4-0-大版本，社区聚焦备份与远程访问-⭐️-7-0-10" class="headerlink" title="Immich 发布 v4.0 大版本，社区聚焦备份与远程访问 ⭐️ 7.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://immich.app/blog/v4.0.0-release" >Immich 发布 v4.0 大版本，社区聚焦备份与远程访问<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 7.0&#x2F;10</h3><p>开源自托管照片与视频管理工具 Immich 发布 v4.0 大版本。提供的材料中不包含该版本的具体技术细节、新功能清单或发布时间等说明，因此目前无法确认 v4.0 相对旧版的实际变化。Hacker News 上的讨论围绕实际使用体验展开，涉及备份与恢复流程、从 PhotoPrism 迁移，以及通过 Tailscale 远程访问的可靠性。</p>
+<p>hackernews · crtasm · 12月18日 21:51 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=50957839" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景」</strong> Immich 是一款开源、自托管的照片与视频管理工具，通常以容器形式运行在用户自己的硬件上，被广泛视为 Google Photos 的自托管替代方案。此次发布的是 v4.0 大版本，但所提供的来源页面没有给出具体的功能、版本要求或升级细节；评论区的讨论集中在备份与恢复操作、从 PhotoPrism 迁移以及通过 Tailscale 远程访问等实际使用体验上。</p>
+<p><strong>「社区讨论」</strong> 多位评论者反映，在自托管场景下，备份与恢复体验仍是主要痛点：一位用户称，目前要停止容器并自行编写 shell 脚本，才能备份数据库、媒体和其他目录；恢复同样复杂，因此他担心家人日后无法自行处理。另一位用户报告，全家设备通过 Tailscale 访问“大多数时候”可用，但有时会掉线且需手动重连；他正在考虑把服务迁移到云上以改善备份。也有人询问是否应从 PhotoPrism 切换到 Immich（仅作为只读挂载的照片浏览器），并有一位用户推荐了自己基于 restic 封装的备份工具。上述内容均为个人使用经验与观点，并非对 v4.0 功能的说明。</p>
+<p><strong>标签</strong>: <code>#open source</code>, <code>#self-hosting</code>, <code>#photo management</code>, <code>#software release</code>, <code>#privacy</code></p>
+<hr>
+<h2 id="AI-创作者雷达"><a href="#AI-创作者雷达" class="headerlink" title="AI 创作者雷达"></a>AI 创作者雷达</h2><div id="item-ai-creator-1"></div>
+
+<h3 id="Google-发布-Gemini-Helium-模型，社区讨论集中在命名混乱-⭐️-8-0-10"><a href="#Google-发布-Gemini-Helium-模型，社区讨论集中在命名混乱-⭐️-8-0-10" class="headerlink" title="Google 发布 Gemini Helium 模型，社区讨论集中在命名混乱 ⭐️ 8.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/" >Google 发布 Gemini Helium 模型，社区讨论集中在命名混乱<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 8.0&#x2F;10</h3><p>Google 在官方博客发布了一篇题为“Gemini Helium”的公告，宣布推出新 Gemini 模型。当前材料中没有公告正文，因此关于该模型的能力、定价、上下文长度和可用范围均未得到核实。据材料所述，这条帖子在 Hacker News 获得较高关注（597 分、479 条评论），讨论主要集中在对 Gemini 模型命名体系的理解困难，以及早期基准测试和实践体验的分享：一位评论者称，在其团队运行的多智能体长时程 Minecraft 基准 KradleBench 上，Helium 是表现最好的 Google 模型，适合对延迟敏感的工作；Simon Willison 则提到不同“思考等级”下的输出差异比近期其他模型更明显。以上均为评论者自述，未经独立验证。</p>
+<p>hackernews · _hmj · 12月18日 16:33 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=50953587" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「为何值得关注」</strong> 可以确认的是，Google 发布了新模型，并且社区讨论热烈；但目前只能依据第三方基准自述与零散体验来判断它的实际表现，模型规格与正式效果仍待官方公告文本或其他独立来源确认。</p>
+<p><strong>「内容角度」</strong> 可做角度：从“官方公告缺少关键参数、讨论主要集中在命名体系难以比较”这一落差切入，整理读者目前只能从二手信源确认的信息与无法确认的信息，并说明命名混乱如何增加横向对比竞品模型的成本。</p>
+<p><strong>「社区讨论」</strong> 评论中的共识是 Gemini 的命名让人难以记忆和与其他厂商模型比较，有评论者认为这一品牌问题影响了外界对模型本身的评价。分歧有限，但出现两类具体信号：有评论者引用自建的 KradleBench 结果称，Helium 是延迟敏感型多智能体任务中表现最好的 Google 模型；Simon Willison 指出，其在不同思考等级下的差异较为突出，不过这些均属个人或单一团队的观察。</p>
+<p><strong>标签</strong>: <code>#Gemini</code>, <code>#Google</code>, <code>#model release</code>, <code>#LLM</code>, <code>#benchmarks</code></p>
+<hr>
+<div id="item-ai-creator-2"></div>
+
+<h3 id="OpenAI-发布-GPT-Live-1-2，为-ChatGPT-与-API-加入全双工视频-⭐️-8-0-10"><a href="#OpenAI-发布-GPT-Live-1-2，为-ChatGPT-与-API-加入全双工视频-⭐️-8-0-10" class="headerlink" title="OpenAI 发布 GPT-Live-1.2，为 ChatGPT 与 API 加入全双工视频 ⭐️ 8.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://openai.com/index/introducing-gpt-live-1-2" >OpenAI 发布 GPT-Live-1.2，为 ChatGPT 与 API 加入全双工视频<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 8.0&#x2F;10</h3><p>OpenAI 在官方博客宣布 GPT-Live-1.2 将全双工视频能力带入 ChatGPT 和 OpenAI API，模型可在实时聆听并回应的同时看到用户分享的画面。公告只给出这一功能描述，未提供上线时间表、定价、延迟、画质或时长等具体限制，也没有披露是限量测试还是全面开放，因此实际可用范围和性能尚待确认。</p>
+<p>rss · OpenAI Blog · 12月18日 08:00</p>
+<p><strong>「为何值得关注」</strong> 若该能力按公告所述面向 ChatGPT 与 API 同时提供，实时双向视频交互可能影响依赖低延迟多模态的开发者和消费级使用场景；但目前只有一句官方描述，影响范围尚未证实。</p>
+<p><strong>「内容角度」</strong> 可做角度：梳理 OpenAI 这份公告中明确写了什么、没写什么——全双工视频面向 ChatGPT 与 API，但缺少定价、延迟、时长限制和开放范围，适合做一条“能力已宣布、细节待补”的跟进清单，等待后续文档或实测验证。</p>
+<p><strong>标签</strong>: <code>#OpenAI</code>, <code>#GPT-Live-1.2</code>, <code>#full-duplex video</code>, <code>#multimodal AI</code>, <code>#ChatGPT API</code></p>
+<hr>
+<div id="item-ai-creator-3"></div>
+
+<h3 id="OpenAI-发文：如何衡量人类对-Codex-科研决策的监督-⭐️-6-0-10"><a href="#OpenAI-发文：如何衡量人类对-Codex-科研决策的监督-⭐️-6-0-10" class="headerlink" title="OpenAI 发文：如何衡量人类对 Codex 科研决策的监督 ⭐️ 6.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://openai.com/index/human-oversight-of-ai-research" >OpenAI 发文：如何衡量人类对 Codex 科研决策的监督<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 6.0&#x2F;10</h3><p>OpenAI 在官方博客发布题为《Staying in the loop: Measuring human oversight of agent-mediated AI research》的文章，称要衡量 AI 科研中的人类监督情况：跟踪 Codex 在设计实验时做出的决策，并统计研究者能够识别这些决策的频率。目前原文只给出这一句概述，未披露研究方法、参与人数、具体数据或结论，因此实际发现与影响范围尚不可判断。</p>
+<p>rss · OpenAI Blog · 12月18日 11:30</p>
+<p><strong>「为何值得注意」</strong> 该文的落点不是笼统的“人类在环”，而是 Codex 在实验设计环节的具体决策能否被研究者察觉，这直接对应 AI 代理承担科研任务时的监督场景。但由于结果尚未公布，目前不能据此判断监督状况是否出现实质变化。</p>
+<p><strong>「内容角度」</strong> 可做角度：以“研究者能否分辨哪些实验设计决策出自 Codex”为切口，介绍把“人类监督”从口号变成可测量指标的这一思路，并说明其前提与方法仍待官方披露，避免在数据缺位时预设监督有效或失效的结论。</p>
+<p><strong>标签</strong>: <code>#AI Agents</code>, <code>#Human Oversight</code>, <code>#Codex</code>, <code>#AI Research</code>, <code>#Evaluation</code></p>
+<hr>
+<h2 id="中文周刊"><a href="#中文周刊" class="headerlink" title="中文周刊"></a>中文周刊</h2><div id="item-weekly-1"></div>
+
+<h3 id="BestBlogs-dev-第-126-期导读：判断力泡沫-⭐️-6-0-10"><a href="#BestBlogs-dev-第-126-期导读：判断力泡沫-⭐️-6-0-10" class="headerlink" title="BestBlogs.dev 第 126 期导读：判断力泡沫 ⭐️ 6.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://dujian.net/columns/ai-featured-weekly/issues/2026-W51?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=newsletter" >BestBlogs.dev 第 126 期导读：判断力泡沫<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 6.0&#x2F;10</h3><p>这是 BestBlogs.dev 第 126 期 AI 精选周刊，开篇围绕 OpenAI 网站署名文章《判断力泡沫》展开，讨论当听取 AI 建议的注意力成本接近甚至超过收益时，人何时更该自己拿主意。本期列出 10 个亮点，全部与 AI 相关，其中多条涉及 AI 编程、agent 工作流、模型成本与交付效率；MCP 和 Python 生态方向未见明确条目。</p>
+<p>rss · BestBlogs精选 · 12月18日 05:05</p>
+<p><strong>「值得点开」</strong></p>
+<p>快手 AI 夜间移植流程：先在真机平台验收功能，再让 AI 夜间移植到其他平台，团队统计相关需求交付周期平均缩短约 41%；同篇还提到 Block 约 95% 工程师已用 AI 工具，但交付未见明显加快。<br>LangChain 工程助手 Robin 的模型路由：按需求明确程度选择模型，平均每次对话成本比全部使用 Opus 低 42%；同篇还涉及 DeepSeek 的工具并行和 Qoder 归还闲置算力。<br>Ghostty 作者 Mitchell Hashimoto 的智能体审查要求：把改动拆成能单独审查的提交；腾讯广告团队也在 5 个月内从约百万行工程中净删约 30 万行代码，适合关注 AI 编程的可审查性。<br>OpenAI Skydive 与腾讯混元 Hy ASR 3.0：前者可边听人说话边操作电脑并允许人随时接手，后者借助上下文辨认方言和专有名词，重点在「能否及时纠正 AI」。<br>Simon Willison 拆解 GPT-6.3 Astra 动画：文章展示三联画与让画面动起来的代码；同一亮点还提到 Lyria 4 让音乐人保留旋律只换乐器、Gemini 团队请设计师反复修改页面，适合思考 AI 初稿之后的取舍。<br>《判断力泡沫》：Hemanth Asirvatham 与 Elliott Mokski 的思想实验讨论「建议可以免费，听懂它却要占用注意力」，适合思考自己该在哪些判断上坚持拿主意。</p>
+<p><strong>标签</strong>: <code>#判断力泡沫</code>, <code>#AI 与人类判断</code>, <code>#思想实验</code>, <code>#AI 辅助决策</code>, <code>#OpenAI 文章</code></p>
+<hr>
+<div id="item-weekly-2"></div>
+
+<h3 id="不死鸟-2026-年-12-月每日分享：安卓工具合集-⭐️-5-0-10"><a href="#不死鸟-2026-年-12-月每日分享：安卓工具合集-⭐️-5-0-10" class="headerlink" title="不死鸟 2026 年 12 月每日分享：安卓工具合集 ⭐️ 5.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://iui.su/216/" >不死鸟 2026 年 12 月每日分享：安卓工具合集<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 5.0&#x2F;10</h3><p>这是不死鸟“每日分享”栏目的 2026 年 12 月月度合集页面，内容为作者持续投稿的资源与工具更新，并非带期号的专题周刊。页面当前可见 12 月 18 日的两条投稿：多源安卓应用搜索工具「APK 搜索器」，以及安卓应用「AI 全能看图王」。按本栏目对 AI、Skill、MCP、Python 四类的关注范围看，本期 AI 相关内容不多：只有「AI 全能看图王」一条涉及 AI 应用，且是安卓端的看图工具；Skill、MCP、Python 方向没有对应条目。</p>
+<p>rss · 不死鸟月刊分享 · 12月18日 04:59</p>
+<p><strong>标签</strong>: <code>#资源分享</code>, <code>#每日分享</code>, <code>#安卓应用</code>, <code>#工具推荐</code></p>
+<hr>
+<p><em>本文由 <a class="link"   target="_blank" rel="noopener" href="https://github.com/Thysrael/Horizon" >Horizon<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> 自动采集公开信息源生成，摘要与点评为机器产出，链接均指向原文。</em></p>
+<!-- flag of hidden posts -->
+		</div>
+
+		
+		<div class="post-copyright-info w-full my-8 px-2 sm:px-6 md:px-8">
+			<div class="article-copyright-info-container">
+    <ul>
+        <li><strong>标题:</strong> AI 日报 · 2026-12-19</li>
+        <li><strong>作者:</strong> Moye</li>
+        <li><strong>创建于
+                :</strong> 2026-12-19 09:05:45</li>
+        
+            <li>
+                <strong>更新于
+                    :</strong> 2026-12-19 09:05:45
+            </li>
+        
+        <li>
+            <strong>链接:</strong> https://www.kanes.top/2026/12/19/ai-daily-2026-12-19/
+        </li>
+        <li>
+            <strong>
+                版权声明:
+            </strong>
+            
+
+            
+                本文章采用 <a class="license" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY-NC-SA 4.0</a> 进行许可。
+            
+        </li>
+    </ul>
+</div>
+
+		</div>
+		
+
+		
+		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
+			
+			<li class="tag-item mx-0.5">
+				<span>#AI 日报</span>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<span>#自动生成</span>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<span>#Horizon</span>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<span>#周刊</span>&nbsp;
+			</li>
+			
+		</ul>
+		
+
+		
+
+
+
+
+		
+
+
+		
+		<div class="comment-container px-2 sm:px-6 md:px-8 pb-8">
+			<div class="comments-container mt-10 w-full ">
+    <div id="comment-anchor" class="w-full h-2.5"></div>
+    <div class="comment-area-title w-full my-1.5 md:my-2.5 text-xl md:text-3xl font-bold">
+        评论
+    </div>
+    
+
+        
+            
+    <div id="giscus-container"></div>
+    <script data-swup-reload-script defer>
+        async function loadGiscus() {
+            const giscusConfig = {
+                'src': 'https://giscus.app/client.js',
+                'data-repo': 'moye12325/moye12325.github.io',
+                'data-repo-id': 'R_kgDOQMk3jQ',
+                'data-category': 'General',
+                'data-category-id': 'DIC_kwDOQMk3jc4DCzwZ',
+                'data-mapping': 'pathname',
+                'data-strict': '0',
+                'data-reactions-enabled': '1',
+                'data-emit-metadata': '1',
+                'data-theme': 'preferred_color_scheme',
+                'data-lang': 'zh-CN',
+                'data-input-position': 'bottom',
+                'data-loading': 'lazy',
+                'crossorigin': 'anonymous',
+                'async': true
+            }
+            const giscusScript = document.createElement('script');
+            for (const key in giscusConfig) {
+                giscusScript.setAttribute(key, giscusConfig[key]);
+            }
+            document.getElementById('giscus-container').appendChild(giscusScript);
+        }
+        if ('true') {
+            const container = document.getElementById('giscus-container');
+            let loadGiscusTimeout = setTimeout(() => {
+                if (container?.isConnected) loadGiscus();
+                clearTimeout(loadGiscusTimeout);
+            }, 1000);
+        } else {
+            document.addEventListener('DOMContentLoaded', loadGiscus);
+        }
+    </script>
+
+
+        
+        
+    
+</div>
+
+		</div>
+		
+	</div>
+
+	
+	<div class="toc-content-container">
+		<div class="post-toc-wrap">
+	<div class="post-toc">
+		<div class="toc-title">目录</div>
+		<div class="page-title">AI 日报 · 2026-12-19</div>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#AI-%E5%AE%9E%E6%88%98%E6%96%B9%E6%B3%95"><span class="nav-number">1.</span> <span class="nav-text">AI 实战方法</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#llm-openai-via-codex-0-1a1%EF%BC%9A%E9%80%9A%E8%BF%87-Codex-ChatGPT-%E4%BC%9A%E8%AF%9D%E8%B0%83%E7%94%A8%E6%A8%A1%E5%9E%8B%E7%9A%84-LLM-%E6%8F%92%E4%BB%B6-%E2%AD%90%EF%B8%8F-7-0-10"><span class="nav-number">1.1.</span> <span class="nav-text">llm-openai-via-codex 0.1a1：通过 Codex&#x2F;ChatGPT 会话调用模型的 LLM 插件 ⭐️ 7.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#ChatGPT-%E6%99%BA%E8%83%BD%E7%95%8C%E9%9D%A2%E7%9A%84%E6%9E%B6%E6%9E%84%E6%8B%86%E8%A7%A3%EF%BC%9A%E7%9B%AE%E5%89%8D%E5%8F%AA%E6%9C%89%E4%B8%80%E5%8F%A5%E9%A2%84%E5%91%8A-%E2%AD%90%EF%B8%8F-4-0-10"><span class="nav-number">1.2.</span> <span class="nav-text">ChatGPT 智能界面的架构拆解：目前只有一句预告 ⭐️ 4.0&#x2F;10</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A7%91%E6%8A%80%E6%96%B0%E9%97%BB"><span class="nav-number">2.</span> <span class="nav-text">科技新闻</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#CockroachDB-%E6%96%B0%E7%89%88%E6%9C%AC%E5%B0%86%E8%BD%AC%E4%B8%BA%E9%97%AD%E6%BA%90-%E2%AD%90%EF%B8%8F-8-0-10"><span class="nav-number">2.1.</span> <span class="nav-text">CockroachDB 新版本将转为闭源 ⭐️ 8.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Show-HN%EF%BC%9Achonk-cpp-%E7%A7%B0%E5%8D%95%E5%BC%A0-RTX-3090-%E4%B8%8A%E8%BE%BE%E5%88%B0-107-9-tok-s-%E2%AD%90%EF%B8%8F-8-0-10"><span class="nav-number">2.2.</span> <span class="nav-text">Show HN：chonk.cpp 称单张 RTX 3090 上达到 107.9 tok&#x2F;s ⭐️ 8.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Anthropic-%E5%8F%91%E5%B8%83%E7%A0%94%E7%A9%B6%E5%9E%8B%E7%BC%96%E7%A8%8B%E8%AF%AD%E8%A8%80-Rattle-%E2%AD%90%EF%B8%8F-8-0-10"><span class="nav-number">2.3.</span> <span class="nav-text">Anthropic 发布研究型编程语言 Rattle ⭐️ 8.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Redis-%E7%A1%AE%E8%AE%A4-GitHub-%E8%B4%A6%E5%8F%B7%E8%A2%AB%E5%8A%AB%E6%8C%81%E5%B9%B6%E6%B6%89%E5%8F%8A%E5%8C%85%E7%AD%BE%E5%90%8D%E5%AF%86%E9%92%A5-%E2%AD%90%EF%B8%8F-7-0-10"><span class="nav-number">2.4.</span> <span class="nav-text">Redis 确认 GitHub 账号被劫持并涉及包签名密钥 ⭐️ 7.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Immich-%E5%8F%91%E5%B8%83-v4-0-%E5%A4%A7%E7%89%88%E6%9C%AC%EF%BC%8C%E7%A4%BE%E5%8C%BA%E8%81%9A%E7%84%A6%E5%A4%87%E4%BB%BD%E4%B8%8E%E8%BF%9C%E7%A8%8B%E8%AE%BF%E9%97%AE-%E2%AD%90%EF%B8%8F-7-0-10"><span class="nav-number">2.5.</span> <span class="nav-text">Immich 发布 v4.0 大版本，社区聚焦备份与远程访问 ⭐️ 7.0&#x2F;10</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#AI-%E5%88%9B%E4%BD%9C%E8%80%85%E9%9B%B7%E8%BE%BE"><span class="nav-number">3.</span> <span class="nav-text">AI 创作者雷达</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Google-%E5%8F%91%E5%B8%83-Gemini-Helium-%E6%A8%A1%E5%9E%8B%EF%BC%8C%E7%A4%BE%E5%8C%BA%E8%AE%A8%E8%AE%BA%E9%9B%86%E4%B8%AD%E5%9C%A8%E5%91%BD%E5%90%8D%E6%B7%B7%E4%B9%B1-%E2%AD%90%EF%B8%8F-8-0-10"><span class="nav-number">3.1.</span> <span class="nav-text">Google 发布 Gemini Helium 模型，社区讨论集中在命名混乱 ⭐️ 8.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#OpenAI-%E5%8F%91%E5%B8%83-GPT-Live-1-2%EF%BC%8C%E4%B8%BA-ChatGPT-%E4%B8%8E-API-%E5%8A%A0%E5%85%A5%E5%85%A8%E5%8F%8C%E5%B7%A5%E8%A7%86%E9%A2%91-%E2%AD%90%EF%B8%8F-8-0-10"><span class="nav-number">3.2.</span> <span class="nav-text">OpenAI 发布 GPT-Live-1.2，为 ChatGPT 与 API 加入全双工视频 ⭐️ 8.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#OpenAI-%E5%8F%91%E6%96%87%EF%BC%9A%E5%A6%82%E4%BD%95%E8%A1%A1%E9%87%8F%E4%BA%BA%E7%B1%BB%E5%AF%B9-Codex-%E7%A7%91%E7%A0%94%E5%86%B3%E7%AD%96%E7%9A%84%E7%9B%91%E7%9D%A3-%E2%AD%90%EF%B8%8F-6-0-10"><span class="nav-number">3.3.</span> <span class="nav-text">OpenAI 发文：如何衡量人类对 Codex 科研决策的监督 ⭐️ 6.0&#x2F;10</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%AD%E6%96%87%E5%91%A8%E5%88%8A"><span class="nav-number">4.</span> <span class="nav-text">中文周刊</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#BestBlogs-dev-%E7%AC%AC-126-%E6%9C%9F%E5%AF%BC%E8%AF%BB%EF%BC%9A%E5%88%A4%E6%96%AD%E5%8A%9B%E6%B3%A1%E6%B2%AB-%E2%AD%90%EF%B8%8F-6-0-10"><span class="nav-number">4.1.</span> <span class="nav-text">BestBlogs.dev 第 126 期导读：判断力泡沫 ⭐️ 6.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8D%E6%AD%BB%E9%B8%9F-2026-%E5%B9%B4-12-%E6%9C%88%E6%AF%8F%E6%97%A5%E5%88%86%E4%BA%AB%EF%BC%9A%E5%AE%89%E5%8D%93%E5%B7%A5%E5%85%B7%E5%90%88%E9%9B%86-%E2%AD%90%EF%B8%8F-5-0-10"><span class="nav-number">4.2.</span> <span class="nav-text">不死鸟 2026 年 12 月每日分享：安卓工具合集 ⭐️ 5.0&#x2F;10</span></a></li></ol></li></ol>
+
+	</div>
+</div>
+	</div>
+	
+</div>
+			</div>
+
+			
+		</div>
+
+		<div class="main-content-footer">
+			<footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
+    <div class="info-container py-3 text-center">
+        
+        <div class="text-center">
+            &copy;
+            
+              <span>2022</span>
+              -
+            
+            2026&nbsp;&nbsp;<img src="/images/haru/sakura.svg" alt="" width="18" height="18" style="display:inline">&nbsp;&nbsp;<a href="/" data-no-swup>Moye</a>
+            
+                
+                <p class="post-count space-x-0.5">
+                    <span>
+                        共撰写了 197 篇文章
+                    </span>
+                    
+                </p>
+            
+        </div>
+        
+            <script async data-swup-reload-script src="https://cn.vercount.one/js"></script>
+            <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
+                
+                    <span id="busuanzi_container_site_uv" class="lg:!block">
+                        <span class="text-sm">访问人数</span>
+                        <span id="busuanzi_value_site_uv"></span>
+                    </span>
+                
+                
+                    <span id="busuanzi_container_site_pv" class="lg:!block">
+                        <span class="text-sm">总访问量</span>
+                        <span id="busuanzi_value_site_pv"></span>
+                    </span>
+                
+            </div>
+        
+        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
+            <span class="lg:block text-sm">由 <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="relative top-[2px] inline-block align-baseline" version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" class="text-base" href="https://hexo.io">Hexo</a> 驱动</span>
+            <span class="text-sm lg:block">主题&nbsp;<a class="text-base" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.8.5</a></span>
+        </div>
+        
+            <div class="icp-info my-1"><a target="_blank" rel="nofollow" href="
+                
+                    https://beian.miit.gov.cn/
+                
+                ">浙ICP备2024104483号-1</a></div>
+        
+        
+        
+        
+        
+    </div>  
+</footer>
+		</div>
+	</div>
+
+	
+	<div class="post-tools">
+		<div class="post-tools-container">
+	<ul class="article-tools-list">
+		<!-- TOC aside toggle -->
+		
+		<li class="right-bottom-tools page-aside-toggle">
+			<i class="fa-regular fa-outdent"></i>
+		</li>
+		
+
+		<!-- go comment -->
+		
+		<li class="go-comment">
+			<i class="fa-regular fa-comments"></i>
+		</li>
+		
+	</ul>
+</div>
+	</div>
+	
+
+	<div class="right-side-tools-container">
+		<div class="side-tools-container">
+	<ul class="hidden-tools-list">
+		<li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-plus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-minus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
+			<i class="fa-regular fa-moon"></i>
+		</li>
+
+		<!-- rss -->
+		
+
+		
+
+		<li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
+			<i class="fa-regular fa-arrow-down"></i>
+		</li>
+	</ul>
+
+	<ul class="visible-tools-list">
+		<li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
+			<i class="fa-regular fa-cog "></i>
+		</li>
+		
+		<li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
+			<i class="arrow-up fas fa-arrow-up"></i>
+			<span class="percent"></span>
+		</li>
+		
+		
+	</ul>
+</div>
+	</div>
+
+	<div class="image-viewer-container">
+	<img src="">
+</div>
+
+	
+
+</main>
+
+
+
+<script src="/js/build/libs/Swup.min.js"></script>
+
+<script src="/js/build/libs/SwupSlideTheme.min.js"></script>
+
+<script src="/js/build/libs/SwupScriptsPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupProgressPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupScrollPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupPreloadPlugin.min.js"></script>
+
+<script>
+    const swup = new Swup({
+        plugins: [
+            new SwupScriptsPlugin({
+                optin: true,
+            }),
+            new SwupProgressPlugin(),
+            new SwupScrollPlugin({
+                offset: 80,
+            }),
+            new SwupSlideTheme({
+                mainElement: ".main-content-body",
+            }),
+            new SwupPreloadPlugin(),
+        ],
+        containers: ["#swup"],
+    });
+</script>
+
+
+
+
+	
+<script src="/js/build/tools/imageViewer.js" type="module"></script>
+
+<script src="/js/build/utils.js" type="module"></script>
+
+<script src="/js/build/main.js" type="module"></script>
+
+<script src="/js/build/layouts/navbarShrink.js" type="module"></script>
+
+<script src="/js/build/tools/scrollTopBottom.js" type="module"></script>
+
+<script src="/js/build/tools/lightDarkSwitch.js" type="module"></script>
+
+<script src="/js/build/layouts/categoryList.js" type="module"></script>
+
+
+
+
+
+
+
+    
+<script src="/js/build/layouts/lazyload.js" type="module"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+    
+<script src="/js/build/libs/anime.min.js"></script>
+
+
+
+
+
+    
+<script src="/js/build/tools/tocToggle.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/layouts/toc.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/plugins/tabs.js" type="module" data-swup-reload-script=""></script>
+
+
+
+
+
+
+
+
+
+	
+<script src="/js/haru.js" defer></script>
+</body>
+
+</html>
