@@ -3,15 +3,14 @@
 ## 执行环境
 
 - 启动：2026-12-22。
-- Git worktree：`C:\Users\Kane\orca\workspaces\moye12325.github.io\aspidochelone`。
-- 当前分支：`moye12325/merge-local-worktrees`，从 `708c47fb` 基线整合增长与 SEO 优化；本地改进暂未发布。
-- 其他 worktree 的 `cap_big.txt`、`cap_small.txt` 未复制或改动。
+- Git worktree：已将 `moye12325/merge-local-worktrees` 合并到 `main`（本地合并提交 `ee784693`，基线 `708c47fb`）。SEO 元数据、内容库存保护、JSON-LD 与首页性能改动已整合；尚未推送/部署。
+- 其他 worktree 中的 `cap_big.txt`、`cap_small.txt` 保持原位，未纳入合并。
 
 ## 第 1 月：盘点与基线
 
 | 交付 | 状态 | 证据/说明 |
 |---|---|---|
-| 生产构建与测试基线 | 完成 | `npm test` 15/15 通过；`npm run vercel-build` 通过，当前检查 264 篇、197 条搜索结果、567 个页面、37,335 个站内链接/资源引用。Hexo 对主题在线版本检查有网络超时警告，不影响本地构建。 |
+| 生产构建与测试基线 | 完成 | 合并后在 `main` 执行 `npm ci`、`npm test`（15/15）和 `npm run vercel-build`（通过）；本次检查 264 篇、197 条搜索结果、567 个页面、44,433 个站内链接/资源引用。Hexo 主题在线版本探测有网络超时警告，构建成功；干净安装报告 15 个依赖漏洞（2 moderate、12 high、1 critical），待独立依赖审计，不做自动升级。 |
 | 可重复的公开文章库存导出 | 完成 | `tools/seo/export-content-inventory.js`，从生成 sitemap 与 Hexo post 集合交叉，只导出 195 个 sitemap-listed 文章。 |
 | 逐篇库存 CSV | 初版完成，人工审计未完成 | `content-inventory.csv`。已包含 URL、来源文件、标题、日期、分类、标签、描述、正文长度及粗略结构/链接指标；搜索、证据、优先级列为空，需人工和控制台数据填充。 |
 | 搜索基线说明 | 部分完成 | `2026-12-22-search-baseline.md` 已补充当天 GSC（2026-09-20 至 2026-12-19：124 展示、2 点击、CTR 1.6%、均位 11.9；页面/查询前列）、Bing sitemap（Success，208 URL，最后抓取 12/19）、IndexNow（12/22 最近 17 小时 0，历史 12/17 有 8）和 Site Scan（10 页、0 errors、1 warning）。联系页当前 Bing 已索引，但报 Title too short；其他重点 URL 当前索引状态仍未全部核验。 |
@@ -34,6 +33,7 @@
 
 ## 下一批执行事项
 
+0. 本地 `main` 合并已完成，尚未推送或部署；上线后再做线上 HTML、canonical 与搜索控制台复查。
 1. 取得新的 GSC 页面/查询窗口、Bing 搜索表现、URL Inspection 和 Site Scan warning 详情；按准确日期/筛选记录，不将历史数据冒充当前数据。
 2. 观察已完成的标题/摘要改动上线后搜索引擎实际采用情况；部署前继续保留本地-only 状态，不通过索引请求替代发布。
 3. 对 195 篇库存进行主题/重复意图与来源质量的人工抽样，形成候选编辑队列；现有自动链接/标题信号只用于筛选，不直接决定内容删改。
