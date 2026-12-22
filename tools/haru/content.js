@@ -17,6 +17,23 @@ const summary = post => post.password ? lockedText : plain(post.description || p
 // fall back to the rendered opening paragraph for weak metadata.
 const metadataSummary = post => {
   if (post.password) return lockedText;
+  if (isDaily(post)) {
+    const date = plain(post.title).match(/\d{4}-\d{2}-\d{2}/)?.[0] || post.date?.format?.('YYYY-MM-DD');
+    const prefix = `${date ? `AI 日报 ${date}` : 'AI 日报'}：`;
+    const headlines = [...String(post.content || post.excerpt || '').matchAll(
+      /<a\b[^>]*href=["']#item-[^"']+["'][^>]*>([\s\S]*?)<\/a>/gi
+    )].map(([, headline]) => plain(headline)
+      .replace(/\s*⭐️?\s*\d+(?:\.\d+)?\/10\s*$/u, '')
+      .trim()).filter(Boolean);
+    const selected = [];
+    for (const headline of headlines) {
+      const next = `${prefix}${[...selected, headline].join('；')}。`;
+      if ([...next].length > 160) break;
+      selected.push(headline);
+      if (selected.length === 3) break;
+    }
+    if (selected.length) return `${prefix}${selected.join('；')}。`;
+  }
   const explicit = plain(post.description);
   if (explicit.length >= 50 && !/^https?:\/\//i.test(explicit)) return explicit.slice(0, 160);
   const body = plain(post.content || post.excerpt);

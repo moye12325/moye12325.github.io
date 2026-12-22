@@ -12,10 +12,18 @@ const output = path.join(root, 'public');
 const config = matter(`---\n${fs.readFileSync(path.join(root, '_config.yml'), 'utf8')}\n---`).data;
 const files = new Set(fs.readdirSync(output, {recursive:true, withFileTypes:true}).filter(f => f.isFile())
   .map(f => path.relative(output, path.join(f.parentPath, f.name)).replaceAll('\\', '/')));
+const dailyPages = [...files].filter(file => /^\d{4}\/\d{2}\/\d{2}\/ai-daily-\d{4}-\d{2}-\d{2}\/index\.html$/.test(file));
 const origin = new URL(config.url).origin;
 const read = file => fs.readFileSync(path.join(output, file), 'utf8');
 const problems = new Set();
 const check = (ok, message) => { if (!ok) problems.add(message); };
+for (const file of dailyPages) {
+  const date = file.match(/ai-daily-(\d{4}-\d{2}-\d{2})/)[1];
+  const html = read(file);
+  const description = html.match(/<meta\s+name="description"\s+content="([^"]+)"/i)?.[1] || '';
+  check(description.startsWith(`AI 日报 ${date}：`) && !/从 \d+ 条内容中筛选出/.test(description),
+    `${file}: AI 日报描述应展示该期实际选题，而不是通用条目数`);
+}
 const posts = [];
 for (const file of fs.readdirSync(source, {recursive:true}).filter(f => f.endsWith('.md'))) {
   const {data} = matter.read(path.join(source, file));
@@ -89,6 +97,7 @@ for (const daily of [false,true]) {
 const sitemapRows = xmlRows('sitemap.xml', 'url');
 const sitemap = sitemapRows.map(row => row.loc);
 const mapped = new Set(sitemap.map(loc => decodeURIComponent(new URL(loc).pathname)));
+const inbound = new Map([...mapped].map(url => [url, 0]));
 check(mapped.size === sitemap.length, '站点地图有重复地址');
 check(!mapped.has('/404.html'), '站点地图包含 404 页面');
 for (const row of entries) {
@@ -130,15 +139,20 @@ for (const scene of ['morning','coast','dusk','night']) {
 check(missing.includes('haru-missing') && missing.includes('href="/blog/"') && missing.includes('haru-search-trigger'), '404 页面缺少返回博客或搜索入口');
 check(home.includes('class="tide"') && home.includes('class="command" href="/blog/"'), '光波主页应直接进入博客');
 check(home.includes('href="/about/"') && home.includes('href="/contact/"'), '入口页应提供作者和联系页面入口');
+check(home.includes('<title>Moye的日常｜Python、AI 与开发问题排查</title>') && home.includes('og:title" content="Moye的日常｜Python、AI 与开发问题排查"'), '入口页标题与分享标题应说明网站主题');
 const blogProfile = read('blog/index.html');
 check(blogProfile.includes('Python、AI 与量子计算实践'), '博客侧栏定位应与作者介绍相符');
 const about = read('about/index.html');
 const contact = read('contact/index.html');
+const journal = read('journal/index.html');
+const notes = read('notes/index.html');
 check(about.includes('href="/contact/"') && about.includes('Python') && about.includes('AI'), '关于页面应说明定位并提供联系入口');
+check(about.includes('关于 Moye：Python、AI 与开发实践'), '关于页标题应明确作者与博客主题');
 check(about.includes('href="/projects/#mailmind"') && about.includes('深度学习') && about.includes('量子计算'), '作者简介应将真实项目和主要主题相连');
 check(contact.includes('GitHub Discussions') && contact.includes('公开') && contact.includes('商务'), '联系页面应说明公开渠道和合作方式');
 check(contact.includes('<title>') && contact.includes('联系 Moye：文章反馈与项目合作'), '联系页标题应准确说明联系目的，避免过短');
 check(contact.includes('href="https://github.com/moye12325/moye12325.github.io/discussions/categories/q-a"'), '联系页应提供可核验的公开渠道');
+check(journal.includes('href="/notes/"') && notes.includes('href="/journal/"'), '日记与随笔目录应互相链接，避免随笔页成为孤立的站点地图 URL');
 const vscodeGuide = fs.readFileSync(path.join(source, 'vscode清理缓存.md'), 'utf8');
 check(vscodeGuide.includes('CachedData') && vscodeGuide.includes('workspaceStorage') && vscodeGuide.includes('不应统称'), 'VS Code 清理指南应区分缓存和用户数据');
 const wslGuide = fs.readFileSync(path.join(source, 'WSL2 中 `git pull` 失败的 TLS 握手错误排查与解决.md'), 'utf8');
@@ -218,6 +232,15 @@ for (const file of html) {
   const canonical = [];
   const parser = new Parser({onopentag(name, attrs) {
     if (name === 'link' && attrs.rel === 'canonical') canonical.push(attrs.href);
+    if (name === 'a' && attrs.href) {
+      try {
+        const target = new URL(attrs.href, base);
+        if (target.origin === origin) {
+          const targetPath = decodeURIComponent(target.pathname);
+          if (inbound.has(targetPath)) inbound.set(targetPath, inbound.get(targetPath) + 1);
+        }
+      } catch {}
+    }
     // Redefine 的懒加载图片用 data-src 存真实地址，src 通常是占位图。
     if (name === 'img' || name === 'source') {
       for (const attr of ['src', 'data-src']) {
@@ -253,6 +276,7 @@ for (const file of html) {
   }
 }
 check(archives.has(''), '缺少文章归档');
+for (const [url, count] of inbound) check(count > 0, `站点地图页面没有站内 HTML 链接指向 ${url}`);
 for (const url of publicPaths) {
   const [, year, month] = url.split('/');
   check(archives.has(`${year}/`), `缺少 ${year} 年归档`);

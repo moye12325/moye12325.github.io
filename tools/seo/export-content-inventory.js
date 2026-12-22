@@ -4,6 +4,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const Hexo = require("hexo");
 const matter = require("gray-matter");
+const { metadataSummary } = require("../haru/content");
 
 const root = path.resolve(__dirname, "../..");
 const output = path.join(root, "docs", "seo", "content-inventory.csv");
@@ -80,7 +81,9 @@ async function main() {
       updated_date: post.updated?.format("YYYY-MM-DD") || "",
       categories: list(post.categories?.data || post.categories),
       tags: list(post.tags?.data || post.tags),
-      description: post.description || "",
+      // Match the description emitted in each page's search/social metadata,
+      // including the generated, topic-specific summaries for AI daily posts.
+      description: metadataSummary(post),
       body_chars: body.replace(/\s/g, "").length,
       heading_count: [...body.matchAll(/^#{1,6}\s+/gm)].length,
       code_block_count: countFencedCodeBlocks(body),
