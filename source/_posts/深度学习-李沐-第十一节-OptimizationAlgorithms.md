@@ -1,6 +1,7 @@
 ---
-description: "深度学习-李沐-第十一节-OptimizationAlgorithms 学习笔记与总结"
+description: "李沐《动手学深度学习》课程第十一节优化算法的课件笔记，围绕最优化问题与深度学习训练中的优化方法整理课堂图示，适合配合原课程复习。"
 title: 深度学习-李沐-第十一节-OptimizationAlgorithms
+updated: 2026-12-22 12:01:00
 date: 2022-08-16 15:00:46
 categories: [深度学习]
 tags: ['性能优化', '深度学习', '算法']

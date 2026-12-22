@@ -1,6 +1,6 @@
 <section class="haru-page haru-journal">
   <h1>日记</h1>
-  <p>零零散散的日常，按写下它们的日期排列。<a href="/categories/随笔/">查看所有随笔 →</a></p>
+  <p>零零散散的日常，按写下它们的日期排列。<a href="/notes/">浏览全部随笔 →</a>；也可<a href="/categories/随笔/">按分类查看 →</a></p>
   <% for (const [year, posts] of Map.groupBy(haru().journal, p => date(p.date, 'YYYY'))) { %>
     <h2><%= year %> 年</h2>
     <% for (const post of posts) { %>
