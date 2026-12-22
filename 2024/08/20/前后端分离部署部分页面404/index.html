@@ -7,6 +7,27 @@
     
     <meta name="author" content="Moye">
     
+    <script>
+  // Swup can enter the blog from a page without a banner.
+  function haruScene(mode) {
+    if (!mode) {
+      try { mode = localStorage.getItem('haru:scene'); } catch {}
+    }
+    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
+    const root = document.documentElement;
+    const dark = root.classList.contains('dark');
+    const hour = new Date().getHours();
+    let scene = mode;
+    if (mode === 'theme') scene = dark ? 'night' : 'coast';
+    if (mode === 'auto') {
+      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
+    }
+    root.dataset.scene = scene;
+    return mode;
+  }
+</script>
+
+
     <!-- Completely eliminate flash of wrong theme -->
     <script>
         (function() {
@@ -64,27 +85,6 @@
         })();
     </script>
     
-    <script>
-  // Swup can enter the blog from a page without a banner.
-  function haruScene(mode) {
-    if (!mode) {
-      try { mode = localStorage.getItem('haru:scene'); } catch {}
-    }
-    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
-    const root = document.documentElement;
-    const dark = root.classList.contains('dark');
-    const hour = new Date().getHours();
-    let scene = mode;
-    if (mode === 'theme') scene = dark ? 'night' : 'coast';
-    if (mode === 'auto') {
-      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
-    }
-    root.dataset.scene = scene;
-    return mode;
-  }
-</script>
-
-
     <!-- Critical CSS to prevent flash -->
     <style>
         :root[data-theme="dark"] {
@@ -153,16 +153,16 @@
     
     
         
-        <meta name="description" content="1. 前端路由配置问题：">
+        <meta name="description" content="Vue 等单页应用刷新或直达子路由返回 404 时，检查前端 history fallback、构建 base&#x2F;publicPath 和静态文件路径；API 与跨域问题应分开排查。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="前后端分离部署部分页面404">
 <meta property="og:url" content="https://www.kanes.top/2024/08/20/%E5%89%8D%E5%90%8E%E7%AB%AF%E5%88%86%E7%A6%BB%E9%83%A8%E7%BD%B2%E9%83%A8%E5%88%86%E9%A1%B5%E9%9D%A2404/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="1. 前端路由配置问题：">
+<meta property="og:description" content="Vue 等单页应用刷新或直达子路由返回 404 时，检查前端 history fallback、构建 base&#x2F;publicPath 和静态文件路径；API 与跨域问题应分开排查。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/60e46537d5a62cd3.jpg">
 <meta property="article:published_time" content="2024-08-20T03:07:10.000Z">
-<meta property="article:modified_time" content="2024-08-20T03:07:10.000Z">
+<meta property="article:modified_time" content="2026-12-22T04:00:00.000Z">
 <meta property="article:author" content="Moye">
 <meta property="article:tag" content="Java">
 <meta property="article:tag" content="JavaScript">
@@ -217,7 +217,7 @@
 
     <script id="hexo-configurations">
     window.config = {"hostname":"www.kanes.top","root":"/","language":"zh-CN"};
-    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.85,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":false,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":true,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#3775bb","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"290px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":false,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/haru/coast.webp","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/haru/coast.webp","dark":"/images/haru/night.webp"},"title":null,"subtitle":{"text":[],"hitokoto":{"enable":false,"show_author":true,"api":"https://v1.hitokoto.cn/?c=a&c=d&c=i&c=k"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/moye12325","instagram":null,"zhihu":null,"twitter":null,"email":null,"music":"https://music.163.com/#/user/home?id=609685181","bilibili":"https://space.bilibili.com/180380237"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","style":{"light":"neutral","dark":"dark"}}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#e7f6ff","right":"#fff0f6","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-house"},"博客":{"path":"/blog/","icon":"fa-book-open"},"探索":{"icon":"fa-folders","submenus":{"专题":"/series/","日记":"/journal/","归档":"/archives/","分类":"/categories/","标签":"/tags/"}},"随笔":{"path":"/categories/随笔/","icon":"fa-pen-nib"},"AI日报":{"path":"/categories/AI日报/","icon":"fa-newspaper"},"项目":{"path":"/projects/","icon":"fa-folder"},"友链":{"path":"/links/","icon":"fa-link"},"关于":{"path":"/about/","icon":"fa-user"},"联系":{"path":"/contact/","icon":"fa-envelope"}},"search":{"enable":false,"preload":false}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":false,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":110,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.85,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":false,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":true,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#3775bb","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"290px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":false,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/haru/coast.webp","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/haru/coast.webp","dark":"/images/haru/night.webp"},"title":null,"subtitle":{"text":[],"hitokoto":{"enable":false,"show_author":true,"api":"https://v1.hitokoto.cn/?c=a&c=d&c=i&c=k"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/moye12325","instagram":null,"zhihu":null,"twitter":null,"email":null,"music":"https://music.163.com/#/user/home?id=609685181","bilibili":"https://space.bilibili.com/180380237"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","style":{"light":"neutral","dark":"dark"}}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#e7f6ff","right":"#fff0f6","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-house"},"博客":{"path":"/blog/","icon":"fa-book-open"},"探索":{"icon":"fa-folders","submenus":{"专题":"/series/","开发环境排错":"/guides/dev-environment/","日记":"/journal/","归档":"/archives/","分类":"/categories/","标签":"/tags/"}},"随笔":{"path":"/categories/随笔/","icon":"fa-pen-nib"},"AI日报":{"path":"/categories/AI日报/","icon":"fa-newspaper"},"项目":{"path":"/projects/","icon":"fa-folder"},"友链":{"path":"/links/","icon":"fa-link"},"关于":{"path":"/about/","icon":"fa-user"},"联系":{"path":"/contact/","icon":"fa-envelope"}},"search":{"enable":false,"preload":false}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":false,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":110,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
     window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
     window.data = {"masonry":false};
   </script>
@@ -225,7 +225,7 @@
     <link rel="stylesheet" href="/css/haru-icons.css">
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
-<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Moye的日常","url":"https://www.kanes.top/"},{"@context":"https://schema.org","@type":"BlogPosting","headline":"前后端分离部署部分页面404","description":"1. 前端路由配置问题：","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2024/08/20/%E5%89%8D%E5%90%8E%E7%AB%AF%E5%88%86%E7%A6%BB%E9%83%A8%E7%BD%B2%E9%83%A8%E5%88%86%E9%A1%B5%E9%9D%A2404/"},"author":{"@type":"Person","name":"Moye"},"publisher":{"@type":"Organization","name":"Moye的日常","url":"https://www.kanes.top/"},"datePublished":"2024-08-20T03:07:10.000Z","dateModified":"2024-08-20T03:07:10.000Z","image":"https://www.kanes.top/images/share/60e46537d5a62cd3.jpg","keywords":"Java, JavaScript, 部署, Spring, Nginx"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"Web开发","item":"https://www.kanes.top/categories/Web开发/"},{"@type":"ListItem","position":4,"name":"前后端分离部署部分页面404","item":"https://www.kanes.top/2024/08/20/%E5%89%8D%E5%90%8E%E7%AB%AF%E5%88%86%E7%A6%BB%E9%83%A8%E7%BD%B2%E9%83%A8%E5%88%86%E9%A1%B5%E9%9D%A2404/"}]}]</script></head>
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2024/08/20/%E5%89%8D%E5%90%8E%E7%AB%AF%E5%88%86%E7%A6%BB%E9%83%A8%E7%BD%B2%E9%83%A8%E5%88%86%E9%A1%B5%E9%9D%A2404/#webpage","name":"前后端分离部署部分页面404","url":"https://www.kanes.top/2024/08/20/%E5%89%8D%E5%90%8E%E7%AB%AF%E5%88%86%E7%A6%BB%E9%83%A8%E7%BD%B2%E9%83%A8%E5%88%86%E9%A1%B5%E9%9D%A2404/","description":"Vue 等单页应用刷新或直达子路由返回 404 时，检查前端 history fallback、构建 base/publicPath 和静态文件路径；API 与跨域问题应分开排查。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2024/08/20/%E5%89%8D%E5%90%8E%E7%AB%AF%E5%88%86%E7%A6%BB%E9%83%A8%E7%BD%B2%E9%83%A8%E5%88%86%E9%A1%B5%E9%9D%A2404/#article","headline":"前后端分离部署部分页面404","description":"Vue 等单页应用刷新或直达子路由返回 404 时，检查前端 history fallback、构建 base/publicPath 和静态文件路径；API 与跨域问题应分开排查。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2024/08/20/%E5%89%8D%E5%90%8E%E7%AB%AF%E5%88%86%E7%A6%BB%E9%83%A8%E7%BD%B2%E9%83%A8%E5%88%86%E9%A1%B5%E9%9D%A2404/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2024-08-20T03:07:10.000Z","dateModified":"2026-12-22T04:00:00.000Z","image":"https://www.kanes.top/images/share/60e46537d5a62cd3.jpg","keywords":"Java, JavaScript, 部署, Spring, Nginx","articleSection":"Web开发"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"Web开发","item":"https://www.kanes.top/categories/Web开发/"},{"@type":"ListItem","position":4,"name":"前后端分离部署部分页面404","item":"https://www.kanes.top/2024/08/20/%E5%89%8D%E5%90%8E%E7%AB%AF%E5%88%86%E7%A6%BB%E9%83%A8%E7%BD%B2%E9%83%A8%E5%88%86%E9%A1%B5%E9%9D%A2404/"}]}]</script></head>
 
 
 
@@ -269,6 +269,8 @@
             <summary><i class="fa-regular fa-folders"></i>探索<i class="fa-solid fa-chevron-down"></i></summary>
             <div>
               <a href="/series/">专题</a>
+            
+              <a href="/guides/dev-environment/">开发环境排错</a>
             
               <a href="/journal/">日记</a>
             
@@ -337,6 +339,8 @@
       
         
           <a class="drawer-navbar-item" href="/series/"><i class="fa-regular fa-folders fa-fw"></i>专题</a>
+        
+          <a class="drawer-navbar-item" href="/guides/dev-environment/"><i class="fa-regular fa-folders fa-fw"></i>开发环境排错</a>
         
           <a class="drawer-navbar-item" href="/journal/"><i class="fa-regular fa-folders fa-fw"></i>日记</a>
         
@@ -413,6 +417,13 @@
         <span class="mobile">2024-08-20 11:07:10</span>
         <span class="hover-info">创建</span>
     </span>
+    
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-22 12:00</span>
+            <span class="mobile">2026-12-22 12:00</span>
+            <span class="hover-info">更新</span>
+        </span>
     
 
     
@@ -491,98 +502,26 @@
   <button type="button" data-read="resume"></button>
   <button type="button" data-read="dismiss">从头读</button>
 </div>
-<p class="haru-aged">这篇笔记最后更新于 2024-08-20，部分命令或配置可能随版本变化。</p>
+
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<ol>
-<li><p><strong>前端路由配置问题</strong>：</p>
+			<h2 id="前后端分离部署后部分页面-404：区分前端路由与-API-路径"><a href="#前后端分离部署后部分页面-404：区分前端路由与-API-路径" class="headerlink" title="前后端分离部署后部分页面 404：区分前端路由与 API 路径"></a>前后端分离部署后部分页面 404：区分前端路由与 API 路径</h2><p>如果首页能打开，但刷新或直接访问 Vue 等单页应用的子路由时返回 404，先确认 404 来自 Web 服务器还是前端应用，再检查 history 路由 fallback 和打包资源路径。不要把所有请求都重写到前端入口，否则 API 错误也会被伪装成 HTML 页面。</p>
+<h3 id="先确认响应来自哪一层"><a href="#先确认响应来自哪一层" class="headerlink" title="先确认响应来自哪一层"></a>先确认响应来自哪一层</h3><p>在浏览器开发者工具 Network 中查看失败请求的 URL、状态码、响应头和响应体：</p>
 <ul>
-<li>Vue 通常使用前端路由（如 Vue Router）。确保在部署时服务器能够正确处理这些路由。可以配置 Nginx 或 Apache，将所有未找到的路径重定向到 <code>index.html</code>。</li>
+<li>子页面路径在首页内点击可用、刷新后 404，常见原因是服务器没有把前端 history 路由交给 <code>index.html</code>。</li>
+<li><code>.js</code>、<code>.css</code> 或图片返回 404，检查打包后的实际文件、部署目录和构建时的 <code>base</code>&#x2F;<code>publicPath</code>。</li>
+<li><code>/api/...</code> 返回 404，应检查反向代理路径和后端路由；不要用 SPA fallback 掩盖它。</li>
+<li>API 返回 CORS 错误或浏览器报告 Mixed Content，属于浏览器跨域&#x2F;安全策略问题，不是前端路由 404。</li>
 </ul>
-</li>
-<li><p><strong>Nginx&#x2F;Apache 配置问题</strong>：</p>
-<ul>
-<li>检查 Nginx 或 Apache 的配置文件，确保路径重定向正确。</li>
-<li>确保静态资源路径配置正确。</li>
-</ul>
-</li>
-<li><p><strong>资源路径问题</strong>：</p>
-<ul>
-<li>确认打包后的静态资源路径正确。Vue 项目打包时需要确保 <code>base</code> 配置正确。</li>
-</ul>
-</li>
-<li><p><strong>跨域问题</strong>：</p>
-<ul>
-<li>确保后端服务器设置了正确的跨域策略。</li>
-</ul>
-</li>
-<li><p><strong>打包配置问题</strong>：</p>
-<ul>
-<li>检查 Vue 项目的 <code>vue.config.js</code> 中的 <code>publicPath</code> 设置，确保在生产环境下路径配置正确。</li>
-</ul>
-</li>
-<li><p><strong>缓存问题</strong>：</p>
-<ul>
-<li>清理浏览器缓存，确保加载最新的资源。</li>
-</ul>
-</li>
-</ol>
-<h3 id="解决步骤"><a href="#解决步骤" class="headerlink" title="解决步骤"></a>解决步骤</h3><ul>
-<li><strong>配置 Nginx 示例</strong>：</li>
-</ul>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">server &#123;</span><br><span class="line">    listen 80;</span><br><span class="line">    server_name your_domain.com;</span><br><span class="line"></span><br><span class="line">    location / &#123;</span><br><span class="line">        try_files $uri $uri/ /index.html;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    location /api/ &#123;</span><br><span class="line">        proxy_pass http://localhost:8080; # Spring Boot 运行地址</span><br><span class="line">        proxy_set_header Host $host;</span><br><span class="line">        proxy_set_header X-Real-IP $remote_addr;</span><br><span class="line">        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+<h3 id="Nginx-单页应用路由示例"><a href="#Nginx-单页应用路由示例" class="headerlink" title="Nginx 单页应用路由示例"></a>Nginx 单页应用路由示例</h3><p>确认静态资源已部署到正确目录后，可将页面路由 fallback 配在前端站点的 <code>location /</code>：</p>
+<div class="code-container" data-rel="Nginx"><figure class="iseeu highlight nginx"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">server</span> &#123;</span><br><span class="line">    <span class="attribute">listen</span> <span class="number">80</span>;</span><br><span class="line">    <span class="attribute">server_name</span> example.com;</span><br><span class="line">    <span class="attribute">root</span> /srv/www/example-site/dist;</span><br><span class="line">    <span class="attribute">index</span> index.html;</span><br><span class="line"></span><br><span class="line">    <span class="section">location</span> /api/ &#123;</span><br><span class="line">        <span class="attribute">proxy_pass</span> http://127.0.0.1:8080;</span><br><span class="line">        <span class="attribute">proxy_set_header</span> Host <span class="variable">$host</span>;</span><br><span class="line">        <span class="attribute">proxy_set_header</span> X-Real-IP <span class="variable">$remote_addr</span>;</span><br><span class="line">        <span class="attribute">proxy_set_header</span> X-Forwarded-For <span class="variable">$proxy_add_x_forwarded_for</span>;</span><br><span class="line">        <span class="attribute">proxy_set_header</span> X-Forwarded-Proto <span class="variable">$scheme</span>;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="section">location</span> / &#123;</span><br><span class="line">        <span class="attribute">try_files</span> <span class="variable">$uri</span> <span class="variable">$uri</span>/ /index.html;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
 
-<ul>
-<li><strong>后端跨域设置</strong>：</li>
-</ul>
-<div class="code-container" data-rel="Javascript"><figure class="iseeu highlight javascript"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">@<span class="title class_">Configuration</span></span><br><span class="line">public <span class="keyword">class</span> <span class="title class_">WebConfig</span> implements <span class="title class_">WebMvcConfigurer</span> &#123;</span><br><span class="line"></span><br><span class="line">    @<span class="title class_">Override</span></span><br><span class="line">    public <span class="keyword">void</span> <span class="title function_">addCorsMappings</span>(<span class="params">CorsRegistry registry</span>) &#123;</span><br><span class="line">        registry.<span class="title function_">addMapping</span>(<span class="string">&quot;/**&quot;</span>)</span><br><span class="line">                .<span class="title function_">allowedOrigins</span>(<span class="string">&quot;http://your_domain.com&quot;</span>)</span><br><span class="line">                .<span class="title function_">allowedMethods</span>(<span class="string">&quot;GET&quot;</span>, <span class="string">&quot;POST&quot;</span>, <span class="string">&quot;PUT&quot;</span>, <span class="string">&quot;DELETE&quot;</span>)</span><br><span class="line">                .<span class="title function_">allowCredentials</span>(<span class="literal">true</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-
-<h2 id="404的nginx配置文件"><a href="#404的nginx配置文件" class="headerlink" title="404的nginx配置文件"></a>404的nginx配置文件</h2><div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br></pre></td><td class="code"><pre><span class="line"></span><br><span class="line">server  </span><br><span class="line">&#123;  </span><br><span class="line">listen 80;  </span><br><span class="line">listen 443 ssl http2 ;  </span><br><span class="line">server\_name bi.kanes.top;  </span><br><span class="line">index index.php index.html index.htm default.php default.htm default.html;  </span><br><span class="line">root /www/wwwroot/bi.kanes.top/dist;  </span><br><span class="line">#CERT-APPLY-CHECK--START  </span><br><span class="line">\# 用于SSL证书申请时的文件验证相关配置 -- 请勿删除  </span><br><span class="line">include /www/server/panel/vhost/nginx/well-known/bi.kanes.top.conf;  </span><br><span class="line">#CERT-APPLY-CHECK--END</span><br><span class="line">#SSL-START SSL相关配置，请勿删除或修改下一行带注释的404规则</span><br><span class="line">#error_page 404/404.html;</span><br><span class="line">ssl_certificate    /www/server/panel/vhost/cert/bi.kanes.top/fullchain.pem;</span><br><span class="line">ssl_certificate_key    /www/server/panel/vhost/cert/bi.kanes.top/privkey.pem;</span><br><span class="line">ssl_protocols TLSv1.1 TLSv1.2 TLSv1.3;</span><br><span class="line">ssl_ciphers EECDH+CHACHA20:EECDH+CHACHA20-draft:EECDH+AES128:RSA+AES128:EECDH+AES256:RSA+AES256:EECDH+3DES:RSA+3DES:!MD5;</span><br><span class="line">ssl_prefer_server_ciphers on;</span><br><span class="line">ssl_session_cache shared:SSL:10m;</span><br><span class="line">ssl_session_timeout 10m;</span><br><span class="line">add_header Strict-Transport-Security &quot;max-age=31536000&quot;;</span><br><span class="line">error_page 497  https://$host$request_uri;</span><br><span class="line"></span><br><span class="line">#SSL-END</span><br><span class="line"></span><br><span class="line">#ERROR-PAGE-START  错误页配置，可以注释、删除或修改</span><br><span class="line">#error_page 404 /404.html;</span><br><span class="line">#error_page 502 /502.html;</span><br><span class="line">#ERROR-PAGE-END</span><br><span class="line"></span><br><span class="line">#PHP-INFO-START  PHP引用配置，可以注释或修改</span><br><span class="line">include enable-php-00.conf;</span><br><span class="line">#PHP-INFO-END</span><br><span class="line"></span><br><span class="line">#REWRITE-START URL重写规则引用,修改后将导致面板设置的伪静态规则失效</span><br><span class="line">include /www/server/panel/vhost/rewrite/bi.kanes.top.conf;</span><br><span class="line">#REWRITE-END</span><br><span class="line"></span><br><span class="line">#禁止访问的文件或目录</span><br><span class="line">location ~ ^/(\.user.ini|\.htaccess|\.git|\.env|\.svn|\.project|LICENSE|README.md)</span><br><span class="line">&#123;</span><br><span class="line">    return 404;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">#一键申请SSL证书验证目录相关设置</span><br><span class="line">location ~ \.well-known&#123;</span><br><span class="line">    allow all;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">#禁止在证书验证目录放入敏感文件</span><br><span class="line">if ( $uri ~ &quot;^/\.well-known/.*\.(php|jsp|py|js|css|lua|ts|go|zip|tar\.gz|rar|7z|sql|bak)$&quot; ) &#123;</span><br><span class="line">    return 403;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">location ~ .*\.(gif|jpg|jpeg|png|bmp|swf)$</span><br><span class="line">&#123;</span><br><span class="line">    expires      30d;</span><br><span class="line">    error_log /dev/null;</span><br><span class="line">    access_log /dev/null;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">location ~ .*\.(js|css)?$</span><br><span class="line">&#123;</span><br><span class="line">    expires      12h;</span><br><span class="line">    error_log /dev/null;</span><br><span class="line">    access_log /dev/null;</span><br><span class="line">&#125;</span><br><span class="line">access_log  /www/wwwlogs/bi.kanes.top.log;</span><br><span class="line">error_log  /www/wwwlogs/bi.kanes.top.error.log;</span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-
-<hr>
-<h2 id="分析可能的远因"><a href="#分析可能的远因" class="headerlink" title="分析可能的远因"></a>分析可能的远因</h2><ol>
-<li><p><strong>缺少前端路由配置</strong>：</p>
-<ul>
-<li>确保未匹配路径重定向到 <code>index.html</code>。可以在 <code>server</code> 块中添加以下配置：</li>
-</ul>
-</li>
-</ol>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">location / &#123;</span><br><span class="line">    try_files $uri $uri/ /index.html;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-
-<ol start="2">
-<li><p><strong>PHP 配置</strong>：</p>
-<ul>
-<li><code>include enable-php-00.conf;</code> 这行可能不需要，除非你确实有 PHP 后端。</li>
-</ul>
-</li>
-<li><p><strong>SSL 和重定向</strong>：</p>
-<ul>
-<li>确保 SSL 和重定向配置正确。</li>
-</ul>
-</li>
-</ol>
-<h3 id="修改后的配置示例"><a href="#修改后的配置示例" class="headerlink" title="修改后的配置示例"></a>修改后的配置示例</h3><div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br></pre></td><td class="code"><pre><span class="line">server &#123;</span><br><span class="line">    listen 80;</span><br><span class="line">    listen 443 ssl http2;</span><br><span class="line">    server_name bi.kanes.top;</span><br><span class="line">    index index.html index.htm;</span><br><span class="line">    root /www/wwwroot/bi.kanes.top/dist;</span><br><span class="line"></span><br><span class="line">    # SSL configuration</span><br><span class="line">    ssl_certificate /www/server/panel/vhost/cert/bi.kanes.top/fullchain.pem;</span><br><span class="line">    ssl_certificate_key /www/server/panel/vhost/cert/bi.kanes.top/privkey.pem;</span><br><span class="line">    ssl_protocols TLSv1.1 TLSv1.2 TLSv1.3;</span><br><span class="line">    ssl_ciphers EECDH+CHACHA20:EECDH+AES128:RSA+AES128:EECDH+AES256:RSA+AES256:EECDH+3DES:RSA+3DES:!MD5;</span><br><span class="line">    ssl_prefer_server_ciphers on;</span><br><span class="line">    ssl_session_cache shared:SSL:10m;</span><br><span class="line">    ssl_session_timeout 10m;</span><br><span class="line">    add_header Strict-Transport-Security &quot;max-age=31536000&quot;;</span><br><span class="line">    error_page 497 https://$host$request_uri;</span><br><span class="line"></span><br><span class="line">    # Frontend routing</span><br><span class="line">    location / &#123;</span><br><span class="line">        try_files $uri $uri/ /index.html;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    # Static files caching</span><br><span class="line">    location ~ .*\.(gif|jpg|jpeg|png|bmp|swf)$ &#123;</span><br><span class="line">        expires 30d;</span><br><span class="line">        error_log /dev/null;</span><br><span class="line">        access_log /dev/null;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    location ~ .*\.(js|css)?$ &#123;</span><br><span class="line">        expires 12h;</span><br><span class="line">        error_log /dev/null;</span><br><span class="line">        access_log /dev/null;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    # Log files</span><br><span class="line">    access_log /www/wwwlogs/bi.kanes.top.log;</span><br><span class="line">    error_log /www/wwwlogs/bi.kanes.top.error.log;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-
-<hr>
-<p>这样修改之后解决问题的原因主要是：</p>
-<ol>
-<li><p><strong>前端路由支持</strong>：</p>
-<ul>
-<li><code>try_files $uri $uri/ /index.html;</code> 这行配置确保所有未匹配到的路径都被重定向到 <code>index.html</code>。这对于使用 Vue Router 的单页应用（SPA）非常重要，因为它依赖浏览器的历史记录 API 进行客户端路由。</li>
-</ul>
-</li>
-<li><p><strong>简化配置</strong>：</p>
-<ul>
-<li>移除了不必要的 PHP 配置，避免了可能的误导和干扰。</li>
-</ul>
-</li>
-<li><p><strong>静态资源缓存</strong>：</p>
-<ul>
-<li>为静态文件设置缓存，有助于提高加载速度，但不会影响路由功能。</li>
-</ul>
-</li>
-</ol>
+<p>这里的域名、目录和端口均为示例。<code>proxy_pass</code> 是否保留 <code>/api/</code> 前缀取决于末尾斜杠和后端路由设计；上线前用 <code>nginx -t</code> 检查配置，并分别验证一个前端子路由、一个静态资源和一个 API 请求。Nginx <code>try_files</code> 行为以<a class="link"   target="_blank" rel="noopener" href="https://nginx.org/en/docs/http/ngx_http_core_module.html#try_files" >官方文档<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>为准。</p>
+<h3 id="检查前端构建路径"><a href="#检查前端构建路径" class="headerlink" title="检查前端构建路径"></a>检查前端构建路径</h3><p>部署在域名根路径时，检查构建输出是否引用正确的资源路径；若应用挂在子路径（例如 <code>/app/</code>），要将框架的构建 base&#x2F;publicPath 与服务器挂载目录保持一致。确认 <code>dist/index.html</code> 引用的脚本和样式在部署后都能以 200 返回，再判断是不是路由 fallback 问题。</p>
+<p>不要把 <code>try_files ... /index.html</code> 无差别套到 <code>/api/</code>、下载或私有文件路径；Nginx 的 <code>location</code> 匹配顺序和 <code>proxy_pass</code> 路径转换会影响最终请求目的地。</p>
+<h3 id="CORS-与-Mixed-Content-单独处理"><a href="#CORS-与-Mixed-Content-单独处理" class="headerlink" title="CORS 与 Mixed Content 单独处理"></a>CORS 与 Mixed Content 单独处理</h3><p>浏览器阻止跨域请求时，先看控制台的精确错误和 API 响应头；仅在确有跨源访问需求时配置允许的来源、方法和凭据。HTTPS 页面请求 HTTP API 会触发 Mixed Content，需让 API 走 HTTPS 或同源反向代理。它们不会通过把前端页面 fallback 到 <code>index.html</code> 来修复。</p>
+<p>如果表现是静态文件或目录返回 403，可按<a href="/2024/07/18/%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE--nginx--403/"> Nginx 403 排查指南</a>检查错误日志、worker 用户、文件路径权限与 SELinux。两类错误对应的故障层不同。</p>
 
 		</div>
 
@@ -597,7 +536,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2024-08-20 11:07:10
+                    :</strong> 2026-12-22 12:00:00
             </li>
         
         <li>
@@ -725,9 +664,8 @@
             document.getElementById('giscus-container').appendChild(giscusScript);
         }
         if ('true') {
-            const container = document.getElementById('giscus-container');
             let loadGiscusTimeout = setTimeout(() => {
-                if (container?.isConnected) loadGiscus();
+                loadGiscus();
                 clearTimeout(loadGiscusTimeout);
             }, 1000);
         } else {
@@ -751,7 +689,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">前后端分离部署部分页面404</div>
-		<ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A7%A3%E5%86%B3%E6%AD%A5%E9%AA%A4"><span class="nav-number">1.</span> <span class="nav-text">解决步骤</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#404%E7%9A%84nginx%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6"><span class="nav-number">2.</span> <span class="nav-text">404的nginx配置文件</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%88%86%E6%9E%90%E5%8F%AF%E8%83%BD%E7%9A%84%E8%BF%9C%E5%9B%A0"><span class="nav-number">3.</span> <span class="nav-text">分析可能的远因</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%AE%E6%94%B9%E5%90%8E%E7%9A%84%E9%85%8D%E7%BD%AE%E7%A4%BA%E4%BE%8B"><span class="nav-number">3.1.</span> <span class="nav-text">修改后的配置示例</span></a></li></ol></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%89%8D%E5%90%8E%E7%AB%AF%E5%88%86%E7%A6%BB%E9%83%A8%E7%BD%B2%E5%90%8E%E9%83%A8%E5%88%86%E9%A1%B5%E9%9D%A2-404%EF%BC%9A%E5%8C%BA%E5%88%86%E5%89%8D%E7%AB%AF%E8%B7%AF%E7%94%B1%E4%B8%8E-API-%E8%B7%AF%E5%BE%84"><span class="nav-number">1.</span> <span class="nav-text">前后端分离部署后部分页面 404：区分前端路由与 API 路径</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E7%A1%AE%E8%AE%A4%E5%93%8D%E5%BA%94%E6%9D%A5%E8%87%AA%E5%93%AA%E4%B8%80%E5%B1%82"><span class="nav-number">1.1.</span> <span class="nav-text">先确认响应来自哪一层</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Nginx-%E5%8D%95%E9%A1%B5%E5%BA%94%E7%94%A8%E8%B7%AF%E7%94%B1%E7%A4%BA%E4%BE%8B"><span class="nav-number">1.2.</span> <span class="nav-text">Nginx 单页应用路由示例</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A3%80%E6%9F%A5%E5%89%8D%E7%AB%AF%E6%9E%84%E5%BB%BA%E8%B7%AF%E5%BE%84"><span class="nav-number">1.3.</span> <span class="nav-text">检查前端构建路径</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#CORS-%E4%B8%8E-Mixed-Content-%E5%8D%95%E7%8B%AC%E5%A4%84%E7%90%86"><span class="nav-number">1.4.</span> <span class="nav-text">CORS 与 Mixed Content 单独处理</span></a></li></ol></li></ol>
 
 	</div>
 </div>
@@ -954,6 +892,13 @@
 
 
 
+
+
+  
+<script src="/js/build/libs/Typed.min.js"></script>
+
+  
+<script src="/js/build/plugins/typed.js" type="module"></script>
 
 
 

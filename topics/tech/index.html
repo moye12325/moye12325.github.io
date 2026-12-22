@@ -7,6 +7,42 @@
     
     <meta name="author" content="Moye">
     
+    <script>
+  // Swup can enter the blog from a page without a banner.
+  function haruScene(mode) {
+    if (!mode) {
+      try { mode = localStorage.getItem('haru:scene'); } catch {}
+    }
+    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
+    const root = document.documentElement;
+    const dark = root.classList.contains('dark');
+    const hour = new Date().getHours();
+    let scene = mode;
+    if (mode === 'theme') scene = dark ? 'night' : 'coast';
+    if (mode === 'auto') {
+      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
+    }
+    root.dataset.scene = scene;
+    return mode;
+  }
+</script>
+
+<script id="haru-scene-preload">
+  (() => {
+    haruScene();
+    const scene = document.documentElement.dataset.scene;
+    const mobile = matchMedia('(max-width: 700px)').matches;
+    const file = mobile ? (scene === 'coast' ? 'mobile' : scene + '-mobile') : scene;
+    const link = document.createElement('link');
+    link.rel = 'preload';
+    link.as = 'image';
+    link.fetchPriority = 'high';
+    link.href = '/images/haru/' + file + '.webp';
+    document.head.append(link);
+  })();
+</script>
+
+
     <!-- Completely eliminate flash of wrong theme -->
     <script>
         (function() {
@@ -64,42 +100,6 @@
         })();
     </script>
     
-    <script>
-  // Swup can enter the blog from a page without a banner.
-  function haruScene(mode) {
-    if (!mode) {
-      try { mode = localStorage.getItem('haru:scene'); } catch {}
-    }
-    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
-    const root = document.documentElement;
-    const dark = root.classList.contains('dark');
-    const hour = new Date().getHours();
-    let scene = mode;
-    if (mode === 'theme') scene = dark ? 'night' : 'coast';
-    if (mode === 'auto') {
-      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
-    }
-    root.dataset.scene = scene;
-    return mode;
-  }
-</script>
-
-<script id="haru-scene-preload">
-  (() => {
-    haruScene();
-    const scene = document.documentElement.dataset.scene;
-    const mobile = matchMedia('(max-width: 700px)').matches;
-    const file = mobile ? (scene === 'coast' ? 'mobile' : scene + '-mobile') : scene;
-    const link = document.createElement('link');
-    link.rel = 'preload';
-    link.as = 'image';
-    link.fetchPriority = 'high';
-    link.href = '/images/haru/' + file + '.webp';
-    document.head.append(link);
-  })();
-</script>
-
-
     <!-- Critical CSS to prevent flash -->
     <style>
         :root[data-theme="dark"] {
@@ -168,12 +168,12 @@
     
     
         
-        <meta name="description" content="技术文章，本页收录《一文读懂 LLM 与 Jev》、《让 AI Agent 接管 HTTPS 证书：一次配置，永久免维护》、《双线博客架构：Vercel + 腾讯云 CDN 的免费分流方案》。">
+        <meta name="description" content="技术文章，本页收录《一文读懂 LLM 与 Jev》、《用 AI Agent 自动化 HTTPS 证书同步：acme.sh 多云实践记录》、《双线博客架构：Vercel + 腾讯云 CDN 的免费分流方案》。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="技术文章">
 <meta property="og:url" content="https://www.kanes.top/topics/tech/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="技术文章，本页收录《一文读懂 LLM 与 Jev》、《让 AI Agent 接管 HTTPS 证书：一次配置，永久免维护》、《双线博客架构：Vercel + 腾讯云 CDN 的免费分流方案》。">
+<meta property="og:description" content="技术文章，本页收录《一文读懂 LLM 与 Jev》、《用 AI Agent 自动化 HTTPS 证书同步：acme.sh 多云实践记录》、《双线博客架构：Vercel + 腾讯云 CDN 的免费分流方案》。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/haru/coast.webp">
 <meta property="article:author" content="Moye">
@@ -226,7 +226,7 @@
 
     <script id="hexo-configurations">
     window.config = {"hostname":"www.kanes.top","root":"/","language":"zh-CN"};
-    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.85,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":false,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":true,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#3775bb","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"290px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":false,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/haru/coast.webp","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/haru/coast.webp","dark":"/images/haru/night.webp"},"title":null,"subtitle":{"text":[],"hitokoto":{"enable":false,"show_author":true,"api":"https://v1.hitokoto.cn/?c=a&c=d&c=i&c=k"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/moye12325","instagram":null,"zhihu":null,"twitter":null,"email":null,"music":"https://music.163.com/#/user/home?id=609685181","bilibili":"https://space.bilibili.com/180380237"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","style":{"light":"neutral","dark":"dark"}}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#e7f6ff","right":"#fff0f6","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-house"},"博客":{"path":"/blog/","icon":"fa-book-open"},"探索":{"icon":"fa-folders","submenus":{"专题":"/series/","日记":"/journal/","归档":"/archives/","分类":"/categories/","标签":"/tags/"}},"随笔":{"path":"/categories/随笔/","icon":"fa-pen-nib"},"AI日报":{"path":"/categories/AI日报/","icon":"fa-newspaper"},"项目":{"path":"/projects/","icon":"fa-folder"},"友链":{"path":"/links/","icon":"fa-link"},"关于":{"path":"/about/","icon":"fa-user"},"联系":{"path":"/contact/","icon":"fa-envelope"}},"search":{"enable":false,"preload":false}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":false,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":110,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.85,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":false,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":true,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#3775bb","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"290px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":false,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/haru/coast.webp","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/haru/coast.webp","dark":"/images/haru/night.webp"},"title":null,"subtitle":{"text":[],"hitokoto":{"enable":false,"show_author":true,"api":"https://v1.hitokoto.cn/?c=a&c=d&c=i&c=k"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/moye12325","instagram":null,"zhihu":null,"twitter":null,"email":null,"music":"https://music.163.com/#/user/home?id=609685181","bilibili":"https://space.bilibili.com/180380237"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","style":{"light":"neutral","dark":"dark"}}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#e7f6ff","right":"#fff0f6","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-house"},"博客":{"path":"/blog/","icon":"fa-book-open"},"探索":{"icon":"fa-folders","submenus":{"专题":"/series/","开发环境排错":"/guides/dev-environment/","日记":"/journal/","归档":"/archives/","分类":"/categories/","标签":"/tags/"}},"随笔":{"path":"/categories/随笔/","icon":"fa-pen-nib"},"AI日报":{"path":"/categories/AI日报/","icon":"fa-newspaper"},"项目":{"path":"/projects/","icon":"fa-folder"},"友链":{"path":"/links/","icon":"fa-link"},"关于":{"path":"/about/","icon":"fa-user"},"联系":{"path":"/contact/","icon":"fa-envelope"}},"search":{"enable":false,"preload":false}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":false,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":110,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
     window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
     window.data = {"masonry":false};
   </script>
@@ -234,7 +234,7 @@
     <link rel="stylesheet" href="/css/haru-icons.css">
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
-<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Moye的日常","url":"https://www.kanes.top/"}]</script></head>
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/topics/tech/#webpage","name":"技术","url":"https://www.kanes.top/topics/tech/","description":"Moye（GitHub @moye12325）的个人博客，记录 Python 工程与问题排查、人工智能和深度学习实践、量子计算学习笔记，以及开源项目进展。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}}]</script></head>
 
 
 
@@ -325,6 +325,8 @@
             <div>
               <a href="/series/">专题</a>
             
+              <a href="/guides/dev-environment/">开发环境排错</a>
+            
               <a href="/journal/">日记</a>
             
               <a href="/archives/">归档</a>
@@ -392,6 +394,8 @@
       
         
           <a class="drawer-navbar-item" href="/series/"><i class="fa-regular fa-folders fa-fw"></i>专题</a>
+        
+          <a class="drawer-navbar-item" href="/guides/dev-environment/"><i class="fa-regular fa-folders fa-fw"></i>开发环境排错</a>
         
           <a class="drawer-navbar-item" href="/journal/"><i class="fa-regular fa-folders fa-fw"></i>日记</a>
         
@@ -486,8 +490,8 @@
         <article class="haru-post">
           
           <div class="haru-copy">
-            <h3><a href="/2026/09/11/%E8%AE%A9AI-Agent%E6%8E%A5%E7%AE%A1HTTPS%E8%AF%81%E4%B9%A6-%E4%B8%80%E6%AC%A1%E9%85%8D%E7%BD%AE%E6%B0%B8%E4%B9%85%E5%85%8D%E7%BB%B4%E6%8A%A4/">让 AI Agent 接管 HTTPS 证书：一次配置，永久免维护</a></h3>
-            <p>Let&#39;s Encrypt 证书 + acme.sh + AI Agent 自动化：一个人如何零维护地管理散落在阿里云、腾讯云、七牛云三个平台的 HTTPS 证书，续期、上传、绑定全部自动完成。</p>
+            <h3><a href="/2026/09/11/%E8%AE%A9AI-Agent%E6%8E%A5%E7%AE%A1HTTPS%E8%AF%81%E4%B9%A6-%E4%B8%80%E6%AC%A1%E9%85%8D%E7%BD%AE%E6%B0%B8%E4%B9%85%E5%85%8D%E7%BB%B4%E6%8A%A4/">用 AI Agent 自动化 HTTPS 证书同步：acme.sh 多云实践记录</a></h3>
+            <p>个人多云 HTTPS 证书自动化实践记录：用 acme.sh 和 DNS 验证申请证书，再通过部署流程同步到云服务；说明续期验收、凭据权限和需要人工维护的边界。</p>
             <div class="haru-meta">
               <time datetime="2026-09-11"><i class="fa-regular fa-calendar-days"></i>2026-09-11</time>
               <a href="/categories/%E8%BF%90%E7%BB%B4%E8%87%AA%E5%8A%A8%E5%8C%96/"><i class="fa-regular fa-folder-open"></i>运维自动化</a>
@@ -570,7 +574,7 @@
         <article class="haru-post">
           
           <div class="haru-copy">
-            <h3><a href="/2025/11/25/vscode%E6%B8%85%E7%90%86%E7%BC%93%E5%AD%98/">VSCode清理缓存完全指南</a></h3>
+            <h3><a href="/2025/11/25/vscode%E6%B8%85%E7%90%86%E7%BC%93%E5%AD%98/">VS Code 清理缓存指南：Windows、macOS、Linux 安全步骤</a></h3>
             <p>VS Code 窗口空白、GPU 渲染异常或启动故障时，如何区分可重建缓存和用户数据？本文说明 Windows、macOS、Linux 的缓存路径与安全边界，避免误删设置、扩展和工作区状态。</p>
             <div class="haru-meta">
               <time datetime="2025-11-25"><i class="fa-regular fa-calendar-days"></i>2025-11-25</time>
@@ -825,6 +829,13 @@
 
 
 
+
+
+  
+<script src="/js/build/libs/Typed.min.js"></script>
+
+  
+<script src="/js/build/plugins/typed.js" type="module"></script>
 
 
 

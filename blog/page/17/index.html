@@ -7,6 +7,27 @@
     
     <meta name="author" content="Moye">
     
+    <script>
+  // Swup can enter the blog from a page without a banner.
+  function haruScene(mode) {
+    if (!mode) {
+      try { mode = localStorage.getItem('haru:scene'); } catch {}
+    }
+    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
+    const root = document.documentElement;
+    const dark = root.classList.contains('dark');
+    const hour = new Date().getHours();
+    let scene = mode;
+    if (mode === 'theme') scene = dark ? 'night' : 'coast';
+    if (mode === 'auto') {
+      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
+    }
+    root.dataset.scene = scene;
+    return mode;
+  }
+</script>
+
+
     <!-- Completely eliminate flash of wrong theme -->
     <script>
         (function() {
@@ -64,27 +85,6 @@
         })();
     </script>
     
-    <script>
-  // Swup can enter the blog from a page without a banner.
-  function haruScene(mode) {
-    if (!mode) {
-      try { mode = localStorage.getItem('haru:scene'); } catch {}
-    }
-    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
-    const root = document.documentElement;
-    const dark = root.classList.contains('dark');
-    const hour = new Date().getHours();
-    let scene = mode;
-    if (mode === 'theme') scene = dark ? 'night' : 'coast';
-    if (mode === 'auto') {
-      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
-    }
-    root.dataset.scene = scene;
-    return mode;
-  }
-</script>
-
-
     <!-- Critical CSS to prevent flash -->
     <style>
         :root[data-theme="dark"] {
@@ -153,12 +153,12 @@
     
     
         
-        <meta name="description" content="博客 · 第 17 页，本页收录《深度学习-李沐-第二节-线性回归》、《深度学习-李沐-第五节-层和块》、《深度学习-李沐-第二节-数据处理与操作》。">
+        <meta name="description" content="博客 · 第 17 页，本页收录《深度学习-李沐-第二节-线性代数、微积分、概率》、《深度学习-李沐-第二节-线性回归》、《深度学习-李沐-第五节-层和块》。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="博客 · 第 17 页">
 <meta property="og:url" content="https://www.kanes.top/blog/page/17/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="博客 · 第 17 页，本页收录《深度学习-李沐-第二节-线性回归》、《深度学习-李沐-第五节-层和块》、《深度学习-李沐-第二节-数据处理与操作》。">
+<meta property="og:description" content="博客 · 第 17 页，本页收录《深度学习-李沐-第二节-线性代数、微积分、概率》、《深度学习-李沐-第二节-线性回归》、《深度学习-李沐-第五节-层和块》。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/haru/coast.webp">
 <meta property="article:author" content="Moye">
@@ -211,7 +211,7 @@
 
     <script id="hexo-configurations">
     window.config = {"hostname":"www.kanes.top","root":"/","language":"zh-CN"};
-    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.85,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":false,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":true,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#3775bb","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"290px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":false,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/haru/coast.webp","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/haru/coast.webp","dark":"/images/haru/night.webp"},"title":null,"subtitle":{"text":[],"hitokoto":{"enable":false,"show_author":true,"api":"https://v1.hitokoto.cn/?c=a&c=d&c=i&c=k"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/moye12325","instagram":null,"zhihu":null,"twitter":null,"email":null,"music":"https://music.163.com/#/user/home?id=609685181","bilibili":"https://space.bilibili.com/180380237"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","style":{"light":"neutral","dark":"dark"}}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#e7f6ff","right":"#fff0f6","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-house"},"博客":{"path":"/blog/","icon":"fa-book-open"},"探索":{"icon":"fa-folders","submenus":{"专题":"/series/","日记":"/journal/","归档":"/archives/","分类":"/categories/","标签":"/tags/"}},"随笔":{"path":"/categories/随笔/","icon":"fa-pen-nib"},"AI日报":{"path":"/categories/AI日报/","icon":"fa-newspaper"},"项目":{"path":"/projects/","icon":"fa-folder"},"友链":{"path":"/links/","icon":"fa-link"},"关于":{"path":"/about/","icon":"fa-user"},"联系":{"path":"/contact/","icon":"fa-envelope"}},"search":{"enable":false,"preload":false}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":false,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":110,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.85,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":false,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":true,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#3775bb","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"290px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":false,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/haru/coast.webp","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/haru/coast.webp","dark":"/images/haru/night.webp"},"title":null,"subtitle":{"text":[],"hitokoto":{"enable":false,"show_author":true,"api":"https://v1.hitokoto.cn/?c=a&c=d&c=i&c=k"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/moye12325","instagram":null,"zhihu":null,"twitter":null,"email":null,"music":"https://music.163.com/#/user/home?id=609685181","bilibili":"https://space.bilibili.com/180380237"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","style":{"light":"neutral","dark":"dark"}}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#e7f6ff","right":"#fff0f6","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-house"},"博客":{"path":"/blog/","icon":"fa-book-open"},"探索":{"icon":"fa-folders","submenus":{"专题":"/series/","开发环境排错":"/guides/dev-environment/","日记":"/journal/","归档":"/archives/","分类":"/categories/","标签":"/tags/"}},"随笔":{"path":"/categories/随笔/","icon":"fa-pen-nib"},"AI日报":{"path":"/categories/AI日报/","icon":"fa-newspaper"},"项目":{"path":"/projects/","icon":"fa-folder"},"友链":{"path":"/links/","icon":"fa-link"},"关于":{"path":"/about/","icon":"fa-user"},"联系":{"path":"/contact/","icon":"fa-envelope"}},"search":{"enable":false,"preload":false}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":false,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":110,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
     window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
     window.data = {"masonry":false};
   </script>
@@ -219,7 +219,7 @@
     <link rel="stylesheet" href="/css/haru-icons.css">
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
-<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Moye的日常","url":"https://www.kanes.top/"}]</script></head>
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/blog/page/17/#webpage","name":"Moye的日常","url":"https://www.kanes.top/blog/page/17/","description":"Moye（GitHub @moye12325）的个人博客，记录 Python 工程与问题排查、人工智能和深度学习实践、量子计算学习笔记，以及开源项目进展。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}}]</script></head>
 
 
 
@@ -263,6 +263,8 @@
             <summary><i class="fa-regular fa-folders"></i>探索<i class="fa-solid fa-chevron-down"></i></summary>
             <div>
               <a href="/series/">专题</a>
+            
+              <a href="/guides/dev-environment/">开发环境排错</a>
             
               <a href="/journal/">日记</a>
             
@@ -331,6 +333,8 @@
       
         
           <a class="drawer-navbar-item" href="/series/"><i class="fa-regular fa-folders fa-fw"></i>专题</a>
+        
+          <a class="drawer-navbar-item" href="/guides/dev-environment/"><i class="fa-regular fa-folders fa-fw"></i>开发环境排错</a>
         
           <a class="drawer-navbar-item" href="/journal/"><i class="fa-regular fa-folders fa-fw"></i>日记</a>
         
@@ -401,8 +405,20 @@
         <article class="haru-post">
           
           <div class="haru-copy">
+            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E3%80%81%E5%BE%AE%E7%A7%AF%E5%88%86%E3%80%81%E6%A6%82%E7%8E%87/">深度学习-李沐-第二节-线性代数、微积分、概率</a></h2>
+            <p>线性代数、微积分、概率 线性代数 标量 标量变量由普通⼩写字⺟表⽰（例如，x、y和z）定义两个标量与标量的运算 向量 将向量视为标量值组成的列表。标量的值称为向量的元素（element）或分量（component）...</p>
+            <div class="haru-meta">
+              <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
+              <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
+            </div>
+          </div>
+        </article>
+      
+        <article class="haru-post">
+          
+          <div class="haru-copy">
             <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/">深度学习-李沐-第二节-线性回归</a></h2>
-            <p>梯度下降 线性回归的代码实现</p>
+            <p>线性回归 难点、疑点 梯度下降 线性回归的代码实现 定义 回归（regression）是能为一个或多个自变量与因变量之间关系建模的一类方法。在自然科学和社会科学领域，回归经常用来表示输入和输出之间的关系。y = w...</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
@@ -415,18 +431,6 @@
           <div class="haru-copy">
             <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%94%E8%8A%82-%E5%B1%82%E5%92%8C%E5%9D%97/">深度学习-李沐-第五节-层和块</a></h2>
             <p>块（block）：描述单个层、由多个层组成的组件或整个模型本身。使用块进行抽象的一个好处是可以将一些块组合成更大的组件， 这一过程通常是递归的。 通过定义代码来按需生成任意复杂度的块， 我们可以通过简洁的代码实现复...</p>
-            <div class="haru-meta">
-              <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
-              <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
-            </div>
-          </div>
-        </article>
-      
-        <article class="haru-post">
-          
-          <div class="haru-copy">
-            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86%E4%B8%8E%E6%93%8D%E4%BD%9C/">深度学习-李沐-第二节-数据处理与操作</a></h2>
-            <p>n维数组，也称为张量（tensor）。张量类（在MXNet中为ndarray，在PyTorch和TensorFlow中为Tensor） 都与Numpy的ndarray类似。</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
@@ -450,7 +454,7 @@
           
           <div class="haru-copy">
             <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%85%AB%E8%8A%82-%E5%BA%8F%E5%88%97%E6%A8%A1%E5%9E%8B/">深度学习-李沐-第八节-序列模型</a></h2>
-            <p>输入或者输出中包含有序列数据的模型叫做序列模型。</p>
+            <p>序列模型 输入或者输出中包含有序列数据的模型叫做序列模型。 语音识别： 输入输出都为序列。 音乐生成： 输出为序列。 情感分析：输入为序列。 DNA序列分析：输入为序列。 机器翻译：输入输出都为序列。 视频行为识别...</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
@@ -462,7 +466,7 @@
           
           <div class="haru-copy">
             <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%85%AB%E8%8A%82-%E5%BE%AA%E7%8E%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/">深度学习-李沐-第八节-循环神经网络</a></h2>
-            <p>输出发生在观察之前 预测输出</p>
+            <p>循环神经网络 输出发生在观察之前预测输出 n次交叉熵的平均值 语言模型本质是分类模型 判断下一个词是词典中的类别 困惑度对平均交叉熵做个指数 小结 对隐状态使用循环计算的神经网络称为循环神经网络（RNN）。 循环神...</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
@@ -497,8 +501,8 @@
         <article class="haru-post">
           
           <div class="haru-copy">
-            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%85%AD%E8%8A%82-%E5%A1%AB%E5%85%85%E3%80%81%E6%AD%A5%E5%B9%85%E3%80%81%E5%A4%9A%E8%BE%93%E5%85%A5%E5%A4%9A%E8%BE%93%E5%87%BA%E9%80%9A%E9%81%93/">深度学习-李沐-第六节-填充、步幅、多输入多输出通道</a></h2>
-            <p>由于我们通常使用小卷积核，因此对于任何单个卷积，我们可能只会丢失几个像素。 但随着我们应用许多连续卷积层，累积丢失的像素数就多了。 解决这个问题的简单方法即为填充（padding）。</p>
+            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%85%AD%E8%8A%82-%E5%9B%BE%E5%83%8F%E5%8D%B7%E7%A7%AF/">深度学习-李沐-第六节-图像卷积</a></h2>
+            <p>严格来说，卷积层是个错误的叫法，因为它所表达的运算其实是互相关运算（cross-correlation），而不是卷积运算。在卷积层中，输入张量和核张量通过互相关运算产生输出张量。</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
@@ -509,8 +513,8 @@
         <article class="haru-post">
           
           <div class="haru-copy">
-            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%85%AD%E8%8A%82-%E6%B1%87%E8%81%9A%E5%B1%82%E4%B8%8E%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9CLeNet/">深度学习-李沐-第六节-汇聚层与卷积神经网络LeNet</a></h2>
-            <p>双重目的：降低卷积层对位置的敏感性，同时降低对空间降采样表示的敏感性。</p>
+            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%85%AD%E8%8A%82-%E5%A1%AB%E5%85%85%E3%80%81%E6%AD%A5%E5%B9%85%E3%80%81%E5%A4%9A%E8%BE%93%E5%85%A5%E5%A4%9A%E8%BE%93%E5%87%BA%E9%80%9A%E9%81%93/">深度学习-李沐-第六节-填充、步幅、多输入多输出通道</a></h2>
+            <p>由于我们通常使用小卷积核，因此对于任何单个卷积，我们可能只会丢失几个像素。 但随着我们应用许多连续卷积层，累积丢失的像素数就多了。 解决这个问题的简单方法即为填充（padding）。</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
@@ -764,6 +768,13 @@
 
 
 
+
+
+  
+<script src="/js/build/libs/Typed.min.js"></script>
+
+  
+<script src="/js/build/plugins/typed.js" type="module"></script>
 
 
 

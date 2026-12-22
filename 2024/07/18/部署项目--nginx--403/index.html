@@ -7,6 +7,27 @@
     
     <meta name="author" content="Moye">
     
+    <script>
+  // Swup can enter the blog from a page without a banner.
+  function haruScene(mode) {
+    if (!mode) {
+      try { mode = localStorage.getItem('haru:scene'); } catch {}
+    }
+    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
+    const root = document.documentElement;
+    const dark = root.classList.contains('dark');
+    const hour = new Date().getHours();
+    let scene = mode;
+    if (mode === 'theme') scene = dark ? 'night' : 'coast';
+    if (mode === 'auto') {
+      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
+    }
+    root.dataset.scene = scene;
+    return mode;
+  }
+</script>
+
+
     <!-- Completely eliminate flash of wrong theme -->
     <script>
         (function() {
@@ -64,27 +85,6 @@
         })();
     </script>
     
-    <script>
-  // Swup can enter the blog from a page without a banner.
-  function haruScene(mode) {
-    if (!mode) {
-      try { mode = localStorage.getItem('haru:scene'); } catch {}
-    }
-    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
-    const root = document.documentElement;
-    const dark = root.classList.contains('dark');
-    const hour = new Date().getHours();
-    let scene = mode;
-    if (mode === 'theme') scene = dark ? 'night' : 'coast';
-    if (mode === 'auto') {
-      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
-    }
-    root.dataset.scene = scene;
-    return mode;
-  }
-</script>
-
-
     <!-- Critical CSS to prevent flash -->
     <style>
         :root[data-theme="dark"] {
@@ -153,16 +153,16 @@
     
     
         
-        <meta name="description" content="要在CentOS上部署Vue项目，假设已经打包好了 dist 文件夹：">
+        <meta name="description" content="Nginx 静态站点返回 403 时，先看错误日志，再检查 worker 用户对文件和父目录的读取&#x2F;搜索权限、index 与 SELinux；避免递归放宽权限或关闭安全策略。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="部署项目--nginx--403">
 <meta property="og:url" content="https://www.kanes.top/2024/07/18/%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE--nginx--403/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="要在CentOS上部署Vue项目，假设已经打包好了 dist 文件夹：">
+<meta property="og:description" content="Nginx 静态站点返回 403 时，先看错误日志，再检查 worker 用户对文件和父目录的读取&#x2F;搜索权限、index 与 SELinux；避免递归放宽权限或关闭安全策略。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/0ca3a314bcad8449.jpg">
 <meta property="article:published_time" content="2024-07-18T04:39:34.000Z">
-<meta property="article:modified_time" content="2024-07-18T04:39:34.000Z">
+<meta property="article:modified_time" content="2026-12-22T04:00:00.000Z">
 <meta property="article:author" content="Moye">
 <meta property="article:tag" content="JavaScript">
 <meta property="article:tag" content="Nginx">
@@ -215,7 +215,7 @@
 
     <script id="hexo-configurations">
     window.config = {"hostname":"www.kanes.top","root":"/","language":"zh-CN"};
-    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.85,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":false,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":true,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#3775bb","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"290px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":false,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/haru/coast.webp","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/haru/coast.webp","dark":"/images/haru/night.webp"},"title":null,"subtitle":{"text":[],"hitokoto":{"enable":false,"show_author":true,"api":"https://v1.hitokoto.cn/?c=a&c=d&c=i&c=k"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/moye12325","instagram":null,"zhihu":null,"twitter":null,"email":null,"music":"https://music.163.com/#/user/home?id=609685181","bilibili":"https://space.bilibili.com/180380237"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","style":{"light":"neutral","dark":"dark"}}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#e7f6ff","right":"#fff0f6","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-house"},"博客":{"path":"/blog/","icon":"fa-book-open"},"探索":{"icon":"fa-folders","submenus":{"专题":"/series/","日记":"/journal/","归档":"/archives/","分类":"/categories/","标签":"/tags/"}},"随笔":{"path":"/categories/随笔/","icon":"fa-pen-nib"},"AI日报":{"path":"/categories/AI日报/","icon":"fa-newspaper"},"项目":{"path":"/projects/","icon":"fa-folder"},"友链":{"path":"/links/","icon":"fa-link"},"关于":{"path":"/about/","icon":"fa-user"},"联系":{"path":"/contact/","icon":"fa-envelope"}},"search":{"enable":false,"preload":false}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":false,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":110,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.85,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":false,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":true,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#3775bb","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"290px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":false,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/haru/coast.webp","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/haru/coast.webp","dark":"/images/haru/night.webp"},"title":null,"subtitle":{"text":[],"hitokoto":{"enable":false,"show_author":true,"api":"https://v1.hitokoto.cn/?c=a&c=d&c=i&c=k"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/moye12325","instagram":null,"zhihu":null,"twitter":null,"email":null,"music":"https://music.163.com/#/user/home?id=609685181","bilibili":"https://space.bilibili.com/180380237"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","style":{"light":"neutral","dark":"dark"}}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#e7f6ff","right":"#fff0f6","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-house"},"博客":{"path":"/blog/","icon":"fa-book-open"},"探索":{"icon":"fa-folders","submenus":{"专题":"/series/","开发环境排错":"/guides/dev-environment/","日记":"/journal/","归档":"/archives/","分类":"/categories/","标签":"/tags/"}},"随笔":{"path":"/categories/随笔/","icon":"fa-pen-nib"},"AI日报":{"path":"/categories/AI日报/","icon":"fa-newspaper"},"项目":{"path":"/projects/","icon":"fa-folder"},"友链":{"path":"/links/","icon":"fa-link"},"关于":{"path":"/about/","icon":"fa-user"},"联系":{"path":"/contact/","icon":"fa-envelope"}},"search":{"enable":false,"preload":false}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":false,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":110,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
     window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
     window.data = {"masonry":false};
   </script>
@@ -223,7 +223,7 @@
     <link rel="stylesheet" href="/css/haru-icons.css">
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
-<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.1"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","name":"Moye的日常","url":"https://www.kanes.top/"},{"@context":"https://schema.org","@type":"BlogPosting","headline":"部署项目--nginx--403","description":"要在CentOS上部署Vue项目，假设已经打包好了 dist 文件夹：","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2024/07/18/%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE--nginx--403/"},"author":{"@type":"Person","name":"Moye"},"publisher":{"@type":"Organization","name":"Moye的日常","url":"https://www.kanes.top/"},"datePublished":"2024-07-18T04:39:34.000Z","dateModified":"2024-07-18T04:39:34.000Z","image":"https://www.kanes.top/images/share/0ca3a314bcad8449.jpg","keywords":"JavaScript, 部署, Nginx"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"Web开发","item":"https://www.kanes.top/categories/Web开发/"},{"@type":"ListItem","position":4,"name":"部署项目--nginx--403","item":"https://www.kanes.top/2024/07/18/%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE--nginx--403/"}]}]</script></head>
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2024/07/18/%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE--nginx--403/#webpage","name":"部署项目--nginx--403","url":"https://www.kanes.top/2024/07/18/%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE--nginx--403/","description":"Nginx 静态站点返回 403 时，先看错误日志，再检查 worker 用户对文件和父目录的读取/搜索权限、index 与 SELinux；避免递归放宽权限或关闭安全策略。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2024/07/18/%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE--nginx--403/#article","headline":"部署项目--nginx--403","description":"Nginx 静态站点返回 403 时，先看错误日志，再检查 worker 用户对文件和父目录的读取/搜索权限、index 与 SELinux；避免递归放宽权限或关闭安全策略。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2024/07/18/%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE--nginx--403/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2024-07-18T04:39:34.000Z","dateModified":"2026-12-22T04:00:00.000Z","image":"https://www.kanes.top/images/share/0ca3a314bcad8449.jpg","keywords":"JavaScript, 部署, Nginx","articleSection":"Web开发"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"Web开发","item":"https://www.kanes.top/categories/Web开发/"},{"@type":"ListItem","position":4,"name":"部署项目--nginx--403","item":"https://www.kanes.top/2024/07/18/%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE--nginx--403/"}]}]</script></head>
 
 
 
@@ -267,6 +267,8 @@
             <summary><i class="fa-regular fa-folders"></i>探索<i class="fa-solid fa-chevron-down"></i></summary>
             <div>
               <a href="/series/">专题</a>
+            
+              <a href="/guides/dev-environment/">开发环境排错</a>
             
               <a href="/journal/">日记</a>
             
@@ -335,6 +337,8 @@
       
         
           <a class="drawer-navbar-item" href="/series/"><i class="fa-regular fa-folders fa-fw"></i>专题</a>
+        
+          <a class="drawer-navbar-item" href="/guides/dev-environment/"><i class="fa-regular fa-folders fa-fw"></i>开发环境排错</a>
         
           <a class="drawer-navbar-item" href="/journal/"><i class="fa-regular fa-folders fa-fw"></i>日记</a>
         
@@ -412,6 +416,13 @@
         <span class="hover-info">创建</span>
     </span>
     
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-22 12:00</span>
+            <span class="mobile">2026-12-22 12:00</span>
+            <span class="hover-info">更新</span>
+        </span>
+    
 
     
         <span class="article-categories article-meta-item">
@@ -481,109 +492,33 @@
   <button type="button" data-read="resume"></button>
   <button type="button" data-read="dismiss">从头读</button>
 </div>
-<p class="haru-aged">这篇笔记最后更新于 2024-07-18，部分命令或配置可能随版本变化。</p>
+
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h2 id="部署项目–nginx–403"><a href="#部署项目–nginx–403" class="headerlink" title="部署项目–nginx–403"></a>部署项目–nginx–403</h2><p>要在CentOS上部署Vue项目，假设已经打包好了 <code>dist</code> 文件夹：</p>
-<h3 id="1-准备工作"><a href="#1-准备工作" class="headerlink" title="1. 准备工作"></a>1. 准备工作</h3><p>确保你已经安装了以下软件：</p>
-<ul>
-<li>Node.js 和 npm</li>
-<li>一个 Web 服务器，例如 Nginx 或 Apache</li>
-</ul>
-<h3 id="2-上传打包文件"><a href="#2-上传打包文件" class="headerlink" title="2. 上传打包文件"></a>2. 上传打包文件</h3><p>将 <code>dist</code> 文件夹上传到你的 CentOS 服务器上。使用 <code>scp</code> 命令或通过 FTP 工具上传文件。</p>
-<p>例如使用 <code>scp</code> 命令：</p>
-<p><code>scp -r ./dist username@your_server_ip:/path/to/your/project</code></p>
-<h3 id="3-安装-Nginx"><a href="#3-安装-Nginx" class="headerlink" title="3. 安装 Nginx"></a>3. 安装 Nginx</h3><p>如果你还没有安装 Nginx，可以通过以下命令安装：</p>
-<p><code>sudo yum install epel-release sudo yum install nginx</code></p>
-<h3 id="4-配置-Nginx"><a href="#4-配置-Nginx" class="headerlink" title="4. 配置 Nginx"></a>4. 配置 Nginx</h3><p>编辑 Nginx 配置文件来指向你的 Vue 项目。打开 <code>/etc/nginx/nginx.conf</code> 文件，或者在 <code>/etc/nginx/conf.d/</code> 目录下创建一个新的配置文件。</p>
-<p>例如，在 <code>/etc/nginx/conf.d/</code> 目录下创建一个新的配置文件 <code>vue_project.conf</code>：</p>
-<p><code>sudo nano /etc/nginx/conf.d/vue_project.conf</code></p>
-<p>添加以下配置：</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">server &#123;</span><br><span class="line">    listen       80;</span><br><span class="line">    server_name  your_domain_or_ip;</span><br><span class="line"></span><br><span class="line">    location / &#123;</span><br><span class="line">        root   /path/to/your/project/dist;</span><br><span class="line">        try_files $uri $uri/ /index.html;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line"></span><br></pre></td></tr></table></figure></div>
+			<h2 id="Nginx-静态站点返回-403：按日志定位权限、索引与-SELinux"><a href="#Nginx-静态站点返回-403：按日志定位权限、索引与-SELinux" class="headerlink" title="Nginx 静态站点返回 403：按日志定位权限、索引与 SELinux"></a>Nginx 静态站点返回 403：按日志定位权限、索引与 SELinux</h2><p>Nginx 返回 403 不等于“把目录改成 755”就能解决。先确认响应来自 Nginx 还是上游应用，再检查错误日志指向的文件和原因。下面的路径、服务用户和日志位置都是占位示例，按发行版与实际配置替换。</p>
+<h3 id="1-先看同一时刻的错误日志"><a href="#1-先看同一时刻的错误日志" class="headerlink" title="1. 先看同一时刻的错误日志"></a>1. 先看同一时刻的错误日志</h3><p>找到当前虚拟主机配置中的 <code>error_log</code>。常见位置包括 <code>/var/log/nginx/error.log</code>，但面板或容器可能写到其他路径：</p>
+<div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> <span class="built_in">tail</span> -n 100 /var/log/nginx/error.log</span><br></pre></td></tr></table></figure></div>
 
-<p>将 <code>/path/to/your/project/dist</code> 替换为你上传的 <code>dist</code> 文件夹的实际路径。</p>
-<h3 id="5-启动-Nginx"><a href="#5-启动-Nginx" class="headerlink" title="5. 启动 Nginx"></a>5. 启动 Nginx</h3><p>保存配置文件并重启 Nginx：</p>
-<p><code>sudo systemctl restart nginx</code></p>
-<h3 id="6-开启防火墙端口"><a href="#6-开启防火墙端口" class="headerlink" title="6. 开启防火墙端口"></a>6. 开启防火墙端口</h3><p>确保防火墙允许 HTTP 流量：</p>
-<p><code>sudo firewall-cmd --permanent --add-service=http sudo firewall-cmd --reload</code></p>
-<h3 id="7-访问你的应用"><a href="#7-访问你的应用" class="headerlink" title="7. 访问你的应用"></a>7. 访问你的应用</h3><p>现在你可以通过你的域名或服务器 IP 访问你的 Vue 应用。例如 <code>http://your_domain_or_ip</code>。</p>
-<h2 id="配置文件编写好之后403-dist文件权限"><a href="#配置文件编写好之后403-dist文件权限" class="headerlink" title="配置文件编写好之后403 dist文件权限"></a>配置文件编写好之后403 dist文件权限</h2><div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">[root@localhost files]# ls -al /var/www/vue_project/ </span><br><span class="line">总用量 4 </span><br><span class="line">drwxr-xr-x. 3 root root 18 6月 17 21:35 . </span><br><span class="line">drwxr-xr-x. 5 root root 52 6月 17 21:35 .. </span><br><span class="line">drwxrwxr-x. 4 moye moye 4096 6月 17 21:30 dist</span><br></pre></td></tr></table></figure></div>
+<p>重点看请求时间、目标路径以及 <code>Permission denied</code>、<code>directory index ... is forbidden</code> 等具体原因。若前置 CDN、负载均衡或应用也可能返回 403，再用响应头、Nginx access log 与上游日志确认是哪一层生成响应。分享日志前应删除域名、IP、用户名、内部路径和凭据。</p>
+<h3 id="2-确认配置和-worker-用户"><a href="#2-确认配置和-worker-用户" class="headerlink" title="2. 确认配置和 worker 用户"></a>2. 确认配置和 worker 用户</h3><div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">sudo</span> nginx -t</span><br><span class="line">ps -eo user,<span class="built_in">comm</span>,args | grep <span class="string">&#x27;[n]ginx: worker&#x27;</span></span><br></pre></td></tr></table></figure></div>
 
-<blockquote>
-<p>[!NOTE] 403 错误通常与文件权限有关。 <code>dist</code> 文件夹属于用户 <code>moye</code>，但是 Nginx 可能以 <code>nginx</code> 用户运行。为了确保 Nginx 可以访问你的 <code>dist</code> 文件夹，需要调整权限或将文件夹所有者改为 <code>nginx</code> 用户。</p>
-</blockquote>
-<h3 id="修改文件夹权限和所有者"><a href="#修改文件夹权限和所有者" class="headerlink" title="修改文件夹权限和所有者"></a>修改文件夹权限和所有者</h3><h4 id="1-确认-Nginx-用户"><a href="#1-确认-Nginx-用户" class="headerlink" title="1. 确认 Nginx 用户"></a>1. 确认 Nginx 用户</h4><p>首先，确认 Nginx 服务是以哪个用户运行的。通常是 <code>nginx</code> 或 <code>www-data</code>。可以通过以下命令查看：</p>
-<p><code>ps aux | grep nginx</code></p>
-<p>输出中应该可以看到 Nginx 进程运行的用户，例如：</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">nginx    12345  0.0  0.0 123456  1234 ?        Ss   20:20   0:00 nginx: master process /usr/sbin/nginx</span><br><span class="line">nginx    12346  0.0  0.0 123456  1234 ?        S    20:20   0:00 nginx: worker process</span><br><span class="line"></span><br></pre></td></tr></table></figure></div>
+<p>worker 用户常见为 <code>nginx</code> 或 <code>www-data</code>，以实际进程和配置为准。<code>nginx -T</code> 会展开完整配置，其中可能含内部地址或证书路径；不要未经脱敏就公开输出。</p>
+<h3 id="3-检查文件及每一级父目录"><a href="#3-检查文件及每一级父目录" class="headerlink" title="3. 检查文件及每一级父目录"></a>3. 检查文件及每一级父目录</h3><p>Nginx worker 不仅需要读取目标文件，还需要对路径上的每一级目录有搜索（<code>x</code>）权限。使用实际站点根目录检查：</p>
+<div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">namei -l /srv/www/example-site/index.html</span><br><span class="line"><span class="built_in">sudo</span> -u nginx <span class="built_in">test</span> -r /srv/www/example-site/index.html &amp;&amp; <span class="built_in">echo</span> readable</span><br></pre></td></tr></table></figure></div>
 
-<p>这里显示 Nginx 是以 <code>nginx</code> 用户运行的。</p>
-<h4 id="2-修改-dist-文件夹所有者"><a href="#2-修改-dist-文件夹所有者" class="headerlink" title="2. 修改 dist 文件夹所有者"></a>2. 修改 <code>dist</code> 文件夹所有者</h4><p>将 <code>dist</code> 文件夹及其内容的所有者改为 Nginx 用户：</p>
-<p><code>sudo chown -R nginx:nginx /var/www/vue_project/dist</code></p>
-<h4 id="3-确保权限正确"><a href="#3-确保权限正确" class="headerlink" title="3. 确保权限正确"></a>3. 确保权限正确</h4><p>确保 <code>dist</code> 文件夹及其内容的权限设置为 <code>755</code>，即所有者有读写执行权限，组和其他用户有读取和执行权限：</p>
-<p><code>sudo chmod -R 755 /var/www/vue_project/dist</code></p>
-<h3 id="检查和重启-Nginx"><a href="#检查和重启-Nginx" class="headerlink" title="检查和重启 Nginx"></a>检查和重启 Nginx</h3><p>修改完权限后，重启 Nginx 服务以应用新的配置：</p>
-<p><code>sudo systemctl restart nginx</code></p>
-<h3 id="确认-Nginx-配置"><a href="#确认-Nginx-配置" class="headerlink" title="确认 Nginx 配置"></a>确认 Nginx 配置</h3><p>确保你的 Nginx 配置文件路径正确且没有其他语法错误。可以使用以下命令检查 Nginx 配置文件的语法：</p>
-<p><code>sudo nginx -t</code></p>
-<p>如果配置正确，输出应该类似于：</p>
-<p><code>nginx: the configuration file /etc/nginx/nginx.conf syntax is ok nginx: configuration file /etc/nginx/nginx.conf test is successful</code></p>
-<h2 id="访问依然403"><a href="#访问依然403" class="headerlink" title="访问依然403"></a>访问依然403</h2><p>相关信息：</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">[root@localhost files]# ps aux | grep nginx root 11413 0.0 0.0 39448 2092 ? Ss 21:19 0:00 nginx: master process /usr/sbin/nginx root 11965 0.0 0.0 112824 988 pts/5 S+ 21:40 0:00 grep --color=auto nginx nginx 14905 0.0 0.0 41992 2284 ? S 21:36 0:00 nginx: worker process nginx 14907 0.0 0.0 41992 2044 ? S 21:36 0:00 nginx: worker process nginx 14909 0.0 0.0 41992 2044 ? S 21:36 0:00 nginx: worker process nginx 14910 0.0 0.0 41992 2044 ? S 21:36 0:00 nginx: worker process nginx 14911 0.0 0.0 41992 2044 ? S 21:36 0:00 nginx: worker process nginx 14912 0.0 0.0 41992 2044 ? S 21:36 0:00 nginx: worker process nginx 14913 0.0 0.0 41992 2544 ? S 21:36 0:00 nginx: worker process nginx 14914 0.0 0.0 41992 2300 ? S 21:36 0:00 nginx: worker process [root@localhost files]# sudo chown -R nginx</span><br><span class="line"></span><br><span class="line">/var/www/vue_project/dist [root@localhost files]# sudo chmod -R 755 /var/www/vue_project/dist [root@localhost files]# sudo systemctl restart nginx [root@localhost files]# sudo nginx -t nginx: the configuration file /etc/nginx/nginx.conf syntax is ok nginx: configuration file /etc/nginx/nginx.conf test is successful [root@localhost files]# [root@localhost files]# [root@localhost files]# [root@localhost files]# sudo systemctl restart nginx</span><br></pre></td></tr></table></figure></div>
+<p>把 <code>nginx</code> 换成实际 worker 用户。按错误日志只修正必要目录或文件的属主&#x2F;组和最小权限。不要对整个站点盲目执行 <code>chown -R nginx</code> 或 <code>chmod -R 755</code>：这可能破坏部署用户权限，并把普通文件也标成可执行。</p>
+<h3 id="4-确认目录索引和-SPA-路由"><a href="#4-确认目录索引和-SPA-路由" class="headerlink" title="4. 确认目录索引和 SPA 路由"></a>4. 确认目录索引和 SPA 路由</h3><p>若请求的是目录，检查 <code>index</code> 是否包含实际入口文件，以及 <code>root</code>&#x2F;<code>alias</code> 是否指向正确目录。Vue 等单页应用还需要在匹配位置配置 history fallback，例如：</p>
+<div class="code-container" data-rel="Nginx"><figure class="iseeu highlight nginx"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">location</span> / &#123;</span><br><span class="line">    <span class="attribute">try_files</span> <span class="variable">$uri</span> <span class="variable">$uri</span>/ /index.html;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
 
-<h3 id="为什么访问还是403-server-listen-8080-server-name-172-16-105-65"><a href="#为什么访问还是403-server-listen-8080-server-name-172-16-105-65" class="headerlink" title="为什么访问还是403 server { listen 8080; server_name 172.16.105.65;"></a>为什么访问还是403 server { listen 8080; server_name 172.16.105.65;</h3><div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">root /var/www/vue_project/dist; index index.html;  location / &#123;     try_files $uri $uri/ /index.html; &#125;  error_page 500 502 503 504 /50x.html; location = /50x.html &#123;     root /usr/share/nginx/html; &#125;</span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+<p>不要把该规则直接复制到 API、私有文件或需要由上游处理的路径；检查 <code>location</code> 优先级与 <code>root</code>&#x2F;<code>alias</code> 后再调整。Nginx 的 <code>root</code>、<code>index</code> 和 <code>try_files</code> 语义见<a class="link"   target="_blank" rel="noopener" href="https://nginx.org/en/docs/http/ngx_http_core_module.html" >官方文档<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>。</p>
+<h3 id="5-SELinux-拒绝时保留安全策略"><a href="#5-SELinux-拒绝时保留安全策略" class="headerlink" title="5. SELinux 拒绝时保留安全策略"></a>5. SELinux 拒绝时保留安全策略</h3><p>只有在系统启用 SELinux 且审计日志确认是 SELinux 拒绝后，才处理文件上下文：</p>
+<div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">getenforce</span><br><span class="line"><span class="built_in">sudo</span> ausearch -m AVC -ts recent</span><br></pre></td></tr></table></figure></div>
 
-<h3 id="检查-SELinux-设置"><a href="#检查-SELinux-设置" class="headerlink" title="检查 SELinux 设置"></a>检查 SELinux 设置</h3><p>有时候，SELinux（Security-Enhanced Linux）会阻止Nginx访问目录。你可以暂时禁用SELinux来测试问题是否出在这里。</p>
-<ol>
-<li><p>暂时禁用SELinux：<br><code>sudo setenforce 0</code></p>
-</li>
-<li><p>重启Nginx：<br><code>sudo systemctl restart nginx</code></p>
-</li>
-<li><p>重新访问网站，看看问题是否解决。如果问题解决了，可以将SELinux设置为宽松模式，允许Nginx访问指定目录：</p>
-<p> 运行以下命令，允许Nginx访问指定目录：<br> <code>sudo chcon -R -t httpd_sys_content_t /var/www/vue_project/dist</code></p>
-</li>
-<li><p>重新启用SELinux：</p>
-</li>
-</ol>
-<p><code>sudo setenforce 1</code></p>
-<h3 id="检查文件夹权限"><a href="#检查文件夹权限" class="headerlink" title="检查文件夹权限"></a>检查文件夹权限</h3><p>确保上级目录的权限也允许Nginx用户读取。例如：</p>
-<p><code>sudo chmod 755 /var/www/vue_project sudo chmod 755 /var/www</code></p>
-<h3 id="检查Nginx访问日志和错误日志"><a href="#检查Nginx访问日志和错误日志" class="headerlink" title="检查Nginx访问日志和错误日志"></a>检查Nginx访问日志和错误日志</h3><p>查看Nginx访问日志和错误日志，查找更多的错误信息：</p>
-<p><code>sudo tail -f /var/log/nginx/access.log sudo tail -f /var/log/nginx/error.log</code></p>
-<h3 id="检查防火墙设置"><a href="#检查防火墙设置" class="headerlink" title="检查防火墙设置"></a>检查防火墙设置</h3><p>确保防火墙没有阻止端口8080的访问：</p>
-<p><code>sudo firewall-cmd --permanent --add-port=8080/tcp sudo firewall-cmd --reload</code></p>
-<h3 id="检查SELinux"><a href="#检查SELinux" class="headerlink" title="检查SELinux"></a>检查SELinux</h3><p>使用 <code>sestatus</code> 命令检查SELinux状态：</p>
-<p><code>sestatus</code></p>
-<p>如果SELinux处于启用状态，可以使用以下命令更改文件上下文：</p>
-<p><code>sudo chcon -R -t httpd_sys_content_t /var/www/vue_project/dist</code></p>
-<h3 id="修改Nginx用户"><a href="#修改Nginx用户" class="headerlink" title="修改Nginx用户"></a>修改Nginx用户</h3><p>在 <code>/etc/nginx/nginx.conf</code> 中确认Nginx是以哪个用户运行的，并确保目录权限正确：</p>
-<p><code>user nginx;</code></p>
-<h3 id="重启Nginx并测试"><a href="#重启Nginx并测试" class="headerlink" title="重启Nginx并测试"></a>重启Nginx并测试</h3><p>再次重启Nginx并测试：</p>
-<p>bash</p>
-<p>复制代码</p>
-<p><code>sudo systemctl restart nginx</code></p>
-<h2 id="后续"><a href="#后续" class="headerlink" title="后续"></a>后续</h2><p>如何避免出现这种问题 chunk-vendors.d239ea38.js:6 Mixed Content: The page at ‘<a class="link"   target="_blank" rel="noopener" href="https://7d9d12b0.r16.vip.cpolar.cn/" >https://7d9d12b0.r16.vip.cpolar.cn/<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>‘ was loaded over HTTPS, but requested an insecure XMLHttpRequest endpoint ‘<a class="link"   target="_blank" rel="noopener" href="http://172.16.105.65:8101/api/user/get/login" >http://172.16.105.65:8101/api/user/get/login<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>‘. This request has been blocked; the content must be served over HTTPS.</p>
-<p>要避免 Mixed Content 问题，你需要确保所有请求都通过 HTTPS 进行。以下是解决该问题的步骤：</p>
-<h3 id="1-配置-Nginx-支持-HTTPS"><a href="#1-配置-Nginx-支持-HTTPS" class="headerlink" title="1. 配置 Nginx 支持 HTTPS"></a>1. 配置 Nginx 支持 HTTPS</h3><p>你需要为你的阿里云服务器配置 HTTPS。这包括获取 SSL 证书并配置 Nginx 使用该证书。</p>
-<h4 id="获取-SSL-证书"><a href="#获取-SSL-证书" class="headerlink" title="获取 SSL 证书"></a>获取 SSL 证书</h4><p>你可以使用免费的 Let’s Encrypt 证书或从其他证书颁发机构购买证书。这里以 Let’s Encrypt 为例：</p>
-<p>安装 Certbot（Let’s Encrypt 的客户端）：</p>
-<p><code>sudo yum install epel-release -y sudo yum install certbot python2-certbot-nginx -y</code></p>
-<p>获取并安装证书：</p>
-<p><code>sudo certbot --nginx</code></p>
-<p>按照提示完成证书的安装过程。</p>
-<h4 id="配置-Nginx-使用-HTTPS"><a href="#配置-Nginx-使用-HTTPS" class="headerlink" title="配置 Nginx 使用 HTTPS"></a>配置 Nginx 使用 HTTPS</h4><p>打开 Nginx 配置文件：</p>
-<p><code>sudo vi /etc/nginx/nginx.conf</code></p>
-<p>添加或修改 server 块以支持 HTTPS：</p>
-<p><code>http {     ...      server {         listen 80;         server_name 47.121.116.101;          # Redirect all HTTP requests to HTTPS         location / {             return 301 https://$host$request_uri;         }     }      server {         listen 443 ssl;         server_name 47.121.116.101;          ssl_certificate /etc/letsencrypt/live/your_domain/fullchain.pem;         ssl_certificate_key /etc/letsencrypt/live/your_domain/privkey.pem;         ssl_protocols TLSv1 TLSv1.1 TLSv1.2;         ssl_ciphers HIGH:!aNULL:!MD5;          location / {             proxy_pass http://172.16.105.65:8080;  # 假设 Spring Boot 应用运行在 8080 端口             proxy_set_header Host $host;             proxy_set_header X-Real-IP $remote_addr;             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;             proxy_set_header X-Forwarded-Proto $scheme;         }     }      server {         listen 8101 ssl;         server_name 47.121.116.101;          ssl_certificate /etc/letsencrypt/live/your_domain/fullchain.pem;         ssl_certificate_key /etc/letsencrypt/live/your_domain/privkey.pem;         ssl_protocols TLSv1 TLSv1.1 TLSv1.2;         ssl_ciphers HIGH:!aNULL:!MD5;          location / {             proxy_pass http://172.16.105.65:8101;  # 假设另一个服务运行在 8101 端口             proxy_set_header Host $host;             proxy_set_header X-Real-IP $remote_addr;             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;             proxy_set_header X-Forwarded-Proto $scheme;         }     }      ... }</code></p>
-<h3 id="2-修改前端代码使用-HTTPS"><a href="#2-修改前端代码使用-HTTPS" class="headerlink" title="2. 修改前端代码使用 HTTPS"></a>2. 修改前端代码使用 HTTPS</h3><p>确保前端代码中的请求 URL 也使用 HTTPS：</p>
-<p><code>const baseUrl =   process.env.NODE_ENV === &quot;development&quot;     ? &quot;https://47.121.116.101:8101&quot;     : &quot;https://47.121.116.101:8101&quot;;  OpenAPI.BASE = baseUrl;</code></p>
-<h3 id="3-配置安全组"><a href="#3-配置安全组" class="headerlink" title="3. 配置安全组"></a>3. 配置安全组</h3><p>确保在阿里云控制台的安全组设置中，443 和 8101 端口已经对外开放。</p>
-<h3 id="4-检查-Nginx-配置并重启-Nginx"><a href="#4-检查-Nginx-配置并重启-Nginx" class="headerlink" title="4. 检查 Nginx 配置并重启 Nginx"></a>4. 检查 Nginx 配置并重启 Nginx</h3><p>检查 Nginx 配置是否正确：</p>
-<p><code>sudo nginx -t</code></p>
-<p>如果没有错误，重启 Nginx：</p>
-<p><code>sudo systemctl restart nginx</code></p>
-<p>通过这些步骤，可以确保所有请求都通过 HTTPS 进行，从而避免 Mixed Content 问题。</p>
+<p>静态只读内容可按发行版的 SELinux 文档，为正确站点目录配置持久文件上下文，再用 <code>restorecon</code> 恢复标签。不要用 <code>setenforce 0</code> 或关闭 SELinux 作为修复；Web 服务可读写目录需要的类型与只读静态目录不同，先核对官方策略和实际用途。</p>
+<h3 id="6-用配置测试和日志确认修复"><a href="#6-用配置测试和日志确认修复" class="headerlink" title="6. 用配置测试和日志确认修复"></a>6. 用配置测试和日志确认修复</h3><p>每次调整后先执行 <code>sudo nginx -t</code>，通过后按发行版的服务管理方式 reload&#x2F;restart，再请求具体 URL 并检查新日志。若 403 实际来自 HTTPS 页面中的 HTTP API 请求，这是浏览器的 Mixed Content 问题，与静态文件权限是不同故障，应单独排查 API 地址与 HTTPS 配置。</p>
+<p>前端路由直接返回 404 时，可继续看<a href="/2024/08/20/%E5%89%8D%E5%90%8E%E7%AB%AF%E5%88%86%E7%A6%BB%E9%83%A8%E7%BD%B2%E9%83%A8%E5%88%86%E9%A1%B5%E9%9D%A2404/">前后端分离部署部分页面 404</a>；403 与 404 的触发层和排查入口不同。</p>
+<p>参考：<a class="link"   target="_blank" rel="noopener" href="https://docs.nginx.com/nginx/admin-guide/web-server/serving-static-content/" >NGINX 静态内容服务<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>、<a class="link"   target="_blank" rel="noopener" href="https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_selinux/index" >Red Hat Enterprise Linux SELinux 文档<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>。</p>
 
 		</div>
 
@@ -598,7 +533,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2024-07-18 12:39:34
+                    :</strong> 2026-12-22 12:00:00
             </li>
         
         <li>
@@ -718,9 +653,8 @@
             document.getElementById('giscus-container').appendChild(giscusScript);
         }
         if ('true') {
-            const container = document.getElementById('giscus-container');
             let loadGiscusTimeout = setTimeout(() => {
-                if (container?.isConnected) loadGiscus();
+                loadGiscus();
                 clearTimeout(loadGiscusTimeout);
             }, 1000);
         } else {
@@ -744,7 +678,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">部署项目--nginx--403</div>
-		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE%E2%80%93nginx%E2%80%93403"><span class="nav-number">1.</span> <span class="nav-text">部署项目–nginx–403</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C"><span class="nav-number">1.1.</span> <span class="nav-text">1. 准备工作</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E4%B8%8A%E4%BC%A0%E6%89%93%E5%8C%85%E6%96%87%E4%BB%B6"><span class="nav-number">1.2.</span> <span class="nav-text">2. 上传打包文件</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%AE%89%E8%A3%85-Nginx"><span class="nav-number">1.3.</span> <span class="nav-text">3. 安装 Nginx</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E9%85%8D%E7%BD%AE-Nginx"><span class="nav-number">1.4.</span> <span class="nav-text">4. 配置 Nginx</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-%E5%90%AF%E5%8A%A8-Nginx"><span class="nav-number">1.5.</span> <span class="nav-text">5. 启动 Nginx</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-%E5%BC%80%E5%90%AF%E9%98%B2%E7%81%AB%E5%A2%99%E7%AB%AF%E5%8F%A3"><span class="nav-number">1.6.</span> <span class="nav-text">6. 开启防火墙端口</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#7-%E8%AE%BF%E9%97%AE%E4%BD%A0%E7%9A%84%E5%BA%94%E7%94%A8"><span class="nav-number">1.7.</span> <span class="nav-text">7. 访问你的应用</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E7%BC%96%E5%86%99%E5%A5%BD%E4%B9%8B%E5%90%8E403-dist%E6%96%87%E4%BB%B6%E6%9D%83%E9%99%90"><span class="nav-number">2.</span> <span class="nav-text">配置文件编写好之后403 dist文件权限</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%AE%E6%94%B9%E6%96%87%E4%BB%B6%E5%A4%B9%E6%9D%83%E9%99%90%E5%92%8C%E6%89%80%E6%9C%89%E8%80%85"><span class="nav-number">2.1.</span> <span class="nav-text">修改文件夹权限和所有者</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A3%80%E6%9F%A5%E5%92%8C%E9%87%8D%E5%90%AF-Nginx"><span class="nav-number">2.2.</span> <span class="nav-text">检查和重启 Nginx</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A1%AE%E8%AE%A4-Nginx-%E9%85%8D%E7%BD%AE"><span class="nav-number">2.3.</span> <span class="nav-text">确认 Nginx 配置</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%AE%BF%E9%97%AE%E4%BE%9D%E7%84%B6403"><span class="nav-number">3.</span> <span class="nav-text">访问依然403</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%AE%BF%E9%97%AE%E8%BF%98%E6%98%AF403-server-listen-8080-server-name-172-16-105-65"><span class="nav-number">3.1.</span> <span class="nav-text">为什么访问还是403 server { listen 8080; server_name 172.16.105.65;</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A3%80%E6%9F%A5-SELinux-%E8%AE%BE%E7%BD%AE"><span class="nav-number">3.2.</span> <span class="nav-text">检查 SELinux 设置</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A3%80%E6%9F%A5%E6%96%87%E4%BB%B6%E5%A4%B9%E6%9D%83%E9%99%90"><span class="nav-number">3.3.</span> <span class="nav-text">检查文件夹权限</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A3%80%E6%9F%A5Nginx%E8%AE%BF%E9%97%AE%E6%97%A5%E5%BF%97%E5%92%8C%E9%94%99%E8%AF%AF%E6%97%A5%E5%BF%97"><span class="nav-number">3.4.</span> <span class="nav-text">检查Nginx访问日志和错误日志</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A3%80%E6%9F%A5%E9%98%B2%E7%81%AB%E5%A2%99%E8%AE%BE%E7%BD%AE"><span class="nav-number">3.5.</span> <span class="nav-text">检查防火墙设置</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A3%80%E6%9F%A5SELinux"><span class="nav-number">3.6.</span> <span class="nav-text">检查SELinux</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BF%AE%E6%94%B9Nginx%E7%94%A8%E6%88%B7"><span class="nav-number">3.7.</span> <span class="nav-text">修改Nginx用户</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%87%8D%E5%90%AFNginx%E5%B9%B6%E6%B5%8B%E8%AF%95"><span class="nav-number">3.8.</span> <span class="nav-text">重启Nginx并测试</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%8E%E7%BB%AD"><span class="nav-number">4.</span> <span class="nav-text">后续</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E9%85%8D%E7%BD%AE-Nginx-%E6%94%AF%E6%8C%81-HTTPS"><span class="nav-number">4.1.</span> <span class="nav-text">1. 配置 Nginx 支持 HTTPS</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E4%BF%AE%E6%94%B9%E5%89%8D%E7%AB%AF%E4%BB%A3%E7%A0%81%E4%BD%BF%E7%94%A8-HTTPS"><span class="nav-number">4.2.</span> <span class="nav-text">2. 修改前端代码使用 HTTPS</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E9%85%8D%E7%BD%AE%E5%AE%89%E5%85%A8%E7%BB%84"><span class="nav-number">4.3.</span> <span class="nav-text">3. 配置安全组</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E6%A3%80%E6%9F%A5-Nginx-%E9%85%8D%E7%BD%AE%E5%B9%B6%E9%87%8D%E5%90%AF-Nginx"><span class="nav-number">4.4.</span> <span class="nav-text">4. 检查 Nginx 配置并重启 Nginx</span></a></li></ol></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Nginx-%E9%9D%99%E6%80%81%E7%AB%99%E7%82%B9%E8%BF%94%E5%9B%9E-403%EF%BC%9A%E6%8C%89%E6%97%A5%E5%BF%97%E5%AE%9A%E4%BD%8D%E6%9D%83%E9%99%90%E3%80%81%E7%B4%A2%E5%BC%95%E4%B8%8E-SELinux"><span class="nav-number">1.</span> <span class="nav-text">Nginx 静态站点返回 403：按日志定位权限、索引与 SELinux</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E5%85%88%E7%9C%8B%E5%90%8C%E4%B8%80%E6%97%B6%E5%88%BB%E7%9A%84%E9%94%99%E8%AF%AF%E6%97%A5%E5%BF%97"><span class="nav-number">1.1.</span> <span class="nav-text">1. 先看同一时刻的错误日志</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E7%A1%AE%E8%AE%A4%E9%85%8D%E7%BD%AE%E5%92%8C-worker-%E7%94%A8%E6%88%B7"><span class="nav-number">1.2.</span> <span class="nav-text">2. 确认配置和 worker 用户</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E6%A3%80%E6%9F%A5%E6%96%87%E4%BB%B6%E5%8F%8A%E6%AF%8F%E4%B8%80%E7%BA%A7%E7%88%B6%E7%9B%AE%E5%BD%95"><span class="nav-number">1.3.</span> <span class="nav-text">3. 检查文件及每一级父目录</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E7%A1%AE%E8%AE%A4%E7%9B%AE%E5%BD%95%E7%B4%A2%E5%BC%95%E5%92%8C-SPA-%E8%B7%AF%E7%94%B1"><span class="nav-number">1.4.</span> <span class="nav-text">4. 确认目录索引和 SPA 路由</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5-SELinux-%E6%8B%92%E7%BB%9D%E6%97%B6%E4%BF%9D%E7%95%99%E5%AE%89%E5%85%A8%E7%AD%96%E7%95%A5"><span class="nav-number">1.5.</span> <span class="nav-text">5. SELinux 拒绝时保留安全策略</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#6-%E7%94%A8%E9%85%8D%E7%BD%AE%E6%B5%8B%E8%AF%95%E5%92%8C%E6%97%A5%E5%BF%97%E7%A1%AE%E8%AE%A4%E4%BF%AE%E5%A4%8D"><span class="nav-number">1.6.</span> <span class="nav-text">6. 用配置测试和日志确认修复</span></a></li></ol></li></ol>
 
 	</div>
 </div>
@@ -947,6 +881,13 @@
 
 
 
+
+
+  
+<script src="/js/build/libs/Typed.min.js"></script>
+
+  
+<script src="/js/build/plugins/typed.js" type="module"></script>
 
 
 
