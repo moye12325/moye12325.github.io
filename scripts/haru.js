@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const paginate = require('hexo-pagination');
-const { library, indexXML, searchRows, feed, summary, isPublic, essay, tagGuides, listingMeta, articleHeadings } = require('../tools/haru/content');
+const { library, indexXML, searchRows, feed, summary, metadataSummary, isPublic, essay, tagGuides, listingMeta, articleHeadings } = require('../tools/haru/content');
 const { icons, cards, cardPath } = require('../tools/haru/assets');
 const layout = path.join(hexo.base_dir, 'themes/haru/layout');
 const theme = path.join(hexo.base_dir, 'node_modules/hexo-theme-redefine/layout');
@@ -29,7 +29,14 @@ function extendView(hexo, name, edits) {
 
 hexo.extend.filter.register('before_generate', function () {
   for (const file of fs.readdirSync(layout, {recursive:true}).filter(f => f.endsWith('.ejs'))) {
-    this.theme.setView(file.replaceAll('\\', '/'), fs.readFileSync(path.join(layout, file), 'utf8'));
+    const name = file.replaceAll('\\', '/');
+    const source = fs.readFileSync(path.join(layout, file), 'utf8');
+    // `intro.ejs` is a complete HTML document, not a fragment for Redefine's
+    // outer layout. EJS view files do not parse front matter, so explicitly
+    // mark this view as layout-free to avoid nesting two HTML documents at `/`.
+    this.theme.setView(name, name === 'intro.ejs'
+      ? { layout: false, _content: source }
+      : source);
   }
   extendView(this, 'components/header/head', [
     ['<!-- Critical CSS to prevent flash -->', `<%- partial('components/header/scene') %>\n    $&`],
@@ -115,7 +122,10 @@ hexo.extend.filter.register('before_generate', function () {
       post.description = post.og_description = summary(post);
       post.og_image = '/images/haru/coast.webp';
     } else {
-      if (!post.description) post.description = summary(post);
+      // Normalize weak legacy descriptions at generation time without rewriting
+      // 245 source files. Good editorial copy is preserved; short fragments and
+      // bare URLs use the opening paragraph as the search/social description.
+      post.description = post.og_description = metadataSummary(post);
       if (!post.og_image) post.og_image = post.cover || post.thumbnail || post.banner || '/' + cardPath(post);
     }
   }
@@ -140,11 +150,19 @@ hexo.extend.generator.register('haru', async function (locals) {
   ];
   // Static redirects also work on GitHub Pages and the local preview server.
   const redirect = (from, to) => routes.push({path:from, data:`<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><title>正在跳转</title>
-<link rel="icon" href="${this.theme.config.defaults.favicon}">
-<link rel="canonical" href="${new URL(to, this.config.url).href}">
-<meta http-equiv="refresh" content="0;url=${to}"></head>
-<body><a href="${to}">继续访问</a></body></html>`});
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,follow">
+  <meta name="googlebot" content="noindex,follow">
+  <meta name="referrer" content="no-referrer">
+  <title>页面已移动 · ${this.config.title}</title>
+  <link rel="icon" href="${this.theme.config.defaults.favicon}">
+  <link rel="canonical" href="${new URL(to, this.config.url).href}">
+  <meta http-equiv="refresh" content="0;url=${to}">
+</head>
+<body><a href="${to}">继续访问</a></body>
+</html>`});
   redirect('intro/', '/');
   const { path:blogPath, per_page:perPage } = this.config.index_generator;
   for (let i = 2; perPage && i <= Math.ceil(posts.length / perPage); i++) {
