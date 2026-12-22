@@ -161,6 +161,17 @@ check(wslGuide.includes('networking') && wslGuide.includes('git-scm.com/docs/git
 const githubGuide = fs.readFileSync(path.join(source, 'Github上传下载网络问题.md'), 'utf8');
 check(githubGuide.includes('git config --show-origin') && githubGuide.includes('http.sslVerify=false') && githubGuide.includes('git-scm.com/docs/git-config'), 'GitHub 网络指南应避免危险操作并提供官方依据');
 check(githubGuide.includes('slug: Github上传下载网络问题') && githubGuide.includes('WSL2 中 Git TLS 失败'), 'GitHub 网络指南应保留原有网址并链接到 WSL2 排错文');
+const nginx403 = fs.readFileSync(path.join(source, '部署项目--nginx--403.md'), 'utf8');
+check(nginx403.includes('ausearch -m AVC') && nginx403.includes('restorecon') && nginx403.includes('不要用 `setenforce 0`'), 'Nginx 403 指南应从 SELinux 审计定位并保留安全策略');
+check(!nginx403.includes('bi.kanes.top') && !nginx403.includes('47.121.116.101') && !nginx403.includes('172.16.105.65'), 'Nginx 403 指南不得包含历史部署域名或 IP');
+check(nginx403.includes('chmod -R 755') && nginx403.includes('NGINX 静态内容服务'), 'Nginx 403 指南应说明递归 chmod 风险并引用官方文档');
+const certificateAutomation = fs.readFileSync(path.join(source, '让AI-Agent接管HTTPS证书-一次配置永久免维护.md'), 'utf8');
+check(certificateAutomation.includes('slug: 让AI-Agent接管HTTPS证书-一次配置永久免维护') && certificateAutomation.includes('DNS-01 验证'), '证书自动化文章应保留旧 permalink 并说明 DNS 验证流程');
+check(certificateAutomation.includes('因此 API 凭据必须有相应写权限') && certificateAutomation.includes('不把自动化描述为零维护'), '证书自动化文章应明确 DNS 写权限与维护边界');
+check(!certificateAutomation.includes('qiniu.kanes.top') && !certificateAutomation.includes('token 消耗') && !certificateAutomation.includes('永久免维护。'), '证书自动化文章不应暴露旧配置标识或无依据成本/维护承诺');
+const spa404 = fs.readFileSync(path.join(source, '前后端分离部署部分页面404.md'), 'utf8');
+check(spa404.includes('try_files $uri $uri/ /index.html') && spa404.includes('不要用 SPA fallback 掩盖它'), 'SPA 404 指南应区分前端 history fallback 和 API 路由');
+check(!spa404.includes('bi.kanes.top') && !spa404.includes('172.16.105.65') && !spa404.includes('cpolar.cn'), 'SPA 404 指南不得暴露历史部署域名或内部地址');
 const troubleshootingHub = read('guides/dev-environment/index.html');
 check(troubleshootingHub.includes('GitHub HTTPS 连接超时') && troubleshootingHub.includes('WSL2 中 Git TLS') && troubleshootingHub.includes('VS Code 清理缓存'), '开发环境排错专题应按症状链接到三篇已审文章');
 check(troubleshootingHub.includes('href="/2024/07/22/Github%E4%B8%8A%E4%BC%A0%E4%B8%8B%E8%BD%BD%E7%BD%91%E7%BB%9C%E9%97%AE%E9%A2%98/"') && troubleshootingHub.includes('href="/2025/06/09/WSL2%20%E4%B8%AD%20%60git%20pull%60%20%E5%A4%B1%E8%B4%A5%E7%9A%84%20TLS%20%E6%8F%A1%E6%89%8B%E9%94%99%E8%AF%AF%E6%8E%92%E6%9F%A5%E4%B8%8E%E8%A7%A3%E5%86%B3/"') && troubleshootingHub.includes('href="/2025/11/25/vscode%E6%B8%85%E7%90%86%E7%BC%93%E5%AD%98/"'), '开发环境排错专题包含失效或错误的文章地址');
