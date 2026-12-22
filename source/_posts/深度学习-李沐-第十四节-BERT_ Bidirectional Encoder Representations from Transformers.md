@@ -1,7 +1,7 @@
 ---
 description: "同一个词在不同句子里如何得到不同的表示？比较静态词向量与 BERT 的上下文表示，梳理输入嵌入、掩码语言模型和下一句预测。"
-updated: 2026-12-17 11:50:00
-title: 深度学习-李沐-第十四节-BERT_ Bidirectional Encoder Representations from Transformers
+updated: 2026-12-22 11:55:00
+title: BERT 双向编码器表示：上下文词向量与预训练任务
 date: 2022-08-16 15:00:46
 categories: [深度学习]
 tags: ['NLP', 'Transformer', '深度学习']
@@ -36,4 +36,12 @@ tags: ['NLP', 'Transformer', '深度学习']
 * BERT输入序列的嵌入是词元嵌入、片段嵌入和位置嵌入的和。
 
 * 预训练包括两个任务：掩蔽语言模型和下一句预测。前者能够编码双向上下文来表示单词，而后者则显式地建模文本对之间的逻辑关系。
+
+## 参考资料
+
+本文是课程课件的个人复习笔记。概念与细节可对照《动手学深度学习》的 [BERT 章节](https://zh.d2l.ai/chapter_natural-language-processing-pretraining/bert.html) 和 BERT 原始论文 [BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding](https://arxiv.org/abs/1810.04805)。
+
+## 延伸阅读
+
+理解 BERT 的上下文表示和预训练任务后，可以继续看[微调 BERT 的四类下游任务](</2022/08/16/深度学习-李沐-第十四节-微调BERT/>)，了解如何把预训练表示用于分类、文本对和问答。
 

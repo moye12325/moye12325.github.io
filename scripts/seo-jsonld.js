@@ -1,11 +1,7 @@
-// scripts/seo-jsonld.js
-// Inject JSON-LD structured data before </head>:
-//   - WebSite on every page
-//   - BlogPosting + BreadcrumbList on post pages
-//
-// Note: registered under "after_render:html", which Hexo 8 stores/executes as
-// "_after_html_render". The filter's second argument is the render locals;
-// the post data itself lives at data.page, and data.path is the output path.
+// Inject JSON-LD structured data before </head>.
+// Keep the schema deliberately small and truthful: the site is a personal blog,
+// so pages describe the author and the actual page rather than inventing an
+// organization, ratings, or other search features.
 "use strict";
 
 hexo.extend.filter.register("after_render:html", function (str, data) {
@@ -14,91 +10,120 @@ hexo.extend.filter.register("after_render:html", function (str, data) {
   const ctx = this;
   const page = (data && data.page) || {};
   const outPath = String((data && data.path) || page.path || "");
-  const isPost = /^\d{4}\/\d{2}\/\d{2}\//.test(outPath);
-
-  const siteName = (ctx.theme.info && ctx.theme.info.title) || ctx.config.title || "Blog";
   const siteUrl = String(ctx.config.url).replace(/\/+$/, "");
-  const author = ctx.config.author || (ctx.theme.info && ctx.theme.info.author) || "";
+  const siteName = (ctx.theme.info && ctx.theme.info.title) || ctx.config.title || "Blog";
+  const authorName = ctx.config.author || (ctx.theme.info && ctx.theme.info.author) || siteName;
+  const language = ctx.config.language || "zh-CN";
+  const isPost = /^\d{4}\/\d{2}\/\d{2}\//.test(outPath);
+  const isNotFound = outPath === "404.html" || page.path === "404.html";
 
-  function absUrl(p) {
-    if (!p) return null;
-    if (/^https?:\/\//i.test(p)) return p;
-    return siteUrl + (p.startsWith("/") ? p : "/" + p);
+  function absUrl(value) {
+    if (!value) return null;
+    if (/^https?:\/\//i.test(String(value))) return String(value);
+    return siteUrl + (String(value).startsWith("/") ? value : "/" + value);
   }
 
-  const schemas = [];
+  function pageUrl() {
+    const candidate = page.permalink || (data && data.url) || siteUrl + "/" + outPath.replace(/^\/+/, "");
+    return String(candidate).replace(/index\.html$/, "");
+  }
 
-  schemas.push({
+  const canonical = pageUrl();
+  const title = page.title || (isNotFound ? "没有找到这个页面" : siteName);
+  const description = page.description || page.summary || ctx.config.description || "";
+  const github = ctx.theme.config?.home_banner?.social_links?.links?.github;
+  const author = {
+    "@type": "Person",
+    "@id": siteUrl + "/#/author",
+    name: authorName,
+    ...(github ? { sameAs: [github] } : {})
+  };
+  const schemas = [{
     "@context": "https://schema.org",
     "@type": "WebSite",
+    "@id": siteUrl + "/#/website",
     name: siteName,
     url: siteUrl + "/",
-  });
+    inLanguage: language,
+    ...(github ? { sameAs: [github] } : {})
+  }];
+
+  if (!isNotFound) {
+    const type = isPost ? "WebPage" :
+      outPath === "about/index.html" ? "AboutPage" :
+      outPath === "contact/index.html" ? "ContactPage" : "WebPage";
+    schemas.push({
+      "@context": "https://schema.org",
+      "@type": type,
+      "@id": canonical + "#webpage",
+      name: title,
+      url: canonical,
+      description,
+      inLanguage: language,
+      isPartOf: { "@id": siteUrl + "/#/website" },
+      ...(type === "AboutPage" ? { mainEntity: author } : {})
+    });
+  }
 
   if (isPost) {
-    const title = page.title || "";
-    const description = page.description || page.summary || "";
-    let canonical = (data && data.url) || siteUrl + "/" + outPath.replace(/^\/+/, "");
-    canonical = canonical.replace(/index\.html$/, "");
-
-    const datePub = page.date && page.date.toISOString ? page.date.toISOString() : null;
-    const dateMod = page.updated && page.updated.toISOString ? page.updated.toISOString() : datePub;
-
     let image = page.og_image || null;
     if (!image && typeof page.content === "string") {
-      const m = page.content.match(/<img[^>]+src=["']([^"']+)/i);
-      if (m) image = m[1];
+      const match = page.content.match(/<img[^>]+src=["']([^"']+)/i);
+      if (match) image = match[1];
     }
-    if (!image && ctx.theme.config && ctx.theme.config.global && ctx.theme.config.global.open_graph && ctx.theme.config.global.open_graph.image) {
+    if (!image && ctx.theme.config?.global?.open_graph?.image) {
       image = ctx.theme.config.global.open_graph.image;
     }
     image = absUrl(image);
 
     const keywords = [];
     if (page.tags && typeof page.tags.forEach === "function") {
-      page.tags.forEach(function (t) {
-        if (t == null) return;
-        keywords.push(typeof t === "string" ? t : t.name || String(t));
+      page.tags.forEach(tag => {
+        if (tag == null) return;
+        keywords.push(typeof tag === "string" ? tag : tag.name || String(tag));
       });
     }
-
     const blogPosting = {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
+      "@id": canonical + "#article",
       headline: title,
-      description: description,
+      description,
       mainEntityOfPage: { "@type": "WebPage", "@id": canonical },
-      author: { "@type": "Person", name: author },
-      publisher: { "@type": "Organization", name: siteName, url: siteUrl + "/" },
-      datePublished: datePub,
-      dateModified: dateMod,
+      author,
+      publisher: author,
+      inLanguage: language,
+      datePublished: page.date?.toISOString?.(),
+      dateModified: (page.updated || page.date)?.toISOString?.()
     };
     if (image) blogPosting.image = image;
     if (keywords.length) blogPosting.keywords = keywords.join(", ");
+    if (page.categories?.first) blogPosting.articleSection = page.categories.first().name;
     schemas.push(blogPosting);
 
-    const crumbs = [{ name: "首页", item: siteUrl + "/" },
-      { name: "博客", item: absUrl(ctx.config.index_generator.path) }];
+    const crumbs = [
+      { name: "首页", item: siteUrl + "/" },
+      { name: "博客", item: absUrl(ctx.config.index_generator.path) }
+    ];
     const category = page.categories?.first?.() || page.categories?.[0];
     if (category?.name && category.path) crumbs.push({ name: category.name, item: absUrl(category.path) });
     crumbs.push({ name: title, item: canonical });
     schemas.push({
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
-      itemListElement: crumbs.map((c, i) => ({
+      itemListElement: crumbs.map((crumb, index) => ({
         "@type": "ListItem",
-        position: i + 1,
-        name: c.name,
-        item: c.item,
-      })),
+        position: index + 1,
+        name: crumb.name,
+        item: crumb.item
+      }))
     });
   }
 
-  // Fix the theme's autoCanonical output: it lowercases the whole path, which
-  // breaks slugs containing uppercase letters (e.g. LSTM/SSD -> lstm/ssd -> 404).
-  const correctCanonical = (page.permalink || siteUrl + "/" + outPath.replace(/^\/+/, "")).replace(/index\.html$/, "");
-  str = str.replace(/<link rel="canonical" href="[^"]*"/, '<link rel="canonical" href="' + correctCanonical + '"');
-
+  // Redefine's autoCanonical lowercases paths. Keep the generated URL exactly
+  // as Hexo produced it because existing permalinks contain case-sensitive
+  // slugs such as LSTM, SSD, GitHub, and PyTorch.
+  str = str.replace(/<link rel="canonical" href="[^"]*"/, '<link rel="canonical" href="' + canonical + '"');
   const json = JSON.stringify(schemas).replace(/</g, "\\u003c");
   return str.replace("</head>", '<script type="application/ld+json">' + json + "</script></head>");
 }, 20);

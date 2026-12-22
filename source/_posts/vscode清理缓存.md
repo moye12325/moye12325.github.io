@@ -1,8 +1,8 @@
 ---
 description: "VS Code 窗口空白、GPU 渲染异常或启动故障时，如何区分可重建缓存和用户数据？本文说明 Windows、macOS、Linux 的缓存路径与安全边界，避免误删设置、扩展和工作区状态。"
-title: VSCode清理缓存完全指南
+title: VS Code 清理缓存指南：Windows、macOS、Linux 安全步骤
 date: 2025-11-25 14:15:07
-updated: 2026-12-17 12:00:00
+updated: 2026-12-22 10:12:00
 categories: [开发工具]
 tags: ['VSCode', 'Windows', 'macOS', 'Linux', '缓存']
 ---
@@ -41,6 +41,20 @@ VS Code 官方 FAQ 提到：若升级后窗口空白，可以检查并删除 `GP
 - 删除完整用户数据目录可能造成设置、配置、状态或扩展丢失。确需重置时先按官方说明备份。[VS Code 备份与同步文档](https://code.visualstudio.com/docs/configure/settings-sync)
 
 清理后重启并检查原问题是否仍能复现。如没有改善，记录 VS Code 版本、系统、复现步骤和启用的扩展，再按问题调查；不要反复清空所有目录。
+
+## 常见问题
+
+### VS Code 缓存需要定期清理吗？
+
+通常不需要。缓存会在需要时重新生成；只在出现空白窗口、渲染异常等具体症状时，先按上面的步骤检查，不要把定期删除缓存当作提速维护。
+
+### 清理缓存会删除设置或扩展吗？
+
+只清理明确的 `Cache`、`Code Cache` 或 `GPUCache` 子目录，与删除整个用户数据目录不同。不要删除 `User`、`globalStorage`、`workspaceStorage` 或扩展目录来代替缓存清理；这些位置可能保存设置、工作区状态或扩展数据。
+
+### 找不到文中的缓存路径怎么办？
+
+Stable、Insiders、便携版、Snap/Flatpak 和使用 `--user-data-dir` 的实例可能使用不同目录。先运行 `code --locate-user-data-dir` 查看当前实例的数据目录，再确认其中具体子目录的用途；不要直接套用另一种安装方式的路径。
 
 ## 延伸阅读
 
