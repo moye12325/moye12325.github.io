@@ -137,6 +137,7 @@ const contact = read('contact/index.html');
 check(about.includes('href="/contact/"') && about.includes('Python') && about.includes('AI'), '关于页面应说明定位并提供联系入口');
 check(about.includes('href="/projects/#mailmind"') && about.includes('深度学习') && about.includes('量子计算'), '作者简介应将真实项目和主要主题相连');
 check(contact.includes('GitHub Discussions') && contact.includes('公开') && contact.includes('商务'), '联系页面应说明公开渠道和合作方式');
+check(contact.includes('<title>') && contact.includes('联系 Moye：文章反馈与项目合作'), '联系页标题应准确说明联系目的，避免过短');
 check(contact.includes('href="https://github.com/moye12325/moye12325.github.io/discussions/categories/q-a"'), '联系页应提供可核验的公开渠道');
 const vscodeGuide = fs.readFileSync(path.join(source, 'vscode清理缓存.md'), 'utf8');
 check(vscodeGuide.includes('CachedData') && vscodeGuide.includes('workspaceStorage') && vscodeGuide.includes('不应统称'), 'VS Code 清理指南应区分缓存和用户数据');
