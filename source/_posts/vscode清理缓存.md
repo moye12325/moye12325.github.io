@@ -2,7 +2,7 @@
 description: "VS Code 窗口空白、GPU 渲染异常或启动故障时，如何区分可重建缓存和用户数据？本文说明 Windows、macOS、Linux 的缓存路径与安全边界，避免误删设置、扩展和工作区状态。"
 title: VS Code 清理缓存指南：Windows、macOS、Linux 安全步骤
 date: 2025-11-25 14:15:07
-updated: 2026-12-22 10:12:00
+updated: 2026-12-22 12:00:00
 categories: [开发工具]
 tags: ['VSCode', 'Windows', 'macOS', 'Linux', '缓存']
 ---
@@ -59,3 +59,4 @@ Stable、Insiders、便携版、Snap/Flatpak 和使用 `--user-data-dir` 的实�
 ## 延伸阅读
 
 - [WSL2 中 Git TLS 握手失败的排查指南](</2025/06/09/WSL2 中 `git pull` 失败的 TLS 握手错误排查与解决/>)
+- [开发环境与 Git 排错指南](/guides/dev-environment/)
