@@ -3,7 +3,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { SaxesParser } = require('saxes');
 const { decodeXML } = require('entities');
-const { library, indexXML, searchRows, feed, summary, lockedText, tagGuides, listingMeta, articleHeadings } = require('./content');
+const { library, indexXML, searchRows, feed, summary, metadataSummary, lockedText, tagGuides, listingMeta, articleHeadings } = require('./content');
 
 const config = { url:'https://example.test', title:'测试 & 日记', index_generator:{path:'blog/'} };
 const post = (title, fields = {}) => ({ title, path:title + '/', content:'<p>测试 &amp; 正文</p>',
@@ -13,6 +13,15 @@ const daily = post('日报', { hidden:true, categories:[{name:'AI日报'}] });
 const hidden = post('私人笔记', {hidden:true});
 const normal = post('测试文章');
 const all = [locked, daily, hidden, normal];
+
+test('weak legacy descriptions fall back to the opening paragraph', () => {
+  const article = post('VS Code 清理缓存', {
+    description: '清理缓存',
+    content: '<h1>VS Code 清理缓存</h1><p>区分 CachedData、日志和 workspaceStorage，避免把用户数据误删。</p>'
+  });
+  assert.match(metadataSummary(article), /区分 CachedData/);
+  assert.equal(metadataSummary({...article, description:'这是一段足够长的编辑摘要，用于准确描述文章意图、适用范围和关键步骤，应该被保留下来。它还补充了版本范围和读者能够获得的具体结果。'}), '这是一段足够长的编辑摘要，用于准确描述文章意图、适用范围和关键步骤，应该被保留下来。它还补充了版本范围和读者能够获得的具体结果。');
+});
 
 test('list metadata describes the current page and omits locked titles', () => {
   const posts = [locked, normal];

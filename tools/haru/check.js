@@ -169,7 +169,15 @@ for (const file of html) {
   const preload = source.indexOf('id="haru-scene-preload"');
   check(banner ? preload > 0 && preload < source.indexOf('<link rel="stylesheet"') : preload === -1,
     `${file}: 仅有风景横幅的页面应在样式表前预加载当前插画`);
-  const restricted = file === '404.html' || source.includes('id="hexo-blog-encrypt"');
+  const redirect = source.includes('<meta http-equiv="refresh"');
+  const restricted = file === '404.html' || redirect || source.includes('id="hexo-blog-encrypt"');
+  check((source.match(/<html\b/gi) || []).length === 1, `${file}: HTML 文档应只有一个 html 根节点`);
+  check((source.match(/<head\b/gi) || []).length === 1, `${file}: HTML 文档应只有一个 head`);
+  check((source.match(/<body\b/gi) || []).length === 1, `${file}: HTML 文档应只有一个 body`);
+  if (!redirect) {
+    check(/<meta name="description" content="[^"\n]+"/.test(source), `${file}: 缺少页面描述`);
+    check(source.includes('application/ld+json'), `${file}: 缺少 JSON-LD 结构化数据`);
+  }
   for (const bot of ['robots', 'googlebot']) {
     const rules = [...source.matchAll(new RegExp(`<meta name="${bot}" content="([^"]+)"`, 'g'))];
     check(restricted ? rules.length === 1 && rules[0][1] === 'noindex,follow' : rules.every(rule => !rule[1].includes('noindex')), `${file}: ${bot} 收录规则错误`);
