@@ -10,7 +10,7 @@
 - The exporter includes only Hexo posts whose canonical URL is in the generated public sitemap. This deliberately excludes encrypted/protected and non-indexable posts; it does not export their titles, body, tags, or metadata.
 - Initial run on 2026-12-22 exported **195 sitemap-listed posts**. Hexo's public post collection contained 197 entries; two non-sitemap entries were excluded by the privacy/indexability boundary. `search.json` has a different count because it applies its own search inclusion rules; do not treat these counts as contradictory without checking their definitions.
 - URL/title/date/category/tag and simple Markdown counts are generated fields. `description` uses the same effective metadata helper as production pages, so weak short fragments are represented by the rendered opening text. AI daily pages are excluded from this sitemap-scoped inventory by design. Link/image/heading counts are heuristic and need manual review before making editorial decisions.
-- `gsc_*` and `bing_index_status` are intentionally blank until read from the corresponding tools. Do not fill with guessed values. Editorial columns are completed by human/agent review, not by this script.
+- `gsc_*` and `bing_index_status` are intentionally blank until read from the corresponding tools. Do not fill with guessed values. Editorial columns are completed by human/agent review, not generated; the exporter preserves their existing values across refreshes.
 - Never add encrypted article content or private notes manually to this CSV.
 
 ## Search baseline snapshots
