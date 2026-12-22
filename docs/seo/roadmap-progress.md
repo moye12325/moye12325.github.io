@@ -3,7 +3,9 @@
 ## 执行环境
 
 - 启动：2026-12-22。
-- Git worktree：已将 `moye12325/merge-local-worktrees` 合并到 `main`（本地合并提交 `ee784693`，基线 `708c47fb`）。SEO 元数据、内容库存保护、JSON-LD 与首页性能改动已整合；尚未推送/部署。
+- Git worktree：`moye12325/merge-local-worktrees`、`moye12325/otter` 和 `moye12325/seo-optimization` 的已提交历史均已在本地 `main` 中；安全内容审计和 Hexo 升级也已提交。
+- 依赖：Hexo 更新到 8.1.2；`package-lock.json` 与从 `aspidochelone` 带入的 `pnpm-lock.yaml` 均已对齐。GitHub Actions 仍运行 `npm ci`，联网恢复后需要做一次干净安装验证。
+- 发布：GitHub 远端抓取因连接失败尚未完成；本地提交尚未推送或部署。
 - 其他 worktree 中的 `cap_big.txt`、`cap_small.txt` 保持原位，未纳入合并。
 
 ## 第 1 月：盘点与基线
@@ -36,8 +38,8 @@
 
 ## 下一批执行事项
 
-0. 本地 `main` 合并已完成，尚未推送或部署；上线后再做线上 HTML、canonical 与搜索控制台复查。
-1. 取得新的 GSC 页面/查询窗口、Bing 搜索表现、URL Inspection 和 Site Scan warning 详情；按准确日期/筛选记录，不将历史数据冒充当前数据。
-2. 观察已完成的标题/摘要改动上线后搜索引擎实际采用情况；部署前继续保留本地-only 状态，不通过索引请求替代发布。
-3. 依照 30 篇队列继续深审 P1/P2 候选，先核对 Git Remote Fetch、Python `.pth`、部署与证书自动化内容的版本/来源/可复现条件；不以启发式链接计数作质量结论。
-4. 获取新的 GSC/Bing 数据后记录 URL 级索引与查询表现，重排尚未审计队列；搜索控制台接口当前不可用时不填推测值。
+1. **同步并发布**：网络恢复后先 `git fetch origin`，检查远端新增提交，再将本地 `main` 推送。确认 Actions/Vercel 部署成功；发布前保留当前测试结果，联网后补跑 `npm ci`、`npm test` 和 `npm run vercel-build`。
+2. **线上回归**：抽查 Nginx 403、SPA 404、证书自动化三篇原 permalink 返回 200；核对标题、canonical、robots、sitemap 和专题内链，并记录部署时间与线上结果。
+3. **搜索记录**：部署后按固定日期范围保存 GSC 页面/查询数据、Bing 搜索表现和重点 URL Inspection；只记录实际状态，不重复提交已请求抓取的 URL，也不把通知当作收录。
+4. **继续内容审计**：按 `2026-12-22-editorial-priority-queue.md` 核对 Git Remote Fetch、Python `.pth`、Git 命令与 Conda 指南，再处理 Python 并列文章的重叠审查。每篇记录版本、来源、复现条件和未验证项。
+5. **依赖复核**：干净安装完成后重新运行 `npm audit`，确认漏洞包和依赖路径，再决定是否单独升级；不运行自动修复。
