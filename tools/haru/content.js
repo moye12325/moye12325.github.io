@@ -11,6 +11,19 @@ const plain = html => decodeHTML(stripHTML(String(html || '')
   .replace(/<(script|style|svg)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
   .replace(/<\/(p|li|h[1-6]|pre|tr)>/gi, ' '))).replace(/\s+/g, ' ').trim();
 const summary = post => post.password ? lockedText : plain(post.description || post.excerpt || post.content).slice(0, 160);
+
+// Search snippets are more useful when a legacy front matter description is a
+// URL, a fragment, or only a few words. Keep good editorial descriptions, but
+// fall back to the rendered opening paragraph for weak metadata.
+const metadataSummary = post => {
+  if (post.password) return lockedText;
+  const explicit = plain(post.description);
+  if (explicit.length >= 50 && !/^https?:\/\//i.test(explicit)) return explicit.slice(0, 160);
+  const body = plain(post.content || post.excerpt);
+  const title = plain(post.title);
+  const withoutTitle = title && body.startsWith(title) ? body.slice(title.length).trim() : body;
+  return (withoutTitle || body || explicit || title).slice(0, 160);
+};
 const xml = value => escapeHTML(String(value || '').replace(/[^\x09\x0a\x0d\x20-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu, ''));
 
 function tagGuides(guides = {}, posts) {
@@ -149,4 +162,4 @@ function library(posts, blogPath = 'blog/') {
   }
   return { collections, featured, journal, notes:visible.filter(essay), years, groups: filters, recommendations };
 }
-module.exports = { indexXML, searchRows, feed, library, summary, isDaily, isPublic, essay, lockedText, tagGuides, listingMeta, articleHeadings };
+module.exports = { indexXML, searchRows, feed, library, summary, metadataSummary, isDaily, isPublic, essay, lockedText, tagGuides, listingMeta, articleHeadings };
