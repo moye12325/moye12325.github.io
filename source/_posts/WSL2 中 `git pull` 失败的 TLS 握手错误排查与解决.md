@@ -2,7 +2,7 @@
 description: "WSL2 执行 git pull 时遇到 gnutls_handshake、SSL_ERROR_SYSCALL 或超时？依次检查 DNS、Git 代理、NAT/mirrored 网络和证书信任；不要仅凭握手错误判断中间人拦截或关闭 TLS 校验。"
 title: WSL2 中 `git pull` 失败的 TLS 握手错误排查与解决
 date: 2025-06-10 01:39:31
-updated: 2026-12-17 12:00:00
+updated: 2026-12-22 12:00:00
 categories: [开发工具]
 tags: ['Git', 'WSL2', 'TLS', '代理', '网络排查']
 ---
@@ -85,6 +85,8 @@ ssh -T -p 443 git@ssh.github.com
 连接前核对 [GitHub 官方 SSH 主机指纹](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints)。SSH over 443 使用 `ssh.github.com`，不是 `github.com`，且也可能被防火墙或代理限制；若 SSH 不适合，继续修复 HTTPS/DNS/代理路径。[GitHub 官方 SSH over HTTPS 端口文档](https://docs.github.com/en/authentication/troubleshooting-ssh/using-ssh-over-the-https-port)
 
 另有一篇关于 GitHub HTTPS 连接与代理的[排查笔记](/2024/07/22/Github上传下载网络问题/)。
+
+也可以从[开发环境与 Git 排错指南](/guides/dev-environment/)按症状选择入口。
 
 ## 排查安全边界
 

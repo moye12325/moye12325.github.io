@@ -3,7 +3,7 @@ description: "GitHub HTTPS 克隆或推送超时？从 DNS、HTTP 代理和 Git 
 title: GitHub HTTPS 连接超时：Git 代理与网络排查
 slug: Github上传下载网络问题
 date: 2024-07-22 17:48:07
-updated: 2026-12-17 12:00:00
+updated: 2026-12-22 12:00:00
 categories: [开发工具]
 tags: ['Git', 'GitHub', 'HTTPS', '代理', '网络排查']
 ---
@@ -52,3 +52,4 @@ WSL2 NAT 模式下，Linux 中的 `127.0.0.1` 通常不是 Windows 主机。请�
 - [Git 官方代理配置](https://git-scm.com/docs/git-config#Documentation/git-config.txt-httpproxy)
 - [GitHub：在 HTTPS 端口使用 SSH](https://docs.github.com/en/authentication/troubleshooting-ssh/using-ssh-over-the-https-port)
 - [WSL2 网络配置说明](https://learn.microsoft.com/windows/wsl/networking)
+- [开发环境与 Git 排错指南](/guides/dev-environment/)

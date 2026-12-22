@@ -211,6 +211,7 @@ navbar:
       icon: fa-folders
       submenus:
         专题: /series/
+        开发环境排错: /guides/dev-environment/
         日记: /journal/
         归档: /archives/
         分类: /categories/
