@@ -4,8 +4,8 @@
 
 - 启动：2026-12-22。
 - Git worktree：`moye12325/merge-local-worktrees`、`moye12325/otter` 和 `moye12325/seo-optimization` 的已提交历史均已在本地 `main` 中；安全内容审计和 Hexo 升级也已提交。
-- 依赖：Hexo 更新到 8.1.2；`package-lock.json` 与从 `aspidochelone` 带入的 `pnpm-lock.yaml` 均已对齐。`npm ci` 与 `pnpm install --lockfile-only --frozen-lockfile --offline` 通过；干净安装报告 15 个漏洞（2 moderate、12 high、1 critical）。
-- 发布：本地 `main` 已推送并同步到 `origin/main`（提交 `7e7dde72`）；推送使用 Clash Verge 代理 7897。线上部署结果仍待确认。
+- 依赖：Hexo 更新到 8.1.2，`package-lock.json` 是部署使用的锁文件。添加 `pnpm-lock.yaml` 后 Vercel 改用 pnpm，两项目生产构建都因主题 helper `export_config` 未注册而失败；已移除额外锁文件，恢复 npm 安装路径。移除后本地 `npm test`（15/15）与 `npm run vercel-build` 通过。干净安装报告 15 个漏洞（2 moderate、12 high、1 critical）。
+- 发布：提交 `2a86d2d3` 的 GitHub Actions 和 GitHub Pages 部署通过，但 Vercel 两个生产项目都失败；移除 `pnpm-lock.yaml` 的修复已在本地验证，待推送并复查 Vercel。
 - 其他 worktree 中的 `cap_big.txt`、`cap_small.txt` 保持原位，未纳入合并。
 
 ## 第 1 月：盘点与基线
@@ -34,11 +34,11 @@
 - 线上与本地 sitemap 当前均为 208 个 URL，逐项一致；抽查的线上联系页、VS Code、BERT 页仍是旧标题，确认本地改动尚未部署。
 - `npm ci` 报告 15 个依赖漏洞（2 moderate、12 high、1 critical）。漏洞包/路径仍待 `npm audit` 核实；不做自动 `npm audit fix`，后续单独核对 lockfile、直接/传递依赖和修复影响。这是项目维护风险，不等同 SEO 问题。
 - `npm run vercel-build` 仍能通过；主题版本提示更新不自动构成升级理由。后续若升级，需单独检查兼容性、视觉回归和锁文件。
-- 最新本地构建 sitemap 为 209 URL（195 篇公开文章与 14 个其他页面）；新增开发环境专题已出现在 sitemap，三篇文章与专题互链检查通过。线上是否部署仍未知。
+- 最新本地构建 sitemap 为 209 URL（195 篇公开文章与 14 个其他页面）；新增开发环境专题已出现在 sitemap，三篇文章与专题互链检查通过。最新 Vercel 部署失败，线上内容是否更新待修复部署后核验。
 
 ## 下一批执行事项
 
-1. **确认部署**：检查 Actions/Vercel 是否已部署提交 `7e7dde72` 并成功；干净安装、测试和生产构建已通过，无需重复执行，除非代码再次变化。
+1. **修复并确认部署**：推送移除 `pnpm-lock.yaml` 的修复，检查 GitHub Actions 及两个 Vercel 生产项目是否成功；本地测试和 npm 构建已通过。
 2. **线上回归**：抽查 Nginx 403、SPA 404、证书自动化三篇原 permalink 返回 200；核对标题、canonical、robots、sitemap 和专题内链，并记录部署时间与线上结果。
 3. **搜索记录**：部署后按固定日期范围保存 GSC 页面/查询数据、Bing 搜索表现和重点 URL Inspection；只记录实际状态，不重复提交已请求抓取的 URL，也不把通知当作收录。
 4. **继续内容审计**：按 `2026-12-22-editorial-priority-queue.md` 核对 Git Remote Fetch、Python `.pth`、Git 命令与 Conda 指南，再处理 Python 并列文章的重叠审查。每篇记录版本、来源、复现条件和未验证项。
