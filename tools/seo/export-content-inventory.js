@@ -23,6 +23,56 @@ function csv(value) {
   return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 }
 
+function parseCsvRecords(source) {
+  const input = String(source).replace(/^\uFEFF/, "");
+  const rows = [];
+  let row = [];
+  let cell = "";
+  let quoted = false;
+  for (let i = 0; i < input.length; i++) {
+    const char = input[i];
+    if (quoted) {
+      if (char === '"' && input[i + 1] === '"') {
+        cell += '"';
+        i++;
+      } else if (char === '"') {
+        quoted = false;
+      } else {
+        cell += char;
+      }
+    } else if (char === '"' && cell === "") {
+      quoted = true;
+    } else if (char === ",") {
+      row.push(cell);
+      cell = "";
+    } else if (char === "\r" || char === "\n") {
+      row.push(cell);
+      rows.push(row);
+      row = [];
+      cell = "";
+      if (char === "\r" && input[i + 1] === "\n") i++;
+    } else {
+      cell += char;
+    }
+  }
+  if (quoted) throw new Error("Unclosed quoted field in content inventory CSV.");
+  if (cell !== "" || row.length) {
+    row.push(cell);
+    rows.push(row);
+  }
+  const [headers, ...records] = rows;
+  if (!headers) return [];
+  return records.filter(record => record.length).map(record =>
+    Object.fromEntries(headers.map((header, index) => [header, record[index] || ""])),
+  );
+}
+
+function preserveManualFields(fields, prior = {}) {
+  return Object.fromEntries(fields.map(key =>
+    [key, prior[key] || (key === "audit_status" ? "待人工盘点" : "")],
+  ));
+}
+
 function list(values) {
   return (values || []).map((value) => typeof value === "string" ? value : value.name).join("; ");
 }
@@ -49,6 +99,11 @@ async function main() {
     throw new Error("public/sitemap.xml is missing; run npm run vercel-build first.");
   }
   const sitemap = fs.readFileSync(sitemapPath, "utf8");
+  const manualFields = headers.slice(headers.indexOf("gsc_impressions"));
+  const priorRows = fs.existsSync(output)
+    ? parseCsvRecords(fs.readFileSync(output, "utf8"))
+    : [];
+  const priorByPermalink = new Map(priorRows.map(row => [row.permalink, row]));
   const publicUrls = new Set(
     [...sitemap.matchAll(/<loc>([\s\S]*?)<\/loc>/g)].map((match) =>
       match[1].trim().replaceAll("&amp;", "&")),
@@ -63,6 +118,7 @@ async function main() {
     // encrypted, hidden, draft, or otherwise excluded posts into the audit sheet.
     if (!publicUrls.has(post.permalink)) continue;
     const body = matter(post.raw || "").content;
+    const prior = priorByPermalink.get(post.permalink) || {};
     const internalLinks = [...body.matchAll(/\[[^\]]*\]\(([^)]+)\)/g)]
       .filter((match) => {
         try { return new URL(match[1], origin).origin === origin; }
@@ -90,15 +146,7 @@ async function main() {
       internal_link_count: internalLinks,
       external_link_count: externalLinks,
       image_count: [...body.matchAll(/!\[[^\]]*\]\([^)]+\)/g)].length,
-      gsc_impressions: "",
-      gsc_clicks: "",
-      gsc_avg_position: "",
-      bing_index_status: "",
-      reader_problem: "",
-      evidence_or_test: "",
-      overlap_or_merge_candidate: "",
-      editorial_priority: "",
-      audit_status: "待人工盘点",
+      ...preserveManualFields(manualFields, prior),
     };
     rows.push(headers.map((key) => csv(value[key])).join(","));
   }
@@ -110,7 +158,11 @@ async function main() {
   console.log(`[seo-inventory] exported ${rows.length} sitemap-listed posts to ${path.relative(root, output)}`);
 }
 
-main().catch((error) => {
-  console.error(`[seo-inventory] ${error.stack || error.message}`);
-  process.exitCode = 1;
-});
+if (require.main === module) {
+  main().catch((error) => {
+    console.error(`[seo-inventory] ${error.stack || error.message}`);
+    process.exitCode = 1;
+  });
+}
+
+module.exports = { parseCsvRecords, preserveManualFields };
