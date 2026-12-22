@@ -4,8 +4,8 @@
 
 - 启动：2026-12-22。
 - Git worktree：`moye12325/merge-local-worktrees`、`moye12325/otter` 和 `moye12325/seo-optimization` 的已提交历史均已在本地 `main` 中；安全内容审计和 Hexo 升级也已提交。
-- 依赖：Hexo 更新到 8.1.2；`package-lock.json` 与从 `aspidochelone` 带入的 `pnpm-lock.yaml` 均已对齐。GitHub Actions 仍运行 `npm ci`，联网恢复后需要做一次干净安装验证。
-- 发布：GitHub 远端抓取因连接失败尚未完成；本地提交尚未推送或部署。
+- 依赖：Hexo 更新到 8.1.2；`package-lock.json` 与从 `aspidochelone` 带入的 `pnpm-lock.yaml` 均已对齐。`npm ci` 与 `pnpm install --lockfile-only --frozen-lockfile --offline` 通过；干净安装报告 15 个漏洞（2 moderate、12 high、1 critical）。
+- 发布：`git fetch origin` 已成功，远端没有领先本地的提交；本地 `main` 比 `origin/main` 多 13 个提交，尚未推送或部署。
 - 其他 worktree 中的 `cap_big.txt`、`cap_small.txt` 保持原位，未纳入合并。
 
 ## 第 1 月：盘点与基线
@@ -32,13 +32,13 @@
 - 最新 GSC 仍是很小的样本：共 2 次点击，来自 VS Code 缓存（1/44）和 WSL2 TLS（1/2）；查询表只有 4 行极低展示查询。这支持继续改善这两篇对应专题，但不支持宽泛关键词或增长归因结论。
 - Bing 已确认 `/contact/` 能出现在 Bing 中（Indexed successfully）；目前错误不是索引阻断，而是 title length 提示。修正标题后必须部署再复查。
 - 线上与本地 sitemap 当前均为 208 个 URL，逐项一致；抽查的线上联系页、VS Code、BERT 页仍是旧标题，确认本地改动尚未部署。
-- `npm ci` 报告 15 个依赖漏洞（5 moderate、9 high、1 critical）。`npm audit` 复核请求当时未完成，漏洞包/路径尚未确认；不做自动 `npm audit fix`，后续单独核对 lockfile、直接/传递依赖和修复影响。这是项目维护风险，不等同 SEO 问题。
+- `npm ci` 报告 15 个依赖漏洞（2 moderate、12 high、1 critical）。漏洞包/路径仍待 `npm audit` 核实；不做自动 `npm audit fix`，后续单独核对 lockfile、直接/传递依赖和修复影响。这是项目维护风险，不等同 SEO 问题。
 - `npm run vercel-build` 仍能通过；主题版本提示更新不自动构成升级理由。后续若升级，需单独检查兼容性、视觉回归和锁文件。
 - 最新本地构建 sitemap 为 209 URL（195 篇公开文章与 14 个其他页面）；新增开发环境专题已出现在 sitemap，三篇文章与专题互链检查通过。线上是否部署仍未知。
 
 ## 下一批执行事项
 
-1. **同步并发布**：网络恢复后先 `git fetch origin`，检查远端新增提交，再将本地 `main` 推送。确认 Actions/Vercel 部署成功；发布前保留当前测试结果，联网后补跑 `npm ci`、`npm test` 和 `npm run vercel-build`。
+1. **发布本地 main**：远端已抓取且无新提交；推送前确认当前 13 个本地提交范围，再推送 `main`。随后确认 Actions/Vercel 部署成功。干净安装、测试和生产构建已通过，无需重复执行，除非代码再次变化。
 2. **线上回归**：抽查 Nginx 403、SPA 404、证书自动化三篇原 permalink 返回 200；核对标题、canonical、robots、sitemap 和专题内链，并记录部署时间与线上结果。
 3. **搜索记录**：部署后按固定日期范围保存 GSC 页面/查询数据、Bing 搜索表现和重点 URL Inspection；只记录实际状态，不重复提交已请求抓取的 URL，也不把通知当作收录。
 4. **继续内容审计**：按 `2026-12-22-editorial-priority-queue.md` 核对 Git Remote Fetch、Python `.pth`、Git 命令与 Conda 指南，再处理 Python 并列文章的重叠审查。每篇记录版本、来源、复现条件和未验证项。
