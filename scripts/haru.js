@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const paginate = require('hexo-pagination');
-const { library, indexXML, searchRows, feed, summary, metadataSummary, isPublic, essay, tagGuides, listingMeta, articleHeadings } = require('../tools/haru/content');
+const { library, indexXML, searchRows, feed, summary, metadataSummary, isDaily, isPublic, essay, tagGuides, listingMeta, articleHeadings } = require('../tools/haru/content');
 const { icons, cards, cardPath } = require('../tools/haru/assets');
 const layout = path.join(hexo.base_dir, 'themes/haru/layout');
 const theme = path.join(hexo.base_dir, 'node_modules/hexo-theme-redefine/layout');
@@ -121,6 +121,12 @@ hexo.extend.filter.register('before_generate', function () {
       post.description = post.og_description = metadataSummary(post);
       if (!post.og_image) post.og_image = post.cover || post.thumbnail || post.banner || '/' + cardPath(post);
     }
+  }
+  // Hidden AI daily posts intentionally stay out of the main lists and site
+  // search, but remain indexable and reachable from daily.xml. Give their
+  // individual pages a description based on the actual headlines.
+  for (const post of this.locals.get('all_posts').sort('-date').toArray().filter(isDaily)) {
+    post.description = post.og_description = metadataSummary(post);
   }
 }, 30);
 hexo.extend.helper.register('haru', () => catalog);

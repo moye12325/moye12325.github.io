@@ -23,6 +23,20 @@ test('weak legacy descriptions fall back to the opening paragraph', () => {
   assert.equal(metadataSummary({...article, description:'这是一段足够长的编辑摘要，用于准确描述文章意图、适用范围和关键步骤，应该被保留下来。它还补充了版本范围和读者能够获得的具体结果。'}), '这是一段足够长的编辑摘要，用于准确描述文章意图、适用范围和关键步骤，应该被保留下来。它还补充了版本范围和读者能够获得的具体结果。');
 });
 
+test('AI daily metadata describes selected headlines instead of the item count', () => {
+  const article = post('AI 日报 · 2026-12-22', {
+    description: '从 32 条内容中筛选出 7 条重要资讯。',
+    categories: [{name:'AI日报'}],
+    content: '<ol><li><a href="#item-news-1">Git 2.98 发布：版本号跳升预示 Git 3.0 临近</a> ⭐️ 7.0/10</li>' +
+      '<li><a href="#item-news-2">Agent 技能供应链安全风险</a> ⭐️ 8.0/10</li></ol>'
+  });
+  const description = metadataSummary(article);
+  assert.match(description, /^AI 日报 2026-12-22：/);
+  assert.match(description, /Git 2\.98 发布/);
+  assert.match(description, /Agent 技能供应链安全风险/);
+  assert.doesNotMatch(description, /32 条内容|筛选出/);
+});
+
 test('list metadata describes the current page and omits locked titles', () => {
   const posts = [locked, normal];
   const meta = listingMeta({archive:true, year:2025, month:4, current:2, posts});
