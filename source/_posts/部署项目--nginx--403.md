@@ -1,268 +1,73 @@
 ---
-description: "要在CentOS上部署Vue项目，假设已经打包好了 dist 文件夹："
+description: "Nginx 静态站点返回 403 时，先看错误日志，再检查 worker 用户对文件和父目录的读取/搜索权限、index 与 SELinux；避免递归放宽权限或关闭安全策略。"
 title: 部署项目--nginx--403
 date: 2024-07-18 12:39:34
+updated: 2026-12-22 12:00:00
 categories: [Web开发]
 tags: ['JavaScript', 'Nginx', '部署']
 ---
-## 部署项目--nginx--403
 
-要在CentOS上部署Vue项目，假设已经打包好了 `dist` 文件夹：
+# Nginx 静态站点返回 403：按日志定位权限、索引与 SELinux
 
-### 1. 准备工作
+Nginx 返回 403 不等于“把目录改成 755”就能解决。先确认响应来自 Nginx 还是上游应用，再检查错误日志指向的文件和原因。下面的路径、服务用户和日志位置都是占位示例，按发行版与实际配置替换。
 
-确保你已经安装了以下软件：
+## 1. 先看同一时刻的错误日志
 
-- Node.js 和 npm
-- 一个 Web 服务器，例如 Nginx 或 Apache
+找到当前虚拟主机配置中的 `error_log`。常见位置包括 `/var/log/nginx/error.log`，但面板或容器可能写到其他路径：
 
-### 2. 上传打包文件
-
-将 `dist` 文件夹上传到你的 CentOS 服务器上。使用 `scp` 命令或通过 FTP 工具上传文件。
-
-例如使用 `scp` 命令：
-
-`scp -r ./dist username@your_server_ip:/path/to/your/project`
-
-### 3. 安装 Nginx
-
-如果你还没有安装 Nginx，可以通过以下命令安装：
-
-`sudo yum install epel-release sudo yum install nginx`
-
-### 4. 配置 Nginx
-
-编辑 Nginx 配置文件来指向你的 Vue 项目。打开 `/etc/nginx/nginx.conf` 文件，或者在 `/etc/nginx/conf.d/` 目录下创建一个新的配置文件。
-
-例如，在 `/etc/nginx/conf.d/` 目录下创建一个新的配置文件 `vue_project.conf`：
-
-`sudo nano /etc/nginx/conf.d/vue_project.conf`
-
-添加以下配置：
-
-```
-server {
-    listen       80;
-    server_name  your_domain_or_ip;
-
-    location / {
-        root   /path/to/your/project/dist;
-        try_files $uri $uri/ /index.html;
-    }
-}
-
+```bash
+sudo tail -n 100 /var/log/nginx/error.log
 ```
 
-将 `/path/to/your/project/dist` 替换为你上传的 `dist` 文件夹的实际路径。
+重点看请求时间、目标路径以及 `Permission denied`、`directory index ... is forbidden` 等具体原因。若前置 CDN、负载均衡或应用也可能返回 403，再用响应头、Nginx access log 与上游日志确认是哪一层生成响应。分享日志前应删除域名、IP、用户名、内部路径和凭据。
 
-### 5. 启动 Nginx
+## 2. 确认配置和 worker 用户
 
-保存配置文件并重启 Nginx：
-
-`sudo systemctl restart nginx`
-
-### 6. 开启防火墙端口
-
-确保防火墙允许 HTTP 流量：
-
-
-`sudo firewall-cmd --permanent --add-service=http sudo firewall-cmd --reload`
-
-### 7. 访问你的应用
-
-现在你可以通过你的域名或服务器 IP 访问你的 Vue 应用。例如 `http://your_domain_or_ip`。
-
-## 配置文件编写好之后403 dist文件权限
-
-```
-[root@localhost files]# ls -al /var/www/vue_project/ 
-总用量 4 
-drwxr-xr-x. 3 root root 18 6月 17 21:35 . 
-drwxr-xr-x. 5 root root 52 6月 17 21:35 .. 
-drwxrwxr-x. 4 moye moye 4096 6月 17 21:30 dist
+```bash
+sudo nginx -t
+ps -eo user,comm,args | grep '[n]ginx: worker'
 ```
 
-> [!NOTE] 403 错误通常与文件权限有关。 `dist` 文件夹属于用户 `moye`，但是 Nginx 可能以 `nginx` 用户运行。为了确保 Nginx 可以访问你的 `dist` 文件夹，需要调整权限或将文件夹所有者改为 `nginx` 用户。
+worker 用户常见为 `nginx` 或 `www-data`，以实际进程和配置为准。`nginx -T` 会展开完整配置，其中可能含内部地址或证书路径；不要未经脱敏就公开输出。
 
-### 修改文件夹权限和所有者
+## 3. 检查文件及每一级父目录
 
-#### 1. 确认 Nginx 用户
+Nginx worker 不仅需要读取目标文件，还需要对路径上的每一级目录有搜索（`x`）权限。使用实际站点根目录检查：
 
-首先，确认 Nginx 服务是以哪个用户运行的。通常是 `nginx` 或 `www-data`。可以通过以下命令查看：
-
-`ps aux | grep nginx`
-
-输出中应该可以看到 Nginx 进程运行的用户，例如：
-
-```
-nginx    12345  0.0  0.0 123456  1234 ?        Ss   20:20   0:00 nginx: master process /usr/sbin/nginx
-nginx    12346  0.0  0.0 123456  1234 ?        S    20:20   0:00 nginx: worker process
-
+```bash
+namei -l /srv/www/example-site/index.html
+sudo -u nginx test -r /srv/www/example-site/index.html && echo readable
 ```
 
-这里显示 Nginx 是以 `nginx` 用户运行的。
+把 `nginx` 换成实际 worker 用户。按错误日志只修正必要目录或文件的属主/组和最小权限。不要对整个站点盲目执行 `chown -R nginx` 或 `chmod -R 755`：这可能破坏部署用户权限，并把普通文件也标成可执行。
 
-#### 2. 修改 `dist` 文件夹所有者
+## 4. 确认目录索引和 SPA 路由
 
-将 `dist` 文件夹及其内容的所有者改为 Nginx 用户：
+若请求的是目录，检查 `index` 是否包含实际入口文件，以及 `root`/`alias` 是否指向正确目录。Vue 等单页应用还需要在匹配位置配置 history fallback，例如：
 
-`sudo chown -R nginx:nginx /var/www/vue_project/dist`
-
-#### 3. 确保权限正确
-
-确保 `dist` 文件夹及其内容的权限设置为 `755`，即所有者有读写执行权限，组和其他用户有读取和执行权限：
-
-`sudo chmod -R 755 /var/www/vue_project/dist`
-
-### 检查和重启 Nginx
-
-修改完权限后，重启 Nginx 服务以应用新的配置：
-
-`sudo systemctl restart nginx`
-
-### 确认 Nginx 配置
-
-确保你的 Nginx 配置文件路径正确且没有其他语法错误。可以使用以下命令检查 Nginx 配置文件的语法：
-
-`sudo nginx -t`
-
-如果配置正确，输出应该类似于：
-
-`nginx: the configuration file /etc/nginx/nginx.conf syntax is ok nginx: configuration file /etc/nginx/nginx.conf test is successful`
-
-## 访问依然403
-
-相关信息：
-
-```
-[root@localhost files]# ps aux | grep nginx root 11413 0.0 0.0 39448 2092 ? Ss 21:19 0:00 nginx: master process /usr/sbin/nginx root 11965 0.0 0.0 112824 988 pts/5 S+ 21:40 0:00 grep --color=auto nginx nginx 14905 0.0 0.0 41992 2284 ? S 21:36 0:00 nginx: worker process nginx 14907 0.0 0.0 41992 2044 ? S 21:36 0:00 nginx: worker process nginx 14909 0.0 0.0 41992 2044 ? S 21:36 0:00 nginx: worker process nginx 14910 0.0 0.0 41992 2044 ? S 21:36 0:00 nginx: worker process nginx 14911 0.0 0.0 41992 2044 ? S 21:36 0:00 nginx: worker process nginx 14912 0.0 0.0 41992 2044 ? S 21:36 0:00 nginx: worker process nginx 14913 0.0 0.0 41992 2544 ? S 21:36 0:00 nginx: worker process nginx 14914 0.0 0.0 41992 2300 ? S 21:36 0:00 nginx: worker process [root@localhost files]# sudo chown -R nginx
-
-/var/www/vue_project/dist [root@localhost files]# sudo chmod -R 755 /var/www/vue_project/dist [root@localhost files]# sudo systemctl restart nginx [root@localhost files]# sudo nginx -t nginx: the configuration file /etc/nginx/nginx.conf syntax is ok nginx: configuration file /etc/nginx/nginx.conf test is successful [root@localhost files]# [root@localhost files]# [root@localhost files]# [root@localhost files]# sudo systemctl restart nginx
-```
-
-### 为什么访问还是403 server { listen 8080; server_name 172.16.105.65;
-
-```
-root /var/www/vue_project/dist; index index.html;  location / {     try_files $uri $uri/ /index.html; }  error_page 500 502 503 504 /50x.html; location = /50x.html {     root /usr/share/nginx/html; }
-
+```nginx
+location / {
+    try_files $uri $uri/ /index.html;
 }
 ```
 
-### 检查 SELinux 设置
+不要把该规则直接复制到 API、私有文件或需要由上游处理的路径；检查 `location` 优先级与 `root`/`alias` 后再调整。Nginx 的 `root`、`index` 和 `try_files` 语义见[官方文档](https://nginx.org/en/docs/http/ngx_http_core_module.html)。
 
-有时候，SELinux（Security-Enhanced Linux）会阻止Nginx访问目录。你可以暂时禁用SELinux来测试问题是否出在这里。
+## 5. SELinux 拒绝时保留安全策略
 
-1. 暂时禁用SELinux：
-`sudo setenforce 0`
+只有在系统启用 SELinux 且审计日志确认是 SELinux 拒绝后，才处理文件上下文：
 
-2. 重启Nginx：
-`sudo systemctl restart nginx`
+```bash
+getenforce
+sudo ausearch -m AVC -ts recent
+```
 
-3. 重新访问网站，看看问题是否解决。如果问题解决了，可以将SELinux设置为宽松模式，允许Nginx访问指定目录：
-    
-    运行以下命令，允许Nginx访问指定目录：
-    `sudo chcon -R -t httpd_sys_content_t /var/www/vue_project/dist`
-    
-4. 重新启用SELinux：
+静态只读内容可按发行版的 SELinux 文档，为正确站点目录配置持久文件上下文，再用 `restorecon` 恢复标签。不要用 `setenforce 0` 或关闭 SELinux 作为修复；Web 服务可读写目录需要的类型与只读静态目录不同，先核对官方策略和实际用途。
 
-`sudo setenforce 1`
+## 6. 用配置测试和日志确认修复
 
-### 检查文件夹权限
+每次调整后先执行 `sudo nginx -t`，通过后按发行版的服务管理方式 reload/restart，再请求具体 URL 并检查新日志。若 403 实际来自 HTTPS 页面中的 HTTP API 请求，这是浏览器的 Mixed Content 问题，与静态文件权限是不同故障，应单独排查 API 地址与 HTTPS 配置。
 
-确保上级目录的权限也允许Nginx用户读取。例如：
+前端路由直接返回 404 时，可继续看[前后端分离部署部分页面 404](/2024/08/20/前后端分离部署部分页面404/)；403 与 404 的触发层和排查入口不同。
 
-`sudo chmod 755 /var/www/vue_project sudo chmod 755 /var/www`
-
-### 检查Nginx访问日志和错误日志
-
-查看Nginx访问日志和错误日志，查找更多的错误信息：
-
-`sudo tail -f /var/log/nginx/access.log sudo tail -f /var/log/nginx/error.log`
-
-### 检查防火墙设置
-
-确保防火墙没有阻止端口8080的访问：
-
-`sudo firewall-cmd --permanent --add-port=8080/tcp sudo firewall-cmd --reload`
-
-### 检查SELinux
-
-使用 `sestatus` 命令检查SELinux状态：
-
-`sestatus`
-
-如果SELinux处于启用状态，可以使用以下命令更改文件上下文：
-
-`sudo chcon -R -t httpd_sys_content_t /var/www/vue_project/dist`
-
-### 修改Nginx用户
-
-在 `/etc/nginx/nginx.conf` 中确认Nginx是以哪个用户运行的，并确保目录权限正确：
-
-`user nginx;`
-
-### 重启Nginx并测试
-
-再次重启Nginx并测试：
-
-bash
-
-复制代码
-
-`sudo systemctl restart nginx`
-
-
-## 后续
-如何避免出现这种问题 chunk-vendors.d239ea38.js:6 Mixed Content: The page at 'https://7d9d12b0.r16.vip.cpolar.cn/' was loaded over HTTPS, but requested an insecure XMLHttpRequest endpoint 'http://172.16.105.65:8101/api/user/get/login'. This request has been blocked; the content must be served over HTTPS.
-
-要避免 Mixed Content 问题，你需要确保所有请求都通过 HTTPS 进行。以下是解决该问题的步骤：
-
-### 1. 配置 Nginx 支持 HTTPS
-
-你需要为你的阿里云服务器配置 HTTPS。这包括获取 SSL 证书并配置 Nginx 使用该证书。
-
-#### 获取 SSL 证书
-
-你可以使用免费的 Let's Encrypt 证书或从其他证书颁发机构购买证书。这里以 Let's Encrypt 为例：
-
-安装 Certbot（Let's Encrypt 的客户端）：
-
-`sudo yum install epel-release -y sudo yum install certbot python2-certbot-nginx -y`
-
-获取并安装证书：
-
-`sudo certbot --nginx`
-
-按照提示完成证书的安装过程。
-
-#### 配置 Nginx 使用 HTTPS
-
-打开 Nginx 配置文件：
-
-`sudo vi /etc/nginx/nginx.conf`
-
-添加或修改 server 块以支持 HTTPS：
-
-`http {     ...      server {         listen 80;         server_name 47.121.116.101;          # Redirect all HTTP requests to HTTPS         location / {             return 301 https://$host$request_uri;         }     }      server {         listen 443 ssl;         server_name 47.121.116.101;          ssl_certificate /etc/letsencrypt/live/your_domain/fullchain.pem;         ssl_certificate_key /etc/letsencrypt/live/your_domain/privkey.pem;         ssl_protocols TLSv1 TLSv1.1 TLSv1.2;         ssl_ciphers HIGH:!aNULL:!MD5;          location / {             proxy_pass http://172.16.105.65:8080;  # 假设 Spring Boot 应用运行在 8080 端口             proxy_set_header Host $host;             proxy_set_header X-Real-IP $remote_addr;             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;             proxy_set_header X-Forwarded-Proto $scheme;         }     }      server {         listen 8101 ssl;         server_name 47.121.116.101;          ssl_certificate /etc/letsencrypt/live/your_domain/fullchain.pem;         ssl_certificate_key /etc/letsencrypt/live/your_domain/privkey.pem;         ssl_protocols TLSv1 TLSv1.1 TLSv1.2;         ssl_ciphers HIGH:!aNULL:!MD5;          location / {             proxy_pass http://172.16.105.65:8101;  # 假设另一个服务运行在 8101 端口             proxy_set_header Host $host;             proxy_set_header X-Real-IP $remote_addr;             proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;             proxy_set_header X-Forwarded-Proto $scheme;         }     }      ... }`
-
-### 2. 修改前端代码使用 HTTPS
-
-确保前端代码中的请求 URL 也使用 HTTPS：
-
-`const baseUrl =   process.env.NODE_ENV === "development"     ? "https://47.121.116.101:8101"     : "https://47.121.116.101:8101";  OpenAPI.BASE = baseUrl;`
-
-### 3. 配置安全组
-
-确保在阿里云控制台的安全组设置中，443 和 8101 端口已经对外开放。
-
-### 4. 检查 Nginx 配置并重启 Nginx
-
-检查 Nginx 配置是否正确：
-
-`sudo nginx -t`
-
-如果没有错误，重启 Nginx：
-
-`sudo systemctl restart nginx`
-
-通过这些步骤，可以确保所有请求都通过 HTTPS 进行，从而避免 Mixed Content 问题。
+参考：[NGINX 静态内容服务](https://docs.nginx.com/nginx/admin-guide/web-server/serving-static-content/)、[Red Hat Enterprise Linux SELinux 文档](https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/using_selinux/index)。
