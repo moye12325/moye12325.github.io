@@ -9,6 +9,7 @@ const { lockedText } = require('./content');
 const root = path.resolve(__dirname, '../..');
 const source = path.join(root, 'source/_posts');
 const output = path.join(root, 'public');
+const analyticsPath = '_vercel/insights/script.js';
 const config = matter(`---\n${fs.readFileSync(path.join(root, '_config.yml'), 'utf8')}\n---`).data;
 const files = new Set(fs.readdirSync(output, {recursive:true, withFileTypes:true}).filter(f => f.isFile())
   .map(f => path.relative(output, path.join(f.parentPath, f.name)).replaceAll('\\', '/')));
@@ -186,6 +187,8 @@ if (files.has('blog/index.html')) {
     check(blog.includes('href="/blog/page/2/"'), '博客分页路径错误');
   }
 }
+check(!/window\.va(?:\?\.)?\(\s*['"]pageview['"]/.test(read('js/haru.js')),
+  'Vercel 已自动统计历史记录变化，不应在 Swup 切换时重复上报');
 let links = 0;
 const html = [...files].filter(file => file.endsWith('.html'));
 const archives = new Map();
@@ -201,6 +204,15 @@ for (const file of html) {
   check(banner ? preload > 0 && preload < source.indexOf('<link rel="stylesheet"') : preload === -1,
     `${file}: 仅有风景横幅的页面应在样式表前预加载当前插画`);
   const redirect = source.includes('<meta http-equiv="refresh"');
+  const analyticsCount = source.split(`src="/${analyticsPath}"`).length - 1;
+  check(analyticsCount === Number(!redirect && process.env.VERCEL_ENV === 'production'),
+    `${file}: Vercel Analytics 仅应在生产环境的非跳转页面加载一次`);
+  const article = !redirect && /^\d{4}\/\d{2}\/\d{2}\//.test(file);
+  if (file === 'blog/index.html' || article) {
+    check(source.includes('src="https://cn.vercount.one/js"') && source.includes('id="busuanzi_value_site_uv"') &&
+      source.includes('id="busuanzi_value_site_pv"'), `${file}: 缺少 Vercount 站点统计`);
+    if (article) check(source.includes('id="busuanzi_value_page_pv"'), `${file}: 缺少文章阅读量`);
+  }
   const restricted = file === '404.html' || redirect || source.includes('id="hexo-blog-encrypt"');
   check((source.match(/<html\b/gi) || []).length === 1, `${file}: HTML 文档应只有一个 html 根节点`);
   check((source.match(/<head\b/gi) || []).length === 1, `${file}: HTML 文档应只有一个 head`);
@@ -284,7 +296,9 @@ for (const file of html) {
     } catch { problems.add(`${file}: 地址格式错误 ${value.slice(0,80)}`); return; }
     links++;
     if (archive && name === 'a' && /^\d{4}\//.test(href)) archives.get(archive[1]).push('/' + href);
-    check(files.has(href) || files.has((href && !href.endsWith('/') ? href + '/' : href) + 'index.html'), `${file} → /${href}`);
+    // Vercel Analytics provides this script route at deploy time when enabled.
+    const localPage = files.has(href) || files.has((href && !href.endsWith('/') ? href + '/' : href) + 'index.html');
+    check((name === 'script' && href === analyticsPath) || localPage, `${file} → /${href}`);
   }});
   parser.end(source);
   if (file.endsWith('index.html') && !/^(intro\/index\.html|page\/\d+\/index\.html|index\.html)$/.test(file)) {

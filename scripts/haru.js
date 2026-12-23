@@ -6,6 +6,10 @@ const { library, indexXML, searchRows, feed, summary, metadataSummary, isDaily, 
 const { icons, cards, cardPath } = require('../tools/haru/assets');
 const layout = path.join(hexo.base_dir, 'themes/haru/layout');
 const theme = path.join(hexo.base_dir, 'node_modules/hexo-theme-redefine/layout');
+// The hosted script tracks initial loads and Swup history changes automatically.
+const vercelAnalyticsSnippet = process.env.VERCEL_ENV === 'production'
+  ? '<script defer src="/_vercel/insights/script.js"></script>'
+  : '';
 let catalog;
 
 // Production URLs were created on UTC builders. Only give the permalink
@@ -179,4 +183,5 @@ hexo.extend.generator.register('haru', async function (locals) {
 });
 hexo.extend.injector.register('head_end', `<link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
-<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">`);
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
+${vercelAnalyticsSnippet}`);
