@@ -101,6 +101,10 @@ npm run vercel-build
 
 > 当前部署不需要额外的环境变量；使用 Node.js 22 构建。
 
+### 访问统计
+
+博客页脚的访客数、访问量和文章阅读量由 Vercount 提供。光波主页不展示计数。Vercel 生产构建（`VERCEL_ENV=production`）还会在主页和博客中加载 Web Analytics，在 Vercel 项目后台查看流量。脚本自动跟踪页面切换，Swup 不再手动上报。普通本地构建、预览部署和 GitHub Pages 不加载该脚本。
+
 ### 搜索收录与旧链接
 
 - `www.kanes.top` 是正式域名，`robots.txt` 声明了 `/sitemap.xml`。两个 Vercel 默认域名用 `X-Robots-Tag` 阻止重复收录，GitHub Pages 的规范链接也指向正式域名。
