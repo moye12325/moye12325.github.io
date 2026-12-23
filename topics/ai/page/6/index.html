@@ -153,12 +153,12 @@
     
     
         
-        <meta name="description" content="AI文章 · 第 6 页，本页收录《深度学习-李沐-第九节-束搜索》、《深度学习-李沐-第九节-长短期记忆网络（LSTM）》、《深度学习-李沐-第九节-门控循环单元（GRU）》。">
+        <meta name="description" content="AI文章 · 第 6 页，本页收录《深度学习-李沐-第九节-束搜索》、《深度学习-李沐-第九节-编码器-解码器结构》、《深度学习-李沐-第九节-长短期记忆网络（LSTM）》。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="AI文章 · 第 6 页">
 <meta property="og:url" content="https://www.kanes.top/topics/ai/page/6/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="AI文章 · 第 6 页，本页收录《深度学习-李沐-第九节-束搜索》、《深度学习-李沐-第九节-长短期记忆网络（LSTM）》、《深度学习-李沐-第九节-门控循环单元（GRU）》。">
+<meta property="og:description" content="AI文章 · 第 6 页，本页收录《深度学习-李沐-第九节-束搜索》、《深度学习-李沐-第九节-编码器-解码器结构》、《深度学习-李沐-第九节-长短期记忆网络（LSTM）》。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/haru/coast.webp">
 <meta property="article:author" content="Moye">
@@ -219,7 +219,8 @@
     <link rel="stylesheet" href="/css/haru-icons.css">
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
-<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml"><!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/topics/ai/page/6/#webpage","name":"AI","url":"https://www.kanes.top/topics/ai/page/6/","description":"Moye（GitHub @moye12325）的个人博客，记录 Python 工程与问题排查、人工智能和深度学习实践、量子计算学习笔记，以及开源项目进展。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}}]</script></head>
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/topics/ai/page/6/#webpage","name":"AI","url":"https://www.kanes.top/topics/ai/page/6/","description":"Moye（GitHub @moye12325）的个人博客，记录 Python 工程与问题排查、人工智能和深度学习实践、量子计算学习笔记，以及开源项目进展。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}}]</script></head>
 
 
 
@@ -417,6 +418,18 @@
         <article class="haru-post">
           
           <div class="haru-copy">
+            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B9%9D%E8%8A%82-%E7%BC%96%E7%A0%81%E5%99%A8-%E8%A7%A3%E7%A0%81%E5%99%A8%E7%BB%93%E6%9E%84/">深度学习-李沐-第九节-编码器-解码器结构</a></h2>
+            <p>机器翻译是序列转换模型的一个核心问题， 其输入和输出都是长度可变的序列。 为了处理这种类型的输入和输出， 我们可以设计一个包含两个主要组件的架构： 第一个组件是一个编码器（encoder）： 它接受一个长度可变的序...</p>
+            <div class="haru-meta">
+              <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
+              <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
+            </div>
+          </div>
+        </article>
+      
+        <article class="haru-post">
+          
+          <div class="haru-copy">
             <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B9%9D%E8%8A%82-%E9%95%BF%E7%9F%AD%E6%9C%9F%E8%AE%B0%E5%BF%86%E7%BD%91%E7%BB%9C%EF%BC%88LSTM%EF%BC%89/">深度学习-李沐-第九节-长短期记忆网络（LSTM）</a></h2>
             <p>长短期存储器（long short-term memory，LSTM） 是一种特殊的RNN，主要是为了解决长序列训练过程中的梯度消失和梯度爆炸问题。简单来说，就是相比普通的RNN，LSTM能够在更长的序列中有更好的...</p>
             <div class="haru-meta">
@@ -441,8 +454,8 @@
         <article class="haru-post">
           
           <div class="haru-copy">
-            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B9%9D%E8%8A%82-%E7%BC%96%E7%A0%81%E5%99%A8-%E8%A7%A3%E7%A0%81%E5%99%A8%E7%BB%93%E6%9E%84/">深度学习-李沐-第九节-编码器-解码器结构</a></h2>
-            <p>机器翻译是序列转换模型的一个核心问题， 其输入和输出都是长度可变的序列。 为了处理这种类型的输入和输出， 我们可以设计一个包含两个主要组件的架构： 第一个组件是一个编码器（encoder）： 它接受一个长度可变的序...</p>
+            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86%E4%B8%8E%E6%93%8D%E4%BD%9C/">深度学习-李沐-第二节-数据处理与操作</a></h2>
+            <p>n维数组，也称为张量（tensor）。张量类（在MXNet中为ndarray，在PyTorch和TensorFlow中为Tensor） 都与Numpy的ndarray类似。</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
@@ -465,8 +478,8 @@
         <article class="haru-post">
           
           <div class="haru-copy">
-            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86%E4%B8%8E%E6%93%8D%E4%BD%9C/">深度学习-李沐-第二节-数据处理与操作</a></h2>
-            <p>n维数组，也称为张量（tensor）。张量类（在MXNet中为ndarray，在PyTorch和TensorFlow中为Tensor） 都与Numpy的ndarray类似。</p>
+            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/">深度学习-李沐-第二节-线性回归</a></h2>
+            <p>线性回归 难点、疑点 梯度下降 线性回归的代码实现 定义 回归（regression）是能为一个或多个自变量与因变量之间关系建模的一类方法。在自然科学和社会科学领域，回归经常用来表示输入和输出之间的关系。y = w...</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
@@ -491,18 +504,6 @@
           <div class="haru-copy">
             <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%94%E8%8A%82-%E8%87%AA%E5%AE%9A%E4%B9%89%E5%B1%82%E3%80%81%E8%AF%BB%E5%86%99%E6%96%87%E4%BB%B6%E3%80%81GPU/">深度学习-李沐-第五节-自定义层、读写文件、GPU</a></h2>
             <p>深度学习成功背后的一个因素是神经网络的灵活性： 我们可以用创造性的方式组合不同的层，从而设计出适用于各种任务的架构。 例如，研究人员发明了专门用于处理图像、文本、序列数据和执行动态规划的层。</p>
-            <div class="haru-meta">
-              <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
-              <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
-            </div>
-          </div>
-        </article>
-      
-        <article class="haru-post">
-          
-          <div class="haru-copy">
-            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/">深度学习-李沐-第二节-线性回归</a></h2>
-            <p>线性回归 难点、疑点 梯度下降 线性回归的代码实现 定义 回归（regression）是能为一个或多个自变量与因变量之间关系建模的一类方法。在自然科学和社会科学领域，回归经常用来表示输入和输出之间的关系。y = w...</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
