@@ -1,40 +1,30 @@
 # Moye 博客 · 任务与交接
 
-> **2026-12-25 更新 · 下一项 A01。** 先读 [Agent 工作约定](AGENTS.md)。先让访问统计可信，再验证搜索入口、逐篇维护技术文章，最后用真实反馈决定是否做商业实验。
+> **2026-12-25 更新 · 下一项 A02。** 先读 [Agent 工作约定](AGENTS.md)。先让访问统计可信，再验证搜索入口、逐篇维护技术文章，最后用真实反馈决定是否做商业实验。
 
 ## 当前交接
 
-- **先做 A01**：从本机 `main` 的四个未提交文件接手，复现生产环境测试失败。统计接入已合入，不要重做。只拉远程代码拿不到草稿，恢复说明见下文。
+- **接手 A02**：A01 已从主工作区草稿整理为独立模块。生产构建已通过；下一步对照普通、Preview、Production 三组构建产物，再核对 A03 的部署与后台条件。
 - **可独立推进**：R01、S01、C07。后台权限不足时，先做公开页面回归或内容审计，不必等待数据窗口。
 - **内容进度**：[公开库存](docs/seo/content-inventory.csv) 195 篇，6 篇有人工审计记录，189 篇待盘点；[首批队列](docs/seo/2026-12-22-editorial-priority-queue.md) 已记录 6/30，下一篇 #7 Git Remote Fetch。有记录不等于全部复测或线上验收。
 - **更新方式**：`[ ]` 未验收（未开始 / 进行中 / 待验证 / 阻塞），`[x]` 已通过本项验收。每解决一项立即更新该行和这里的下一步。详细证据写在链接文档，不另维护一份总进度。
 
 ## P0 · 收尾访问统计与构建保护
 
-- [ ] **A01** 进行中（2026-12-25，本机 `main`）｜完成 Analytics 模块拆分并隔离环境变量测试。验收：未设置、development、preview、production 下测试均通过；前三者不注入，生产仅返回一个脚本。见下方复现步骤。
+- [x] **A01** 2026-12-25｜完成统计模块抽离和环境隔离。`VERCEL_ENV` 未设置、development、preview、production 下 `npm test` 各 17/17；原生产复现命令 2/2，测试后变量已恢复。隔离生产构建通过。
 - [ ] **A02** 未开始｜A01 后分别用普通、Preview、Production 环境运行 `npm run vercel-build`。核对 `tools/haru/check.js`：生产非跳转页恰好一个脚本，跳转页和非生产页为零；博客及文章保留 Vercount，光波主页不展示计数。记录各环境结果。
 - [ ] **A03** 待验证｜有对应生产部署后，浏览器走首页 → 博客 → 文章 → 后退 → 前进，记录每次有效导航的 pageview 次数。确认 Swup 没有额外手动上报。用获准的 Vercel 后台汇总核对窗口、路径和重复情况，区分 Vercount 计数；无后台证据不宣称统计准确。
 - [ ] **R01** 未开始｜防止混用锁文件：在 `.gitignore` 忽略 `pnpm-lock.yaml`，用 `git check-ignore -v pnpm-lock.yaml` 和 `git ls-files -- package-lock.json pnpm-lock.yaml` 验证只跟踪 npm 锁文件。保留本机文件，不提交或删除它。
 
-### A01 恢复与验证
+### A01 回归依据
 
-2026-12-25 盘点时，`main` 与 `moye12325/coffinfish` 均在 `0bfceae1`，**草稿只在前者工作目录里**。用 `git worktree list` 找到主目录，在该目录执行 `git status -su`，不要只看 `git diff`。当时 `coffinfish` 仅有未跟踪的 `pnpm-lock.yaml`，两份旧 stash 无需恢复。若换机找不到草稿，先核对后续提交和原工作区，再据下表恢复。
+`0bfceae1` 之后的本机草稿已纳入本次变更。`scripts/haru.js` 通过 `tools/haru/analytics.js` 复用已有 `head_end`。原测试把显式传入 `undefined` 当作变量不存在，实际会读取生产环境。`tools/haru/analytics.test.js` 现分开测试显式参数和默认值，用 `delete` 模拟缺省，并在测试结束后恢复原值。`package.json` 已将其加入 `npm test`。
 
-| 文件 | 草稿与接续方案 |
-|---|---|
-| `tools/haru/analytics.js` | 新文件，导出 `analyticsSnippet(environment = process.env.VERCEL_ENV)`。生产返回 `<script defer src="/_vercel/insights/script.js"></script>`，其他环境返回空串。 |
-| `scripts/haru.js` | 用该函数替换内联判断，复用已有 `head_end`，不新增第二个注入点。 |
-| `tools/haru/analytics.test.js` | 新文件。显式传 `undefined` 会触发默认参数，并不模拟环境变量缺失。分开测显式参数和默认读取；缺省场景在隔离进程中删除变量，或在测试后恢复原值。 |
-| `package.json` | `npm test` 保留内容和库存测试，加入 `tools/haru/analytics.test.js`。 |
-
-在有草稿的目录运行（第二条仅对子进程设置生产环境）：
+生产环境复现命令（修复前失败 `unexpected analytics script in unset environment`，修复后通过）：
 
 ```sh
-npm test
 node -e "process.env.VERCEL_ENV='production'; require('./tools/haru/analytics.test.js')"
 ```
-
-**2026-12-25 基线**：已提交版本常规测试 15/15，本机草稿 16/16；设为生产后专项测试失败 `unexpected analytics script in unset environment`。草稿隔离生产构建通过：267 篇文章、197 条搜索结果、571 页、46,357 个站内引用；首页、博客、开发环境专题各一个脚本。构建通过不等于测试已修复，也不证明实际 PV 无重复。
 
 ## P1 · 上线验收与搜索数据
 
