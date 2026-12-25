@@ -1,193 +1,101 @@
 ---
-description: "最近想给自己的 PowerShell 终端来个大变身，毕竟每天对着黑底白字的命令行确实有点单调。网上搜了一圈，发现 Oh My Posh 这个工具挺火的，于是开始了这趟折腾之旅。"
+description: "在 Windows Terminal 里配置 PowerShell 7 和 Oh My Posh：找到当前宿主的 $PROFILE，备份后合并提示符设置，排查字体缺字和启动报错，并能恢复原配置。"
 title: Windows Terminal + PowerShell 7 + Oh My Posh 美化折腾记
 date: 2025-12-01 11:58:00
+updated: 2026-12-25 10:59:15
 categories: [工具配置]
 tags: ['PowerShell', 'Windows Terminal', 'Oh My Posh', '终端美化']
 ---
 
+我第一次折腾提示符时，想的是换个主题，结果先碰上了两个问题：打开新标签页后配置不生效，彩色分隔符中间还夹着问号。后来发现，这两件事得分开查。**Windows Terminal 管字体和显示，PowerShell 启动时加载配置，Oh My Posh 负责生成提示符。**
 
-最近想给自己的 PowerShell 终端来个大变身，毕竟每天对着黑底白字的命令行确实有点单调。网上搜了一圈，发现 Oh My Posh 这个工具挺火的，于是开始了这趟折腾之旅。
+这次把旧记录改成一套可以回退的步骤，针对 **Windows 本机的 PowerShell 7**，不适用于 WSL 里的 Linux Shell。2026-12-25 核对环境：Windows Terminal 1.25.3131.0、PowerShell 7.6.11、WinGet 1.30.320。备份和恢复在临时文件上测试；Oh My Posh 部分对照[官方 Windows 安装说明](https://ohmyposh.dev/docs/installation/windows)和 [v33.4.4 发布页](https://github.com/JanDeDobbeleer/oh-my-posh/releases/tag/v33.4.4)，没有在这台机器上重装或实测渲染。
 
-## 安装遇到的第一个坑
+## 先认清当前标签页
 
-按照网上的教程，我直接复制了这条安装命令：
-
-```powershell
-Set-ExecutionPolicy Bypass -Scope Process -Force; Invoke-Expression ((New-Object System.Net.WebClient).DownloadString('https://ohmyposh.dev/install.ps1'))
-```
-
-结果立马遇到了权限问题。说实话，Windows 的权限机制有时候真的让人头疼。
-
-冷静下来想了想，其实解决办法也不复杂。最直接的方式就是**以管理员身份运行 PowerShell**，然后再执行安装命令。不过我发现还有更简单的路子——用 winget：
+在 [Windows Terminal](https://learn.microsoft.com/en-us/windows/terminal/install) 里打开 **PowerShell** 标签页。不要只看标签名，运行：
 
 ```powershell
-winget install JanDeDobbeleer.OhMyPosh -s winget
+$PSVersionTable.PSVersion
+$Host.Name
+$PROFILE.CurrentUserCurrentHost
+Get-Command pwsh, oh-my-posh -CommandType Application -ErrorAction SilentlyContinue |
+    Select-Object Name, Source
 ```
 
-一行搞定，省心多了。
-
-## 意外发现：其实已经装好了
-
-运行完命令后，系统提示找不到可用的升级，这才意识到我电脑上可能早就装过了。验证一下：
+如果版本显示 `5.1`，当前仍是 Windows PowerShell。已装 PowerShell 7 就运行 `pwsh`，再查一遍；找不到 `pwsh` 才需要安装。下面两条命令**只执行缺少的那一条**，确认 WinGet 显示的包名和来源后再继续：
 
 ```powershell
-oh-my-posh --version
+winget install --id Microsoft.PowerShell --exact --source winget
+winget install --id JanDeDobbeleer.OhMyPosh --exact --source winget
 ```
 
-果然，`28.1.0` 版本赫然在目。虽然安装脚本报了个 `Add-AppxPackage` 模块加载的错，但好在并不影响使用。
+安装后重新打开 Terminal，进入 PowerShell 7，再运行 `oh-my-posh version`。如果命令仍找不到，先核对应用是否安装、终端是否读取了新的 PATH，不要反复改启动脚本。已有安装需要升级时，先完成下文备份，再按[微软的 PowerShell 安装说明](https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows?view=powershell-7.6)或对应安装渠道升级。
 
-## 配置文件在哪里?
+## 改配置前，先备份
 
-接下来就是配置环节了。按照惯例，应该编辑 PowerShell 的配置文件 `$PROFILE`。先检查一下这个文件存不存在：
+PowerShell 7 控制台的当前用户配置通常在 `Documents\PowerShell\Microsoft.PowerShell_profile.ps1`。Windows PowerShell 5.1 用的是 `Documents\WindowsPowerShell`，VS Code 的 PowerShell 扩展宿主也可能使用另一份文件。文档目录还可能被重定向，所以**以目标窗口的 `$PROFILE.CurrentUserCurrentHost` 输出为准**，不要照抄别人的绝对路径。参见微软的 [PowerShell 配置文件说明](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles?view=powershell-7.6)。
+
+在目标窗口执行下面这段，先保留这个窗口，等新窗口验证完再关。已有文件只做备份，不写入内容；没有文件才新建。若报错，先停下来检查路径和权限。
 
 ```powershell
-Test-Path $PROFILE
+$profilePath = $PROFILE.CurrentUserCurrentHost
+$backup = $null
+if (Test-Path -LiteralPath $profilePath -PathType Leaf) {
+    $backup = "$profilePath.$(Get-Date -Format 'yyyyMMdd-HHmmss-fff').bak"
+    [IO.File]::Copy($profilePath, $backup, $false)
+    "备份位置：$backup"
+} else {
+    [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($profilePath)) | Out-Null
+    New-Item -ItemType File -Path $profilePath -ErrorAction Stop | Out-Null
+    "新建文件：$profilePath"
+}
 ```
 
-返回 `False`。好吧，看来得从零开始创建。
+记下实际备份位置。如果你还维护着自定义主题 JSON，升级前把它也单独备份；上面只复制了启动脚本。备份可能包含私人配置，不要上传到公开仓库。
 
-网上找到的配置模板大概是这样的：
+## 只合并一段初始化代码
+
+先用 `Get-Command oh-my-posh -CommandType Application` 确认路径指向你安装并信任的程序。运行 `notepad $profilePath`，搜索 `oh-my-posh init`。已有这一行就修改原位置，没有才在末尾添加。保留原有的别名、模块和快捷键，不要拿示例覆盖整个文件。
 
 ```powershell
-C:\\Users\\用户名\\AppData\\Local\\Programs\\oh-my-posh\\bin\\oh-my-posh.exe init pwsh --config $env:POSH_THEMES_PATH\montys.omp.json | Invoke-Expression
-
-Import-Module posh-git
-Import-Module PSReadLine
-
-Set-PSReadLineOption -PredictionSource History
-Set-PSReadLineKeyHandler -Key "Tab" -Function MenuComplete
-Set-PSReadLineOption -HistorySearchCursorMovesToEnd
-Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
-Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
+if (Get-Command oh-my-posh -CommandType Application -ErrorAction SilentlyContinue) {
+    oh-my-posh init pwsh | Invoke-Expression
+}
 ```
 
-这个配置看起来挺全面的：Oh My Posh 负责美化提示符，posh-git 显示 Git 状态，PSReadLine 则让命令补全更智能。
+这里的 `Invoke-Expression` 会执行本机程序生成的初始化代码，不能把来源不明的脚本交给它。先按[官方 Shell 配置](https://ohmyposh.dev/docs/installation/shell)试默认提示符，无需先装 `posh-git` 或重装 `PSReadLine`。保存后另开一个相同的 PowerShell 7 标签页，看是否有启动错误、提示符是否变化。
 
-不过我发现了几个可以优化的地方：
-
-1. **硬编码路径没必要**。既然 `oh-my-posh` 已经在 PATH 里了，直接写命令名就行，不用整那么长的绝对路径。
-    
-2. **加个容错处理**。万一 posh-git 没装，脚本就会报错。加上 `-ErrorAction SilentlyContinue` 可以避免这个问题。
-    
-3. **编码要用 UTF8**。否则配置文件里的中文注释可能乱码。
-    
-
-改进后的版本：
+想换主题时，再按[主题配置说明](https://ohmyposh.dev/docs/installation/customize)给原来的 `init pwsh` 加 `--config`，指向自己保存的主题文件。例如，只有 `Test-Path -LiteralPath "$HOME/mytheme.omp.json"` 返回 `True` 时，才把原来的初始化行换成：
 
 ```powershell
-New-Item -Path $PROFILE -Type File -Force
-
-@"
-# Oh My Posh 初始化
-oh-my-posh init pwsh --config `$env:POSH_THEMES_PATH\montys.omp.json | Invoke-Expression
-
-# 引入 posh-git
-Import-Module posh-git -ErrorAction SilentlyContinue
-
-# 引入 PSReadLine
-Import-Module PSReadLine
-
-# 历史命令智能补全
-Set-PSReadLineOption -PredictionSource History
-Set-PSReadLineKeyHandler -Key "Tab" -Function MenuComplete
-Set-PSReadLineOption -HistorySearchCursorMovesToEnd
-Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward
-Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward
-"@ | Set-Content -Path $PROFILE -Encoding UTF8
+oh-my-posh init pwsh --config "$HOME/mytheme.omp.json" | Invoke-Expression
 ```
 
-## 只对 PowerShell 7 生效
+别再加第二条初始化命令，也不要假设每种安装方式都有 `$env:POSH_THEMES_PATH`。
 
-电脑上还有 Windows PowerShell 5.1 和 CMD，这个配置对它们管用吗？
+## 有颜色，但图标变成方框或问号
 
-答案是**不管用**。不同的 Shell 配置文件路径完全不同：
+![旧版提示符局部：时间和耗时旁的符号显示为问号](/images/qiniu/20251201115836486.png)
 
-- **PowerShell 7**: `~\Documents\PowerShell\Microsoft.PowerShell_profile.ps1`
-- **Windows PowerShell 5.1**: `~\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1`
-- **CMD**: 压根不支持这种配置方式
+这是旧截图。单凭菱形或问号不能认定是主题设计。先按 [Oh My Posh 字体说明](https://ohmyposh.dev/docs/installation/fonts)安装支持所需字形的 Nerd Font，例如 `oh-my-posh font install meslo`。然后到 **Windows Terminal → 设置 → 当前 PowerShell 配置文件 → 外观 → 字体**，选刚装好的字体并保存。只装字体、不在[对应配置文件的外观设置](https://learn.microsoft.com/en-us/windows/terminal/customize-settings/profile-appearance)里选用，当前窗口可能仍用原字体。
 
-如果你两个版本的 PowerShell 都在用，可以创建一个共享配置文件，然后在各自的 `$PROFILE` 里引用它。不过说实话，既然 PowerShell 7 才是未来，我建议就配置它一个就够了。
+如果只在某个主题出问题，先切回默认提示符对比。如果只是看不到 Git 分支，进仓库运行 `git status -sb`，确认当前目录和分支，再看主题有没有 Git 段。分支操作见 [Git 常用命令速查](/2025/12/04/Git常用命令/)。
 
-## 字体显示乱码
+## 新窗口报错，怎么撤回
 
-配置完重启终端，提示符确实变漂亮了，但仔细一看：
+如果旧窗口还在，优先用它恢复。如果已经关了，从 Terminal 打开 `pwsh -NoProfile`，确认当前宿主和路径与原来一致，再把 `$profilePath` 设为原文件的完整路径，把 `$backup` 设为刚才记下的备份完整路径。
 
-```
-◆ DESKTOP-0M9LU6E ◆ ◆ ◆ ◆ 0ms ◆ 11:39 AM ◆ ◆
-⚡BY250013 ❯❯
-```
-
-![image.png](/images/qiniu/20251201115836486.png)
-
-
-一开始我以为是字体问题，后来发现其实是 `montys` 这个主题本身就爱用菱形分隔符。要彻底解决，得换个主题。
-
-先看看都有哪些主题可选：
+- **原来有配置**：先核实两个路径，下面的操作会用备份覆盖当前文件。若刚刚还有其他改动，先另存或手工合并。
 
 ```powershell
-Get-ChildItem $env:POSH_THEMES_PATH
+if ($backup -and (Test-Path -LiteralPath $backup -PathType Leaf)) {
+    [IO.File]::Copy($backup, $profilePath, $true)
+} else {
+    throw '找不到备份，请核对路径。'
+}
 ```
 
-然后直接测试几个常用的：
+- **原来没有配置**：没有备份是正常的。用编辑器只移除刚添加的初始化段，保留其他内容。
 
-```powershell
-# 简洁风格
-oh-my-posh init pwsh --config $env:POSH_THEMES_PATH\jandedobbeleer.omp.json | Invoke-Expression
-
-# 极简风格
-oh-my-posh init pwsh --config $env:POSH_THEMES_PATH\pure.omp.json | Invoke-Expression
-
-# 经典 agnoster
-oh-my-posh init pwsh --config $env:POSH_THEMES_PATH\agnoster.omp.json | Invoke-Expression
-```
-
-每执行一个命令，提示符立马就变样，实时预览效果相当直观。
-
-我最后选了 `jandedobbeleer`，这是 Oh My Posh 作者自己在用的主题，显示效果稳定，信息该有的都有，又不会过分花哨。
-
-找到心仪的主题后，打开配置文件：
-
-```powershell
-notepad $PROFILE
-```
-
-把第一行的主题名改掉：
-
-```powershell
-oh-my-posh init pwsh --config $env:POSH_THEMES_PATH\jandedobbeleer.omp.json | Invoke-Expression
-```
-
-保存，重启 PowerShell，搞定。
-
-## 安装依赖模块
-
-配置文件里用到了 `posh-git` 和 `PSReadLine`，记得先装上：
-
-```powershell
-Install-Module posh-git -Scope CurrentUser -Force
-Install-Module PSReadLine -Scope CurrentUser -Force -SkipPublisherCheck
-```
-
-`PSReadLine` 一般系统都自带了，但保险起见还是跑一遍。
-
-装完之后重新加载配置：
-
-```powershell
-. $PROFILE
-```
-
-这些配置带来的体验提升还挺明显的：
-
-- 输入命令开头几个字母，按 ↑ 就能快速翻到历史命令
-- Tab 补全会弹出菜单，不用一个个试
-- Git 仓库里工作时，提示符会直接显示分支名和状态
-
-## 写在最后
-
-折腾了一下午，终端总算变得顺眼多了。回过头来看，整个过程其实也没那么复杂，主要就是三步：
-
-1. 装 Oh My Posh（winget 一行搞定）
-2. 创建配置文件（选个主题，配点快捷键）
-3. 装依赖模块（posh-git 和 PSReadLine）
-
+最后另开普通标签页复查。如果受组织策略限制无法加载脚本，先向管理员确认，不要为了换提示符绕过策略。其他环境问题见[开发环境排错指南](/guides/dev-environment/)。
