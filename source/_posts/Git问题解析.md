@@ -1,727 +1,93 @@
 ---
-description: "在使用 Git 进行版本管理时，你是否遇到过这样的问题： - git push 成功，但 git branch -r 却显示为空 - 明明分支已推送到远程，本地却无法看到远程分支 - 无法设置上游追踪"
+description: "git push 成功但 git branch -r 看不到目标分支？用 ls-remote 区分远端引用、fetch 映射和本地上游，按需补一条规则，保留单分支克隆配置。"
 title: Git Remote Fetch 配置详解：从原理到实战
 date: 2025-12-04 20:20:00
+updated: 2026-12-25 10:40:00
 categories: [开发工具]
 tags: ['Git', '版本控制', '问题解决', 'Refspec', '开发工具']
 ---
 
 # Git Remote Fetch 配置详解：从原理到实战
 
-## 前言
+`git push` 成功了，为什么 `git branch -r` 里还是没有 `origin/feature/user-auth`？因为后者列的是**本地保存的远程跟踪引用**，不是服务器上的实时分支列表。先问远端有没有这个分支，再判断本地是否需要长期跟踪它。
 
-在使用 Git 进行版本管理时，你是否遇到过这样的问题：
-- `git push` 成功，但 `git branch -r` 却显示为空
-- 明明分支已推送到远程，本地却无法看到远程分支
-- 无法设置上游追踪，提示 "upstream branch does not exist"
+下面以远端 `origin`、分支 `feature/user-auth` 为例。若仓库同时有 `origin` 和 `upstream`，先用 `git remote` 确认名称，别把向个人 fork 推送和从主仓库抓取混为一谈。
 
-本文将通过一个真实案例，深入浅出地讲解 Git 的 `remote.origin.fetch` 配置，帮助你彻底理解这个容易被忽视却至关重要的配置项。
-
----
-
-## 一、问题现象
-
-### 1.1 推送成功但无法追踪
-
-执行推送命令：
+## 先查三处，不急着改配置
 
 ```bash
-$ git push -u origin feature/user-auth
-Enumerating objects: 23, done.
-Counting objects: 100% (23/23), done.
-Writing objects: 100% (12/12), 2.80 KiB | 2.80 MiB/s, done.
-To https://git.example.com/myteam/myproject.git
- * [new branch]      feature/user-auth -> feature/user-auth
-branch 'feature/user-auth' set up to track 'origin/feature/user-auth'.
-````
-
-推送显示成功，并提示已设置追踪关系。
-
-### 1.2 查看分支状态异常
-
-但查看本地分支状态时：
-
-```bash
-$ git branch -vv
-* feature/user-auth a1b2c3d Add user authentication module
-
-$ git branch -r
-# 返回空！
+git ls-remote --exit-code origin refs/heads/feature/user-auth
+git branch -r --list origin/feature/user-auth
+git config --get-all remote.origin.fetch
+git branch -vv
 ```
 
-注意到 `git branch -vv` 的输出中**缺少了 `[origin/...]` 追踪信息**。
-
-### 1.3 验证远程分支存在
-
-使用 `git ls-remote` 验证：
-
-```bash
-$ git ls-remote --heads origin feature/user-auth
-a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0        refs/heads/feature/user-auth
-```
-
-远程分支确实存在！
-
-### 1.4 无法设置上游追踪
-
-尝试手动设置上游：
-
-```bash
-$ git branch --set-upstream-to=origin/feature/user-auth
-fatal: the requested upstream branch 'origin/feature/user-auth' does not exist
-```
-
-提示远程分支不存在，但我们刚才明明验证了它存在！
-
----
-
-## 二、问题根源
-
-### 2.1 检查 remote 配置
-
-执行以下命令查看远程仓库配置：
-
-```bash
-$ git config --get-regexp remote.origin
-remote.origin.url https://git.example.com/myteam/myproject.git
-remote.origin.fetch +refs/tags/v1.0.0:refs/tags/v1.0.0
-```
-
-**问题找到了！** `remote.origin.fetch` 配置异常。
-
-### 2.2 正常配置 vs 异常配置
-
-|配置类型|配置值|效果|
-|---|---|---|
-|✅ 正常配置|`+refs/heads/*:refs/remotes/origin/*`|拉取所有分支|
-|❌ 异常配置|`+refs/tags/v1.0.0:refs/tags/v1.0.0`|只拉取特定 tag|
-
-异常配置导致 `git fetch` 只同步指定的 tag，**完全忽略所有分支**。
-
----
-
-## 三、理解 Refspec
-
-### 3.1 什么是 Refspec
-
-Refspec（引用规范）是 Git 用来映射远程引用和本地引用的规则。格式如下：
-
-```
-[+]<源引用>:<目标引用>
-```
-
-### 3.2 Refspec 组成部分
-
-以 `+refs/heads/*:refs/remotes/origin/*` 为例：
-
-```
-+refs/heads/*:refs/remotes/origin/*
-│ │          │ │
-│ └─ 源：远程所有分支
-│            │
-│            └─ 目标：本地 origin/ 下
-│
-└─ +：强制更新标志
-```
-
-#### `+`（可选的强制更新标志）
-
-- 有 `+`：允许非快进更新（non-fast-forward）
-- 无 `+`：只允许快进更新
-
-#### `refs/heads/*`（源引用）
-
-- `refs/heads/` 是 Git 存储分支的命名空间
-- `*` 通配符匹配所有分支
-- 表示远程仓库的所有分支
-
-#### `:`（映射符号）
-
-连接源引用和目标引用，表示"映射到"
-
-#### `refs/remotes/origin/*`（目标引用）
-
-- `refs/remotes/origin/` 是本地存储远程跟踪分支的位置
-- `*` 对应源引用的 `*`
-- 表示将远程分支映射到本地的 `origin/` 命名空间下
-
-### 3.3 映射示例
-
-当执行 `git fetch origin` 时，refspec 的映射过程：
-
-|远程引用|本地引用|
+| 观察结果 | 判断和下一步 |
 |---|---|
-|`refs/heads/main`|→ `refs/remotes/origin/main`|
-|`refs/heads/feature/login`|→ `refs/remotes/origin/feature/login`|
-|`refs/heads/bugfix/payment`|→ `refs/remotes/origin/bugfix/payment`|
+| 第一条返回提交 ID 和目标引用 | 当前连接能看到该分支。继续查本地映射。 |
+| 第一条退出码为 2 | 没有匹配的可见引用。核对名称、读写地址是否指向同一仓库，以及当前账号能看到哪些分支。 |
+| 第一条报超时、认证或 TLS 错误 | 还不能判断分支是否存在。先看[开发环境与 Git 排错指南](/guides/dev-environment/)。 |
+| 远端有，第二条没有输出 | 检查第三条的全部规则，判断是尚未抓取，还是没有映射。 |
+| 第二条有结果，但 `git branch -vv` 中本地分支没有预期上游 | 跟踪引用已经存在；先核对提交，再决定要不要设置上游。 |
 
-这就是为什么我们执行 `git branch -r` 能看到 `origin/main`、`origin/feature/login` 等远程分支。
+反过来也一样：本地仍能列出 `origin/feature/user-auth`，并不能证明远端今天还保留这个分支。
 
----
+## 读懂 remote.origin.fetch
 
-## 四、Push vs Fetch：为什么推送成功但无法追踪？
+常规克隆常见的 refspec 是 `+refs/heads/*:refs/remotes/origin/*`。冒号左边是远端引用，右边是本地保存位置，两边的星号对应同一段名字。比如 `refs/heads/feature/user-auth` 对应 `refs/remotes/origin/feature/user-auth`，不会改写你的本地工作分支 `refs/heads/feature/user-auth`。
 
-### 4.1 Push 和 Fetch 的独立性
+开头的 `+` 表示允许强制更新。不要反推成“去掉 `+` 就一定能阻止非快进更新”：fetch 的限制取决于目标命名空间，`refs/remotes/` 与本地分支、标签不同。
 
-很多人误以为 `git push` 和 `git fetch` 是对称的操作，但实际上它们是**完全独立**的：
-
-|操作|方向|受影响的配置|说明|
-|---|---|---|---|
-|`git push`|本地 → 远程|`remote.origin.url`|只需要知道远程地址即可推送|
-|`git fetch`|远程 → 本地|`remote.origin.fetch`|需要 refspec 规则来映射分支|
-
-### 4.2 为什么 Push 成功了
-
-当执行 `git push -u origin feature/user-auth` 时：
-
-```
-你的本地仓库                     远程仓库
-┌─────────────┐                ┌─────────────┐
-│ feature/    │   git push     │ feature/    │
-│ user-auth   │ ──────────────>│ user-auth   │
-│             │                │             │
-└─────────────┘                └─────────────┘
-```
-
-推送操作：
-
-1. 读取 `remote.origin.url` 获取远程地址
-2. 将本地 `feature/user-auth` 的提交上传到远程
-3. 在远程仓库创建或更新 `feature/user-auth` 分支
-
-**这个过程不依赖 `remote.origin.fetch` 配置！**
-
-### 4.3 为什么无法追踪
-
-当执行 `git fetch origin` 时：
-
-```
-远程仓库                         你的本地仓库
-┌─────────────┐                ┌─────────────┐
-│ feature/    │                │ origin/     │
-│ user-auth   │  ──X──>        │ (空的)      │
-│             │  被 fetch      │             │
-└─────────────┘  配置阻止      └─────────────┘
-```
-
-拉取操作：
-
-1. 读取 `remote.origin.url` 获取远程地址
-2. 读取 `remote.origin.fetch` 获取 refspec 规则
-3. **根据 refspec 过滤要同步的引用**
-4. 将匹配的引用下载到本地
-
-因为你的 `fetch` 配置是：
-
-```
-+refs/tags/v1.0.0:refs/tags/v1.0.0
-```
-
-这个规则表示：**只同步名为 v1.0.0 的 tag，不同步任何分支！**
-
-所以即使远程有 `feature/user-auth` 分支，本地也不会创建对应的 `origin/feature/user-auth` 引用。
-
----
-
-## 五、图解工作流程
-
-### 5.1 正常的 Git 工作流
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                      远程仓库 (GitHub/GitLab)              │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐               │
-│  │  main    │  │ feature/ │  │ bugfix/  │               │
-│  │          │  │  login   │  │ payment  │               │
-│  └──────────┘  └──────────┘  └──────────┘               │
-└─────────────────────────────────────────────────────────┘
-         ↑ git push              ↓ git fetch
-         │                       │ (使用 refspec 映射)
-         │                       │
-┌─────────────────────────────────────────────────────────┐
-│                      本地仓库 (你的电脑)                   │
-│                                                           │
-│  工作分支:                   远程跟踪分支:                  │
-│  ┌──────────┐              ┌──────────────┐             │
-│  │  main    │              │ origin/main  │             │
-│  │ feature/ │              │ origin/      │             │
-│  │  login   │              │ feature/     │             │
-│  └──────────┘              │ login        │             │
-│                            └──────────────┘             │
-└─────────────────────────────────────────────────────────┘
-```
-
-**工作分支**：你直接工作的分支（如 `main`、`feature/login`） **远程跟踪分支**：远程分支的本地副本（如 `origin/main`、`origin/feature/login`）
-
-### 5.2 异常配置下的情况
-
-```
-┌─────────────────────────────────────────────────────────┐
-│                      远程仓库 (GitHub/GitLab)              │
-│  ┌──────────┐  ┌──────────┐  ┌──────────┐               │
-│  │  main    │  │ feature/ │  │ v1.0.0   │               │
-│  │          │  │  login   │  │  (tag)   │               │
-│  └──────────┘  └──────────┘  └──────────┘               │
-└─────────────────────────────────────────────────────────┘
-         ↑ git push ✅           ↓ git fetch ❌
-         │                      │ (只同步 v1.0.0 tag)
-         │                      │
-┌─────────────────────────────────────────────────────────┐
-│                      本地仓库 (你的电脑)                   │
-│                                                           │
-│  工作分支:                   远程跟踪分支:                  │
-│  ┌──────────┐              ┌──────────────┐             │
-│  │ feature/ │              │   (空的!)    │             │
-│  │  login   │              │              │             │
-│  └──────────┘              │  只有 v1.0.0 │             │
-│                            │    tag       │             │
-│                            └──────────────┘             │
-└─────────────────────────────────────────────────────────┘
-```
-
-结果：
-
-- ✅ `git push` 正常工作（代码成功上传）
-- ❌ `git branch -r` 显示为空（没有远程跟踪分支）
-- ❌ 无法设置上游追踪（找不到 `origin/feature/login`）
-- ❌ 无法使用 `git pull`（没有追踪关系）
-
----
-
-## 六、解决方案
-
-### 6.1 修复 Fetch 配置
-
-执行以下命令修复配置：
-
-```bash
-# 1. 修正 fetch 配置
-git config remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
-
-# 2. 重新 fetch 所有分支
-git fetch origin
-
-# 3. 设置上游追踪
-git branch --set-upstream-to=origin/feature/user-auth
-
-# 4. 验证结果
-git branch -r
-git branch -vv
-```
-
-### 6.2 验证修复结果
-
-修复后查看远程分支：
-
-```bash
-$ git branch -r
-  origin/main
-  origin/feature/user-auth
-  origin/feature/login
-  origin/bugfix/payment
-```
-
-查看分支追踪状态：
-
-```bash
-$ git branch -vv
-* feature/user-auth a1b2c3d [origin/feature/user-auth] Add user authentication module
-```
-
-现在可以看到 `[origin/feature/user-auth]` 追踪信息了！
-
-### 6.3 查看完整配置
-
-查看修复后的配置：
-
-```bash
-$ git config --get-regexp remote.origin
-remote.origin.url https://git.example.com/myteam/myproject.git
-remote.origin.fetch +refs/heads/*:refs/remotes/origin/*
-```
-
-或者直接查看 `.git/config` 文件：
-
-```ini
-[remote "origin"]
-    url = https://git.example.com/myteam/myproject.git
-    fetch = +refs/heads/*:refs/remotes/origin/*
-```
-
----
-
-## 七、深入理解：生活化类比
-
-为了更好地理解这个概念，我们用一个生活化的类比：
-
-### 7.1 图书馆订阅系统
-
-想象 Git 仓库是一个图书馆系统：
-
-|Git 概念|图书馆类比|
+| 配置中仅有这条规则 | 不指定分支执行 `git fetch origin` 时的跟踪范围 |
 |---|---|
-|远程仓库|中央图书馆（所有书籍的原始位置）|
-|本地仓库|你家里的书架（你的个人副本）|
-|git push|向图书馆捐赠你写的新书|
-|git fetch|查看图书馆的书籍目录更新|
-|fetch 配置|你的借书卡权限设置|
+| `+refs/heads/*:refs/remotes/origin/*` | 远端可见分支映射到 `origin/*`。 |
+| `+refs/heads/main:refs/remotes/origin/main` | 只映射 `main`。用 `--single-branch -b main` 克隆时这可能正是预期行为。 |
+| `+refs/tags/v1.0.0:refs/tags/v1.0.0` | 映射指定标签，不会因此创建 `origin/feature/user-auth`。 |
 
-### 7.2 正常配置
+多条规则要一起读。如果有以 `^` 开头的排除规则、镜像或自定义目标路径，先弄清用途，别直接用通配符覆盖原配置。
 
-```
-fetch = +refs/heads/*:refs/remotes/origin/*
-```
+## 按目的选一种操作
 
-相当于：**你的借书卡允许查看所有分类的书籍目录**
-
-```
-图书馆                          你的书架目录
-├── 小说类                     ├── 图书馆/小说类
-├── 科技类          订阅全部    ├── 图书馆/科技类
-├── 历史类     ───────────────>├── 图书馆/历史类
-└── 艺术类                     └── 图书馆/艺术类
-```
-
-### 7.3 异常配置
-
-```
-fetch = +refs/tags/v1.0.0:refs/tags/v1.0.0
-```
-
-相当于：**你的借书卡只允许查看某一本特定的书**
-
-```
-图书馆                          你的书架目录
-├── 小说类                     
-├── 科技类          只订阅一本  ├── v1.0.0 这本书
-├── 历史类     ───────────────>
-└── v1.0.0 这本书              （其他分类看不到）
-```
-
-### 7.4 为什么捐书（push）不受影响
-
-```
-你家的书架       捐书到图书馆        图书馆
-┌─────────┐    ────────────>    ┌─────────┐
-│ 你写的  │                     │ 收到了  │
-│ 新小说  │                     │ 你的新书│
-└─────────┘                     └─────────┘
-
-这个过程不需要"查看目录权限"，所以不受 fetch 配置影响
-```
-
----
-
-## 八、常见问题与排查
-
-### 8.1 如何判断 Fetch 配置是否正常
+### 只想查看这次抓到的提交
 
 ```bash
-# 方法 1：检查配置
-git config --get-regexp remote.origin
-
-# 正确的输出应包含：
-# remote.origin.fetch +refs/heads/*:refs/remotes/origin/*
+git fetch origin feature/user-auth
+git log -1 --oneline FETCH_HEAD
 ```
+
+第一步成功后再执行第二步，避免误读上次的结果。命令行指定了要抓哪个分支；是否顺便更新 `origin/feature/user-auth`，还取决于已有映射。没有 `remote.origin.fetch` 也能显式抓取。`FETCH_HEAD` 会被后续抓取改写，不是长期的上游设置。
+
+### 只跟踪 main 的仓库，现在还需要一个功能分支
+
+先确认现有规则仅跟踪 `main`、目标分支可见且尚未映射。记录原规则，再执行一次：
 
 ```bash
-# 方法 2：测试 fetch
-git fetch origin
-git branch -r
-
-# 应该能看到所有远程分支，如：
-# origin/main
-# origin/develop
-# origin/feature/xxx
+git remote set-branches --add origin feature/user-auth
+git config --get-all remote.origin.fetch
+git fetch --no-prune origin
+git branch -r --list origin/feature/user-auth
 ```
 
-### 8.2 常见的错误配置
+这里的 `--add` 保留原有列表。检查输出应同时有 `main` 与功能分支的映射。若已有通配符覆盖目标，只需抓取并核对结果，不要重复追加。修复缺少的引用不需要先执行 `--prune`；清理范围与 refspec 有关，映射标签的仓库尤其要小心。
 
-|错误配置|后果|场景|
-|---|---|---|
-|`+refs/tags/*:refs/tags/*`|只同步 tags，不同步分支|误配置为只拉取标签|
-|`+refs/heads/main:refs/remotes/origin/main`|只同步 main 分支|使用 `--single-branch` 克隆|
-|配置缺失|无法 fetch 任何内容|`.git/config` 损坏|
+### 引用已存在，要让同名本地分支使用它作为上游
 
-### 8.3 为什么会出现异常配置
-
-#### 场景 1：误执行命令
+如果本地 `feature/user-auth` 已存在，先比较两端提交，确认没有选错分支：
 
 ```bash
-# 错误命令：直接设置为某个 tag
-git config remote.origin.fetch "+refs/tags/v1.0.0:refs/tags/v1.0.0"
-
-# 这会覆盖原有的正确配置！
-```
-
-#### 场景 2：使用特殊克隆选项
-
-```bash
-# 只克隆单个分支
-git clone --branch v1.0.0 --single-branch https://git.example.com/repo.git
-
-# 可能产生异常的 fetch 配置
-```
-
-#### 场景 3：直接编辑配置文件
-
-```bash
-# 直接修改 .git/config 时出错
-vim .git/config
-
-# 不小心改错了 fetch 行
-```
-
-### 8.4 预防措施
-
-1. **不要直接编辑 `.git/config`**
-    
-    - 使用 `git config` 命令
-    - 避免手动修改配置文件
-2. **备份重要配置**
-    
-    ```bash
-    # 在修改前查看当前配置
-    git config --get-regexp remote.origin
-    ```
-    
-3. **使用标准克隆方式**
-    
-    ```bash
-    # 推荐：标准克隆
-    git clone https://git.example.com/repo.git
-    
-    # 避免：过于特殊的选项
-    git clone --single-branch --branch xxx ...
-    ```
-    
-
----
-
-## 九、高级用法
-
-### 9.1 多个 Fetch Refspec
-
-Git 允许配置多个 fetch refspec：
-
-```bash
-# 同时 fetch 分支和 tags
-git config --add remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
-git config --add remote.origin.fetch "+refs/tags/*:refs/tags/*"
-```
-
-查看配置：
-
-```bash
-$ git config --get-all remote.origin.fetch
-+refs/heads/*:refs/remotes/origin/*
-+refs/tags/*:refs/tags/*
-```
-
-### 9.2 只 Fetch 特定分支模式
-
-如果只想同步特定前缀的分支：
-
-```bash
-# 只同步 feature/ 开头的分支
-git config remote.origin.fetch "+refs/heads/feature/*:refs/remotes/origin/feature/*"
-
-# 只同步 release/ 开头的分支
-git config remote.origin.fetch "+refs/heads/release/*:refs/remotes/origin/release/*"
-```
-
-### 9.3 自定义 Remote 名称
-
-除了默认的 `origin`，可以添加其他 remote：
-
-```bash
-# 添加 upstream remote
-git remote add upstream https://git.example.com/original/repo.git
-
-# 配置其 fetch refspec
-git config remote.upstream.fetch "+refs/heads/*:refs/remotes/upstream/*"
-
-# fetch upstream 的分支
-git fetch upstream
-```
-
-查看所有远程分支：
-
-```bash
-$ git branch -r
-  origin/main
-  origin/feature/login
-  upstream/main
-  upstream/develop
-```
-
----
-
-## 十、实战案例：团队协作场景
-
-### 10.1 场景描述
-
-假设你在一个团队中工作：
-
-- 主仓库：`https://git.example.com/company/project.git`
-- 你的 Fork：`https://git.example.com/yourname/project.git`
-
-### 10.2 配置多个 Remote
-
-```bash
-# 1. 克隆你的 fork
-git clone https://git.example.com/yourname/project.git
-cd project
-
-# 2. 添加主仓库为 upstream
-git remote add upstream https://git.example.com/company/project.git
-
-# 3. 验证 remote 配置
-git remote -v
-```
-
-输出：
-
-```
-origin    https://git.example.com/yourname/project.git (fetch)
-origin    https://git.example.com/yourname/project.git (push)
-upstream  https://git.example.com/company/project.git (fetch)
-upstream  https://git.example.com/company/project.git (push)
-```
-
-### 10.3 验证 Fetch 配置
-
-```bash
-$ git config --get-regexp remote
-remote.origin.url https://git.example.com/yourname/project.git
-remote.origin.fetch +refs/heads/*:refs/remotes/origin/*
-remote.upstream.url https://git.example.com/company/project.git
-remote.upstream.fetch +refs/heads/*:refs/remotes/upstream/*
-```
-
-### 10.4 日常工作流
-
-```bash
-# 1. 从主仓库同步最新代码
-git fetch upstream
-git checkout main
-git merge upstream/main
-
-# 2. 创建功能分支
-git checkout -b feature/new-feature
-
-# 3. 开发并提交
-git add .
-git commit -m "Add new feature"
-
-# 4. 推送到你的 fork
-git push origin feature/new-feature
-
-# 5. 在 GitHub/GitLab 创建 Pull Request
-```
-
----
-
-## 十一、总结
-
-### 11.1 核心要点
-
-1. **Fetch 配置决定了本地能看到哪些远程分支**
-    
-    - 正确配置：`+refs/heads/*:refs/remotes/origin/*`
-    - 查看命令：`git config --get-regexp remote.origin`
-2. **Push 和 Fetch 是独立的操作**
-    
-    - Push 不依赖 fetch 配置
-    - Fetch 必须有正确的 refspec
-3. **Refspec 的作用是映射远程引用到本地**
-    
-    - 格式：`[+]<源>:<目标>`
-    - 支持通配符匹配
-
-### 11.2 快速诊断清单
-
-当遇到远程分支问题时，按此顺序检查：
-
-```bash
-# ✅ 1. 验证远程分支是否存在
-git ls-remote --heads origin <branch-name>
-
-# ✅ 2. 检查 fetch 配置
-git config --get-regexp remote.origin
-
-# ✅ 3. 测试 fetch 功能
-git fetch origin
-
-# ✅ 4. 查看远程分支列表
-git branch -r
-
-# ✅ 5. 检查本地分支追踪状态
+git log --oneline --left-right feature/user-auth...origin/feature/user-auth
+git branch --set-upstream-to=origin/feature/user-auth feature/user-auth
 git branch -vv
 ```
 
-### 11.3 修复命令模板
+最后一条应能在该分支旁看到 `[origin/feature/user-auth]` 或带领先、落后计数的标记。设置上游本身不会合并提交。还没有本地分支时，不要照搬这组命令；见 [Git 常用命令速查手册](/2025/12/04/Git常用命令/)中的创建分支示例。
 
-```bash
-# 标准修复流程
-git config remote.origin.fetch "+refs/heads/*:refs/remotes/origin/*"
-git fetch origin --prune
-git branch --set-upstream-to=origin/<branch-name>
-```
+## 反例：push -u 成功为什么还不够？
 
----
+在 Git for Windows 2.55.0.windows.3 的本地临时仓库中，用同一个裸仓库对比了以下情况：
 
-## 十二、参考资源
+- 普通克隆和仅跟踪 `main` 的克隆都能执行 `git fetch origin feature/user-auth`。两边的 `FETCH_HEAD` 都指向目标提交，后者却没有对应的远程跟踪引用。追加映射并重新抓取后，才可以为已有本地分支设置这个上游。
+- 只克隆标签或没有默认映射时，显式写出源和目标 `git fetch --no-prune origin refs/heads/feature/user-auth:refs/remotes/origin/feature/user-auth` 能创建跟踪引用，但不会把这条规则写入以后使用的配置。
+- 在另一个只跟踪 `main` 的副本中，新建 `new-branch` 并执行 `git push -u origin new-branch`。推送成功，`branch.new-branch.remote` 和 `branch.new-branch.merge` 都有值，但 `git branch -r` 仍只列出 `origin/main`。上游配置与跟踪引用不是同一个东西。
 
-### 12.1 官方文档
-
-- [Git Refspec 文档](https://git-scm.com/book/en/v2/Git-Internals-The-Refspec)
-- [Git Remote 文档](https://git-scm.com/docs/git-remote)
-- [Git Config 文档](https://git-scm.com/docs/git-config)
-
-### 12.2 相关命令速查
-
-```bash
-# 查看配置
-git config --list
-git config --get-regexp remote
-cat .git/config
-
-# 修改配置
-git config remote.origin.fetch "<refspec>"
-git config --add remote.origin.fetch "<refspec>"
-git config --unset remote.origin.fetch
-
-# Remote 操作
-git remote -v
-git remote show origin
-git remote add <name> <url>
-git remote remove <name>
-
-# Fetch 操作
-git fetch origin
-git fetch --all
-git fetch --prune
-
-# 分支操作
-git branch -r
-git branch -a
-git branch -vv
-git branch --set-upstream-to=<remote>/<branch>
-```
-
----
-
-## 结语
-
-理解 Git 的 `remote.origin.fetch` 配置是掌握 Git 工作流的重要一步。虽然这个配置通常是自动生成的，但当遇到异常情况时，了解其原理能帮助我们快速定位和解决问题。
-
-希望本文能帮助你：
-
-- 理解 refspec 的工作原理
-- 区分 push 和 fetch 的差异
-- 独立诊断和修复相关问题
-- 在团队协作中更高效地使用 Git
-
-如果你觉得本文有帮助，欢迎分享给更多的开发者！
-
+以上实验没有覆盖托管平台的访问控制。可对照 Git 官方文档：[查询远端引用与退出码](https://git-scm.com/docs/git-ls-remote)、[fetch 的映射和清理规则](https://git-scm.com/docs/git-fetch)、[单分支克隆](https://git-scm.com/docs/git-clone)、[增补跟踪分支](https://git-scm.com/docs/git-remote)、[设置上游](https://git-scm.com/docs/git-branch)和 [push -u](https://git-scm.com/docs/git-push)。
