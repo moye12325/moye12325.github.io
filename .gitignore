@@ -3,6 +3,8 @@ Thumbs.db
 db.json
 *.log
 node_modules/
+# Vercel uses npm and package-lock.json for this site.
+/pnpm-lock.yaml
 public/
 .deploy*/
 _multiconfig.yml
