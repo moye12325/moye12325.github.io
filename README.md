@@ -13,7 +13,7 @@
 
 ## 📖 简介
 
-这是 Moye 的个人主页、技术博客与开源项目入口，记录 Python、AI 工程实践、开发问题排查和个人成长。
+这是 Moye 的个人主页、技术博客与开源项目入口。这里有 AI 邮件助手、编程工具和本地选片软件，也有 Python 排错笔记和日记。[个人介绍、作品依据与界面预览](docs/seo/2026-12-26-moye-profile.md)。
 
 **站点入口**：[光波主页](https://www.kanes.top/) · [樱花博客](https://www.kanes.top/blog/)
 

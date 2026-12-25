@@ -141,24 +141,30 @@ for (const scene of ['morning','coast','dusk','night']) {
 check(missing.includes('haru-missing') && missing.includes('href="/blog/"') && missing.includes('haru-search-trigger'), '404 页面缺少返回博客或搜索入口');
 check(home.includes('class="tide"') && home.includes('class="command" href="/blog/"'), '光波主页应直接进入博客');
 check(home.includes('href="/about/"') && home.includes('href="/contact/"'), '入口页应提供作者和联系页面入口');
-check(home.includes('<title>Moye的日常｜Python、AI 与开发问题排查</title>') && home.includes('og:title" content="Moye的日常｜Python、AI 与开发问题排查"'), '入口页标题与分享标题应说明网站主题');
+check(home.includes('<title>Moye的日常｜AI 应用、摄影工具与工程笔记</title>') && home.includes('og:title" content="Moye的日常｜AI 应用、摄影工具与工程笔记"'), '入口页标题与分享标题应说明网站主题');
 const blogProfile = read('blog/index.html');
-check(blogProfile.includes('Python、AI 与量子计算实践'), '博客侧栏定位应与作者介绍相符');
+check(blogProfile.includes('写工具，也写日记'), '博客侧栏定位应与作者介绍相符');
 const projects = read('projects/index.html');
+const about = read('about/index.html');
 for (const id of ['vestige', 'mailmind', 'provider-hub']) {
   const card = projects.match(new RegExp(`<article id="${id}">([\\s\\S]*?)</article>`))?.[1] || '';
   const repo = card.match(/href="(https:\/\/github\.com\/[\w.-]+\/[\w.-]+)"/)?.[1];
   check(repo && ['#', '/commit/', '/issues', '/releases'].every(suffix => card.includes(`href="${repo}${suffix}`)),
     `项目 ${id} 应保留源码、使用说明、贡献、问题和发布入口`);
-  check(read('blog/index.html').includes(`href="/projects/#${id}"`), `博客应能直达项目 ${id}`);
+  check(blogProfile.includes(`href="/projects/#${id}"`), `博客应能直达项目 ${id}`);
+  check(about.includes(`href="/projects/#${id}"`), `关于页应直达项目 ${id}`);
 }
-const about = read('about/index.html');
+check(about.includes('href="/guides/dev-environment/"') && about.includes('https://github.com/moye12325/de-ai-flavor'),
+  '关于页应连接排错专题与写作工具');
+check(home.includes('写工具，也写日记') && home.includes('og:description" content="Moye') && home.includes('Vestige'),
+  '首页应说明作者定位并提供项目分享摘要');
 const contact = read('contact/index.html');
 const journal = read('journal/index.html');
 const notes = read('notes/index.html');
 check(about.includes('href="/contact/"') && about.includes('Python') && about.includes('AI'), '关于页面应说明定位并提供联系入口');
-check(about.includes('关于 Moye：Python、AI 与开发实践'), '关于页标题应明确作者与博客主题');
+check(about.includes('关于 Moye：从量子测控到日常工具'), '关于页标题应明确作者与博客主题');
 check(about.includes('href="/projects/#mailmind"') && about.includes('深度学习') && about.includes('量子计算'), '作者简介应将真实项目和主要主题相连');
+check(contact.includes('href="/projects/"') && contact.includes('问题反馈'), '联系页应区分项目和文章反馈');
 check(contact.includes('GitHub Discussions') && contact.includes('公开') && contact.includes('商务'), '联系页面应说明公开渠道和合作方式');
 check(contact.includes('<title>') && contact.includes('联系 Moye：文章反馈与项目合作'), '联系页标题应准确说明联系目的，避免过短');
 check(contact.includes('href="https://github.com/moye12325/moye12325.github.io/discussions/categories/q-a"'), '联系页应提供可核验的公开渠道');
