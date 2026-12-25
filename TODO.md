@@ -1,13 +1,13 @@
 # Moye 博客 · 任务与交接
 
-> **2026-12-25 更新 · 下一项 C23。** 先读 [Agent 工作约定](AGENTS.md)。先让访问统计可信，再验证搜索入口、逐篇维护技术文章，最后用真实反馈决定是否做商业实验。
+> **2026-12-25 更新 · 下一项 C24。** 先读 [Agent 工作约定](AGENTS.md)。先让访问统计可信，再验证搜索入口、逐篇维护技术文章，最后用真实反馈决定是否做商业实验。
 
 ## 当前交接
 
-- **接手 C23**：抽查 MyBatis 版本、XML 和注解配置、可运行示例及重复小节；C17 仍阻塞，不计入公开进度。
+- **接手 C24**：复现 ValueError 并评估独立解法；C17 仍阻塞；#23 待合并、发布复核。
 - **发布复核**：[正式站 #7–#12](docs/seo/2026-12-25-production-review.md#c07-c12) 已通过；[正式站 #13–#16](docs/seo/2026-12-25-production-review.md#c13-c16) 已通过；[正式站 #18–#22](docs/seo/2026-12-25-production-review.md#c18-c22) 已通过。
 - **待验证**：A03 正式站导航可达，但统计脚本跳过自动化浏览器，需普通浏览器与获准的后台汇总；S02 需搜索平台数据。C03–C06 仍需厂商依据、匹配环境或搜索数据，不用页面抽查代替。
-- **内容进度**：[公开库存](docs/seo/content-inventory.csv) 195 篇，21 篇有人工审计记录，174 篇待盘点；[首批队列](docs/seo/2026-12-22-editorial-priority-queue.md) 已记录 21/30，下一篇 #23 MyBatis 知识总结。有记录不等于全部复测或线上验收。
+- **内容进度**：[公开库存](docs/seo/content-inventory.csv) 195 篇，22 篇有人工审计记录，173 篇待盘点；[首批队列](docs/seo/2026-12-22-editorial-priority-queue.md) 已记录 22/30，下一篇 #24 最正确的解决ValueError。有记录不等于全部复测或线上验收。
 - **更新方式**：`[ ]` 未验收（未开始 / 进行中 / 待验证 / 阻塞），`[x]` 已通过本项验收。每解决一项立即更新该行和这里的下一步。详细证据写在链接文档，不另维护一份总进度。
 
 ## P0 · 收尾访问统计与构建保护
@@ -75,7 +75,7 @@ node -e "process.env.VERCEL_ENV='production'; require('./tools/haru/analytics.te
 - [x] **C20** 2026-12-25｜[Windows Server 安装 Compose](source/_posts/Windows%20Server%E5%AE%89%E8%A3%85Docker%20Compose.md)：区分 Compose v1、v2/v5 与安装入口；桌面环境 v5.1.4 两种入口均通过配置校验，未测 Server 安装或目标 Engine。 `npm test` 17/17、生产构建、原地址和内链通过；[原 URL 200，正文一致](docs/seo/2026-12-25-production-review.md#c18-c22)。
 - [x] **C21** 2026-12-25｜[Windows Server 安装 Nginx](source/_posts/windows%20server2019%E5%AE%89%E8%A3%85nginx%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE.md)：核对原生 Windows 限制、运行账号、TLS 与防火墙边界；桌面环境 1.31.11 回环验证 200、404、重载和退出，未测 Server 2019 与证书。 `npm test` 17/17、生产构建、原地址和内链通过；[原 URL 200，正文一致](docs/seo/2026-12-25-production-review.md#c18-c22)。
 - [x] **C22** 2026-12-25｜[计算机网络](source/_posts/计算机网络.md)：对照 12 份 RFC 抽查 DNS、HTTP/1.1–3、WebSocket、TCP 和地址解析；构建页 11 处页内链接指向 10 个有效目标，9 张原图保留，非全文复核。 `npm test` 17/17、生产构建、原地址和内链通过；[原 URL 200，正文一致](docs/seo/2026-12-25-production-review.md#c18-c22)。
-- [ ] **C23** 未开始｜MyBatis：抽查版本、配置、可运行示例与重复小节。
+- [x] **C23** 2026-12-25（Issue #23）｜[MyBatis 知识总结](source/_posts/MyBatis知识总结.md)：用 JDK 25.0.5、MyBatis 3.5.19 和 H2 2.3.232 实测注解与 XML 查询，移走 XML 复现找不到语句，恢复后通过。未测 MySQL、Spring 或缓存性能。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
 - [ ] **C24** 未开始｜ValueError：补案例上下文，判断是否有独立解法，记录处置建议。
 - [ ] **C25** 未开始｜NLP 自监督学习：核对术语、训练目标与课件来源。
 - [ ] **C26** 未开始｜微调 BERT：核对课程、数据集、示例与概念页互链。
