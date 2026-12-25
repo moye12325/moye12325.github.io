@@ -153,16 +153,16 @@
     
     
         
-        <meta name="description" content="PyTorch .pth 转 ONNX：从模型训练到跨平台部署 在深度学习里，模型的格式决定了它的可用性。 如果你是 PyTorch 用户，你可能熟悉 .pth 文件，它用于存储训练好的模型。 但当你想在不同的环境（如 TensorRT、OpenVINO、ONNX Runtime）部署模型时，.pth 可能并不适用。这">
+        <meta name="description" content="从可信的 PyTorch state_dict 重建模型，按 opset 18 导出 ONNX，再用 ONNX Runtime CPU 逐元素对照输出，定位形状与算子兼容问题。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="PyTorch &#96;.pth&#96; 转 ONNX：从模型训练到跨平台部署">
 <meta property="og:url" content="https://www.kanes.top/2025/02/16/PyTorch%20%60.pth%60%20%E8%BD%AC%20ONNX%EF%BC%9A%E4%BB%8E%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%88%B0%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="PyTorch .pth 转 ONNX：从模型训练到跨平台部署 在深度学习里，模型的格式决定了它的可用性。 如果你是 PyTorch 用户，你可能熟悉 .pth 文件，它用于存储训练好的模型。 但当你想在不同的环境（如 TensorRT、OpenVINO、ONNX Runtime）部署模型时，.pth 可能并不适用。这">
+<meta property="og:description" content="从可信的 PyTorch state_dict 重建模型，按 opset 18 导出 ONNX，再用 ONNX Runtime CPU 逐元素对照输出，定位形状与算子兼容问题。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/09128a4274cf0777.jpg">
 <meta property="article:published_time" content="2025-02-16T18:20:43.000Z">
-<meta property="article:modified_time" content="2025-02-16T18:20:43.000Z">
+<meta property="article:modified_time" content="2026-12-25T03:31:35.000Z">
 <meta property="article:author" content="Moye">
 <meta property="article:tag" content="PyTorch">
 <meta property="article:tag" content="Python">
@@ -227,7 +227,7 @@
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
 <link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2025/02/16/PyTorch%20%60.pth%60%20%E8%BD%AC%20ONNX%EF%BC%9A%E4%BB%8E%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%88%B0%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2/#webpage","name":"PyTorch `.pth` 转 ONNX：从模型训练到跨平台部署","url":"https://www.kanes.top/2025/02/16/PyTorch%20%60.pth%60%20%E8%BD%AC%20ONNX%EF%BC%9A%E4%BB%8E%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%88%B0%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2/","description":"PyTorch .pth 转 ONNX：从模型训练到跨平台部署 在深度学习里，模型的格式决定了它的可用性。 如果你是 PyTorch 用户，你可能熟悉 .pth 文件，它用于存储训练好的模型。 但当你想在不同的环境（如 TensorRT、OpenVINO、ONNX Runtime）部署模型时，.pth 可能并不适用。这","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2025/02/16/PyTorch%20%60.pth%60%20%E8%BD%AC%20ONNX%EF%BC%9A%E4%BB%8E%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%88%B0%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2/#article","headline":"PyTorch `.pth` 转 ONNX：从模型训练到跨平台部署","description":"PyTorch .pth 转 ONNX：从模型训练到跨平台部署 在深度学习里，模型的格式决定了它的可用性。 如果你是 PyTorch 用户，你可能熟悉 .pth 文件，它用于存储训练好的模型。 但当你想在不同的环境（如 TensorRT、OpenVINO、ONNX Runtime）部署模型时，.pth 可能并不适用。这","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2025/02/16/PyTorch%20%60.pth%60%20%E8%BD%AC%20ONNX%EF%BC%9A%E4%BB%8E%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%88%B0%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2025-02-16T18:20:43.000Z","dateModified":"2025-02-16T18:20:43.000Z","image":"https://www.kanes.top/images/share/09128a4274cf0777.jpg","keywords":"Python, 性能优化, 机器学习, PyTorch, TensorFlow, 深度学习","articleSection":"Python开发"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"Python开发","item":"https://www.kanes.top/categories/Python开发/"},{"@type":"ListItem","position":4,"name":"PyTorch `.pth` 转 ONNX：从模型训练到跨平台部署","item":"https://www.kanes.top/2025/02/16/PyTorch%20%60.pth%60%20%E8%BD%AC%20ONNX%EF%BC%9A%E4%BB%8E%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%88%B0%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2/"}]}]</script></head>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2025/02/16/PyTorch%20%60.pth%60%20%E8%BD%AC%20ONNX%EF%BC%9A%E4%BB%8E%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%88%B0%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2/#webpage","name":"PyTorch `.pth` 转 ONNX：从模型训练到跨平台部署","url":"https://www.kanes.top/2025/02/16/PyTorch%20%60.pth%60%20%E8%BD%AC%20ONNX%EF%BC%9A%E4%BB%8E%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%88%B0%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2/","description":"从可信的 PyTorch state_dict 重建模型，按 opset 18 导出 ONNX，再用 ONNX Runtime CPU 逐元素对照输出，定位形状与算子兼容问题。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2025/02/16/PyTorch%20%60.pth%60%20%E8%BD%AC%20ONNX%EF%BC%9A%E4%BB%8E%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%88%B0%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2/#article","headline":"PyTorch `.pth` 转 ONNX：从模型训练到跨平台部署","description":"从可信的 PyTorch state_dict 重建模型，按 opset 18 导出 ONNX，再用 ONNX Runtime CPU 逐元素对照输出，定位形状与算子兼容问题。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2025/02/16/PyTorch%20%60.pth%60%20%E8%BD%AC%20ONNX%EF%BC%9A%E4%BB%8E%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%88%B0%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2025-02-16T18:20:43.000Z","dateModified":"2026-12-25T03:31:35.000Z","image":"https://www.kanes.top/images/share/09128a4274cf0777.jpg","keywords":"Python, 性能优化, 机器学习, PyTorch, TensorFlow, 深度学习","articleSection":"Python开发"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"Python开发","item":"https://www.kanes.top/categories/Python开发/"},{"@type":"ListItem","position":4,"name":"PyTorch `.pth` 转 ONNX：从模型训练到跨平台部署","item":"https://www.kanes.top/2025/02/16/PyTorch%20%60.pth%60%20%E8%BD%AC%20ONNX%EF%BC%9A%E4%BB%8E%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%88%B0%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2/"}]}]</script></head>
 
 
 
@@ -420,6 +420,13 @@
         <span class="hover-info">创建</span>
     </span>
     
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-25 11:31:35</span>
+            <span class="mobile">2026-12-25 11:31:35</span>
+            <span class="hover-info">更新</span>
+        </span>
+    
 
     
         <span class="article-categories article-meta-item">
@@ -505,140 +512,25 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h2 id="PyTorch-pth-转-ONNX：从模型训练到跨平台部署"><a href="#PyTorch-pth-转-ONNX：从模型训练到跨平台部署" class="headerlink" title="PyTorch .pth 转 ONNX：从模型训练到跨平台部署"></a><strong>PyTorch <code>.pth</code> 转 ONNX：从模型训练到跨平台部署</strong></h2><p>在深度学习里，<strong>模型的格式决定了它的可用性</strong>。</p>
-<p>如果你是 PyTorch 用户，你可能熟悉 <code>.pth</code> 文件，它用于存储训练好的模型。</p>
-<p>但当你想在<strong>不同的环境</strong>（如 TensorRT、OpenVINO、ONNX Runtime）部署模型时，<code>.pth</code> 可能并不适用。这时，ONNX（Open Neural Network Exchange）就必不可少。</p>
-<p>本文目录：</p>
-<ul>
-<li><strong>什么是 <code>.pth</code> 文件？</strong></li>
-<li><strong>什么是 <code>.onnx</code> 文件？</strong></li>
-<li><strong>为什么要转换？</strong></li>
-<li><strong>如何转换 <code>.pth</code> 到 <code>.onnx</code>？</strong></li>
-<li><strong>转换后的好处和潜在风险</strong></li>
+			<p><code>.pth</code> 只是文件名后缀。把它改成 <code>.onnx</code> 不会生成计算图；就算导出成功，两个模型输出的形状相同，也不代表数值相同。下面用一个不需要下载权重的例子，把加载、导出和验证分开检查。</p>
+<h2 id="先确认手里有什么"><a href="#先确认手里有什么" class="headerlink" title="先确认手里有什么"></a>先确认手里有什么</h2><ul>
+<li><strong>只有参数字典 <code>state_dict</code></strong>：需要原模型定义和构造参数，包括输入特征数、类别数。先用 <code>strict=True</code> 对齐键和尺寸。参数能匹配也不能证明 <code>forward</code> 逻辑没变。</li>
+<li><strong>训练检查点</strong>：按训练代码的保存约定取出模型权重，例如 <code>checkpoint[&#39;model_state_dict&#39;]</code>。优化器状态不是模型参数。</li>
+<li><strong>完整对象或来源不明</strong>：不要为消除报错而关闭加载保护。请提供方用原环境导出可信的参数字典和模型代码。<code>weights_only=True</code> 不能替代来源核验。见 <a class="link"   target="_blank" rel="noopener" href="https://docs.pytorch.org/tutorials/beginner/saving_loading_models.html" >PyTorch 保存和加载模型<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>。</li>
 </ul>
-<hr>
-<h3 id="1-什么是-pth-文件？"><a href="#1-什么是-pth-文件？" class="headerlink" title="1. 什么是 .pth 文件？"></a><strong>1. 什么是 <code>.pth</code> 文件？</strong></h3><p><code>.pth</code> 是 <strong>PyTorch 专属的模型权重文件</strong>，用于存储：</p>
-<ol>
-<li><strong>模型权重（state_dict）</strong>：仅保存参数，不包含模型结构。</li>
-<li><strong>完整模型</strong>：包含模型结构和权重，适用于直接 <code>torch.save(model, &quot;model.pth&quot;)</code> 保存的情况。</li>
+<p>如果文件的作用是给解释器添加搜索目录，那是另一种同名文件，见 <a href="/2025/11/24/Python%E6%A8%A1%E5%9D%97%E5%AF%BC%E5%85%A5%E6%8A%A5%E9%94%99-.pth%E5%88%B0%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83/">Python 模块路径中的 .pth</a>。</p>
+<h2 id="最小实验：先比结构，再比数值"><a href="#最小实验：先比结构，再比数值" class="headerlink" title="最小实验：先比结构，再比数值"></a>最小实验：先比结构，再比数值</h2><p>验证环境：Windows、Python 3.12.10、PyTorch 2.16.0+cpu、ONNX 1.24.0、ONNX Script 0.7.2、ONNX Runtime 1.32.0、NumPy 2.5.5。使用 CPU，未安装 torchvision。请在独立环境中准备这些依赖。这里选用 opset 18 是为了固定实验条件，实际值应由导出器和目标运行时共同支持。</p>
+<p>把整段保存为 <code>export_check.py</code> 运行。它只在临时目录里写入自己生成的权重和模型，退出后不保留文件。随机权重只用于检查转换，不代表任何训练结果。</p>
+<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> pathlib <span class="keyword">import</span> Path</span><br><span class="line"><span class="keyword">from</span> tempfile <span class="keyword">import</span> TemporaryDirectory</span><br><span class="line"></span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"><span class="keyword">import</span> onnx</span><br><span class="line"><span class="keyword">import</span> onnxruntime <span class="keyword">as</span> ort</span><br><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"><span class="keyword">from</span> torch <span class="keyword">import</span> nn</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">make_model</span>():</span><br><span class="line">    <span class="keyword">return</span> nn.Sequential(nn.Linear(<span class="number">4</span>, <span class="number">3</span>), nn.ReLU())</span><br><span class="line"></span><br><span class="line"></span><br><span class="line">torch.manual_seed(<span class="number">7</span>)</span><br><span class="line"><span class="keyword">with</span> TemporaryDirectory() <span class="keyword">as</span> folder:</span><br><span class="line">    weights = Path(folder) / <span class="string">&#x27;demo.pth&#x27;</span></span><br><span class="line">    target = Path(folder) / <span class="string">&#x27;demo.onnx&#x27;</span></span><br><span class="line">    torch.save(make_model().state_dict(), weights)</span><br><span class="line">    model = make_model()</span><br><span class="line">    state = torch.load(weights, map_location=<span class="string">&#x27;cpu&#x27;</span>, weights_only=<span class="literal">True</span>)</span><br><span class="line">    model.load_state_dict(state, strict=<span class="literal">True</span>)</span><br><span class="line">    model.<span class="built_in">eval</span>()</span><br><span class="line">    x = torch.randn(<span class="number">2</span>, <span class="number">4</span>)</span><br><span class="line">    <span class="keyword">with</span> torch.no_grad():</span><br><span class="line">        expected = model(x).numpy()</span><br><span class="line"></span><br><span class="line">    torch.onnx.export(</span><br><span class="line">        model, (x,), <span class="built_in">str</span>(target), dynamo=<span class="literal">True</span>, opset_version=<span class="number">18</span>,</span><br><span class="line">        input_names=[<span class="string">&#x27;features&#x27;</span>], output_names=[<span class="string">&#x27;scores&#x27;</span>], external_data=<span class="literal">False</span>,</span><br><span class="line">    )</span><br><span class="line">    graph = onnx.load(<span class="built_in">str</span>(target))</span><br><span class="line">    onnx.checker.check_model(graph)</span><br><span class="line">    versions = &#123;op.domain: op.version <span class="keyword">for</span> op <span class="keyword">in</span> graph.opset_import&#125;</span><br><span class="line">    <span class="keyword">assert</span> versions[<span class="string">&#x27;&#x27;</span>] == <span class="number">18</span></span><br><span class="line">    session = ort.InferenceSession(<span class="built_in">str</span>(target), providers=[<span class="string">&#x27;CPUExecutionProvider&#x27;</span>])</span><br><span class="line">    actual = session.run([<span class="string">&#x27;scores&#x27;</span>], &#123;<span class="string">&#x27;features&#x27;</span>: x.numpy()&#125;)[<span class="number">0</span>]</span><br><span class="line">    <span class="keyword">assert</span> actual.shape == expected.shape == (<span class="number">2</span>, <span class="number">3</span>)</span><br><span class="line">    <span class="keyword">assert</span> np.isfinite(expected).<span class="built_in">all</span>() <span class="keyword">and</span> np.isfinite(actual).<span class="built_in">all</span>()</span><br><span class="line">    np.testing.assert_allclose(actual, expected, rtol=<span class="number">1e-5</span>, atol=<span class="number">1e-6</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&#x27;opset:&#x27;</span>, versions[<span class="string">&#x27;&#x27;</span>], <span class="string">&#x27;shape:&#x27;</span>, actual.shape,</span><br><span class="line">          <span class="string">&#x27;max abs error:&#x27;</span>, np.<span class="built_in">max</span>(np.<span class="built_in">abs</span>(actual - expected)))</span><br></pre></td></tr></table></figure></div>
+
+<p>本机这一次输出为 <code>opset: 18 shape: (2, 3) max abs error: 0.0</code>，只对应这组输入和运行环境。</p>
+<p>这里的 <code>eval()</code> 切换推理行为（例如关闭 Dropout），<code>no_grad()</code> 关闭梯度记录。<code>external_data=False</code> 适合这个小模型；大模型若导出了外部权重文件，部署时要保留相对路径一起复制。详见 <a class="link"   target="_blank" rel="noopener" href="https://docs.pytorch.org/docs/2.16/onnx.html" >torch.onnx.export<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>。</p>
+<p><a class="link"   target="_blank" rel="noopener" href="https://onnx.ai/onnx/api/checker.html" >ONNX checker<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> 用来检查模型结构；<a class="link"   target="_blank" rel="noopener" href="https://onnxruntime.ai/docs/api/python/api_summary.html" >ONNX Runtime<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> 则实际执行图。上面的断言检查默认域 opset、输出形状、有限值和逐元素误差。示例的容差是这次 FP32 对照的验收条件，不应直接套到半精度或量化模型上。</p>
+<h2 id="两个容易误判的失败"><a href="#两个容易误判的失败" class="headerlink" title="两个容易误判的失败"></a>两个容易误判的失败</h2><ol>
+<li><strong>换一个批次就报维度错误。</strong> 示例没有指定动态形状，输入固定为 <code>[2, 4]</code>。把最后一次推理中的 <code>x.numpy()</code> 换成 <code>x[:1].numpy()</code>，批次就从 2 变成了 1，实测运行时提示 <code>Got: 1 Expected: 2</code>。若部署要求可变批次，用 <code>dynamo=True</code> 对应的 <code>dynamic_shapes</code> 明确约束，再逐个验证目标批次。</li>
+<li><strong>抓取计算图成功，翻译成 ONNX 仍然失败。</strong> 在相同环境和导出参数下，另用只返回 <code>torch.linalg.eigvals(x)</code> 的模块和输入 <code>torch.eye(3)</code> 做对照。实测翻译阶段出现 <code>ConversionError</code>，底层提示找不到 <code>aten.linalg_eig.default</code> 的映射。这是该版本组合的结果，不代表所有版本都不支持。应先找出失败的算子，检查目标版本及等价实现，再回归数值。</li>
 </ol>
-<p>在 PyTorch 中，你可以用以下方式加载 <code>.pth</code>：</p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"><span class="keyword">from</span> NestedUNet <span class="keyword">import</span> NestedUNet  <span class="comment"># 你的模型类</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 仅保存权重的加载方式</span></span><br><span class="line">model = NestedUNet(num_classes=<span class="number">2</span>, input_channels=<span class="number">3</span>)</span><br><span class="line">model.load_state_dict(torch.load(<span class="string">&quot;best_model.pth&quot;</span>))</span><br><span class="line">model.<span class="built_in">eval</span>()</span><br></pre></td></tr></table></figure></div>
-
-<p><code>.pth</code> 文件只能在 PyTorch 运行的环境中使用，不能直接在 TensorFlow、OpenVINO 或 TensorRT 里运行。</p>
-<hr>
-<h3 id="2-什么是-ONNX？"><a href="#2-什么是-ONNX？" class="headerlink" title="2. 什么是 ONNX？"></a><strong>2. 什么是 ONNX？</strong></h3><p>ONNX（Open Neural Network Exchange）是 <strong>一个开放的神经网络标准格式</strong>，它的目标是：</p>
-<ol>
-<li><strong>跨框架兼容</strong>：支持 PyTorch、TensorFlow、Keras、MXNet 等。</li>
-<li><strong>优化推理</strong>：可以用 ONNX Runtime 或 TensorRT 加速推理。</li>
-<li><strong>部署灵活</strong>：支持在 CPU、GPU、FPGA、TPU 等硬件上运行。</li>
-</ol>
-<p>ONNX 文件是一个 <code>.onnx</code> 文件，它包含：</p>
-<ul>
-<li><strong>模型的计算图</strong></li>
-<li><strong>算子（OPs）定义</strong></li>
-<li><strong>模型权重</strong></li>
-</ul>
-<p>ONNX 让你可以在不同平台上运行同一个模型，而不必依赖某个特定的深度学习框架。</p>
-<hr>
-<h3 id="3-为什么要转换-pth-到-onnx？"><a href="#3-为什么要转换-pth-到-onnx？" class="headerlink" title="3. 为什么要转换 .pth 到 .onnx？"></a><strong>3. 为什么要转换 <code>.pth</code> 到 <code>.onnx</code>？</strong></h3><p>转换为 ONNX 主要有以下好处：</p>
-<p>✅ <strong>跨平台兼容</strong></p>
-<ul>
-<li><code>.pth</code> 只能在 PyTorch 里用，而 <code>.onnx</code> 可以在 <strong>TensorRT、ONNX Runtime、OpenVINO、CoreML</strong> 等多种环境中运行。</li>
-</ul>
-<p>✅ <strong>推理速度更快</strong></p>
-<ul>
-<li><strong>ONNX Runtime</strong> 使用图优化（Graph Optimization），减少计算冗余，提高推理速度。</li>
-<li><strong>TensorRT</strong> 可以将 ONNX 模型编译为高度优化的 GPU 代码，显著提高吞吐量。</li>
-</ul>
-<p>✅ <strong>支持多种硬件</strong></p>
-<ul>
-<li><code>.pth</code> 主要用于 CPU&#x2F;GPU，而 <code>.onnx</code> 可用于 <strong>FPGA、TPU、ARM 设备</strong>，如 <strong>安卓手机、树莓派、Jetson Nano</strong> 等。</li>
-</ul>
-<p>✅ <strong>更轻量级</strong></p>
-<ul>
-<li>PyTorch 运行时需要完整的 Python 解释器，而 ONNX 可以直接用 C++&#x2F;C 代码运行，适用于嵌入式设备。</li>
-</ul>
-<hr>
-<h3 id="4-如何转换-pth-到-onnx？"><a href="#4-如何转换-pth-到-onnx？" class="headerlink" title="4. 如何转换 .pth 到 .onnx？"></a><strong>4. 如何转换 <code>.pth</code> 到 <code>.onnx</code>？</strong></h3><h4 id="4-1-安装依赖"><a href="#4-1-安装依赖" class="headerlink" title="4.1 安装依赖"></a><strong>4.1 安装依赖</strong></h4><p>在转换前，确保你已安装 PyTorch 和 ONNX：</p>
-<div class="code-container" data-rel="Sh"><figure class="iseeu highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install torch torchvision onnx</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="4-2-编写转换代码"><a href="#4-2-编写转换代码" class="headerlink" title="4.2 编写转换代码"></a><strong>4.2 编写转换代码</strong></h4><p>假设你有一个 <code>NestedUNet</code> 训练好的 <code>.pth</code> 文件，转换方式如下：</p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"><span class="keyword">import</span> torch.onnx</span><br><span class="line"><span class="keyword">from</span> NestedUNet <span class="keyword">import</span> NestedUNet  <span class="comment"># 你的模型文件</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 1. 加载 PyTorch 模型</span></span><br><span class="line">model = NestedUNet(num_classes=<span class="number">2</span>, input_channels=<span class="number">3</span>, deep_supervision=<span class="literal">False</span>)</span><br><span class="line">model.load_state_dict(torch.load(<span class="string">&quot;best_model.pth&quot;</span>))</span><br><span class="line">model.<span class="built_in">eval</span>()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. 创建示例输入（确保形状正确）</span></span><br><span class="line">dummy_input = torch.randn(<span class="number">1</span>, <span class="number">3</span>, <span class="number">256</span>, <span class="number">256</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 3. 导出为 ONNX</span></span><br><span class="line">onnx_path = <span class="string">&quot;nested_unet.onnx&quot;</span></span><br><span class="line">torch.onnx.export(</span><br><span class="line">    model, </span><br><span class="line">    dummy_input, </span><br><span class="line">    onnx_path,</span><br><span class="line">    export_params=<span class="literal">True</span>,</span><br><span class="line">    opset_version=<span class="number">11</span>,  <span class="comment"># 确保兼容性</span></span><br><span class="line">    do_constant_folding=<span class="literal">True</span>,</span><br><span class="line">    input_names=[<span class="string">&quot;input&quot;</span>], </span><br><span class="line">    output_names=[<span class="string">&quot;output&quot;</span>], </span><br><span class="line">    dynamic_axes=&#123;<span class="string">&quot;input&quot;</span>: &#123;<span class="number">0</span>: <span class="string">&quot;batch_size&quot;</span>&#125;, <span class="string">&quot;output&quot;</span>: &#123;<span class="number">0</span>: <span class="string">&quot;batch_size&quot;</span>&#125;&#125;</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;✅ 模型已成功转换为 <span class="subst">&#123;onnx_path&#125;</span>&quot;</span>)</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="4-3-验证-ONNX"><a href="#4-3-验证-ONNX" class="headerlink" title="4.3 验证 ONNX"></a><strong>4.3 验证 ONNX</strong></h4><p>安装 <code>onnxruntime</code> 并测试：</p>
-<div class="code-container" data-rel="Sh"><figure class="iseeu highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install onnxruntime</span><br></pre></td></tr></table></figure></div>
-<p>然后运行：</p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> onnxruntime <span class="keyword">as</span> ort</span><br><span class="line"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span><br><span class="line"></span><br><span class="line"><span class="comment"># 加载 ONNX</span></span><br><span class="line">ort_session = ort.InferenceSession(<span class="string">&quot;nested_unet.onnx&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 生成随机输入</span></span><br><span class="line">input_data = np.random.randn(<span class="number">1</span>, <span class="number">3</span>, <span class="number">256</span>, <span class="number">256</span>).astype(np.float32)</span><br><span class="line">outputs = ort_session.run(<span class="literal">None</span>, &#123;<span class="string">&quot;input&quot;</span>: input_data&#125;)</span><br><span class="line"></span><br><span class="line"><span class="built_in">print</span>(<span class="string">&quot;ONNX 推理结果：&quot;</span>, outputs[<span class="number">0</span>].shape)</span><br></pre></td></tr></table></figure></div>
-
-<hr>
-<h3 id="5-转换后的好处和潜在风险"><a href="#5-转换后的好处和潜在风险" class="headerlink" title="5. 转换后的好处和潜在风险"></a><strong>5. 转换后的好处和潜在风险</strong></h3><h4 id="5-1-好处"><a href="#5-1-好处" class="headerlink" title="5.1 好处"></a><strong>5.1 好处</strong></h4><p>✅ <strong>提高推理速度</strong></p>
-<ul>
-<li>ONNX Runtime 和 TensorRT 可以显著加速推理，尤其是在 GPU 上。</li>
-</ul>
-<p>✅ <strong>跨平台部署</strong></p>
-<ul>
-<li><code>.onnx</code> 可用于 Windows、Linux、安卓、iOS、嵌入式设备。</li>
-</ul>
-<p>✅ <strong>减少依赖</strong></p>
-<ul>
-<li>直接用 ONNX Runtime 运行，不需要完整的 PyTorch 依赖。</li>
-</ul>
-<hr>
-<h4 id="5-2-可能遇到的问题"><a href="#5-2-可能遇到的问题" class="headerlink" title="5.2 可能遇到的问题"></a><strong>5.2 可能遇到的问题</strong></h4><p>⚠ <strong>ONNX 可能不支持某些 PyTorch 操作</strong></p>
-<ul>
-<li>PyTorch 的某些自定义操作（如 <code>grid_sample</code>）可能在 ONNX 不支持，需要手动修改模型。</li>
-</ul>
-<p>⚠ <strong>ONNX 的 <code>Upsample</code> 可能需要 <code>align_corners=False</code></strong></p>
-<ul>
-<li><p>如果 <code>Upsample(scale_factor=2, mode=&#39;bilinear&#39;, align_corners=True)</code>，可能会导致 ONNX 兼容性问题，建议改为：</p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable language_">self</span>.up = nn.Upsample(scale_factor=<span class="number">2</span>, mode=<span class="string">&#x27;bilinear&#x27;</span>, align_corners=<span class="literal">False</span>)</span><br></pre></td></tr></table></figure></div></li>
-</ul>
-<p>⚠ <strong>ONNX 在 CPU 上的推理可能比 PyTorch 慢</strong></p>
-<ul>
-<li>如果模型没有经过优化，ONNX 可能不会比 PyTorch 快，尤其是在 CPU 上。</li>
-</ul>
-<p>⚠ <strong>TensorRT 需要额外优化</strong></p>
-<ul>
-<li><p>直接用 TensorRT 运行 ONNX 可能会报错，需要 <code>onnx-simplifier</code>:</p>
-<div class="code-container" data-rel="Sh"><figure class="iseeu highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">pip install onnx-simplifier</span><br><span class="line">python -m onnxsim nested_unet.onnx nested_unet_simplified.onnx</span><br></pre></td></tr></table></figure></div></li>
-</ul>
-<hr>
-<h3 id="6-对比"><a href="#6-对比" class="headerlink" title="6. 对比"></a><strong>6. 对比</strong></h3><table>
-<thead>
-<tr>
-<th>比较项</th>
-<th><code>.pth</code> (PyTorch)</th>
-<th><code>.onnx</code> (ONNX)</th>
-</tr>
-</thead>
-<tbody><tr>
-<td><strong>框架依赖</strong></td>
-<td>仅支持 PyTorch</td>
-<td>兼容多框架</td>
-</tr>
-<tr>
-<td><strong>推理速度</strong></td>
-<td>较慢</td>
-<td>更快（ONNX Runtime &#x2F; TensorRT）</td>
-</tr>
-<tr>
-<td><strong>跨平台性</strong></td>
-<td>仅支持 PyTorch</td>
-<td>可在多种设备上运行</td>
-</tr>
-<tr>
-<td><strong>部署难度</strong></td>
-<td>需要完整 Python</td>
-<td>轻量级，适用于嵌入式</td>
-</tr>
-</tbody></table>
-<p>👉 <strong>建议</strong></p>
-<ul>
-<li><strong>如果模型只在 PyTorch 中用，不建议转换</strong>。</li>
-<li><strong>如果要跨平台部署（如服务器、移动端），转换为 ONNX 是最佳方案</strong>。</li>
-<li><strong>如果要在 GPU 加速，建议用 TensorRT 进一步优化 ONNX</strong>。</li>
-</ul>
+<p>真正交付前，用代表性样本对齐预处理、通道顺序、输出含义与后处理，并在目标设备和实际执行后端上重复验证。单个 CPU 样例不能证明跨平台加速，也不能替代<a href="/2025/02/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B%E7%B2%BE%E5%BA%A6%E4%BC%98%E5%8C%96%E6%8C%87%E5%8D%97%EF%BC%9A%E4%BB%8E%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86%E5%88%B0%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E8%AE%AD%E7%BB%83/">验证集上的模型精度评估</a>。</p>
 
 		</div>
 
@@ -653,7 +545,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2025-02-17 02:20:43
+                    :</strong> 2026-12-25 11:31:35
             </li>
         
         <li>
@@ -810,7 +702,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">PyTorch `.pth` 转 ONNX：从模型训练到跨平台部署</div>
-		<ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#PyTorch-pth-%E8%BD%AC-ONNX%EF%BC%9A%E4%BB%8E%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%88%B0%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2"><span class="nav-number">1.</span> <span class="nav-text">PyTorch .pth 转 ONNX：从模型训练到跨平台部署</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E4%BB%80%E4%B9%88%E6%98%AF-pth-%E6%96%87%E4%BB%B6%EF%BC%9F"><span class="nav-number">1.1.</span> <span class="nav-text">1. 什么是 .pth 文件？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E4%BB%80%E4%B9%88%E6%98%AF-ONNX%EF%BC%9F"><span class="nav-number">1.2.</span> <span class="nav-text">2. 什么是 ONNX？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E8%BD%AC%E6%8D%A2-pth-%E5%88%B0-onnx%EF%BC%9F"><span class="nav-number">1.3.</span> <span class="nav-text">3. 为什么要转换 .pth 到 .onnx？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E5%A6%82%E4%BD%95%E8%BD%AC%E6%8D%A2-pth-%E5%88%B0-onnx%EF%BC%9F"><span class="nav-number">1.4.</span> <span class="nav-text">4. 如何转换 .pth 到 .onnx？</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#4-1-%E5%AE%89%E8%A3%85%E4%BE%9D%E8%B5%96"><span class="nav-number">1.4.1.</span> <span class="nav-text">4.1 安装依赖</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-2-%E7%BC%96%E5%86%99%E8%BD%AC%E6%8D%A2%E4%BB%A3%E7%A0%81"><span class="nav-number">1.4.2.</span> <span class="nav-text">4.2 编写转换代码</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-3-%E9%AA%8C%E8%AF%81-ONNX"><span class="nav-number">1.4.3.</span> <span class="nav-text">4.3 验证 ONNX</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#5-%E8%BD%AC%E6%8D%A2%E5%90%8E%E7%9A%84%E5%A5%BD%E5%A4%84%E5%92%8C%E6%BD%9C%E5%9C%A8%E9%A3%8E%E9%99%A9"><span class="nav-number">1.5.</span> <span class="nav-text">5. 转换后的好处和潜在风险</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#5-1-%E5%A5%BD%E5%A4%84"><span class="nav-number">1.5.1.</span> <span class="nav-text">5.1 好处</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-2-%E5%8F%AF%E8%83%BD%E9%81%87%E5%88%B0%E7%9A%84%E9%97%AE%E9%A2%98"><span class="nav-number">1.5.2.</span> <span class="nav-text">5.2 可能遇到的问题</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#6-%E5%AF%B9%E6%AF%94"><span class="nav-number">1.6.</span> <span class="nav-text">6. 对比</span></a></li></ol></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E7%A1%AE%E8%AE%A4%E6%89%8B%E9%87%8C%E6%9C%89%E4%BB%80%E4%B9%88"><span class="nav-number">1.</span> <span class="nav-text">先确认手里有什么</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%80%E5%B0%8F%E5%AE%9E%E9%AA%8C%EF%BC%9A%E5%85%88%E6%AF%94%E7%BB%93%E6%9E%84%EF%BC%8C%E5%86%8D%E6%AF%94%E6%95%B0%E5%80%BC"><span class="nav-number">2.</span> <span class="nav-text">最小实验：先比结构，再比数值</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%A4%E4%B8%AA%E5%AE%B9%E6%98%93%E8%AF%AF%E5%88%A4%E7%9A%84%E5%A4%B1%E8%B4%A5"><span class="nav-number">3.</span> <span class="nav-text">两个容易误判的失败</span></a></li></ol>
 
 	</div>
 </div>

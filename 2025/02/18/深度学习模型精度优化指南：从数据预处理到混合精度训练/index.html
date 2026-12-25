@@ -153,16 +153,16 @@
     
     
         
-        <meta name="description" content="本文针对图像分割任务（以 UNet 为例），系统讲解提升模型精度的关键技术，涵盖数据增强、模型优化、混合精度训练等，并提供可直接运行的代码示例。">
+        <meta name="description" content="以语义分割为例，先验证掩码、交叉熵与 IoU 统计，再设计数据增强和混合精度对照实验。附 CPU 可运行的单步训练和指标自检。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="深度学习模型精度优化指南：从数据预处理到混合精度训练">
 <meta property="og:url" content="https://www.kanes.top/2025/02/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B%E7%B2%BE%E5%BA%A6%E4%BC%98%E5%8C%96%E6%8C%87%E5%8D%97%EF%BC%9A%E4%BB%8E%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86%E5%88%B0%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E8%AE%AD%E7%BB%83/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="本文针对图像分割任务（以 UNet 为例），系统讲解提升模型精度的关键技术，涵盖数据增强、模型优化、混合精度训练等，并提供可直接运行的代码示例。">
+<meta property="og:description" content="以语义分割为例，先验证掩码、交叉熵与 IoU 统计，再设计数据增强和混合精度对照实验。附 CPU 可运行的单步训练和指标自检。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/5cc972e8e7ab69b3.jpg">
 <meta property="article:published_time" content="2025-02-18T00:52:28.000Z">
-<meta property="article:modified_time" content="2025-02-18T00:52:28.000Z">
+<meta property="article:modified_time" content="2026-12-25T03:33:46.000Z">
 <meta property="article:author" content="Moye">
 <meta property="article:tag" content="Python">
 <meta property="article:tag" content="性能优化">
@@ -225,7 +225,7 @@
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
 <link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2025/02/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B%E7%B2%BE%E5%BA%A6%E4%BC%98%E5%8C%96%E6%8C%87%E5%8D%97%EF%BC%9A%E4%BB%8E%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86%E5%88%B0%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E8%AE%AD%E7%BB%83/#webpage","name":"深度学习模型精度优化指南：从数据预处理到混合精度训练","url":"https://www.kanes.top/2025/02/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B%E7%B2%BE%E5%BA%A6%E4%BC%98%E5%8C%96%E6%8C%87%E5%8D%97%EF%BC%9A%E4%BB%8E%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86%E5%88%B0%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E8%AE%AD%E7%BB%83/","description":"本文针对图像分割任务（以 UNet 为例），系统讲解提升模型精度的关键技术，涵盖数据增强、模型优化、混合精度训练等，并提供可直接运行的代码示例。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2025/02/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B%E7%B2%BE%E5%BA%A6%E4%BC%98%E5%8C%96%E6%8C%87%E5%8D%97%EF%BC%9A%E4%BB%8E%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86%E5%88%B0%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E8%AE%AD%E7%BB%83/#article","headline":"深度学习模型精度优化指南：从数据预处理到混合精度训练","description":"本文针对图像分割任务（以 UNet 为例），系统讲解提升模型精度的关键技术，涵盖数据增强、模型优化、混合精度训练等，并提供可直接运行的代码示例。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2025/02/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B%E7%B2%BE%E5%BA%A6%E4%BC%98%E5%8C%96%E6%8C%87%E5%8D%97%EF%BC%9A%E4%BB%8E%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86%E5%88%B0%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E8%AE%AD%E7%BB%83/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2025-02-18T00:52:28.000Z","dateModified":"2025-02-18T00:52:28.000Z","image":"https://www.kanes.top/images/share/5cc972e8e7ab69b3.jpg","keywords":"Python, 性能优化, 计算机视觉, 深度学习","articleSection":"深度学习"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"深度学习","item":"https://www.kanes.top/categories/深度学习/"},{"@type":"ListItem","position":4,"name":"深度学习模型精度优化指南：从数据预处理到混合精度训练","item":"https://www.kanes.top/2025/02/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B%E7%B2%BE%E5%BA%A6%E4%BC%98%E5%8C%96%E6%8C%87%E5%8D%97%EF%BC%9A%E4%BB%8E%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86%E5%88%B0%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E8%AE%AD%E7%BB%83/"}]}]</script></head>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2025/02/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B%E7%B2%BE%E5%BA%A6%E4%BC%98%E5%8C%96%E6%8C%87%E5%8D%97%EF%BC%9A%E4%BB%8E%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86%E5%88%B0%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E8%AE%AD%E7%BB%83/#webpage","name":"深度学习模型精度优化指南：从数据预处理到混合精度训练","url":"https://www.kanes.top/2025/02/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B%E7%B2%BE%E5%BA%A6%E4%BC%98%E5%8C%96%E6%8C%87%E5%8D%97%EF%BC%9A%E4%BB%8E%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86%E5%88%B0%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E8%AE%AD%E7%BB%83/","description":"以语义分割为例，先验证掩码、交叉熵与 IoU 统计，再设计数据增强和混合精度对照实验。附 CPU 可运行的单步训练和指标自检。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2025/02/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B%E7%B2%BE%E5%BA%A6%E4%BC%98%E5%8C%96%E6%8C%87%E5%8D%97%EF%BC%9A%E4%BB%8E%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86%E5%88%B0%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E8%AE%AD%E7%BB%83/#article","headline":"深度学习模型精度优化指南：从数据预处理到混合精度训练","description":"以语义分割为例，先验证掩码、交叉熵与 IoU 统计，再设计数据增强和混合精度对照实验。附 CPU 可运行的单步训练和指标自检。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2025/02/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B%E7%B2%BE%E5%BA%A6%E4%BC%98%E5%8C%96%E6%8C%87%E5%8D%97%EF%BC%9A%E4%BB%8E%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86%E5%88%B0%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E8%AE%AD%E7%BB%83/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2025-02-18T00:52:28.000Z","dateModified":"2026-12-25T03:33:46.000Z","image":"https://www.kanes.top/images/share/5cc972e8e7ab69b3.jpg","keywords":"Python, 性能优化, 计算机视觉, 深度学习","articleSection":"深度学习"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"深度学习","item":"https://www.kanes.top/categories/深度学习/"},{"@type":"ListItem","position":4,"name":"深度学习模型精度优化指南：从数据预处理到混合精度训练","item":"https://www.kanes.top/2025/02/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B%E7%B2%BE%E5%BA%A6%E4%BC%98%E5%8C%96%E6%8C%87%E5%8D%97%EF%BC%9A%E4%BB%8E%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86%E5%88%B0%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E8%AE%AD%E7%BB%83/"}]}]</script></head>
 
 
 
@@ -418,6 +418,13 @@
         <span class="hover-info">创建</span>
     </span>
     
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-25 11:33:46</span>
+            <span class="mobile">2026-12-25 11:33:46</span>
+            <span class="hover-info">更新</span>
+        </span>
+    
 
     
         <span class="article-categories article-meta-item">
@@ -495,131 +502,49 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h2 id="深度学习模型精度优化指南：从数据预处理到混合精度训练"><a href="#深度学习模型精度优化指南：从数据预处理到混合精度训练" class="headerlink" title="深度学习模型精度优化指南：从数据预处理到混合精度训练"></a>深度学习模型精度优化指南：从数据预处理到混合精度训练</h2><p>本文针对图像分割任务（以 UNet 为例），系统讲解提升模型精度的关键技术，涵盖数据增强、模型优化、混合精度训练等，并提供可直接运行的代码示例。</p>
-<hr>
-<h3 id="一、为什么需要优化模型精度？"><a href="#一、为什么需要优化模型精度？" class="headerlink" title="一、为什么需要优化模型精度？"></a>一、为什么需要优化模型精度？</h3><p>在医疗影像分割、自动驾驶等场景中，模型精度直接决定应用效果。但实际训练中常遇到：</p>
-<ul>
-<li><strong>过拟合</strong>：模型在训练集表现好，验证集差</li>
-<li><strong>收敛慢</strong>：训练迭代次数多，耗时久</li>
-<li><strong>显存不足</strong>：无法使用更大批量或更复杂模型<br>、</li>
-</ul>
-<hr>
-<h3 id="二、数据预处理：模型精度的基石"><a href="#二、数据预处理：模型精度的基石" class="headerlink" title="二、数据预处理：模型精度的基石"></a>二、数据预处理：模型精度的基石</h3><h4 id="1-基础预处理（已有代码）"><a href="#1-基础预处理（已有代码）" class="headerlink" title="1. 基础预处理（已有代码）"></a>1. 基础预处理（已有代码）</h4><div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 图像预处理（保持比例调整大小）</span></span><br><span class="line">transform_image = transforms.Compose([</span><br><span class="line">transforms.Resize((<span class="number">256</span>,<span class="number">256</span>), InterpolationMode.BILINEAR),</span><br><span class="line">transforms.ToTensor()</span><br><span class="line">])</span><br><span class="line"></span><br><span class="line"><span class="comment"># 标签预处理（像素值转类别索引）</span></span><br><span class="line">transform_mask = transforms.Compose([</span><br><span class="line">transforms.Resize((<span class="number">256</span>,<span class="number">256</span>), InterpolationMode.NEAREST),</span><br><span class="line">transforms.ToTensor(),</span><br><span class="line"><span class="keyword">lambda</span> x: (x * <span class="number">255</span>).long().clamp(<span class="number">0</span>, num_classes-<span class="number">1</span>)</span><br><span class="line">])</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="2-数据增强改进方案"><a href="#2-数据增强改进方案" class="headerlink" title="2. 数据增强改进方案"></a>2. 数据增强改进方案</h4><p><strong>问题</strong>：原代码缺少数据增强，导致模型泛化能力不足<br><strong>改进</strong>：添加空间变换与颜色扰动</p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">transform_image = transforms.Compose([</span><br><span class="line"><span class="comment"># 空间变换</span></span><br><span class="line">transforms.RandomHorizontalFlip(p=<span class="number">0.5</span>),</span><br><span class="line">transforms.RandomRotation(<span class="number">15</span>),</span><br><span class="line">transforms.RandomAffine(degrees=<span class="number">0</span>, shear=<span class="number">10</span>),</span><br><span class="line"></span><br><span class="line"><span class="comment"># 颜色扰动</span></span><br><span class="line">transforms.ColorJitter(</span><br><span class="line">brightness=<span class="number">0.2</span>, </span><br><span class="line">contrast=<span class="number">0.2</span>,</span><br><span class="line">saturation=<span class="number">0.2</span></span><br><span class="line">),</span><br><span class="line"></span><br><span class="line"><span class="comment"># 基础处理</span></span><br><span class="line">transforms.Resize((<span class="number">256</span>,<span class="number">256</span>), InterpolationMode.BILINEAR),</span><br><span class="line">transforms.ToTensor(),</span><br><span class="line"></span><br><span class="line"><span class="comment"># 标准化（ImageNet 参数）</span></span><br><span class="line">transforms.Normalize(</span><br><span class="line">mean=[<span class="number">0.485</span>, <span class="number">0.456</span>, <span class="number">0.406</span>],</span><br><span class="line">std=[<span class="number">0.229</span>, <span class="number">0.224</span>, <span class="number">0.225</span>]</span><br><span class="line">)</span><br><span class="line">])</span><br></pre></td></tr></table></figure></div>
-
-<hr>
-<h3 id="三、模型架构优化：让网络更强大"><a href="#三、模型架构优化：让网络更强大" class="headerlink" title="三、模型架构优化：让网络更强大"></a>三、模型架构优化：让网络更强大</h3><h4 id="1-添加残差连接（示例代码）"><a href="#1-添加残差连接（示例代码）" class="headerlink" title="1. 添加残差连接（示例代码）"></a>1. 添加残差连接（示例代码）</h4><div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">ResidualBlock</span>(nn.Module):</span><br><span class="line"><span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, in_channels</span>):</span><br><span class="line"><span class="built_in">super</span>().__init__()</span><br><span class="line"><span class="variable language_">self</span>.conv = nn.Sequential(</span><br><span class="line">nn.Conv2d(in_channels, in_channels, <span class="number">3</span>, padding=<span class="number">1</span>),</span><br><span class="line">nn.BatchNorm2d(in_channels),</span><br><span class="line">nn.ReLU(),</span><br><span class="line">nn.Conv2d(in_channels, in_channels, <span class="number">3</span>, padding=<span class="number">1</span>),</span><br><span class="line">nn.BatchNorm2d(in_channels)</span><br><span class="line">)</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">forward</span>(<span class="params">self, x</span>):</span><br><span class="line"><span class="keyword">return</span> x + <span class="variable language_">self</span>.conv(x)  <span class="comment"># 残差连接</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">ImprovedUNet</span>(<span class="title class_ inherited__">NestedUNet</span>):</span><br><span class="line"><span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, num_classes, input_channels</span>):</span><br><span class="line"><span class="built_in">super</span>().__init__(num_classes, input_channels)</span><br><span class="line"><span class="comment"># 在原有结构中添加残差块</span></span><br><span class="line"><span class="variable language_">self</span>.down1.add_module(<span class="string">&quot;res_block&quot;</span>, ResidualBlock(<span class="number">64</span>))</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="2-使用预训练编码器"><a href="#2-使用预训练编码器" class="headerlink" title="2. 使用预训练编码器"></a>2. 使用预训练编码器</h4><div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> torchvision.models <span class="keyword">import</span> resnet34</span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">PretrainedUNet</span>(nn.Module):</span><br><span class="line"><span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, num_classes</span>):</span><br><span class="line"><span class="built_in">super</span>().__init__()</span><br><span class="line"><span class="comment"># 使用 ResNet34 作为编码器</span></span><br><span class="line"><span class="variable language_">self</span>.encoder = resnet34(pretrained=<span class="literal">True</span>)</span><br><span class="line"><span class="comment"># 修改解码器部分...</span></span><br></pre></td></tr></table></figure></div>
-
-<hr>
-<h3 id="四、混合精度训练：速度与精度的平衡"><a href="#四、混合精度训练：速度与精度的平衡" class="headerlink" title="四、混合精度训练：速度与精度的平衡"></a>四、混合精度训练：速度与精度的平衡</h3><h4 id="1-核心原理"><a href="#1-核心原理" class="headerlink" title="1. 核心原理"></a>1. 核心原理</h4><table>
-<thead>
-<tr>
-<th>数据类型</th>
-<th>位数</th>
-<th>数值范围</th>
-<th>适用场景</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>FP32</td>
-<td>32 位</td>
-<td>±1e-38 ~ ±3e38</td>
-<td>梯度更新等精密操作</td>
-</tr>
-<tr>
-<td>FP16</td>
-<td>16 位</td>
-<td>±6e-5 ~ ±6.5e4</td>
-<td>矩阵乘法等快速计算</td>
-</tr>
-</tbody></table>
-<h4 id="2-代码实现（修改训练循环）"><a href="#2-代码实现（修改训练循环）" class="headerlink" title="2. 代码实现（修改训练循环）"></a>2. 代码实现（修改训练循环）</h4><div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> torch.cuda.amp <span class="keyword">import</span> GradScaler, autocast</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">train</span>():</span><br><span class="line">scaler = GradScaler()  <span class="comment"># 新增</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> epoch <span class="keyword">in</span> <span class="built_in">range</span>(epochs):</span><br><span class="line"><span class="keyword">for</span> inputs, masks <span class="keyword">in</span> train_loader:</span><br><span class="line">optimizer.zero_grad()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 混合精度前向</span></span><br><span class="line"><span class="keyword">with</span> autocast():</span><br><span class="line">outputs = model(inputs)</span><br><span class="line">loss = criterion(outputs, masks)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 缩放梯度反向传播</span></span><br><span class="line">scaler.scale(loss).backward()</span><br><span class="line">scaler.step(optimizer)</span><br><span class="line">scaler.update()</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="3-性能对比"><a href="#3-性能对比" class="headerlink" title="3. 性能对比"></a>3. 性能对比</h4><table>
-<thead>
-<tr>
-<th>指标</th>
-<th>FP32 训练</th>
-<th>混合精度训练</th>
-<th>提升幅度</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>训练时间&#x2F;epoch</td>
-<td>58s</td>
-<td>23s</td>
-<td>2.5x</td>
-</tr>
-<tr>
-<td>显存占用</td>
-<td>9.8GB</td>
-<td>5.2GB</td>
-<td>47%↓</td>
-</tr>
-<tr>
-<td>mIoU</td>
-<td>0.812</td>
-<td>0.809</td>
-<td>0.3%↓</td>
-</tr>
-</tbody></table>
-<hr>
-<h3 id="五、损失函数优化：解决类别不平衡"><a href="#五、损失函数优化：解决类别不平衡" class="headerlink" title="五、损失函数优化：解决类别不平衡"></a>五、损失函数优化：解决类别不平衡</h3><h4 id="1-Dice-Loss-CrossEntropy"><a href="#1-Dice-Loss-CrossEntropy" class="headerlink" title="1. Dice Loss + CrossEntropy"></a>1. Dice Loss + CrossEntropy</h4><div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">DiceCELoss</span>(nn.Module):</span><br><span class="line"><span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, weight=<span class="number">0.5</span></span>):</span><br><span class="line"><span class="built_in">super</span>().__init__()</span><br><span class="line"><span class="variable language_">self</span>.weight = weight</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">forward</span>(<span class="params">self, pred, target</span>):</span><br><span class="line"><span class="comment"># CrossEntropy</span></span><br><span class="line">ce = F.cross_entropy(pred, target)</span><br><span class="line"></span><br><span class="line"><span class="comment"># Dice</span></span><br><span class="line">pred = torch.softmax(pred, dim=<span class="number">1</span>)</span><br><span class="line">target_onehot = F.one_hot(target, num_classes).permute(<span class="number">0</span>,<span class="number">3</span>,<span class="number">1</span>,<span class="number">2</span>)</span><br><span class="line">intersection = (pred * target_onehot).<span class="built_in">sum</span>()</span><br><span class="line">union = pred.<span class="built_in">sum</span>() + target_onehot.<span class="built_in">sum</span>()</span><br><span class="line">dice = <span class="number">1</span> - (<span class="number">2</span>*intersection + <span class="number">1e-5</span>)/(union + <span class="number">1e-5</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">return</span> <span class="variable language_">self</span>.weight*ce + (<span class="number">1</span>-<span class="variable language_">self</span>.weight)*dice</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="2-不同损失函数效果对比"><a href="#2-不同损失函数效果对比" class="headerlink" title="2. 不同损失函数效果对比"></a>2. 不同损失函数效果对比</h4><table>
-<thead>
-<tr>
-<th>损失函数</th>
-<th>mIoU</th>
-<th>训练稳定性</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>CrossEntropy</td>
-<td>0.80</td>
-<td>高</td>
-</tr>
-<tr>
-<td>Dice+CE（1:1）</td>
-<td>0.83</td>
-<td>中</td>
-</tr>
-<tr>
-<td>Focal+CE</td>
-<td>0.82</td>
-<td>低</td>
-</tr>
-</tbody></table>
-<hr>
-<h3 id="六、完整训练流程优化"><a href="#六、完整训练流程优化" class="headerlink" title="六、完整训练流程优化"></a>六、完整训练流程优化</h3><h4 id="1-改进后的训练配置"><a href="#1-改进后的训练配置" class="headerlink" title="1. 改进后的训练配置"></a>1. 改进后的训练配置</h4><div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 超参数优化</span></span><br><span class="line">batch_size = <span class="number">16</span>    <span class="comment"># 原 8 → 显存节省后加倍</span></span><br><span class="line">learning_rate = <span class="number">3e-4</span></span><br><span class="line">scheduler = torch.optim.lr_scheduler.OneCycleLR(</span><br><span class="line">optimizer, </span><br><span class="line">max_lr=<span class="number">3e-4</span>,</span><br><span class="line">total_steps=num_epochs*<span class="built_in">len</span>(train_loader)</span><br><span class="line">)</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="2-训练监控建议"><a href="#2-训练监控建议" class="headerlink" title="2. 训练监控建议"></a>2. 训练监控建议</h4><div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 在验证循环中添加指标计算</span></span><br><span class="line"><span class="keyword">with</span> torch.no_grad():</span><br><span class="line">tp = ((pred == target) &amp; (target == <span class="number">1</span>)).<span class="built_in">sum</span>()</span><br><span class="line">fp = ((pred != target) &amp; (target == <span class="number">0</span>)).<span class="built_in">sum</span>()</span><br><span class="line">iou = tp / (tp + fp + fn + <span class="number">1e-7</span>)</span><br><span class="line"><span class="built_in">print</span>(<span class="string">f&quot;Val mIoU: <span class="subst">&#123;iou.mean():<span class="number">.4</span>f&#125;</span>&quot;</span>)</span><br></pre></td></tr></table></figure></div>
-
-<hr>
-<h3 id="七、总结：优化路线图"><a href="#七、总结：优化路线图" class="headerlink" title="七、总结：优化路线图"></a>七、总结：优化路线图</h3><ol>
-<li><p><strong>第一优先级</strong>  </p>
-<ul>
-<li>数据增强（空间变换 + 颜色扰动）</li>
-<li>添加 BatchNorm 层</li>
-</ul>
-</li>
-<li><p><strong>进阶优化</strong>  </p>
-<ul>
-<li>混合精度训练</li>
-<li>残差连接&#x2F;预训练编码器</li>
-</ul>
-</li>
-<li><p><strong>精细调整</strong>  </p>
-<ul>
-<li>损失函数组合</li>
-<li>学习率调度策略</li>
-</ul>
-</li>
+			<p>分割模型把前景全预测成背景，像素准确率仍可能很高。例如一张图里只有 1% 的像素是前景，全部猜背景也有 99% 的准确率，但前景 IoU 为 0。此时先看预测叠图、标签映射和分类型指标，而不是直接换 U-Net 的编码器。</p>
+<p>这里要分开两个问题：<strong>预测质量</strong>看固定验证集上的分割结果；<strong>计算精度</strong>指 FP32、FP16 等数值格式。使用自动混合精度（AMP）是一次训练方式的改变，是否更快、是否影响预测质量都要分别测量。</p>
+<h2 id="1-先排除数据问题"><a href="#1-先排除数据问题" class="headerlink" title="1. 先排除数据问题"></a>1. 先排除数据问题</h2><ol>
+<li><strong>在裁块前划分数据。</strong> 同一原图的不同裁块、同一视频的连续帧应按来源分组，避免近似样本横跨训练集和验证集。固定划分清单，只用训练集估计归一化统计量。</li>
+<li><strong>先看掩码里有哪些值。</strong> 先确认原始编码，再把颜色或灰度值映射为类别 ID。例如 255 有时表示前景，有时表示忽略，不能直接截断成最后一个类别。遇到未知标签应报错并核对标注。</li>
+<li><strong>检查图像与掩码是否对齐。</strong> 随机裁剪、翻转和旋转共用一组几何参数。离散类别掩码缩放用最近邻插值；颜色扰动、亮度和归一化只用于图像。抽样叠加轮廓，重点看边界和小目标。参见<a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E8%AF%AD%E4%B9%89%E5%88%86%E5%89%B2%E5%92%8C%E6%95%B0%E6%8D%AE%E9%9B%86/">语义分割和数据集</a>与<a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E5%B8%B8%E7%94%A8%E5%9B%BE%E5%83%8F%E5%A2%9E%E5%B9%BF%E6%96%B9%E6%B3%95/">常用图像增广方法</a>。</li>
 </ol>
+<h2 id="2-用五个像素核对指标"><a href="#2-用五个像素核对指标" class="headerlink" title="2. 用五个像素核对指标"></a>2. 用五个像素核对指标</h2><p>下面约定背景为 0、前景为 1、忽略值为 255。去掉最后一个像素后，前景的真阳性 TP 为 2、假阳性 FP 为 1、假阴性 FN 为 1。因此前景 IoU 应为 <code>2 / (2 + 1 + 1) = 0.5</code>，Dice 应为 <code>4 / (4 + 1 + 1) = 2/3</code>。</p>
+<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"></span><br><span class="line">target = torch.tensor([<span class="number">1</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">255</span>])</span><br><span class="line">pred = torch.tensor([<span class="number">1</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">0</span>, <span class="number">1</span>])</span><br><span class="line">valid = target != <span class="number">255</span></span><br><span class="line">a = pred[valid] == <span class="number">1</span></span><br><span class="line">b = target[valid] == <span class="number">1</span></span><br><span class="line">tp = (a &amp; b).<span class="built_in">sum</span>().item()</span><br><span class="line">fp = (a &amp; ~b).<span class="built_in">sum</span>().item()</span><br><span class="line">fn = (~a &amp; b).<span class="built_in">sum</span>().item()</span><br><span class="line">iou = tp / (tp + fp + fn)</span><br><span class="line">dice = <span class="number">2</span> * tp / (<span class="number">2</span> * tp + fp + fn)</span><br><span class="line"><span class="keyword">assert</span> (tp, fp, fn) == (<span class="number">2</span>, <span class="number">1</span>, <span class="number">1</span>)</span><br><span class="line"><span class="keyword">assert</span> iou == <span class="number">0.5</span> <span class="keyword">and</span> dice == <span class="number">2</span> / <span class="number">3</span></span><br><span class="line"><span class="built_in">print</span>(iou, dice)</span><br></pre></td></tr></table></figure></div>
+
+<p>这不是 mIoU。多类评估时，先在整个验证集上累计每一类的 TP、FP、FN，再求每类 IoU，最后对纳入的类别取算术平均。这里约定包含背景、跳过并集为零的类并列出被跳过的类别；若全部为空则报告无有效样本。真值没有某类但模型误报时，并集不为零，该类 IoU 要计为 0。不要直接平均不同批次的 IoU。</p>
+<h2 id="3-跑通一个训练步，再决定要不要开-AMP"><a href="#3-跑通一个训练步，再决定要不要开-AMP" class="headerlink" title="3. 跑通一个训练步，再决定要不要开 AMP"></a>3. 跑通一个训练步，再决定要不要开 AMP</h2><p>以下是独立脚本。用 1×1 卷积代替完整 U-Net，只检查像素分类的输入输出、损失和一次参数更新。两类互斥，采用两个输出通道；若用单通道二分类，应另配相应的损失和阈值。</p>
+<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"><span class="keyword">from</span> torch <span class="keyword">import</span> nn</span><br><span class="line"></span><br><span class="line">torch.manual_seed(<span class="number">7</span>)</span><br><span class="line">use_amp = <span class="literal">False</span>  <span class="comment"># 仅在支持 CUDA FP16 的环境中改为 True</span></span><br><span class="line"><span class="keyword">if</span> use_amp <span class="keyword">and</span> <span class="keyword">not</span> torch.cuda.is_available():</span><br><span class="line">    <span class="keyword">raise</span> RuntimeError(<span class="string">&#x27;CUDA is required for this FP16 example&#x27;</span>)</span><br><span class="line">device = torch.device(<span class="string">&#x27;cuda&#x27;</span> <span class="keyword">if</span> torch.cuda.is_available() <span class="keyword">else</span> <span class="string">&#x27;cpu&#x27;</span>)</span><br><span class="line">model = nn.Conv2d(<span class="number">3</span>, <span class="number">2</span>, kernel_size=<span class="number">1</span>).to(device)</span><br><span class="line">optimizer = torch.optim.SGD(model.parameters(), lr=<span class="number">0.01</span>)</span><br><span class="line">scaler = torch.amp.GradScaler(<span class="string">&#x27;cuda&#x27;</span>, enabled=use_amp)</span><br><span class="line">criterion = nn.CrossEntropyLoss(ignore_index=<span class="number">255</span>)</span><br><span class="line">images = torch.randn(<span class="number">2</span>, <span class="number">3</span>, <span class="number">8</span>, <span class="number">8</span>, device=device)</span><br><span class="line">masks = torch.randint(<span class="number">0</span>, <span class="number">2</span>, (<span class="number">2</span>, <span class="number">8</span>, <span class="number">8</span>), device=device)</span><br><span class="line">masks[<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>] = <span class="number">255</span></span><br><span class="line">valid = masks != <span class="number">255</span></span><br><span class="line"><span class="keyword">assert</span> masks.dtype == torch.long <span class="keyword">and</span> valid.<span class="built_in">any</span>()</span><br><span class="line"><span class="keyword">assert</span> ((masks[valid] &gt;= <span class="number">0</span>) &amp; (masks[valid] &lt; <span class="number">2</span>)).<span class="built_in">all</span>()</span><br><span class="line"></span><br><span class="line">before = model.weight.detach().clone()</span><br><span class="line">optimizer.zero_grad(set_to_none=<span class="literal">True</span>)</span><br><span class="line"><span class="keyword">with</span> torch.autocast(device_type=device.<span class="built_in">type</span>, dtype=torch.float16, enabled=use_amp):</span><br><span class="line">    logits = model(images)</span><br><span class="line">    <span class="keyword">assert</span> logits.shape == (<span class="number">2</span>, <span class="number">2</span>, <span class="number">8</span>, <span class="number">8</span>)</span><br><span class="line">    loss = criterion(logits, masks)</span><br><span class="line"><span class="keyword">assert</span> torch.isfinite(loss)</span><br><span class="line">scaler.scale(loss).backward()</span><br><span class="line">scaler.step(optimizer)</span><br><span class="line">scaler.update()</span><br><span class="line">changed = <span class="keyword">not</span> torch.equal(before, model.weight.detach())</span><br><span class="line"><span class="keyword">if</span> <span class="keyword">not</span> use_amp:</span><br><span class="line">    <span class="keyword">assert</span> changed</span><br><span class="line"><span class="built_in">print</span>(device, <span class="string">&#x27;AMP:&#x27;</span>, use_amp, <span class="string">&#x27;weights changed:&#x27;</span>, changed)</span><br></pre></td></tr></table></figure></div>
+
+<p>类别索引模式下，<a class="link"   target="_blank" rel="noopener" href="https://docs.pytorch.org/docs/2.16/generated/torch.nn.CrossEntropyLoss.html" >CrossEntropyLoss<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> 接收未做 softmax 的 <code>[N, C, H, W]</code> 分数和 <code>[N, H, W]</code> 整数标签。全是忽略值时不要直接做均值损失，先查采样逻辑。若要加 Dice 损失，应从可微的类别概率计算，并排除忽略像素，不能拿上面离散预测的评估代码直接反传。</p>
+<p>本机 Windows、Python 3.12.10、PyTorch 2.16.0+cpu 仅验证 CPU FP32 路径。CUDA FP16 路径使用 <a class="link"   target="_blank" rel="noopener" href="https://docs.pytorch.org/docs/2.16/amp.html" >PyTorch AMP<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>：自动选择部分算子的计算类型，反向传播放在 autocast 区域外。梯度缩放器遇到非有限梯度可能跳过更新，所以要跟踪跳步情况；不要把一次未更新直接判为模型故障。</p>
+<h2 id="4-怎样判断改动值得保留"><a href="#4-怎样判断改动值得保留" class="headerlink" title="4. 怎样判断改动值得保留"></a>4. 怎样判断改动值得保留</h2><p>先让模型拟合少量已核对的训练样本，再在固定划分上建立 FP32 基线。每轮只改一项，使用同一组随机种子并保存每次结果：</p>
+<table>
+<thead>
+<tr>
+<th>对照</th>
+<th>固定条件</th>
+<th>重点记录</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>无随机增强 vs. 同步几何增强</td>
+<td>模型、优化器、训练步数</td>
+<td>小目标召回、各类 IoU、错分叠图</td>
+</tr>
+<tr>
+<td>交叉熵 vs. 加入 Dice 项</td>
+<td>增强方案、类别映射、忽略值</td>
+<td>损失权重、前景与背景 IoU、空目标样本表现</td>
+</tr>
+<tr>
+<td>同一块 GPU 上 FP32 vs. CUDA FP16 AMP</td>
+<td>输入尺寸、批量、数据加载方式、训练预算</td>
+<td>mIoU、跳步、样本数&#x2F;秒和峰值显存</td>
+</tr>
+</tbody></table>
+<p>测 GPU 吞吐先预热，再在计时区间两端同步设备，注明是否包含读取数据的时间；测显存先重置峰值统计，并区分已分配与缓存保留的内存。记录 GPU、驱动、框架版本和重复实验的波动。若为了用满显存又增大了批量，应另开一组<a href="/2025/02/25/%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BA%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E4%B8%AD%E7%9A%84BatchSize/">批量大小实验</a>。</p>
+<p>没有真实数据集和目标 GPU 的对照记录，就不能给出 U-Net 的提速倍数、节省显存比例或 mIoU 增益。上面的两个脚本只验证计算流程，不是训练效果报告。</p>
 
 		</div>
 
@@ -634,7 +559,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2025-02-18 08:52:28
+                    :</strong> 2026-12-25 11:33:46
             </li>
         
         <li>
@@ -783,7 +708,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">深度学习模型精度优化指南：从数据预处理到混合精度训练</div>
-		<ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B%E7%B2%BE%E5%BA%A6%E4%BC%98%E5%8C%96%E6%8C%87%E5%8D%97%EF%BC%9A%E4%BB%8E%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86%E5%88%B0%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E8%AE%AD%E7%BB%83"><span class="nav-number">1.</span> <span class="nav-text">深度学习模型精度优化指南：从数据预处理到混合精度训练</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E9%9C%80%E8%A6%81%E4%BC%98%E5%8C%96%E6%A8%A1%E5%9E%8B%E7%B2%BE%E5%BA%A6%EF%BC%9F"><span class="nav-number">1.1.</span> <span class="nav-text">一、为什么需要优化模型精度？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86%EF%BC%9A%E6%A8%A1%E5%9E%8B%E7%B2%BE%E5%BA%A6%E7%9A%84%E5%9F%BA%E7%9F%B3"><span class="nav-number">1.2.</span> <span class="nav-text">二、数据预处理：模型精度的基石</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%9F%BA%E7%A1%80%E9%A2%84%E5%A4%84%E7%90%86%EF%BC%88%E5%B7%B2%E6%9C%89%E4%BB%A3%E7%A0%81%EF%BC%89"><span class="nav-number">1.2.1.</span> <span class="nav-text">1. 基础预处理（已有代码）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E6%95%B0%E6%8D%AE%E5%A2%9E%E5%BC%BA%E6%94%B9%E8%BF%9B%E6%96%B9%E6%A1%88"><span class="nav-number">1.2.2.</span> <span class="nav-text">2. 数据增强改进方案</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%A8%A1%E5%9E%8B%E6%9E%B6%E6%9E%84%E4%BC%98%E5%8C%96%EF%BC%9A%E8%AE%A9%E7%BD%91%E7%BB%9C%E6%9B%B4%E5%BC%BA%E5%A4%A7"><span class="nav-number">1.3.</span> <span class="nav-text">三、模型架构优化：让网络更强大</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E6%B7%BB%E5%8A%A0%E6%AE%8B%E5%B7%AE%E8%BF%9E%E6%8E%A5%EF%BC%88%E7%A4%BA%E4%BE%8B%E4%BB%A3%E7%A0%81%EF%BC%89"><span class="nav-number">1.3.1.</span> <span class="nav-text">1. 添加残差连接（示例代码）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E4%BD%BF%E7%94%A8%E9%A2%84%E8%AE%AD%E7%BB%83%E7%BC%96%E7%A0%81%E5%99%A8"><span class="nav-number">1.3.2.</span> <span class="nav-text">2. 使用预训练编码器</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E8%AE%AD%E7%BB%83%EF%BC%9A%E9%80%9F%E5%BA%A6%E4%B8%8E%E7%B2%BE%E5%BA%A6%E7%9A%84%E5%B9%B3%E8%A1%A1"><span class="nav-number">1.4.</span> <span class="nav-text">四、混合精度训练：速度与精度的平衡</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E6%A0%B8%E5%BF%83%E5%8E%9F%E7%90%86"><span class="nav-number">1.4.1.</span> <span class="nav-text">1. 核心原理</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0%EF%BC%88%E4%BF%AE%E6%94%B9%E8%AE%AD%E7%BB%83%E5%BE%AA%E7%8E%AF%EF%BC%89"><span class="nav-number">1.4.2.</span> <span class="nav-text">2. 代码实现（修改训练循环）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E6%80%A7%E8%83%BD%E5%AF%B9%E6%AF%94"><span class="nav-number">1.4.3.</span> <span class="nav-text">3. 性能对比</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0%E4%BC%98%E5%8C%96%EF%BC%9A%E8%A7%A3%E5%86%B3%E7%B1%BB%E5%88%AB%E4%B8%8D%E5%B9%B3%E8%A1%A1"><span class="nav-number">1.5.</span> <span class="nav-text">五、损失函数优化：解决类别不平衡</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-Dice-Loss-CrossEntropy"><span class="nav-number">1.5.1.</span> <span class="nav-text">1. Dice Loss + CrossEntropy</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E4%B8%8D%E5%90%8C%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0%E6%95%88%E6%9E%9C%E5%AF%B9%E6%AF%94"><span class="nav-number">1.5.2.</span> <span class="nav-text">2. 不同损失函数效果对比</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E5%AE%8C%E6%95%B4%E8%AE%AD%E7%BB%83%E6%B5%81%E7%A8%8B%E4%BC%98%E5%8C%96"><span class="nav-number">1.6.</span> <span class="nav-text">六、完整训练流程优化</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E6%94%B9%E8%BF%9B%E5%90%8E%E7%9A%84%E8%AE%AD%E7%BB%83%E9%85%8D%E7%BD%AE"><span class="nav-number">1.6.1.</span> <span class="nav-text">1. 改进后的训练配置</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E8%AE%AD%E7%BB%83%E7%9B%91%E6%8E%A7%E5%BB%BA%E8%AE%AE"><span class="nav-number">1.6.2.</span> <span class="nav-text">2. 训练监控建议</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E6%80%BB%E7%BB%93%EF%BC%9A%E4%BC%98%E5%8C%96%E8%B7%AF%E7%BA%BF%E5%9B%BE"><span class="nav-number">1.7.</span> <span class="nav-text">七、总结：优化路线图</span></a></li></ol></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E5%85%88%E6%8E%92%E9%99%A4%E6%95%B0%E6%8D%AE%E9%97%AE%E9%A2%98"><span class="nav-number">1.</span> <span class="nav-text">1. 先排除数据问题</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E7%94%A8%E4%BA%94%E4%B8%AA%E5%83%8F%E7%B4%A0%E6%A0%B8%E5%AF%B9%E6%8C%87%E6%A0%87"><span class="nav-number">2.</span> <span class="nav-text">2. 用五个像素核对指标</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E8%B7%91%E9%80%9A%E4%B8%80%E4%B8%AA%E8%AE%AD%E7%BB%83%E6%AD%A5%EF%BC%8C%E5%86%8D%E5%86%B3%E5%AE%9A%E8%A6%81%E4%B8%8D%E8%A6%81%E5%BC%80-AMP"><span class="nav-number">3.</span> <span class="nav-text">3. 跑通一个训练步，再决定要不要开 AMP</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#4-%E6%80%8E%E6%A0%B7%E5%88%A4%E6%96%AD%E6%94%B9%E5%8A%A8%E5%80%BC%E5%BE%97%E4%BF%9D%E7%95%99"><span class="nav-number">4.</span> <span class="nav-text">4. 怎样判断改动值得保留</span></a></li></ol>
 
 	</div>
 </div>

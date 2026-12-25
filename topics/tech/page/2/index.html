@@ -455,7 +455,7 @@
           
           <div class="haru-copy">
             <h2><a href="/2025/05/07/%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BAPython%E5%A4%9A%E7%BA%BF%E7%A8%8B%E3%80%81%E5%A4%9A%E8%BF%9B%E7%A8%8B%E3%80%81%E5%8D%8F%E7%A8%8B/">深入浅出Python多线程、多进程、协程</a></h2>
-            <p>1. 多进程 (Multiprocessing): 操作系统层面的并行。每个进程有自己独立的内存空间，进程之间互不影响。适合执行 CPU 密集型 任务，可以充分利用多核 CPU。创建和销毁进程开销较大。</p>
+            <p>用同一组计算比较串行、线程池和进程池，再用可运行的限流示例区分阻塞 I/O 和异步 I/O，说明 CPython 的 GIL 与版本边界。</p>
             <div class="haru-meta">
               <time datetime="2025-05-08"><i class="fa-regular fa-calendar-days"></i>2025-05-08</time>
               <a href="/categories/Python%E5%BC%80%E5%8F%91/"><i class="fa-regular fa-folder-open"></i>Python开发</a>
@@ -503,7 +503,7 @@
           
           <div class="haru-copy">
             <h2><a href="/2025/02/18/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%A8%A1%E5%9E%8B%E7%B2%BE%E5%BA%A6%E4%BC%98%E5%8C%96%E6%8C%87%E5%8D%97%EF%BC%9A%E4%BB%8E%E6%95%B0%E6%8D%AE%E9%A2%84%E5%A4%84%E7%90%86%E5%88%B0%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E8%AE%AD%E7%BB%83/">深度学习模型精度优化指南：从数据预处理到混合精度训练</a></h2>
-            <p>本文针对图像分割任务（以 UNet 为例），系统讲解提升模型精度的关键技术，涵盖数据增强、模型优化、混合精度训练等，并提供可直接运行的代码示例。</p>
+            <p>以语义分割为例，先验证掩码、交叉熵与 IoU 统计，再设计数据增强和混合精度对照实验。附 CPU 可运行的单步训练和指标自检。</p>
             <div class="haru-meta">
               <time datetime="2025-02-18"><i class="fa-regular fa-calendar-days"></i>2025-02-18</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
@@ -515,7 +515,7 @@
           
           <div class="haru-copy">
             <h2><a href="/2025/02/16/PyTorch%20%60.pth%60%20%E8%BD%AC%20ONNX%EF%BC%9A%E4%BB%8E%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%88%B0%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2/">PyTorch `.pth` 转 ONNX：从模型训练到跨平台部署</a></h2>
-            <p>PyTorch .pth 转 ONNX：从模型训练到跨平台部署 在深度学习里，模型的格式决定了它的可用性。 如果你是 PyTorch 用户，你可能熟悉 .pth 文件，它用于存储训练好的模型。 但当你想在不同的环境...</p>
+            <p>从可信的 PyTorch state_dict 重建模型，按 opset 18 导出 ONNX，再用 ONNX Runtime CPU 逐元素对照输出，定位形状与算子兼容问题。</p>
             <div class="haru-meta">
               <time datetime="2025-02-17"><i class="fa-regular fa-calendar-days"></i>2025-02-17</time>
               <a href="/categories/Python%E5%BC%80%E5%8F%91/"><i class="fa-regular fa-folder-open"></i>Python开发</a>
