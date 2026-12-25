@@ -1,236 +1,67 @@
 ---
-description: "Git Commit Plugin 是一个帮助开发者规范 Git 提交信息的 VSCode 插件，基于约定式提交（Conventional Commits）规范，让团队的提交历史更清晰、更易读。"
+description: "在 VS Code 用 redjue.git-commit-plugin 填写提交信息：找到插件入口、选择模板、检查暂存区，弄清 Complete 为什么不会创建 Git 提交。"
 title: Git Commit Plugin for VSCode 使用教程
 date: 2025-12-12 10:43:00
+updated: 2026-12-25 10:54:49
 categories: [工具配置]
 tags: ['VSCode', 'Git', '插件', '开发工具']
 ---
 
-## 📖 插件简介
+点完 **Complete**，为什么 `git log` 里没有新记录？这个插件只帮你写提交消息。它把文字填进 VS Code 的源代码管理输入框，**不会替你暂存文件或创建提交**。下面用一次搜索分页修复走完整个流程。
 
-Git Commit Plugin 是一个帮助开发者规范 Git 提交信息的 VSCode 插件，基于**约定式提交（Conventional Commits）**规范，让团队的提交历史更清晰、更易读。
+## 先确认是哪个插件
 
----
+在扩展视图（Windows 上按 `Ctrl+Shift+X`）搜索 `@id:redjue.git-commit-plugin`，对照 [Marketplace 发布页](https://marketplace.visualstudio.com/items?itemName=redjue.git-commit-plugin) 确认发布者是 `redjue`，别只看名称或图标。
 
-## 🎯 核心概念
+2026-12-25 核对时，市场列出的版本是 1.5.0，更新时间为 2024-09-04。[上游仓库](https://github.com/RedJue/git-commit-plugin) 当时未归档，默认分支最后一次提交也在那一天。没有近期发版记录，不能据此保证它兼容你的 VS Code。下文对照该版本的[扩展清单](https://github.com/RedJue/git-commit-plugin/blob/6c2fd134bf7f9763e4c9dfce9cc5f0f38b266fea/package.json)和[命令实现](https://github.com/RedJue/git-commit-plugin/blob/6c2fd134bf7f9763e4c9dfce9cc5f0f38b266fea/src/extension.ts)整理，三张图是原文保留的旧界面，不是本次安装实测。
 
-### 提交信息结构
+安装前先读 [VS Code 扩展运行权限说明](https://code.visualstudio.com/docs/configure/extensions/extension-runtime-security)。扩展可以用 VS Code 进程的权限访问文件、运行程序和联网，并非只能编辑这一行文字。这个插件会访问内置 Git 扩展，选择 **Copy** 还会写入剪贴板。如果不能确认发布者可信，直接用文末的 Git 命令即可。
 
-标准的提交信息由以下几部分组成：
+## 从选择类型到填好消息
 
+1. 在 VS Code 中打开 Git 仓库。若输入框已有草稿，先另存一份，避免被覆盖。多仓库窗口优先点击目标仓库标题栏的插件图标；也可以用命令面板搜索 `show git commit template`（命令 ID：`extension.showGitCommit`）。
+2. 选提交类型。这次是修复已有功能，选 `fix`。如果是增加新功能，用 `feat`；只改文档可以用 `docs`，具体以项目约定为准。
+
+![类型选择菜单中的 feat、fix 和 docs](/images/qiniu/20251212104410224.png)
+
+3. 逐项填写信息。只想写一行时，可以不填正文和尾注。
+
+| 字段 | 这次怎么填 | 含义 |
+| --- | --- | --- |
+| Scope | `search` | 可选，指出受影响的模块 |
+| Subject | 切换筛选条件时重置页码 | 只写改动，不要重复输入 `fix(search):` |
+| Body | 保留旧页码会让结果较少的新列表显示为空。 | 可选，解释原因；插件会把 `<br>` 转成换行 |
+| Footer | 留空 | 有需要再按项目约定关联议题 |
+
+![字段菜单、Subject 的 20 字符提示及 Complete 和 Copy 选项](/images/qiniu/20251212104345884.png)
+
+如果 Subject 被拒绝，检查 `GitCommitPlugin.MaxSubjectCharacters`。1.5.0 默认上限是 **20**，按 JavaScript 字符串长度计算，不是整个提交标题的长度，也不是 Git 的限制。
+
+4. 检查模板。选 **Complete** 使用默认模板回填；想换格式就选 **Select template for commit**，选好模板也会回填。只想取走文本则用 **Copy**。
+
+![内置 Angular 和 git-cz 模板中图标与类型的位置](/images/qiniu/20251212104424529.png)
+
+启用图标时，内置 Angular 模板把图标放在 `fix` 前，git-cz 则放在冒号后。[约定式提交 1.0.0](https://www.conventionalcommits.org/zh-hans/v1.0.0/) 要求以类型开头。如果仓库按这个格式校验，可以在设置中关闭 `GitCommitPlugin.ShowEmoji`，或直接在输入框里删掉前缀图标和多余空格。最终检查的是**文本**，不是模板名：
+
+```text
+fix(search): 切换筛选条件时重置页码
+
+保留旧页码会让结果较少的新列表显示为空。
 ```
-<type>(<scope>): <subject>
 
-<body>
+## 确认文件，再真正提交
 
-<footer>
-```
-
-**各部分说明：**
-
-|字段|说明|是否必填|示例|
-|---|---|---|---|
-|**type**|提交类型|✅ 必填|`feat`, `fix`, `docs`|
-|**scope**|影响范围|❌ 可选|`auth`, `user`, `config`|
-|**subject**|简短描述|✅ 必填|`添加用户登录功能`|
-|**body**|详细说明|❌ 可选|多行详细描述|
-|**footer**|备注信息|❌ 可选|`Fixes #123`|
-
----
-
-## 📷 插件界面说明
-
-### 界面1：提交类型选择
-
-
-![image.png](/images/qiniu/20251212104410224.png)
-
-
-**提交类型一览：**
-
-|图标|类型|说明|使用场景|
-|---|---|---|---|
-|🎉|**init**|项目初始化|首次提交|
-|✨|**feat**|新增功能|添加新特性|
-|🐛|**fix**|修复 bug|修复问题|
-|📝|**docs**|文档修改|更新文档、注释|
-|🎨|**style**|代码格式|格式化、缩进调整|
-|🔨|**refactor**|代码重构|优化代码结构|
-|⚡|**perf**|性能优化|提升性能|
-|✅|**test**|测试相关|添加测试用例|
-|🔧|**build**|构建/依赖|修改依赖、配置|
-
-### 界面2：提交信息编辑页面
-
-**需要截图的内容：**
-
-![image.png](/images/qiniu/20251212104345884.png)
-
-
-**界面说明：**
-
-- **Scope（范围）**: 填写本次修改涉及的模块
-- **Subject（主题）**: 简短概述（建议不超过50字符）
-- **Body（正文）**: 详细说明，可使用 `<br>` 换行
-- **Footer（备注）**: 关联 issue，如 `Fixes #123`
-### 界面3：模板选择
-
-**需要截图的内容：**
-
-![image.png](/images/qiniu/20251212104424529.png)
-
-
-**两种模板对比：**
-
-|模板|格式|示例|
-|---|---|---|
-|**Angular**|`🐛 fix(scope): 主题`|`✨ feat(auth): 添加登录功能`|
-|**git-cz**|`fix(scope): 🐛 主题`|`feat(auth): ✨ 添加登录功能`|
-
-**推荐使用 Angular 模板**，因为图标在最前面更醒目，查看 Git 历史时更容易区分。
-
----
-
-## 🚀 实战案例
-
-### 案例：实现 `git commit -m "主题" -m "详细说明"`
-
-**需求：** 提交一个 bug 修复，包含简短描述和详细说明：
+回到源代码管理视图，确认消息落在正确的仓库里。只暂存本次修复涉及的文件，在同一仓库的终端检查：
 
 ```bash
-git commit -m "适配Batch需求，修复部分问题" \
-           -m "- 修复 param_options 类型处理 - 添加错误处理机制"
+git status --short
+git diff --cached
 ```
 
-### 操作步骤：
+如果暂存区为空，先选择要提交的改动；如果混入其他文件，先[取消暂存](/2025/12/04/Git常用命令/)。确认差异后，在 VS Code 点击**提交**。不想装插件的话，也可以**改用**下面这条命令，两种方式选一种，不要重复提交。
 
-#### 1️⃣ 启动插件
-
-- 按下快捷键或点击插件图标打开提交界面
-
-#### 2️⃣ 选择提交类型
-
-- 选择：`🐛 fix`
-
-#### 3️⃣ 填写范围（Scope）
-
-```
-Flows Config
+```bash
+git commit -m "fix(search): 切换筛选条件时重置页码" -m "保留旧页码会让结果较少的新列表显示为空。"
 ```
 
-#### 4️⃣ 填写主题（Subject）- 对应第一个 `-m`
-
-```
-适配Batch需求，修复部分问题
-```
-
-#### 5️⃣ 填写正文（Body）- 对应第二个 `-m`
-
-```
-- 修复 param_options 类型处理以支持 dict 和 QDict 格式
-- 在恢复实验缓存参数选项时添加适当的错误处理
-```
-
-#### 6️⃣ 填写备注（Footer）- 可选
-
-```
-Fixes #256
-```
-
-#### 7️⃣ 点击 Complete 完成提交
-
-### 最终生成的提交信息：
-
-```
-🐛 fix(Flows Config): 适配Batch需求，修复部分问题
-
-- 修复 param_options 类型处理以支持 dict 和 QDict 格式
-- 在恢复实验缓存参数选项时添加适当的错误处理
-
-Fixes #256
-```
-
----
-
-## 💡 最佳实践
-
-### ✅ 推荐做法
-
-1. **Subject 简洁明了**
-    
-    - ✅ `修复用户登录失败问题`
-    - ❌ `修复了一个在用户登录时可能会出现的各种奇怪问题`
-2. **Body 详细具体**
-    
-    - 说明修改的原因
-    - 列出主要改动点
-    - 使用列表符号 `-` 或数字
-3. **使用正确的 type**
-    
-    - 新功能用 `feat`
-    - 修 bug 用 `fix`
-    - 改文档用 `docs`
-4. **关联 issue**
-    
-    - 在 Footer 中使用 `Fixes #123` 或 `Closes #456`
-
-### ❌ 常见错误
-
-1. **Subject 太长**
-    
-    - 建议控制在 50 字符以内
-2. **type 使用错误**
-    
-    - 代码重构不要用 `feat`，应该用 `refactor`
-    - 格式调整不要用 `fix`，应该用 `style`
-3. **缺少详细说明**
-    
-    - 复杂改动务必在 Body 中详细说明
-
----
-
-## 🔧 配置建议
-
-### 团队协作配置
-
-1. **统一模板风格**
-    
-    - 团队成员统一使用 Angular 或 git-cz 模板
-2. **定义 Scope 规范**
-    
-    - 例如：`auth`, `user`, `payment`, `config` 等
-    - 建立团队 Scope 列表文档
-3. **提交信息检查**
-    
-    - 配合 `commitlint` 工具进行提交信息校验
-    - 在 CI/CD 中加入提交信息检查
-
----
-
-## 📚 相关资源
-
-- [约定式提交规范](https://www.conventionalcommits.org/)
-- [Angular 提交规范](https://github.com/angular/angular/blob/main/CONTRIBUTING.md)
-- [Commitizen 工具](https://github.com/commitizen/cz-cli)
-
----
-
-## ❓ 常见问题
-
-### Q1: Subject 和 Body 有什么区别？
-
-**A:** Subject 是简短概述（一句话），Body 是详细说明（多行文本）。相当于 `git commit -m "Subject" -m "Body"`。
-
-### Q2: 什么时候需要填写 Body？
-
-**A:** 当修改较复杂、需要详细说明时填写。简单改动可以只填 Subject。
-
-### Q3: Footer 主要用来做什么？
-
-**A:** 主要用于关联 issue，如 `Fixes #123` 会自动关闭对应的 issue。
-
-### Q4: 可以不填 Scope 吗？
-
-**A:** 可以，Scope 是可选的。但建议填写，便于快速定位改动范围。
-
-
+[Git 的多个 `-m` 参数](https://git-scm.com/docs/git-commit)会组成不同段落。在 Git 2.55.0.windows.3 的临时仓库中，用 `git log -1 --format=%B` 读出的标题和正文之间正好有一个空行。如果本地已有新提交，只是远端还看不到，那是另一个步骤，见[开发环境与 Git 排错指南](/guides/dev-environment/)。
