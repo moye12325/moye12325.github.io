@@ -4,8 +4,8 @@
 
 ## 当前交接
 
-- **接手 C23**：抽查 MyBatis 版本、XML 和注解配置、可运行示例及重复小节；C17 仍阻塞，不计入公开进度；#18–#22 待发布复核。
-- **发布复核**：[正式站 #7–#12](docs/seo/2026-12-25-production-review.md#c07-c12) 已通过；[正式站 #13–#16](docs/seo/2026-12-25-production-review.md#c13-c16) 已通过。
+- **接手 C23**：抽查 MyBatis 版本、XML 和注解配置、可运行示例及重复小节；C17 仍阻塞，不计入公开进度。
+- **发布复核**：[正式站 #7–#12](docs/seo/2026-12-25-production-review.md#c07-c12) 已通过；[正式站 #13–#16](docs/seo/2026-12-25-production-review.md#c13-c16) 已通过；[正式站 #18–#22](docs/seo/2026-12-25-production-review.md#c18-c22) 已通过。
 - **待验证**：A03 正式站导航可达，但统计脚本跳过自动化浏览器，需普通浏览器与获准的后台汇总；S02 需搜索平台数据。C03–C06 仍需厂商依据、匹配环境或搜索数据，不用页面抽查代替。
 - **内容进度**：[公开库存](docs/seo/content-inventory.csv) 195 篇，21 篇有人工审计记录，174 篇待盘点；[首批队列](docs/seo/2026-12-22-editorial-priority-queue.md) 已记录 21/30，下一篇 #23 MyBatis 知识总结。有记录不等于全部复测或线上验收。
 - **更新方式**：`[ ]` 未验收（未开始 / 进行中 / 待验证 / 阻塞），`[x]` 已通过本项验收。每解决一项立即更新该行和这里的下一步。详细证据写在链接文档，不另维护一份总进度。
@@ -70,11 +70,11 @@ node -e "process.env.VERCEL_ENV='production'; require('./tools/haru/analytics.te
 - [x] **C15** 2026-12-25｜[PyTorch 导出 ONNX](source/_posts/PyTorch%20%60.pth%60%20%E8%BD%AC%20ONNX%EF%BC%9A%E4%BB%8E%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%88%B0%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2.md)：PyTorch 2.16.0 CPU、ONNX 1.24.0、ORT 1.32.0，opset 18 通过结构检查，单例最大绝对误差 0；复现固定批次与 eigvals 导出失败，未测其他平台。 `npm test` 17/17、生产构建、原地址和内链通过；[原 URL 200，正文一致](docs/seo/2026-12-25-production-review.md#c13-c16)。
 - [x] **C16** 2026-12-25｜[分割模型精度与混合精度](source/_posts/深度学习模型精度优化指南：从数据预处理到混合精度训练.md)：删除无来源的速度、显存和 mIoU 对照，CPU 实测前景 IoU 0.5、Dice 2/3 的手算样例与一次 FP32 权重更新；未测 CUDA 或真实数据集。 `npm test` 17/17、生产构建、原地址和内链通过；[原 URL 200，正文一致](docs/seo/2026-12-25-production-review.md#c13-c16)。
 - [ ] **C17** 阻塞（2026-12-25，`moye12325/coffinfish`）｜曲线拟合：原候选为加密文章，不在公开库存及生产构建 sitemap 中。未审正文，不改加密或索引，不补库存行。待维护者确认改选公开候选后再审；如需私有审阅，另行授权，不计入公开进度。
-- [x] **C18** 2026-12-25｜[Nginx 端口转发](source/_posts/项目部署--nginx--端口转发.md)：移除凭据传参和对外开放示例；Windows Nginx 1.31.11 回环实测路径保留、替换、查询参数及未匹配 404，未测公网部署。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
-- [x] **C19** 2026-12-25｜[Windows Server 2019 安装 Docker](source/_posts/windows%20server2019%E5%AE%89%E8%A3%85docker.md)：改为历史环境维护指南，核对 Desktop 不适用、三种运行时、隔离与版本矩阵。两段 PowerShell 语法通过，未在 Server 2019 安装。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
-- [x] **C20** 2026-12-25｜[Windows Server 安装 Compose](source/_posts/Windows%20Server%E5%AE%89%E8%A3%85Docker%20Compose.md)：区分 Compose v1、v2/v5 与安装入口；桌面环境 v5.1.4 两种入口均通过配置校验，未测 Server 安装或目标 Engine。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
-- [x] **C21** 2026-12-25｜[Windows Server 安装 Nginx](source/_posts/windows%20server2019%E5%AE%89%E8%A3%85nginx%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE.md)：核对原生 Windows 限制、运行账号、TLS 与防火墙边界；桌面环境 1.31.11 回环验证 200、404、重载和退出，未测 Server 2019 与证书。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
-- [x] **C22** 2026-12-25｜[计算机网络](source/_posts/计算机网络.md)：对照 12 份 RFC 抽查 DNS、HTTP/1.1–3、WebSocket、TCP 和地址解析；构建页 11 处页内链接指向 10 个有效目标，9 张原图保留，非全文复核。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
+- [x] **C18** 2026-12-25｜[Nginx 端口转发](source/_posts/项目部署--nginx--端口转发.md)：移除凭据传参和对外开放示例；Windows Nginx 1.31.11 回环实测路径保留、替换、查询参数及未匹配 404，未测公网部署。 `npm test` 17/17、生产构建、原地址和内链通过；[原 URL 200，正文一致](docs/seo/2026-12-25-production-review.md#c18-c22)。
+- [x] **C19** 2026-12-25｜[Windows Server 2019 安装 Docker](source/_posts/windows%20server2019%E5%AE%89%E8%A3%85docker.md)：改为历史环境维护指南，核对 Desktop 不适用、三种运行时、隔离与版本矩阵。两段 PowerShell 语法通过，未在 Server 2019 安装。 `npm test` 17/17、生产构建、原地址和内链通过；[原 URL 200，正文一致](docs/seo/2026-12-25-production-review.md#c18-c22)。
+- [x] **C20** 2026-12-25｜[Windows Server 安装 Compose](source/_posts/Windows%20Server%E5%AE%89%E8%A3%85Docker%20Compose.md)：区分 Compose v1、v2/v5 与安装入口；桌面环境 v5.1.4 两种入口均通过配置校验，未测 Server 安装或目标 Engine。 `npm test` 17/17、生产构建、原地址和内链通过；[原 URL 200，正文一致](docs/seo/2026-12-25-production-review.md#c18-c22)。
+- [x] **C21** 2026-12-25｜[Windows Server 安装 Nginx](source/_posts/windows%20server2019%E5%AE%89%E8%A3%85nginx%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE.md)：核对原生 Windows 限制、运行账号、TLS 与防火墙边界；桌面环境 1.31.11 回环验证 200、404、重载和退出，未测 Server 2019 与证书。 `npm test` 17/17、生产构建、原地址和内链通过；[原 URL 200，正文一致](docs/seo/2026-12-25-production-review.md#c18-c22)。
+- [x] **C22** 2026-12-25｜[计算机网络](source/_posts/计算机网络.md)：对照 12 份 RFC 抽查 DNS、HTTP/1.1–3、WebSocket、TCP 和地址解析；构建页 11 处页内链接指向 10 个有效目标，9 张原图保留，非全文复核。 `npm test` 17/17、生产构建、原地址和内链通过；[原 URL 200，正文一致](docs/seo/2026-12-25-production-review.md#c18-c22)。
 - [ ] **C23** 未开始｜MyBatis：抽查版本、配置、可运行示例与重复小节。
 - [ ] **C24** 未开始｜ValueError：补案例上下文，判断是否有独立解法，记录处置建议。
 - [ ] **C25** 未开始｜NLP 自监督学习：核对术语、训练目标与课件来源。
