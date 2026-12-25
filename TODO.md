@@ -5,7 +5,7 @@
 ## 当前交接
 
 - **接手 C18**：对照 C01、C02，先核对 Nginx 端口转发示例的脱敏、版本与适用范围。C17 超出公开库存，保留编号，暂不计数。
-- **发布复核**：[正式站 #7–#12](docs/seo/2026-12-25-production-review.md#c07-c12) 已通过；#13–#16 待发布后逐篇检查原地址、正文、内链和索引设置。
+- **发布复核**：[正式站 #7–#12](docs/seo/2026-12-25-production-review.md#c07-c12) 已通过；[正式站 #13–#16](docs/seo/2026-12-25-production-review.md#c13-c16) 已通过。
 - **待验证**：A03 正式站导航可达，但统计脚本跳过自动化浏览器，需普通浏览器与获准的后台汇总；S02 需搜索平台数据。C03–C06 仍需厂商依据、匹配环境或搜索数据，不用页面抽查代替。
 - **内容进度**：[公开库存](docs/seo/content-inventory.csv) 195 篇，16 篇有人工审计记录，179 篇待盘点；[首批队列](docs/seo/2026-12-22-editorial-priority-queue.md) 已记录 16/30，下一篇 #18 Nginx 端口转发。有记录不等于全部复测或线上验收。
 - **更新方式**：`[ ]` 未验收（未开始 / 进行中 / 待验证 / 阻塞），`[x]` 已通过本项验收。每解决一项立即更新该行和这里的下一步。详细证据写在链接文档，不另维护一份总进度。
@@ -65,12 +65,12 @@ node -e "process.env.VERCEL_ENV='production'; require('./tools/haru/analytics.te
 - [x] **C10** 2026-12-25｜[PowerShell](source/_posts/PowerShell.md)：核对安装来源与配置路径，裁图脱敏，临时文件实测备份恢复。`npm test` 17/17、生产构建、原地址和内链通过；未实测字体和主题渲染，原 URL 200，正文已复核，见库存。
 - [x] **C11** 2026-12-25｜[Python 导入](source/_posts/Python模块导入报错-.pth到生产环境.md)：用两个 venv 复核 `.pth`、可编辑和普通安装；`npm test` 17/17、生产构建、原地址和内链通过。容器路径按文档核对，Docker 引擎不可用，未实建镜像；原 URL 200，正文已复核，见库存。
 - [x] **C12** 2026-12-25｜[asyncio 入门](source/_posts/小白也能懂的Python协程与asyncio指南.md)：CPython 3.12.10 实测三段示例及兄弟任务异常处理，移除无依据的提速数据；`npm test` 17/17、生产构建、原地址和内链通过。原 URL 200，正文已复核，见库存。
-- [x] **C13** 2026-12-25｜[Python 并发选型](source/_posts/深入浅出Python多线程、多进程、协程.md)：以同一纯 Python 计算对照串行、线程池和进程池，CPython 3.12.10 结果一致，异步峰值为 2；未测自由线程构建，不承诺加速比。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
-- [x] **C14** 2026-12-25｜[Conda 常用命令](source/_posts/conda常见命令.md)：核对新旧导出、跨平台 YAML 与同平台显式清单，增加重建验证和删除预演；本机无 Conda，未实机执行。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
-- [x] **C15** 2026-12-25｜[PyTorch 导出 ONNX](source/_posts/PyTorch%20%60.pth%60%20%E8%BD%AC%20ONNX%EF%BC%9A%E4%BB%8E%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%88%B0%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2.md)：PyTorch 2.16.0 CPU、ONNX 1.24.0、ORT 1.32.0，opset 18 通过结构检查，单例最大绝对误差 0；复现固定批次与 eigvals 导出失败，未测其他平台。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
-- [x] **C16** 2026-12-25｜[分割模型精度与混合精度](source/_posts/深度学习模型精度优化指南：从数据预处理到混合精度训练.md)：删除无来源的速度、显存和 mIoU 对照，CPU 实测前景 IoU 0.5、Dice 2/3 的手算样例与一次 FP32 权重更新；未测 CUDA 或真实数据集。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
+- [x] **C13** 2026-12-25｜[Python 并发选型](source/_posts/深入浅出Python多线程、多进程、协程.md)：以同一纯 Python 计算对照串行、线程池和进程池，CPython 3.12.10 结果一致，异步峰值为 2；未测自由线程构建，不承诺加速比。 `npm test` 17/17、生产构建、原地址和内链通过；[原 URL 200，正文一致](docs/seo/2026-12-25-production-review.md#c13-c16)。
+- [x] **C14** 2026-12-25｜[Conda 常用命令](source/_posts/conda常见命令.md)：核对新旧导出、跨平台 YAML 与同平台显式清单，增加重建验证和删除预演；本机无 Conda，未实机执行。 `npm test` 17/17、生产构建、原地址和内链通过；[原 URL 200，正文一致](docs/seo/2026-12-25-production-review.md#c13-c16)。
+- [x] **C15** 2026-12-25｜[PyTorch 导出 ONNX](source/_posts/PyTorch%20%60.pth%60%20%E8%BD%AC%20ONNX%EF%BC%9A%E4%BB%8E%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83%E5%88%B0%E8%B7%A8%E5%B9%B3%E5%8F%B0%E9%83%A8%E7%BD%B2.md)：PyTorch 2.16.0 CPU、ONNX 1.24.0、ORT 1.32.0，opset 18 通过结构检查，单例最大绝对误差 0；复现固定批次与 eigvals 导出失败，未测其他平台。 `npm test` 17/17、生产构建、原地址和内链通过；[原 URL 200，正文一致](docs/seo/2026-12-25-production-review.md#c13-c16)。
+- [x] **C16** 2026-12-25｜[分割模型精度与混合精度](source/_posts/深度学习模型精度优化指南：从数据预处理到混合精度训练.md)：删除无来源的速度、显存和 mIoU 对照，CPU 实测前景 IoU 0.5、Dice 2/3 的手算样例与一次 FP32 权重更新；未测 CUDA 或真实数据集。 `npm test` 17/17、生产构建、原地址和内链通过；[原 URL 200，正文一致](docs/seo/2026-12-25-production-review.md#c13-c16)。
 - [ ] **C17** 阻塞（2026-12-25，`moye12325/coffinfish`）｜曲线拟合：原候选为加密文章，不在公开库存及生产构建 sitemap 中。未审正文，不改加密或索引，不补库存行。待维护者确认改选公开候选后再审；如需私有审阅，另行授权，不计入公开进度。
-- [ ] **C18** 未开始｜Nginx 转发：核对脱敏、配置版本和公开示例边界。
+- [ ] **C18** 进行中（2026-12-25，`moye12325/coffinfish`）｜Nginx 转发：核对脱敏、配置版本和公开示例边界。
 - [ ] **C19** 未开始｜Windows Server Docker：核对支持版本与安装来源，决定是否标为历史记录。
 - [ ] **C20** 未开始｜Docker Compose：区分 v1/v2、Engine 版本与适用安装方式。
 - [ ] **C21** 未开始｜Windows Server Nginx：复核来源、运行账号、TLS 和与 C19–20 的关联。
