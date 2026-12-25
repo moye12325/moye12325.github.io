@@ -1,13 +1,25 @@
 <section class="haru-page haru-projects">
-  <h1>正在做的项目</h1>
+  <h1>我做过的工具</h1>
+  <nav aria-label="跳到项目">
+    <% for (const project of site.data.projects) { %>
+      <a href="#<%= project.id %>"><%= project.name %></a>
+    <% } %>
+  </nav>
   <% for (const project of site.data.projects) { %>
     <article id="<%= project.id %>">
-      <a href="<%= project.repo %>" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> 查看源码 ↗</a>
       <h2><%= project.name %></h2>
       <h3><%= project.tagline %></h3>
       <p><%= project.description %></p>
-      <ul><% for (const detail of project.details) { %><li><%= detail %></li><% } %></ul>
-      <div class="haru-stack"><% for (const tech of project.stack) { %><span><%= tech %></span><% } %></div>
+      <p><%= project.work %> <a href="<%= project.repo %>/commit/<%= project.commit %>">看这次提交 ↗</a></p>
+      <p class="project-note"><%= project.note %></p>
+      <nav aria-label="<%= project.name %> 相关链接">
+        <a href="<%= project.repo %>#<%= project.guide %>">使用说明</a>
+        <a href="<%= project.repo %>/releases">发布版本</a>
+        <a href="<%= project.repo %>">源码</a>
+        <a href="<%= project.repo %>/issues">问题反馈</a>
+      </nav>
+      <small><%= project.stack.join(' · ') %></small>
     </article>
   <% } %>
+  <p>这些是我维护或参与过的项目。想聊实现细节，可以<a href="/contact/">联系我</a>。反馈问题时请勿贴出邮件正文、密钥或私人照片。</p>
 </section>

@@ -144,6 +144,14 @@ check(home.includes('href="/about/"') && home.includes('href="/contact/"'), '入
 check(home.includes('<title>Moye的日常｜Python、AI 与开发问题排查</title>') && home.includes('og:title" content="Moye的日常｜Python、AI 与开发问题排查"'), '入口页标题与分享标题应说明网站主题');
 const blogProfile = read('blog/index.html');
 check(blogProfile.includes('Python、AI 与量子计算实践'), '博客侧栏定位应与作者介绍相符');
+const projects = read('projects/index.html');
+for (const id of ['vestige', 'mailmind', 'provider-hub']) {
+  const card = projects.match(new RegExp(`<article id="${id}">([\\s\\S]*?)</article>`))?.[1] || '';
+  const repo = card.match(/href="(https:\/\/github\.com\/[\w.-]+\/[\w.-]+)"/)?.[1];
+  check(repo && ['#', '/commit/', '/issues', '/releases'].every(suffix => card.includes(`href="${repo}${suffix}`)),
+    `项目 ${id} 应保留源码、使用说明、贡献、问题和发布入口`);
+  check(read('blog/index.html').includes(`href="/projects/#${id}"`), `博客应能直达项目 ${id}`);
+}
 const about = read('about/index.html');
 const contact = read('contact/index.html');
 const journal = read('journal/index.html');
