@@ -153,16 +153,16 @@
     
     
         
-        <meta name="description" content="1. 下载Nginx： 访问Nginx的官方网站。 下载适用于Windows的稳定版本的Nginx压缩包。 2. 解压Nginx： * 将下载的压缩包解压到你希望安装Nginx的目录，例如 C:\nginx。">
+        <meta name="description" content="Windows Server 2019 部署静态页前，先在回环地址验证 Windows 版 Nginx 的配置、路径、重载和退出，再核对账号权限、TLS 与防火墙。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="windows server2019安装nginx部署项目">
 <meta property="og:url" content="https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85nginx%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="1. 下载Nginx： 访问Nginx的官方网站。 下载适用于Windows的稳定版本的Nginx压缩包。 2. 解压Nginx： * 将下载的压缩包解压到你希望安装Nginx的目录，例如 C:\nginx。">
+<meta property="og:description" content="Windows Server 2019 部署静态页前，先在回环地址验证 Windows 版 Nginx 的配置、路径、重载和退出，再核对账号权限、TLS 与防火墙。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/9f4bd8519c18ee10.jpg">
 <meta property="article:published_time" content="2024-07-22T10:02:56.000Z">
-<meta property="article:modified_time" content="2024-07-22T10:02:56.000Z">
+<meta property="article:modified_time" content="2026-12-25T03:51:01.000Z">
 <meta property="article:author" content="Moye">
 <meta property="article:tag" content="Java">
 <meta property="article:tag" content="JavaScript">
@@ -226,7 +226,7 @@
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
 <link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85nginx%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE/#webpage","name":"windows server2019安装nginx部署项目","url":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85nginx%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE/","description":"1. 下载Nginx： 访问Nginx的官方网站。 下载适用于Windows的稳定版本的Nginx压缩包。 2. 解压Nginx： * 将下载的压缩包解压到你希望安装Nginx的目录，例如 C:\\nginx。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85nginx%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE/#article","headline":"windows server2019安装nginx部署项目","description":"1. 下载Nginx： 访问Nginx的官方网站。 下载适用于Windows的稳定版本的Nginx压缩包。 2. 解压Nginx： * 将下载的压缩包解压到你希望安装Nginx的目录，例如 C:\\nginx。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85nginx%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2024-07-22T10:02:56.000Z","dateModified":"2024-07-22T10:02:56.000Z","image":"https://www.kanes.top/images/share/9f4bd8519c18ee10.jpg","keywords":"Java, 机器学习, JavaScript, 部署, Nginx","articleSection":"Web开发"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"Web开发","item":"https://www.kanes.top/categories/Web开发/"},{"@type":"ListItem","position":4,"name":"windows server2019安装nginx部署项目","item":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85nginx%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE/"}]}]</script></head>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85nginx%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE/#webpage","name":"windows server2019安装nginx部署项目","url":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85nginx%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE/","description":"Windows Server 2019 部署静态页前，先在回环地址验证 Windows 版 Nginx 的配置、路径、重载和退出，再核对账号权限、TLS 与防火墙。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85nginx%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE/#article","headline":"windows server2019安装nginx部署项目","description":"Windows Server 2019 部署静态页前，先在回环地址验证 Windows 版 Nginx 的配置、路径、重载和退出，再核对账号权限、TLS 与防火墙。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85nginx%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2024-07-22T10:02:56.000Z","dateModified":"2026-12-25T03:51:01.000Z","image":"https://www.kanes.top/images/share/9f4bd8519c18ee10.jpg","keywords":"Java, 机器学习, JavaScript, 部署, Nginx","articleSection":"Web开发"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"Web开发","item":"https://www.kanes.top/categories/Web开发/"},{"@type":"ListItem","position":4,"name":"windows server2019安装nginx部署项目","item":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85nginx%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE/"}]}]</script></head>
 
 
 
@@ -419,6 +419,13 @@
         <span class="hover-info">创建</span>
     </span>
     
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-25 11:51:01</span>
+            <span class="mobile">2026-12-25 11:51:01</span>
+            <span class="hover-info">更新</span>
+        </span>
+    
 
     
         <span class="article-categories article-meta-item">
@@ -496,76 +503,34 @@
   <button type="button" data-read="resume"></button>
   <button type="button" data-read="dismiss">从头读</button>
 </div>
-<p class="haru-aged">这篇笔记最后更新于 2024-07-22，部分命令或配置可能随版本变化。</p>
+
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h2 id="windows安装nginx部署项目"><a href="#windows安装nginx部署项目" class="headerlink" title="windows安装nginx部署项目"></a>windows安装nginx部署项目</h2><h3 id="1-下载和安装Nginx"><a href="#1-下载和安装Nginx" class="headerlink" title="1. 下载和安装Nginx"></a>1. 下载和安装Nginx</h3><ol>
-<li><strong>下载Nginx</strong>：  <ul>
-<li>访问Nginx的官方网站。  </li>
-<li>下载适用于Windows的稳定版本的Nginx压缩包。</li>
-</ul>
-</li>
-<li><strong>解压Nginx</strong>：  <ul>
-<li>将下载的压缩包解压到你希望安装Nginx的目录，例如 <code>C:\nginx</code>。</li>
-</ul>
-</li>
-</ol>
-<h3 id="2-配置Nginx"><a href="#2-配置Nginx" class="headerlink" title="2. 配置Nginx"></a>2. 配置Nginx</h3><ol>
-<li><strong>修改配置文件</strong>：  <ul>
-<li>打开 <code>C:\nginx\conf\nginx.conf</code> 文件，进行必要的配置。  </li>
-<li>下面是一个简单的示例配置，假设你要部署一个静态网站：</li>
-</ul>
-</li>
-</ol>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br></pre></td><td class="code"><pre><span class="line">worker_processes 1;</span><br><span class="line"></span><br><span class="line">events &#123;</span><br><span class="line">    worker_connections 1024;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">http &#123;</span><br><span class="line">    include       mime.types;</span><br><span class="line">    default_type  application/octet-stream;</span><br><span class="line"></span><br><span class="line">    sendfile        on;</span><br><span class="line">    keepalive_timeout  65;</span><br><span class="line"></span><br><span class="line">    server &#123;</span><br><span class="line">        listen       80;</span><br><span class="line">        server_name  localhost;</span><br><span class="line"></span><br><span class="line">        location / &#123;</span><br><span class="line">            root   html;</span><br><span class="line">            index  index.html index.htm;</span><br><span class="line">        &#125;</span><br><span class="line"></span><br><span class="line">        error_page   500 502 503 504  /50x.html;</span><br><span class="line">        location = /50x.html &#123;</span><br><span class="line">            root   html;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+			<p>只有一份构建好的 <code>index.html</code> 和静态资源，想先确认它们能否被正确访问？可以先在本机运行一个独立的 Nginx 实例。这一步不需要 Docker，也不需要给服务器加公网入站规则。</p>
+<p><strong>先确认适用范围。</strong> <a class="link"   target="_blank" rel="noopener" href="https://nginx.org/en/docs/windows.html" >Nginx 官方 Windows 说明<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>将此版本标为 beta。它作为控制台程序运行，不是安装后自动注册的 Windows 服务；即使启动多个 worker，也只有一个实际工作。下面是本机验收方法，不是高并发或无人值守生产方案。</p>
+<h2 id="1-获取程序，区分程序目录与站点目录"><a href="#1-获取程序，区分程序目录与站点目录" class="headerlink" title="1. 获取程序，区分程序目录与站点目录"></a>1. 获取程序，区分程序目录与站点目录</h2><p>从 <a class="link"   target="_blank" rel="noopener" href="https://nginx.org/en/download.html" >Nginx 官方下载页<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>选择 Windows 的 mainline 包和配套签名，按组织信任的指纹核对<a class="link"   target="_blank" rel="noopener" href="https://nginx.org/en/pgp_keys.html" >发布公钥<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>，验签后再解压。本文在 Windows 桌面环境测试的是 <code>nginx/1.31.11</code>，不能据此推断所有 Server 2019 主机上的行为。</p>
+<p>用独立的新目录，不要覆盖现有服务。假设解压目录下有 <code>nginx.exe</code>、<code>conf</code> 和 <code>logs</code>，请在这里打开 PowerShell。创建 <code>site</code> 子目录，放入内容为 <code>site-demo-ok</code> 的 <code>index.html</code>。实际部署时再换成构建产物，不要把源码、配置备份或证书放进站点目录。</p>
+<p>检查<strong>实际启动进程的账号</strong>：它需要读取程序、配置和站点文件，以及写入日志、PID 和所需临时目录。不要让站点内容可由任意用户修改，也不要为了修复一次访问失败就长期以管理员身份运行。</p>
+<h2 id="2-只在本机试运行"><a href="#2-只在本机试运行" class="headerlink" title="2. 只在本机试运行"></a>2. 只在本机试运行</h2><p>确认本机 18082 端口空闲，把完整配置存为 <code>conf/site-demo.conf</code>。Nginx 配置中的 Windows 路径使用正斜杠，例如 <code>C:/web/site</code>。下面使用相对路径，因此每条命令都从解压目录执行。</p>
+<div class="code-container" data-rel="Nginx"><figure class="iseeu highlight nginx"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="attribute">worker_processes</span> <span class="number">1</span>;</span><br><span class="line"><span class="attribute">pid</span> logs/site-demo.pid;</span><br><span class="line"><span class="attribute">error_log</span> logs/site-demo-<span class="literal">error</span>.log;</span><br><span class="line"><span class="section">events</span> &#123; <span class="attribute">worker_connections</span> <span class="number">128</span>; &#125;</span><br><span class="line"><span class="section">http</span> &#123;</span><br><span class="line">    <span class="attribute">include</span> mime.types;</span><br><span class="line">    <span class="attribute">default_type</span> application/octet-stream;</span><br><span class="line">    <span class="attribute">access_log</span> <span class="literal">off</span>;</span><br><span class="line">    <span class="section">server</span> &#123;</span><br><span class="line">        <span class="attribute">listen</span> <span class="number">127.0.0.1:18082</span>;</span><br><span class="line">        <span class="attribute">root</span> site;</span><br><span class="line">        <span class="attribute">index</span> index.html;</span><br><span class="line">        <span class="section">location</span> / &#123; <span class="attribute">try_files</span> <span class="variable">$uri</span> <span class="variable">$uri</span>/ =<span class="number">404</span>; &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
 
-<h3 id="3-启动Nginx"><a href="#3-启动Nginx" class="headerlink" title="3. 启动Nginx"></a>3. 启动Nginx</h3><ol>
-<li><strong>启动Nginx</strong>：  <ul>
-<li>打开命令提示符，导航到 <code>C:\nginx</code> 目录，运行以下命令启动Nginx：<br>sh<br>复制代码<br><code>nginx.exe   </code></li>
-</ul>
-</li>
-<li><strong>检查Nginx是否启动</strong>：  <ul>
-<li>打开浏览器，访问 <code>http://localhost</code>，应该能看到Nginx的欢迎页面。</li>
-</ul>
-</li>
-</ol>
-<h3 id="4-部署项目"><a href="#4-部署项目" class="headerlink" title="4. 部署项目"></a>4. 部署项目</h3><ol>
-<li><strong>静态网站</strong>：  <ul>
-<li>将你的静态网站文件（如HTML、CSS、JavaScript文件）放到 <code>C:\nginx\html</code> 目录中。  </li>
-<li>修改 <code>nginx.conf</code> 文件中的 <code>root</code> 指令，指向你的项目目录。例如，如果你的项目文件在 <code>C:\my_project</code> 中：</li>
-</ul>
-</li>
-</ol>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">location / &#123;  </span><br><span class="line">    root   C:\my_project;  </span><br><span class="line">    index  index.html index.htm;  </span><br><span class="line">&#125;  </span><br></pre></td></tr></table></figure></div>
+<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">.\nginx.exe <span class="literal">-v</span></span><br><span class="line">.\nginx.exe <span class="literal">-t</span> <span class="literal">-c</span> conf/site<span class="literal">-demo</span>.conf</span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$LASTEXITCODE</span> <span class="operator">-eq</span> <span class="number">0</span>) &#123; .\nginx.exe <span class="literal">-c</span> conf/site<span class="literal">-demo</span>.conf &#125;</span><br></pre></td></tr></table></figure></div>
 
-<ol start="2">
-<li><strong>动态网站</strong>（例如使用FastCGI、PHP等）：  <ul>
-<li>你可能需要配置FastCGI或其他后端服务，例如PHP-FPM。  </li>
-<li>在 <code>nginx.conf</code> 中添加适当的location配置。例如，如果使用PHP-FPM：</li>
-</ul>
-</li>
-</ol>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line">server &#123;  </span><br><span class="line">       listen       80;  </span><br><span class="line">       server_name  localhost;  </span><br><span class="line">       location / &#123;  </span><br><span class="line">           root   C:\my_project;  </span><br><span class="line">           index  index.php index.html index.htm;  </span><br><span class="line">       &#125;  </span><br><span class="line">       location ~ \.php$ &#123;  </span><br><span class="line">           root           C:\my_project;  </span><br><span class="line">           fastcgi_pass   127.0.0.1:9000;  </span><br><span class="line">           fastcgi_index  index.php;  </span><br><span class="line">           fastcgi_param  SCRIPT_FILENAME  $document_root$fastcgi_script_name;  </span><br><span class="line">           include        fastcgi_params;  </span><br><span class="line">       &#125;  </span><br><span class="line">   &#125;  </span><br></pre></td></tr></table></figure></div>
+<p>另开同目录的终端验证。首页要返回 <code>200</code> <strong>且内容是自己的标记</strong>，这能排除误访问默认欢迎页。不存在的资源应返回 <code>404</code>，不要为了消除报错把所有缺失文件都返回成首页。</p>
+<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">curl.exe <span class="literal">--noproxy</span> <span class="string">&quot;*&quot;</span> <span class="literal">-i</span> http://<span class="number">127.0</span>.<span class="number">0.1</span>:<span class="number">18082</span>/</span><br><span class="line">curl.exe <span class="literal">--noproxy</span> <span class="string">&quot;*&quot;</span> <span class="literal">-i</span> http://<span class="number">127.0</span>.<span class="number">0.1</span>:<span class="number">18082</span>/missing</span><br></pre></td></tr></table></figure></div>
 
-<h3 id="5-管理Nginx"><a href="#5-管理Nginx" class="headerlink" title="5. 管理Nginx"></a>5. 管理Nginx</h3><ol>
-<li><strong>重新加载配置</strong>：  <ul>
-<li>如果修改了配置文件，使用以下命令重新加载配置而不重启Nginx：<br>sh<br>复制代码<br><code>nginx.exe -s reload   </code></li>
+<p>修改配置后，先检查再重载。重载后重新访问首页，并查看 <code>logs/site-demo-error.log</code>；仅仅发出重载指令不代表新配置已经正常接管。若启动失败且日志还没创建，检查启动目录、目录权限和 Windows 事件日志。</p>
+<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">.\nginx.exe <span class="literal">-t</span> <span class="literal">-c</span> conf/site<span class="literal">-demo</span>.conf</span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$LASTEXITCODE</span> <span class="operator">-eq</span> <span class="number">0</span>) &#123; .\nginx.exe <span class="literal">-c</span> conf/site<span class="literal">-demo</span>.conf <span class="literal">-s</span> reload &#125;</span><br></pre></td></tr></table></figure></div>
+
+<p>完成实验后，用 <code>.\nginx.exe -c conf/site-demo.conf -s quit</code> 正常退出。所有控制命令都使用同一配置和独立 PID 文件，不要按进程名结束机器上的其他实例。</p>
+<h2 id="3-准备对外提供服务时，还缺哪些验收？"><a href="#3-准备对外提供服务时，还缺哪些验收？" class="headerlink" title="3. 准备对外提供服务时，还缺哪些验收？"></a>3. 准备对外提供服务时，还缺哪些验收？</h2><ul>
+<li><strong>运行方式</strong>：明确谁负责启动、重启、日志轮转和回滚。关掉交互终端后还要继续运行的系统，应先确定受支持的托管方式并做重启演练。</li>
+<li><strong>HTTPS</strong>：先确定在哪一层终止 TLS。若由 Nginx 负责，按<a class="link"   target="_blank" rel="noopener" href="https://nginx.org/en/docs/http/configuring_https_servers.html" >官方 HTTPS 配置说明<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>核对域名、证书链、受限的私钥读取权限和续期重载。用实际域名验证，不要用跳过证书检查的请求代替验收。</li>
+<li><strong>访问范围</strong>：本例只监听回环地址，外部访问不到是预期行为。确需开放时，单独审核监听接口、来源范围、入口端口与防火墙策略，不要把上游服务一并公开。</li>
+<li><strong>后端与容器</strong>：若页面还要调用 API，另看 <a href="/2024/07/18/%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2--nginx--%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91/">HTTP 路径转发实验</a>。若项目选择容器化，先确认 <a href="/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85docker/">Windows Server 容器运行时</a>，再判断是否需要 <a href="/2024/07/22/Windows%20Server%E5%AE%89%E8%A3%85Docker%20Compose/">Compose 编排</a>。这两项不是运行原生 Nginx 的前置条件。</li>
 </ul>
-</li>
-<li><strong>停止Nginx</strong>：  <ul>
-<li>使用以下命令停止Nginx：<br>sh<br>复制代码<br><code>nginx.exe -s stop   </code></li>
-</ul>
-</li>
-<li><strong>检查Nginx状态</strong>：  <ul>
-<li>在任务管理器中查看 <code>nginx.exe</code> 进程，确保Nginx正在运行。</li>
-</ul>
-</li>
-</ol>
-<h3 id="常见问题及解决方法"><a href="#常见问题及解决方法" class="headerlink" title="常见问题及解决方法"></a>常见问题及解决方法</h3><ul>
-<li><strong>端口占用</strong>：如果端口80被其他应用占用，可以在配置文件中修改 <code>listen</code> 指令，使用其他端口。</li>
-<li><strong>权限问题</strong>：确保Nginx目录及项目目录有适当的读写权限。</li>
-</ul>
+<p>本次实测覆盖配置检查、首页内容、缺失资源、重载后访问和正常退出；没有在 Windows Server 2019 上变更服务、部署证书或开放端口。</p>
 
 		</div>
 
@@ -580,7 +545,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2024-07-22 18:02:56
+                    :</strong> 2026-12-25 11:51:01
             </li>
         
         <li>
@@ -733,7 +698,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">windows server2019安装nginx部署项目</div>
-		<ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#windows%E5%AE%89%E8%A3%85nginx%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE"><span class="nav-number">1.</span> <span class="nav-text">windows安装nginx部署项目</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E4%B8%8B%E8%BD%BD%E5%92%8C%E5%AE%89%E8%A3%85Nginx"><span class="nav-number">1.1.</span> <span class="nav-text">1. 下载和安装Nginx</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E9%85%8D%E7%BD%AENginx"><span class="nav-number">1.2.</span> <span class="nav-text">2. 配置Nginx</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%90%AF%E5%8A%A8Nginx"><span class="nav-number">1.3.</span> <span class="nav-text">3. 启动Nginx</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE"><span class="nav-number">1.4.</span> <span class="nav-text">4. 部署项目</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-%E7%AE%A1%E7%90%86Nginx"><span class="nav-number">1.5.</span> <span class="nav-text">5. 管理Nginx</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E5%8F%8A%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95"><span class="nav-number">1.6.</span> <span class="nav-text">常见问题及解决方法</span></a></li></ol></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#1-%E8%8E%B7%E5%8F%96%E7%A8%8B%E5%BA%8F%EF%BC%8C%E5%8C%BA%E5%88%86%E7%A8%8B%E5%BA%8F%E7%9B%AE%E5%BD%95%E4%B8%8E%E7%AB%99%E7%82%B9%E7%9B%AE%E5%BD%95"><span class="nav-number">1.</span> <span class="nav-text">1. 获取程序，区分程序目录与站点目录</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#2-%E5%8F%AA%E5%9C%A8%E6%9C%AC%E6%9C%BA%E8%AF%95%E8%BF%90%E8%A1%8C"><span class="nav-number">2.</span> <span class="nav-text">2. 只在本机试运行</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#3-%E5%87%86%E5%A4%87%E5%AF%B9%E5%A4%96%E6%8F%90%E4%BE%9B%E6%9C%8D%E5%8A%A1%E6%97%B6%EF%BC%8C%E8%BF%98%E7%BC%BA%E5%93%AA%E4%BA%9B%E9%AA%8C%E6%94%B6%EF%BC%9F"><span class="nav-number">3.</span> <span class="nav-text">3. 准备对外提供服务时，还缺哪些验收？</span></a></li></ol>
 
 	</div>
 </div>

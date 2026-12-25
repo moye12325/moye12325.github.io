@@ -153,16 +153,16 @@
     
     
         
-        <meta name="description" content="要在Windows Server上使用Docker Compose，首先需要安装Docker Compose工具。以下是安装和使用Docker Compose的步骤：">
+        <meta name="description" content="Windows Server 上怎么选 Compose 安装方式？区分独立程序与插件、v1 与 v2&#x2F;v5，用不启动容器的配置检查定位问题。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Windows Server安装Docker Compose">
 <meta property="og:url" content="https://www.kanes.top/2024/07/22/Windows%20Server%E5%AE%89%E8%A3%85Docker%20Compose/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="要在Windows Server上使用Docker Compose，首先需要安装Docker Compose工具。以下是安装和使用Docker Compose的步骤：">
+<meta property="og:description" content="Windows Server 上怎么选 Compose 安装方式？区分独立程序与插件、v1 与 v2&#x2F;v5，用不启动容器的配置检查定位问题。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/858cd942317f2b04.jpg">
 <meta property="article:published_time" content="2024-07-22T10:04:39.000Z">
-<meta property="article:modified_time" content="2024-07-22T10:04:39.000Z">
+<meta property="article:modified_time" content="2026-12-25T03:49:44.000Z">
 <meta property="article:author" content="Moye">
 <meta property="article:tag" content="Docker">
 <meta property="article:tag" content="Git">
@@ -225,7 +225,7 @@
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
 <link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2024/07/22/Windows%20Server%E5%AE%89%E8%A3%85Docker%20Compose/#webpage","name":"Windows Server安装Docker Compose","url":"https://www.kanes.top/2024/07/22/Windows%20Server%E5%AE%89%E8%A3%85Docker%20Compose/","description":"要在Windows Server上使用Docker Compose，首先需要安装Docker Compose工具。以下是安装和使用Docker Compose的步骤：","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2024/07/22/Windows%20Server%E5%AE%89%E8%A3%85Docker%20Compose/#article","headline":"Windows Server安装Docker Compose","description":"要在Windows Server上使用Docker Compose，首先需要安装Docker Compose工具。以下是安装和使用Docker Compose的步骤：","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2024/07/22/Windows%20Server%E5%AE%89%E8%A3%85Docker%20Compose/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2024-07-22T10:04:39.000Z","dateModified":"2024-07-22T10:04:39.000Z","image":"https://www.kanes.top/images/share/858cd942317f2b04.jpg","keywords":"Git, MySQL, Docker, Nginx","articleSection":"开发工具"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"开发工具","item":"https://www.kanes.top/categories/开发工具/"},{"@type":"ListItem","position":4,"name":"Windows Server安装Docker Compose","item":"https://www.kanes.top/2024/07/22/Windows%20Server%E5%AE%89%E8%A3%85Docker%20Compose/"}]}]</script></head>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2024/07/22/Windows%20Server%E5%AE%89%E8%A3%85Docker%20Compose/#webpage","name":"Windows Server安装Docker Compose","url":"https://www.kanes.top/2024/07/22/Windows%20Server%E5%AE%89%E8%A3%85Docker%20Compose/","description":"Windows Server 上怎么选 Compose 安装方式？区分独立程序与插件、v1 与 v2/v5，用不启动容器的配置检查定位问题。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2024/07/22/Windows%20Server%E5%AE%89%E8%A3%85Docker%20Compose/#article","headline":"Windows Server安装Docker Compose","description":"Windows Server 上怎么选 Compose 安装方式？区分独立程序与插件、v1 与 v2/v5，用不启动容器的配置检查定位问题。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2024/07/22/Windows%20Server%E5%AE%89%E8%A3%85Docker%20Compose/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2024-07-22T10:04:39.000Z","dateModified":"2026-12-25T03:49:44.000Z","image":"https://www.kanes.top/images/share/858cd942317f2b04.jpg","keywords":"Git, MySQL, Docker, Nginx","articleSection":"开发工具"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"开发工具","item":"https://www.kanes.top/categories/开发工具/"},{"@type":"ListItem","position":4,"name":"Windows Server安装Docker Compose","item":"https://www.kanes.top/2024/07/22/Windows%20Server%E5%AE%89%E8%A3%85Docker%20Compose/"}]}]</script></head>
 
 
 
@@ -418,6 +418,13 @@
         <span class="hover-info">创建</span>
     </span>
     
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-25 11:49:44</span>
+            <span class="mobile">2026-12-25 11:49:44</span>
+            <span class="hover-info">更新</span>
+        </span>
+    
 
     
         <span class="article-categories article-meta-item">
@@ -491,85 +498,51 @@
   <button type="button" data-read="resume"></button>
   <button type="button" data-read="dismiss">从头读</button>
 </div>
-<p class="haru-aged">这篇笔记最后更新于 2024-07-22，部分命令或配置可能随版本变化。</p>
+
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h2 id="Windows-Server安装Docker-Compose"><a href="#Windows-Server安装Docker-Compose" class="headerlink" title="Windows Server安装Docker Compose"></a>Windows Server安装Docker Compose</h2><p>要在Windows Server上使用Docker Compose，首先需要安装Docker Compose工具。以下是安装和使用Docker Compose的步骤：</p>
-<h4 id="1-下载Docker-Compose"><a href="#1-下载Docker-Compose" class="headerlink" title="1. 下载Docker Compose"></a>1. 下载Docker Compose</h4><ol>
-<li>打开PowerShell，以管理员身份运行以下命令下载Docker Compose的最新版本：</li>
-</ol>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Invoke-WebRequest &quot;https://github.com/docker/compose/releases/download/1.29.2/docker-compose-Windows-x86_64.exe&quot; -OutFile &quot;$Env:ProgramFiles\docker\docker-compose.exe&quot;</span><br></pre></td></tr></table></figure></div>
+			<p><strong>先看服务器上有没有可用的 Docker Engine，再决定要不要安装 Compose。</strong> Compose 读取服务定义并与引擎交互，不会替你安装引擎，也不会让 Windows 容器主机自动兼容 Linux 镜像。运行时选择和操作系统限制见 <a href="/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85docker/">Windows Server 2019 容器环境检查</a>。</p>
+<h2 id="检查现有命令，别从连字符猜版本"><a href="#检查现有命令，别从连字符猜版本" class="headerlink" title="检查现有命令，别从连字符猜版本"></a>检查现有命令，别从连字符猜版本</h2><p>在 PowerShell 中分别检查下面两种入口。某个入口不存在时，先记录结果，不需要为了让两条命令都成功而再装一份。</p>
+<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Get-Command</span> docker.exe, docker<span class="literal">-compose</span>.exe <span class="literal">-All</span> <span class="literal">-ErrorAction</span> SilentlyContinue</span><br><span class="line">docker compose version</span><br><span class="line">docker<span class="literal">-compose</span>.exe version</span><br></pre></td></tr></table></figure></div>
 
-<h4 id="2-添加Docker-Compose到系统路径"><a href="#2-添加Docker-Compose到系统路径" class="headerlink" title="2. 添加Docker Compose到系统路径"></a>2. 添加Docker Compose到系统路径</h4><ol>
-<li>确保Docker Compose可执行文件位于系统路径中。通常，下载到<code>$Env:ProgramFiles\docker</code>目录已经包含在系统路径中。如果不确定，可以手动添加。</li>
-</ol>
-<h4 id="3-验证安装"><a href="#3-验证安装" class="headerlink" title="3. 验证安装"></a>3. 验证安装</h4><ol>
-<li>在PowerShell中运行以下命令验证Docker Compose是否成功安装：</li>
-</ol>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose --version</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="4-使用Docker-Compose"><a href="#4-使用Docker-Compose" class="headerlink" title="4. 使用Docker Compose"></a>4. 使用Docker Compose</h4><ol>
-<li>创建一个<code>docker-compose.yml</code>文件。例如，以下是一个简单的<code>docker-compose.yml</code>示例：</li>
-</ol>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">version: &#x27;3.8&#x27;</span><br><span class="line"></span><br><span class="line">services:</span><br><span class="line">  web:</span><br><span class="line">    image: nginx</span><br><span class="line">    ports:</span><br><span class="line">      - &quot;80:80&quot;</span><br><span class="line">  db:</span><br><span class="line">    image: mysql:5.7</span><br><span class="line">    environment:</span><br><span class="line">      MYSQL_ROOT_PASSWORD: example</span><br></pre></td></tr></table></figure></div>
-
+<table>
+<thead>
+<tr>
+<th>看到的内容</th>
+<th>代表什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>docker compose</code></td>
+<td>Docker CLI 的子命令入口，常见于安装了 Compose 插件的环境</td>
+</tr>
+<tr>
+<td><code>docker-compose.exe</code></td>
+<td>独立可执行文件入口；有连字符不代表它一定是 v1</td>
+</tr>
+<tr>
+<td><code>version: &#39;3.8&#39;</code></td>
+<td>旧 Compose 文件中的格式声明，不能指定本机 CLI 或 Engine 版本</td>
+</tr>
+</tbody></table>
+<p>旧教程固定下载的 1.29.2 属于 Compose v1，不再作为安装目标。按 <a class="link"   target="_blank" rel="noopener" href="https://docs.docker.com/compose/intro/history/" >Compose 版本沿革<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>，v2 和 v5 都使用 Compose Specification；v5 引入官方 Go SDK，不是要求把文件改成 <code>version: &#39;5&#39;</code>。迁移旧项目时，应检查现有字段和脚本实际调用的入口。</p>
+<h2 id="在-Windows-Server-上选择安装方式"><a href="#在-Windows-Server-上选择安装方式" class="headerlink" title="在 Windows Server 上选择安装方式"></a>在 Windows Server 上选择安装方式</h2><p><a class="link"   target="_blank" rel="noopener" href="https://docs.docker.com/compose/install/" >官方安装方式对照<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>把命令行安装插件的流程列为 Linux 路线，把 Windows Server 独立程序列为兼容旧环境的方式。不要照搬 Linux 包管理命令，也不要在 Windows Server 上安装 Docker Desktop。</p>
+<p>已有自动化脚本依赖 <code>docker-compose.exe</code> 时，可按 <a class="link"   target="_blank" rel="noopener" href="https://docs.docker.com/compose/install/standalone/" >官方独立程序的 Windows Server 章节<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> 操作：</p>
 <ol>
-<li>在包含<code>docker-compose.yml</code>文件的目录中，运行以下命令启动服务：</li>
+<li>确认目标机有 Docker 兼容的服务端，检查 <code>docker context show</code> 指向的目标，再用 <code>docker version</code> 记录客户端、服务端及 API 版本。只装了 containerd 并不等于提供了 Docker Engine API。</li>
+<li>在官方文档链接的发布页选择与主机架构、目标 Engine 和维护策略相符的发行版。核对发行说明、依赖的 API 和校验信息。不要把某个 Compose 大版本当作对所有旧 Engine 的兼容保证。</li>
+<li>对于 x86-64 主机，将核验过的 Windows x86-64 文件命名为 <code>docker-compose.exe</code>，放在受控的程序目录，例如 <code>C:\Program Files\Docker</code>。先确认没有同名程序会被覆盖；更新时保留原版本及回退方法。只在写入受保护目录时使用所需权限。</li>
+<li>新开终端，用 <code>Get-Command docker-compose.exe -All</code> 确认实际命中的路径，再检查版本。若目录不在 PATH 中，可先用完整路径调用，不必重写机器级 PATH。</li>
 </ol>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose up -d</span><br></pre></td></tr></table></figure></div>
+<h2 id="先校验配置，不拉镜像也不启动服务"><a href="#先校验配置，不拉镜像也不启动服务" class="headerlink" title="先校验配置，不拉镜像也不启动服务"></a>先校验配置，不拉镜像也不启动服务</h2><p>在空目录新建 <code>compose.yaml</code>，只声明一个示例服务。这里的镜像名用于验证配置解析，不表示已确认该标签在目标机器可运行。</p>
+<div class="code-container" data-rel="Yaml"><figure class="iseeu highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="attr">services:</span></span><br><span class="line">  <span class="attr">probe:</span></span><br><span class="line">    <span class="attr">image:</span> <span class="string">mcr.microsoft.com/windows/nanoserver:ltsc2019</span></span><br><span class="line">    <span class="attr">command:</span> [<span class="string">&quot;cmd.exe&quot;</span>, <span class="string">&quot;/c&quot;</span>, <span class="string">&quot;echo compose-ok&quot;</span>]</span><br></pre></td></tr></table></figure></div>
 
-<h4 id="5-管理Docker-Compose服务"><a href="#5-管理Docker-Compose服务" class="headerlink" title="5. 管理Docker Compose服务"></a>5. 管理Docker Compose服务</h4><ol>
-<li>停止服务：</li>
-</ol>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose down</span><br></pre></td></tr></table></figure></div>
+<p>独立程序使用下面三条命令；若只有插件，将每行开头的 <code>docker-compose.exe</code> 换为 <code>docker compose</code>。</p>
+<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">docker<span class="literal">-compose</span>.exe <span class="operator">-f</span> compose.yaml config <span class="literal">--quiet</span></span><br><span class="line">docker<span class="literal">-compose</span>.exe <span class="operator">-f</span> compose.yaml config <span class="literal">--services</span></span><br><span class="line">docker<span class="literal">-compose</span>.exe <span class="operator">-f</span> compose.yaml config <span class="literal">--images</span></span><br></pre></td></tr></table></figure></div>
 
-<ol>
-<li>查看服务状态：</li>
-</ol>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose ps</span><br></pre></td></tr></table></figure></div>
-
-<h3 id="问题"><a href="#问题" class="headerlink" title="问题"></a>问题</h3><div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">PS C:\\Windows\\system32&gt; Invoke-WebRequest &quot;https://github.com/docker/compose/releases/download/1.29.2/docker-compose-Windows-x86\_64.exe&quot; -OutFile &quot;$Env:ProgramFiles\\docker\\docker-compose.exe&quot; Invoke-WebRequest : 未能找到路径“C:\\Program Files\\docker\\docker-compose.exe”的一部分。 所在位置 行:1 字符: 1 + Invoke-WebRequest &quot;https://github.com/docker/compose/releases/downloa ... + \~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~ + CategoryInfo : NotSpecified: (:) \[Invoke-WebRequest\], DirectoryNotFoundException + FullyQualifiedErrorId : System.IO.DirectoryNotFoundException,Microsoft.PowerShell.Commands.InvokeWebRequestCommand</span><br></pre></td></tr></table></figure></div>
-<p> <code>C:\Program Files\docker</code> 目录不存在。你需要先创建该目录，然后再下载 <code>docker-compose.exe</code>。以下是修正后的步骤：</p>
-<h4 id="1-创建目录"><a href="#1-创建目录" class="headerlink" title="1. 创建目录"></a>1. 创建目录</h4><ol>
-<li>打开PowerShell，以管理员身份运行以下命令创建 <code>docker</code> 目录：</li>
-</ol>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">New-Item -Path &quot;$Env:ProgramFiles\docker&quot; -ItemType Directory -Force</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="2-下载Docker-Compose"><a href="#2-下载Docker-Compose" class="headerlink" title="2. 下载Docker Compose"></a>2. 下载Docker Compose</h4><ol>
-<li>运行以下命令下载Docker Compose到新创建的目录：</li>
-</ol>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Invoke-WebRequest &quot;https://github.com/docker/compose/releases/download/1.29.2/docker-compose-Windows-x86_64.exe&quot; -OutFile &quot;$Env:ProgramFiles\docker\docker-compose.exe&quot;</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="3-添加Docker-Compose到系统路径（可选）"><a href="#3-添加Docker-Compose到系统路径（可选）" class="headerlink" title="3. 添加Docker Compose到系统路径（可选）"></a>3. 添加Docker Compose到系统路径（可选）</h4><ol>
-<li>确保Docker Compose可执行文件位于系统路径中。你可以手动添加，也可以通过PowerShell脚本自动添加。下面是自动添加的脚本：</li>
-</ol>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">$env:Path += &quot;;$Env:ProgramFiles\docker&quot;</span><br><span class="line">[Environment]::SetEnvironmentVariable(&quot;Path&quot;, $env:Path, [EnvironmentVariableTarget]::Machine)</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="4-验证安装"><a href="#4-验证安装" class="headerlink" title="4. 验证安装"></a>4. 验证安装</h4><ol>
-<li>在PowerShell中运行以下命令验证Docker Compose是否成功安装：</li>
-</ol>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose --version</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="5-使用Docker-Compose"><a href="#5-使用Docker-Compose" class="headerlink" title="5. 使用Docker Compose"></a>5. 使用Docker Compose</h4><ol>
-<li>创建一个<code>docker-compose.yml</code>文件。例如，以下是一个简单的<code>docker-compose.yml</code>示例：</li>
-</ol>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">version: &#x27;3.8&#x27;</span><br><span class="line"></span><br><span class="line">services:</span><br><span class="line">  web:</span><br><span class="line">    image: nginx</span><br><span class="line">    ports:</span><br><span class="line">      - &quot;80:80&quot;</span><br><span class="line">  db:</span><br><span class="line">    image: mysql:5.7</span><br><span class="line">    environment:</span><br><span class="line">      MYSQL_ROOT_PASSWORD: example</span><br></pre></td></tr></table></figure></div>
-
-<ol>
-<li>在包含<code>docker-compose.yml</code>文件的目录中，运行以下命令启动服务：</li>
-</ol>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose up -d</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="6-管理Docker-Compose服务"><a href="#6-管理Docker-Compose服务" class="headerlink" title="6. 管理Docker Compose服务"></a>6. 管理Docker Compose服务</h4><ol>
-<li>停止服务：</li>
-</ol>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose down</span><br></pre></td></tr></table></figure></div>
-
-<ol>
-<li>查看服务状态：</li>
-</ol>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker-compose ps</span><br></pre></td></tr></table></figure></div>
+<p><code>--quiet</code> 成功时不打印配置，用 <code>$LASTEXITCODE</code> 查看上一条命令的退出码。<code>--services</code> 应输出 <code>probe</code>，<code>--images</code> 应输出上面的镜像名。完整的 <a class="link"   target="_blank" rel="noopener" href="https://docs.docker.com/reference/cli/docker/compose/config/" >config 输出<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>可能包含插值后的环境配置，不要把含敏感信息的整份输出贴到工单。</p>
+<p>本次在 Windows 桌面环境中用 Docker CLI 29.5.3 和 Compose v5.1.4 检查，两种入口都能解析同一份文件。这只验证客户端行为，未在 Windows Server 上安装程序、连接目标 Engine、拉取镜像或启动容器。上线前仍需在匹配的测试机检查镜像与宿主机版本、服务退出状态及网络访问范围。若还要接入 HTTP 入口，请先分清<a href="/2024/07/18/%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2--nginx--%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91/">端口发布与 Nginx 反向代理</a>。</p>
 
 		</div>
 
@@ -584,7 +557,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2024-07-22 18:04:39
+                    :</strong> 2026-12-25 11:49:44
             </li>
         
         <li>
@@ -733,7 +706,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">Windows Server安装Docker Compose</div>
-		<ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Windows-Server%E5%AE%89%E8%A3%85Docker-Compose"><span class="nav-number">1.</span> <span class="nav-text">Windows Server安装Docker Compose</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E4%B8%8B%E8%BD%BDDocker-Compose"><span class="nav-number">1.1.</span> <span class="nav-text">1. 下载Docker Compose</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E6%B7%BB%E5%8A%A0Docker-Compose%E5%88%B0%E7%B3%BB%E7%BB%9F%E8%B7%AF%E5%BE%84"><span class="nav-number">1.2.</span> <span class="nav-text">2. 添加Docker Compose到系统路径</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E9%AA%8C%E8%AF%81%E5%AE%89%E8%A3%85"><span class="nav-number">1.3.</span> <span class="nav-text">3. 验证安装</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E4%BD%BF%E7%94%A8Docker-Compose"><span class="nav-number">1.4.</span> <span class="nav-text">4. 使用Docker Compose</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-%E7%AE%A1%E7%90%86Docker-Compose%E6%9C%8D%E5%8A%A1"><span class="nav-number">1.5.</span> <span class="nav-text">5. 管理Docker Compose服务</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%97%AE%E9%A2%98"><span class="nav-number">1.6.</span> <span class="nav-text">问题</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%88%9B%E5%BB%BA%E7%9B%AE%E5%BD%95"><span class="nav-number">1.6.1.</span> <span class="nav-text">1. 创建目录</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E4%B8%8B%E8%BD%BDDocker-Compose"><span class="nav-number">1.6.2.</span> <span class="nav-text">2. 下载Docker Compose</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E6%B7%BB%E5%8A%A0Docker-Compose%E5%88%B0%E7%B3%BB%E7%BB%9F%E8%B7%AF%E5%BE%84%EF%BC%88%E5%8F%AF%E9%80%89%EF%BC%89"><span class="nav-number">1.6.3.</span> <span class="nav-text">3. 添加Docker Compose到系统路径（可选）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E9%AA%8C%E8%AF%81%E5%AE%89%E8%A3%85"><span class="nav-number">1.6.4.</span> <span class="nav-text">4. 验证安装</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-%E4%BD%BF%E7%94%A8Docker-Compose"><span class="nav-number">1.6.5.</span> <span class="nav-text">5. 使用Docker Compose</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-%E7%AE%A1%E7%90%86Docker-Compose%E6%9C%8D%E5%8A%A1"><span class="nav-number">1.6.6.</span> <span class="nav-text">6. 管理Docker Compose服务</span></a></li></ol></li></ol></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%A3%80%E6%9F%A5%E7%8E%B0%E6%9C%89%E5%91%BD%E4%BB%A4%EF%BC%8C%E5%88%AB%E4%BB%8E%E8%BF%9E%E5%AD%97%E7%AC%A6%E7%8C%9C%E7%89%88%E6%9C%AC"><span class="nav-number">1.</span> <span class="nav-text">检查现有命令，别从连字符猜版本</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9C%A8-Windows-Server-%E4%B8%8A%E9%80%89%E6%8B%A9%E5%AE%89%E8%A3%85%E6%96%B9%E5%BC%8F"><span class="nav-number">2.</span> <span class="nav-text">在 Windows Server 上选择安装方式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E6%A0%A1%E9%AA%8C%E9%85%8D%E7%BD%AE%EF%BC%8C%E4%B8%8D%E6%8B%89%E9%95%9C%E5%83%8F%E4%B9%9F%E4%B8%8D%E5%90%AF%E5%8A%A8%E6%9C%8D%E5%8A%A1"><span class="nav-number">3.</span> <span class="nav-text">先校验配置，不拉镜像也不启动服务</span></a></li></ol>
 
 	</div>
 </div>
