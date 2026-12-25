@@ -58,3 +58,9 @@ S01 检查窗口：2026-12-25 10:15–10:17（UTC+8）。对应推送 `5333fac8`
 2026-12-25 11:43（UTC+8）复核 `1514b4f3`。GitHub Actions `gh run view 51718878962` 与 Vercel Production 部署 `8835840047` 均为 `success`。按[库存](content-inventory.csv)的原 permalink 访问 #13–#16，不跟随重定向，4/4 直接返回 200。
 
 四页 `.article-content` 非空文本、链接与图片地址的有序列表均与该提交的本地生产构建一致；description 与库存一致，canonical 自指，robots 为 `index,follow`，原地址均在正式 sitemap 中。仅确认页面发布，不代表搜索收录，也未补测 Conda 环境或 GPU。
+
+## C18-C22
+
+2026-12-25 12:06（UTC+8，Issue #21）复核 `45e6d556`。GitHub Actions `gh run view 51721591457` 与 Vercel Production 部署 `8836129261` 均为 `success`。按[库存](content-inventory.csv)的原 permalink 访问队列 #18–#22，不跟随重定向，5/5 直接返回 200。
+
+逐页比较 `.article-content` 的非空文本、链接和图片地址，顺序及内容均与本地生产构建一致。五页的 description 与库存一致、canonical 自指、robots 为 `index,follow`，原地址均在正式 sitemap 中。这是发布复核，不代表搜索收录、图片逐字节比对或 Windows Server 环境实测。
