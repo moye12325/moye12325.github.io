@@ -153,16 +153,16 @@
     
     
         
-        <meta name="description" content="从判断句子是否合乎语法到在段落中找答案，对照四类下游任务，理解 BERT 微调时怎样选择输出位置和预测目标。">
+        <meta name="description" content="从四种下游输出读懂 BERT 微调，用 SNLI 句对分类说明前提、假设、分段编码和三分类头，附不下载模型的 Python 自检。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="深度学习-李沐-第十四节-微调BERT">
 <meta property="og:url" content="https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-%E5%BE%AE%E8%B0%83BERT/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="从判断句子是否合乎语法到在段落中找答案，对照四类下游任务，理解 BERT 微调时怎样选择输出位置和预测目标。">
+<meta property="og:description" content="从四种下游输出读懂 BERT 微调，用 SNLI 句对分类说明前提、假设、分段编码和三分类头，附不下载模型的 Python 自检。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/922ca0274ba75c9e.jpg">
 <meta property="article:published_time" content="2022-08-16T07:00:46.000Z">
-<meta property="article:modified_time" content="2026-12-17T03:50:00.000Z">
+<meta property="article:modified_time" content="2026-12-25T05:42:18.000Z">
 <meta property="article:author" content="Moye">
 <meta property="article:tag" content="NLP">
 <meta property="article:tag" content="Transformer">
@@ -225,7 +225,7 @@
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
 <link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-%E5%BE%AE%E8%B0%83BERT/#webpage","name":"深度学习-李沐-第十四节-微调BERT","url":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-%E5%BE%AE%E8%B0%83BERT/","description":"从判断句子是否合乎语法到在段落中找答案，对照四类下游任务，理解 BERT 微调时怎样选择输出位置和预测目标。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-%E5%BE%AE%E8%B0%83BERT/#article","headline":"深度学习-李沐-第十四节-微调BERT","description":"从判断句子是否合乎语法到在段落中找答案，对照四类下游任务，理解 BERT 微调时怎样选择输出位置和预测目标。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-%E5%BE%AE%E8%B0%83BERT/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2022-08-16T07:00:46.000Z","dateModified":"2026-12-17T03:50:00.000Z","image":"https://www.kanes.top/images/share/922ca0274ba75c9e.jpg","keywords":"数据结构, Transformer, NLP, 深度学习","articleSection":"深度学习"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"深度学习","item":"https://www.kanes.top/categories/深度学习/"},{"@type":"ListItem","position":4,"name":"深度学习-李沐-第十四节-微调BERT","item":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-%E5%BE%AE%E8%B0%83BERT/"}]}]</script></head>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-%E5%BE%AE%E8%B0%83BERT/#webpage","name":"深度学习-李沐-第十四节-微调BERT","url":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-%E5%BE%AE%E8%B0%83BERT/","description":"从四种下游输出读懂 BERT 微调，用 SNLI 句对分类说明前提、假设、分段编码和三分类头，附不下载模型的 Python 自检。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-%E5%BE%AE%E8%B0%83BERT/#article","headline":"深度学习-李沐-第十四节-微调BERT","description":"从四种下游输出读懂 BERT 微调，用 SNLI 句对分类说明前提、假设、分段编码和三分类头，附不下载模型的 Python 自检。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-%E5%BE%AE%E8%B0%83BERT/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2022-08-16T07:00:46.000Z","dateModified":"2026-12-25T05:42:18.000Z","image":"https://www.kanes.top/images/share/922ca0274ba75c9e.jpg","keywords":"数据结构, Transformer, NLP, 深度学习","articleSection":"深度学习"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"深度学习","item":"https://www.kanes.top/categories/深度学习/"},{"@type":"ListItem","position":4,"name":"深度学习-李沐-第十四节-微调BERT","item":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-%E5%BE%AE%E8%B0%83BERT/"}]}]</script></head>
 
 
 
@@ -420,8 +420,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-17 11:50</span>
-            <span class="mobile">2026-12-17 11:50</span>
+            <span class="desktop">2026-12-25 13:42:18</span>
+            <span class="mobile">2026-12-25 13:42:18</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -502,55 +502,70 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h2 id="微调BERT"><a href="#微调BERT" class="headerlink" title="微调BERT"></a>微调BERT</h2><p>判断一句话是否合乎语法，只需要给整句一个标签。要从段落中找出“谁做了这件事”，却需要指出答案从哪个词开始、到哪个词结束。两种任务都能用 BERT 编码，区别首先在于要从哪些位置读取结果。</p>
-<ol>
-<li>一方面，在提出时，BERT改进了各种自然语言处理任务的技术水平。</li>
-<li>另一方面，原始BERT模型的两个版本分别带有1.1亿和3.4亿个参数。</li>
-<li>因此，当有足够的计算资源时，我们可以考虑为下游自然语言处理应用微调BERT。</li>
-</ol>
-<h3 id="单文本分类"><a href="#单文本分类" class="headerlink" title="单文本分类"></a>单文本分类</h3><p>单文本分类将单个文本序列作为输入，并输出其分类结果。<br>语言可接受性语料库（Corpus of Linguistic Acceptability，COLA）也是一个单文本分类的数据集，它的要求判断给定的句子在语法上是否可以接受。例如，“I should study.”是可以接受的，但是“I should studying.”不是可以接受的。<br><img  
+			<p>判断一句话是否合乎语法，只需要给整句一个标签。要从段落中找出“谁做了这件事”，却要指出答案从哪个位置开始、在哪个位置结束。微调 BERT 之前，先问清楚：<strong>一个样本要交几个答案，每个答案对应什么位置？</strong></p>
+<p>这是《动手学深度学习》的复习笔记。标题中的“第十四节”沿用本站旧笔记编号。本文核对的是中文在线版<a class="link"   target="_blank" rel="noopener" href="https://zh.d2l.ai/chapter_natural-language-processing-applications/finetuning-bert.html" >针对序列级和词元级应用微调 BERT<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>和<a class="link"   target="_blank" rel="noopener" href="https://zh.d2l.ai/chapter_natural-language-processing-applications/natural-language-inference-bert.html" >自然语言推断：微调 BERT<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>（2026-12-25 页面分别标为 19.6、19.7）。下文的四张图沿用旧笔记，句对自检是另写的教学示例。</p>
+<h2 id="四种任务分别读哪里"><a href="#四种任务分别读哪里" class="headerlink" title="四种任务分别读哪里"></a>四种任务分别读哪里</h2><p>设批量为 <code>B</code>，补齐后的序列长度为 <code>L</code>，隐藏维度为 <code>H</code>。编码器返回形状为 <code>[B, L, H]</code> 的表示。以下用 <code>C</code> 表示类别数，输出形状指送入损失函数前的分数，不是最终标签。</p>
+<h3 id="单文本分类"><a href="#单文本分类" class="headerlink" title="单文本分类"></a>单文本分类</h3><p>例如 CoLA 判断一个英语句子的语言可接受性。给整段文本一个标签，可取开头 <code>[CLS]</code> 位置的表示，经过池化变换和分类层，输出 <code>[B, C]</code>。即使输入句子很长，一个样本仍然只有一个分类目标。</p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/3bf5d020.png"
-                      alt="深度学习-李沐-第十四节-微调BER 配图 1"
+                      alt="单文本分类从首位置读取整段表示"
                 ></p>
-<p>BERT输入序列明确地表示单个文本和文本对，其中特殊分类标记<code>[CLS]</code>用于序列分类，而特殊分类标记<code>[SEP]</code>标记单个文本的结束或分隔成对文本。</p>
-<h3 id="文本对分类或回归"><a href="#文本对分类或回归" class="headerlink" title="文本对分类或回归"></a>文本对分类或回归</h3><p>以一对文本作为输入但输出连续值，语义文本相似度是一个流行的“文本对回归”任务。 这项任务评估句子的语义相似度。</p>
-<p>例如，在语义文本相似度基准数据集（Semantic Textual Similarity Benchmark）中，句子对的相似度得分是从0（无语义重叠）到5（语义等价）的分数区间</p>
-<p>我们的目标是预测这些分数。来自语义文本相似性基准数据集的样本包括（句子1，句子2，相似性得分）：</p>
-<ol>
-<li><p>“A plane is taking off.”（“一架飞机正在起飞。”），”An air plane is taking off.”（“一架飞机正在起飞。”），5.000分;</p>
-</li>
-<li><p>“A woman is eating something.”（“一个女人在吃东西。”），”A woman is eating meat.”（“一个女人在吃肉。”），3.000分;</p>
-</li>
-<li><p>“A woman is dancing.”（一个女人在跳舞。），”A man is talking.”（“一个人在说话。”），0.000分。<br><img  
+<h3 id="句对分类和回归"><a href="#句对分类和回归" class="headerlink" title="句对分类和回归"></a>句对分类和回归</h3><p>给出两段文本，不代表一定要预测两个标签。SNLI 判断前提和假设之间的关系，输出三个类别的分数 <code>[B, 3]</code>；STS-B 则给语义相似度打分，标签在 0 到 5 之间，可用回归头输出 <code>[B, 1]</code>，配合均方误差。同一输入结构，对应的目标和损失不同。</p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/cd8e4402.png"
-                      alt="深度学习-李沐-第十四节-微调BER 配图 2"
+                      alt="文本对共享编码器，用整对文本的表示预测一个结果"
                 ></p>
-</li>
-</ol>
-<p>对于文本对回归任务（如语义文本相似性），可以应用细微的更改，例如输出连续的标签值和使用均方损失：它们在回归中很常见。</p>
-<h3 id="文本标注"><a href="#文本标注" class="headerlink" title="文本标注"></a>文本标注</h3><p>词元级任务：比如文本标注（text tagging），其中每个词元都被分配了一个标签。在文本标注任务中，词性标注为每个单词分配词性标记（例如，形容词和限定词）。</p>
-<p>如，在Penn树库II标注集中，句子“John Smith‘s car is new”应该被标记为“NNP（名词，专有单数）NNP POS（所有格结尾）NN（名词，单数或质量）VB（动词，基本形式）JJ（形容词）”。</p>
+<h3 id="词元标注"><a href="#词元标注" class="headerlink" title="词元标注"></a>词元标注</h3><p>做词性标注时，需要给每个待标注位置预测类别，输出 <code>[B, L, C]</code>。当一个单词被切成多个子词时，要约定只监督第一个子词，还是把词级标签扩展到子词。特殊标记和填充位置通常不参与标注损失。</p>
 <p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/11bcf2f7.png"
-                      alt="深度学习-李沐-第十四节-微调BER 配图 3"
+                      alt="词元标注为不同位置分别给出类别分数"
                 ></p>
-<h3 id="问答"><a href="#问答" class="headerlink" title="问答"></a>问答</h3><p>词元级应用：问答反映阅读理解能力。</p>
-<p>例如，斯坦福问答数据集（Stanford Question Answering Dataset，SQuAD v1.1）由阅读段落和问题组成，其中每个问题的答案只是段落中的一段文本（文本片段）</p>
-<p>Some experts report that a mask’s efficacy is inconclusive.However,mask makers insist that their products,such as N95 respirator masks,can guard against the virus.”（“一些专家报告说面罩的功效是不确定的。然而，口罩制造商坚持他们的产品，如N95口罩，可以预防病毒。”）还有一个问题“Who say that N95 respirator masks can guard against the virus?”（“谁说N95口罩可以预防病毒？”）。答案应该是文章中的文本片段“mask makers”（“口罩制造商”）。因此，SQuAD v1.1的目标是在给定问题和段落的情况下预测段落中文本片段的开始和结束。</p>
+<h3 id="抽取式问答"><a href="#抽取式问答" class="headerlink" title="抽取式问答"></a>抽取式问答</h3><p>以 SQuAD v1.1 为例，答案是文档中的连续片段。假设文档是“小林在周五归还了地图”，问题是“谁归还了地图？”，期望截取“小林”。一种实现是输出两组 <code>[B, L]</code> 分数，分别对应起点和终点；解码时排除问题和填充位置，并保证起点不晚于终点。处理无答案问题还要另设规则。</p>
 <p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/57b30573.png"
-                      alt="深度学习-李沐-第十四节-微调BER 配图 4"
+                      alt="抽取式问答从文档区域预测答案起止位置"
                 ></p>
-<h3 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h3><p>对于序列级和词元级自然语言处理应用，BERT只需要最小的架构改变（额外的全连接层），如单个文本分类（例如，情感分析和测试语言可接受性）、文本对分类或回归（例如，自然语言推断和语义文本相似性）、文本标记（例如，词性标记）和问答。</p>
-<p>在下游应用的监督学习期间，额外层的参数是从零开始学习的，而预训练BERT模型中的所有参数都是微调的。</p>
+<h2 id="SNLI：一对句子对应一个标签"><a href="#SNLI：一对句子对应一个标签" class="headerlink" title="SNLI：一对句子对应一个标签"></a>SNLI：一对句子对应一个标签</h2><p><a class="link"   target="_blank" rel="noopener" href="https://aclanthology.org/D15-1075/" >SNLI 数据集论文<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>将自然语言推断写成三分类。下表是自拟中文例子，不是英文训练集原句。固定前提“有一只猫正在窗台上睡觉”，只替换假设：</p>
+<table>
+<thead>
+<tr>
+<th>假设</th>
+<th>关系</th>
+<th>判断依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>有动物在睡觉。</td>
+<td>蕴含（entailment）</td>
+<td>前提足以推出假设。</td>
+</tr>
+<tr>
+<td>这只猫此刻没有在睡觉。</td>
+<td>矛盾（contradiction）</td>
+<td>和前提对同一时刻的描述冲突。</td>
+</tr>
+<tr>
+<td>这只猫是黑色的。</td>
+<td>中立（neutral）</td>
+<td>前提没有提供颜色信息。</td>
+</tr>
+</tbody></table>
+<p>注意前提和假设有方向。“有动物在睡觉”不能推出“有一只猫正在窗台上睡觉”。训练、验证和推理时要保持两段的顺序和标签映射一致，不要用相似度替代推断关系。</p>
+<h2 id="先检查句对输入，不下载模型"><a href="#先检查句对输入，不下载模型" class="headerlink" title="先检查句对输入，不下载模型"></a>先检查句对输入，不下载模型</h2><p>在 D2L 示例里，前提和假设之间用分隔词元隔开。先给一个分类标记和两个分隔标记留出位置，再截断、补齐，记录有效长度。下面用字符串演示布局，超长时直接报错以显露边界；教材实现会截断较长的一侧。<code>[CLS]</code> 等是示意记法，实际运行必须用相应词表和分词器。</p>
+<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">pack</span>(<span class="params">premise, hypothesis, width</span>):</span><br><span class="line">    first = [<span class="string">&quot;[CLS]&quot;</span>, *premise, <span class="string">&quot;[SEP]&quot;</span>]</span><br><span class="line">    second = [*hypothesis, <span class="string">&quot;[SEP]&quot;</span>]</span><br><span class="line">    valid = <span class="built_in">len</span>(first) + <span class="built_in">len</span>(second)</span><br><span class="line">    <span class="keyword">if</span> valid &gt; width:</span><br><span class="line">        <span class="keyword">raise</span> ValueError(<span class="string">&quot;reserve three special tokens&quot;</span>)</span><br><span class="line">    pad = width - valid</span><br><span class="line">    tokens = first + second + [<span class="string">&quot;[PAD]&quot;</span>] * pad</span><br><span class="line">    segments = [<span class="number">0</span>] * <span class="built_in">len</span>(first) + [<span class="number">1</span>] * <span class="built_in">len</span>(second) + [<span class="number">0</span>] * pad</span><br><span class="line">    <span class="keyword">return</span> tokens, segments, valid</span><br><span class="line"></span><br><span class="line">p, h = [<span class="string">&quot;cats&quot;</span>, <span class="string">&quot;sleep&quot;</span>], [<span class="string">&quot;animals&quot;</span>, <span class="string">&quot;sleep&quot;</span>]</span><br><span class="line">tokens, segments, valid = pack(p, h, <span class="number">8</span>)</span><br><span class="line"><span class="keyword">assert</span> tokens == [<span class="string">&quot;[CLS]&quot;</span>, <span class="string">&quot;cats&quot;</span>, <span class="string">&quot;sleep&quot;</span>, <span class="string">&quot;[SEP]&quot;</span>,</span><br><span class="line">                  <span class="string">&quot;animals&quot;</span>, <span class="string">&quot;sleep&quot;</span>, <span class="string">&quot;[SEP]&quot;</span>, <span class="string">&quot;[PAD]&quot;</span>]</span><br><span class="line"><span class="keyword">assert</span> segments == [<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">1</span>, <span class="number">0</span>]</span><br><span class="line"><span class="keyword">assert</span> valid == <span class="number">7</span> <span class="keyword">and</span> <span class="built_in">len</span>(tokens) == <span class="built_in">len</span>(segments) == <span class="number">8</span></span><br><span class="line"><span class="keyword">assert</span> pack(p, h, <span class="number">7</span>)[<span class="number">0</span>] == tokens[:<span class="number">7</span>]</span><br><span class="line"><span class="keyword">try</span>:</span><br><span class="line">    pack(p, h, <span class="number">6</span>)</span><br><span class="line"><span class="keyword">except</span> ValueError <span class="keyword">as</span> exc:</span><br><span class="line">    <span class="keyword">assert</span> <span class="built_in">str</span>(exc) == <span class="string">&quot;reserve three special tokens&quot;</span></span><br><span class="line"><span class="keyword">else</span>:</span><br><span class="line">    <span class="keyword">raise</span> AssertionError(<span class="string">&quot;overflow not detected&quot;</span>)</span><br><span class="line"></span><br><span class="line">labels = (<span class="string">&quot;entailment&quot;</span>, <span class="string">&quot;contradiction&quot;</span>, <span class="string">&quot;neutral&quot;</span>)</span><br><span class="line">scores = [<span class="number">2.0</span>, -<span class="number">1.0</span>, <span class="number">0.5</span>]  <span class="comment"># 手造的单样本分数，不是模型输出</span></span><br><span class="line"><span class="keyword">assert</span> <span class="built_in">len</span>(scores) == <span class="built_in">len</span>(labels) == <span class="number">3</span></span><br><span class="line"><span class="built_in">print</span>(valid, labels[<span class="built_in">max</span>(<span class="built_in">range</span>(<span class="built_in">len</span>(scores)), key=scores.__getitem__)])</span><br></pre></td></tr></table></figure></div>
+
+<p>Python 3.12.10 下输出 <code>7 entailment</code>。有效长度 7 包括特殊标记但不包括填充。分段编号 <code>0</code> 也用于第一段，不能靠它区分填充；实际编码时还需要把词元转为 ID，并用有效长度或注意力掩码排除填充。示例的类别排列是显式约定，接入已有模型时应读取其标签映射。</p>
+<h2 id="真正微调时还差什么"><a href="#真正微调时还差什么" class="headerlink" title="真正微调时还差什么"></a>真正微调时还差什么</h2><p>D2L 的分类器取编码器的 <code>[:, 0, :]</code>，通过预训练模型的隐藏层变换，再接三分类输出层。对每一对前提和假设，用真实关系标签计算分类交叉熵。全量微调更新预训练参数和新分类头；若冻结编码器只训练分类头，就应单独说明训练设置。</p>
+<p>上面的自检只覆盖输入布局、长度边界与类别读取，没有加载权重、训练 SNLI 或评估准确率。做实验时应另记数据划分、模型与分词器版本、最大长度、冻结范围和评估指标。</p>
+<p>回到概念：<a href="/2022/08/16/NLP%E8%87%AA%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/">自监督学习与四种下游输出</a> · <a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-BERT_%20Bidirectional%20Encoder%20Representations%20from%20Transformers/">BERT 编码器和预训练</a>。</p>
 
 		</div>
 
@@ -565,7 +580,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-17 11:50:00
+                    :</strong> 2026-12-25 13:42:18
             </li>
         
         <li>
@@ -613,7 +628,7 @@
 
   <nav class="haru-more haru-neighbors" aria-label="专题导航">
     <h2><a href="/series/#deep-learning">跟李沐学深度学习 · 52 / 52</a></h2>
-    <a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E8%BD%AC%E7%BD%AE%E5%8D%B7%E7%A7%AF/">上一篇 · 深度学习-李沐-第十三节-转置卷积</a>
+    <a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E9%94%9A%E6%A1%86/">上一篇 · 深度学习-李沐-第十三节-锚框</a>
     
   </nav>
 
@@ -629,12 +644,12 @@
 		<div class="article-nav my-8 flex justify-between items-center px-2 sm:px-6 md:px-8">
 			
 			<div class="article-prev border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
-				<a class="prev" rel="prev" href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-BERT_%20Bidirectional%20Encoder%20Representations%20from%20Transformers/">
+				<a class="prev" rel="prev" href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%BA%8C%E8%8A%82-%E5%A4%9AGPU%E8%AE%AD%E7%BB%83/">
 					<span class="left arrow-icon flex justify-center items-center">
 						<i class="fa-solid fa-chevron-left"></i>
 					</span>
 					<span class="title flex justify-center items-center">
-						<span class="post-nav-title-item truncate max-w-48">BERT 双向编码器表示：上下文词向量与预训练任务</span>
+						<span class="post-nav-title-item truncate max-w-48">深度学习-李沐-第十二节-多GPU训练</span>
 						<span class="post-nav-item">上一篇</span>
 					</span>
 				</a>
@@ -720,7 +735,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">深度学习-李沐-第十四节-微调BERT</div>
-		<ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%BE%AE%E8%B0%83BERT"><span class="nav-number">1.</span> <span class="nav-text">微调BERT</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8D%95%E6%96%87%E6%9C%AC%E5%88%86%E7%B1%BB"><span class="nav-number">1.1.</span> <span class="nav-text">单文本分类</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%87%E6%9C%AC%E5%AF%B9%E5%88%86%E7%B1%BB%E6%88%96%E5%9B%9E%E5%BD%92"><span class="nav-number">1.2.</span> <span class="nav-text">文本对分类或回归</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%87%E6%9C%AC%E6%A0%87%E6%B3%A8"><span class="nav-number">1.3.</span> <span class="nav-text">文本标注</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%97%AE%E7%AD%94"><span class="nav-number">1.4.</span> <span class="nav-text">问答</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%8F%E7%BB%93"><span class="nav-number">1.5.</span> <span class="nav-text">小结</span></a></li></ol></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E7%A7%8D%E4%BB%BB%E5%8A%A1%E5%88%86%E5%88%AB%E8%AF%BB%E5%93%AA%E9%87%8C"><span class="nav-number">1.</span> <span class="nav-text">四种任务分别读哪里</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8D%95%E6%96%87%E6%9C%AC%E5%88%86%E7%B1%BB"><span class="nav-number">1.1.</span> <span class="nav-text">单文本分类</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%A5%E5%AF%B9%E5%88%86%E7%B1%BB%E5%92%8C%E5%9B%9E%E5%BD%92"><span class="nav-number">1.2.</span> <span class="nav-text">句对分类和回归</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%AF%8D%E5%85%83%E6%A0%87%E6%B3%A8"><span class="nav-number">1.3.</span> <span class="nav-text">词元标注</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8A%BD%E5%8F%96%E5%BC%8F%E9%97%AE%E7%AD%94"><span class="nav-number">1.4.</span> <span class="nav-text">抽取式问答</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#SNLI%EF%BC%9A%E4%B8%80%E5%AF%B9%E5%8F%A5%E5%AD%90%E5%AF%B9%E5%BA%94%E4%B8%80%E4%B8%AA%E6%A0%87%E7%AD%BE"><span class="nav-number">2.</span> <span class="nav-text">SNLI：一对句子对应一个标签</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E6%A3%80%E6%9F%A5%E5%8F%A5%E5%AF%B9%E8%BE%93%E5%85%A5%EF%BC%8C%E4%B8%8D%E4%B8%8B%E8%BD%BD%E6%A8%A1%E5%9E%8B"><span class="nav-number">3.</span> <span class="nav-text">先检查句对输入，不下载模型</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%9C%9F%E6%AD%A3%E5%BE%AE%E8%B0%83%E6%97%B6%E8%BF%98%E5%B7%AE%E4%BB%80%E4%B9%88"><span class="nav-number">4.</span> <span class="nav-text">真正微调时还差什么</span></a></li></ol>
 
 	</div>
 </div>

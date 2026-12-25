@@ -153,16 +153,16 @@
     
     
         
-        <meta name="description" content="残差网络 核心思想：每个附加层都应该更容易地包含原始函数作为其元素之一 残差块 ResNet沿用了VGG完整33的卷积层设计。 残差块里首先有2个有相同输出通道数的33卷积层。 每个卷积层后接一个批量规范化层和ReLU激活函数。 然后我们通过跨层数据通路，跳过这2个卷积运算，将输入直接加在最后的ReLU激活函数前。 这">
+        <meta name="description" content="从灰度图输入到十类输出，用 PyTorch 逐段检查 ResNet-18 风格网络的通道、下采样、全局平均池化和分类头。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="深度学习-李沐-第七节-Residual Networks">
 <meta property="og:url" content="https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-Residual%20Networks/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="残差网络 核心思想：每个附加层都应该更容易地包含原始函数作为其元素之一 残差块 ResNet沿用了VGG完整33的卷积层设计。 残差块里首先有2个有相同输出通道数的33卷积层。 每个卷积层后接一个批量规范化层和ReLU激活函数。 然后我们通过跨层数据通路，跳过这2个卷积运算，将输入直接加在最后的ReLU激活函数前。 这">
+<meta property="og:description" content="从灰度图输入到十类输出，用 PyTorch 逐段检查 ResNet-18 风格网络的通道、下采样、全局平均池化和分类头。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/6ea9007bae9f0cdd.jpg">
 <meta property="article:published_time" content="2022-08-16T07:00:46.000Z">
-<meta property="article:modified_time" content="2022-08-16T07:00:46.000Z">
+<meta property="article:modified_time" content="2026-12-25T05:52:40.000Z">
 <meta property="article:author" content="Moye">
 <meta property="article:tag" content="PyTorch">
 <meta property="article:tag" content="Python">
@@ -224,7 +224,7 @@
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
 <link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-Residual%20Networks/#webpage","name":"深度学习-李沐-第七节-Residual Networks","url":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-Residual%20Networks/","description":"残差网络 核心思想：每个附加层都应该更容易地包含原始函数作为其元素之一 残差块 ResNet沿用了VGG完整33的卷积层设计。 残差块里首先有2个有相同输出通道数的33卷积层。 每个卷积层后接一个批量规范化层和ReLU激活函数。 然后我们通过跨层数据通路，跳过这2个卷积运算，将输入直接加在最后的ReLU激活函数前。 这","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-Residual%20Networks/#article","headline":"深度学习-李沐-第七节-Residual Networks","description":"残差网络 核心思想：每个附加层都应该更容易地包含原始函数作为其元素之一 残差块 ResNet沿用了VGG完整33的卷积层设计。 残差块里首先有2个有相同输出通道数的33卷积层。 每个卷积层后接一个批量规范化层和ReLU激活函数。 然后我们通过跨层数据通路，跳过这2个卷积运算，将输入直接加在最后的ReLU激活函数前。 这","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-Residual%20Networks/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2022-08-16T07:00:46.000Z","dateModified":"2022-08-16T07:00:46.000Z","image":"https://www.kanes.top/images/share/6ea9007bae9f0cdd.jpg","keywords":"Python, PyTorch, 深度学习","articleSection":"深度学习"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"深度学习","item":"https://www.kanes.top/categories/深度学习/"},{"@type":"ListItem","position":4,"name":"深度学习-李沐-第七节-Residual Networks","item":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-Residual%20Networks/"}]}]</script></head>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-Residual%20Networks/#webpage","name":"深度学习-李沐-第七节-Residual Networks","url":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-Residual%20Networks/","description":"从灰度图输入到十类输出，用 PyTorch 逐段检查 ResNet-18 风格网络的通道、下采样、全局平均池化和分类头。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-Residual%20Networks/#article","headline":"深度学习-李沐-第七节-Residual Networks","description":"从灰度图输入到十类输出，用 PyTorch 逐段检查 ResNet-18 风格网络的通道、下采样、全局平均池化和分类头。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-Residual%20Networks/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2022-08-16T07:00:46.000Z","dateModified":"2026-12-25T05:52:40.000Z","image":"https://www.kanes.top/images/share/6ea9007bae9f0cdd.jpg","keywords":"Python, PyTorch, 深度学习","articleSection":"深度学习"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"深度学习","item":"https://www.kanes.top/categories/深度学习/"},{"@type":"ListItem","position":4,"name":"深度学习-李沐-第七节-Residual Networks","item":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-Residual%20Networks/"}]}]</script></head>
 
 
 
@@ -417,6 +417,13 @@
         <span class="hover-info">创建</span>
     </span>
     
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-25 13:52:40</span>
+            <span class="mobile">2026-12-25 13:52:40</span>
+            <span class="hover-info">更新</span>
+        </span>
+    
 
     
         <span class="article-categories article-meta-item">
@@ -490,29 +497,75 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h2 id="残差网络"><a href="#残差网络" class="headerlink" title="残差网络"></a>残差网络</h2><p>核心思想：每个附加层都应该更容易地包含原始函数作为其元素之一</p>
-<h3 id="残差块"><a href="#残差块" class="headerlink" title="残差块"></a>残差块</h3><p><img  
+			<p>为什么输入图像从 96×96 换成 224×224，最后一个全连接层的输入仍然是 512？关键在于最后的特征图有 512 个通道，而全局平均池化把每个通道压成了一个数。下面把一张图从入口跟到分类头。</p>
+<p>这是《动手学深度学习》<a class="link"   target="_blank" rel="noopener" href="https://zh.d2l.ai/chapter_convolutional-modern/resnet.html" >残差网络<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>一节的整网复习笔记。单个块的加法与投影请先看<a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-ResNet/">残差块的四组形状实验</a>。本例沿用课程中的单通道输入和十分类设置，参考<a class="link"   target="_blank" rel="noopener" href="https://arxiv.org/abs/1512.03385" >原论文表 1<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>的四阶段布局，不是带预训练权重的 ImageNet 模型。</p>
+<h2 id="四个阶段怎么接"><a href="#四个阶段怎么接" class="headerlink" title="四个阶段怎么接"></a>四个阶段怎么接</h2><p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/d3fc3ad6.png"
-                      alt="深度学习-李沐-第七节-Residu 配图 1"
+                      alt="通道或空间分辨率改变时，快捷路径也需调整形状"
                 ></p>
-<p>ResNet沿用了VGG完整3<em>3的卷积层设计。 残差块里首先有2个有相同输出通道数的3</em>3卷积层。 每个卷积层后接一个批量规范化层和ReLU激活函数。 然后我们通过跨层数据通路，跳过这2个卷积运算，将输入直接加在最后的ReLU激活函数前。 这样的设计要求2个卷积层的输出与输入形状一样，从而使它们可以相加。 如果想改变通道数，就需要引入一个额外的1*1卷积层来将输入变换成需要的形状后再做相加运算。</p>
-<p>残差块实现代码：</p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"><span class="keyword">from</span> torch <span class="keyword">import</span> nn</span><br><span class="line"><span class="keyword">from</span> torch.nn <span class="keyword">import</span> functional <span class="keyword">as</span> F</span><br><span class="line"><span class="keyword">from</span> d2l <span class="keyword">import</span> torch <span class="keyword">as</span> d2l</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">class</span> <span class="title class_">Residual</span>(nn.Module):  <span class="comment"># @save</span></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">__init__</span>(<span class="params">self, input_channels, num_channels,</span></span><br><span class="line"><span class="params">                 use_1x1conv=<span class="literal">False</span>, strides=<span class="number">1</span></span>):</span><br><span class="line">        <span class="built_in">super</span>().__init__()</span><br><span class="line">        <span class="variable language_">self</span>.conv1 = nn.Conv2d(input_channels, num_channels,</span><br><span class="line">                               kernel_size=<span class="number">3</span>, padding=<span class="number">1</span>, stride=strides)</span><br><span class="line">        <span class="variable language_">self</span>.conv2 = nn.Conv2d(num_channels, num_channels,</span><br><span class="line">                               kernel_size=<span class="number">3</span>, padding=<span class="number">1</span>)</span><br><span class="line">        <span class="keyword">if</span> use_1x1conv:</span><br><span class="line">            <span class="variable language_">self</span>.conv3 = nn.Conv2d(input_channels, num_channels,</span><br><span class="line">                                   kernel_size=<span class="number">1</span>, stride=strides)</span><br><span class="line">        <span class="keyword">else</span>:</span><br><span class="line">            <span class="variable language_">self</span>.conv3 = <span class="literal">None</span></span><br><span class="line">        <span class="variable language_">self</span>.bn1 = nn.BatchNorm2d(num_channels)</span><br><span class="line">        <span class="variable language_">self</span>.bn2 = nn.BatchNorm2d(num_channels)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">def</span> <span class="title function_">forward</span>(<span class="params">self, X</span>):</span><br><span class="line">        Y = F.relu(<span class="variable language_">self</span>.bn1(<span class="variable language_">self</span>.conv1(X)))</span><br><span class="line">        Y = <span class="variable language_">self</span>.bn2(<span class="variable language_">self</span>.conv2(Y))</span><br><span class="line">        <span class="keyword">if</span> <span class="variable language_">self</span>.conv3:</span><br><span class="line">            X = <span class="variable language_">self</span>.conv3(X)</span><br><span class="line">        Y += X</span><br><span class="line">        <span class="keyword">return</span> F.relu(Y)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 输入和输出形状一致的情况。</span></span><br><span class="line">blk = Residual(<span class="number">3</span>, <span class="number">3</span>)</span><br><span class="line">X = torch.rand(<span class="number">4</span>, <span class="number">3</span>, <span class="number">6</span>, <span class="number">6</span>)</span><br><span class="line">Y = blk(X)</span><br><span class="line"><span class="built_in">print</span>(Y.shape)</span><br><span class="line"><span class="comment"># 输出结果：torch.Size([4, 3, 6, 6])</span></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="comment"># 增加输出通道数的同时，减半输出的高和宽。</span></span><br><span class="line">blk = Residual(<span class="number">3</span>, <span class="number">6</span>, use_1x1conv=<span class="literal">True</span>, strides=<span class="number">2</span>)</span><br><span class="line"><span class="built_in">print</span>(blk(X).shape)</span><br><span class="line"><span class="comment"># 输出结果：torch.Size([4, 6, 3, 3])</span></span><br><span class="line"></span><br></pre></td></tr></table></figure></div>
+<p>入口先用 7×7、步幅 2 的卷积，再接批量规范化、ReLU 和步幅 2 的最大池化。四个阶段各放两个基本块。第一阶段保留入口的通道数与分辨率；其余阶段只让第一个块下采样，第二个块保持形状。</p>
+<table>
+<thead>
+<tr>
+<th>经过的位置</th>
+<th align="right">输出通道</th>
+<th>96×96 输入的空间形状</th>
+<th>224×224 输入的空间形状</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>入口</td>
+<td align="right">64</td>
+<td>24×24</td>
+<td>56×56</td>
+</tr>
+<tr>
+<td>第一阶段</td>
+<td align="right">64</td>
+<td>24×24</td>
+<td>56×56</td>
+</tr>
+<tr>
+<td>第二阶段</td>
+<td align="right">128</td>
+<td>12×12</td>
+<td>28×28</td>
+</tr>
+<tr>
+<td>第三阶段</td>
+<td align="right">256</td>
+<td>6×6</td>
+<td>14×14</td>
+</tr>
+<tr>
+<td>第四阶段</td>
+<td align="right">512</td>
+<td>3×3</td>
+<td>7×7</td>
+</tr>
+<tr>
+<td>全局平均池化</td>
+<td align="right">512</td>
+<td>1×1</td>
+<td>1×1</td>
+</tr>
+</tbody></table>
+<p>按主路径计数，入口卷积 1 层、八个基本块各 2 层卷积、最后的分类层 1 层，共 18 层。这里不把投影支路的卷积计入主路径深度。</p>
+<h2 id="在-CPU-上逐段检查"><a href="#在-CPU-上逐段检查" class="headerlink" title="在 CPU 上逐段检查"></a>在 CPU 上逐段检查</h2><p>把上一篇的完整 Python 示例保存为 <code>block_demo.py</code>，在同一目录新建 <code>net_demo.py</code>，内容如下。前者的四个测试位于 <code>if __name__ == &quot;__main__&quot;</code> 下，导入 <code>Block</code> 时不会执行。运行 <code>python net_demo.py</code> 即可，不需要 <code>d2l</code> 包、数据集或模型权重。</p>
+<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> torch</span><br><span class="line"><span class="keyword">from</span> torch <span class="keyword">import</span> nn</span><br><span class="line"><span class="keyword">from</span> block_demo <span class="keyword">import</span> Block</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">stage</span>(<span class="params">cin, cout, stride</span>):</span><br><span class="line">    <span class="keyword">return</span> nn.Sequential(Block(cin, cout, stride), Block(cout, cout))</span><br><span class="line"></span><br><span class="line">net = nn.Sequential(</span><br><span class="line">    nn.Sequential(</span><br><span class="line">        nn.Conv2d(<span class="number">1</span>, <span class="number">64</span>, <span class="number">7</span>, stride=<span class="number">2</span>, padding=<span class="number">3</span>, bias=<span class="literal">False</span>),</span><br><span class="line">        nn.BatchNorm2d(<span class="number">64</span>), nn.ReLU(),</span><br><span class="line">        nn.MaxPool2d(<span class="number">3</span>, stride=<span class="number">2</span>, padding=<span class="number">1</span>),</span><br><span class="line">    ),</span><br><span class="line">    stage(<span class="number">64</span>, <span class="number">64</span>, <span class="number">1</span>),</span><br><span class="line">    stage(<span class="number">64</span>, <span class="number">128</span>, <span class="number">2</span>),</span><br><span class="line">    stage(<span class="number">128</span>, <span class="number">256</span>, <span class="number">2</span>),</span><br><span class="line">    stage(<span class="number">256</span>, <span class="number">512</span>, <span class="number">2</span>),</span><br><span class="line">    nn.AdaptiveAvgPool2d((<span class="number">1</span>, <span class="number">1</span>)),</span><br><span class="line">    nn.Flatten(),</span><br><span class="line">    nn.Linear(<span class="number">512</span>, <span class="number">10</span>),</span><br><span class="line">).<span class="built_in">eval</span>()</span><br><span class="line"></span><br><span class="line"><span class="keyword">with</span> torch.no_grad():</span><br><span class="line">    <span class="keyword">for</span> size, sides <span class="keyword">in</span> [(<span class="number">96</span>, [<span class="number">24</span>, <span class="number">24</span>, <span class="number">12</span>, <span class="number">6</span>, <span class="number">3</span>, <span class="number">1</span>]),</span><br><span class="line">                        (<span class="number">224</span>, [<span class="number">56</span>, <span class="number">56</span>, <span class="number">28</span>, <span class="number">14</span>, <span class="number">7</span>, <span class="number">1</span>])]:</span><br><span class="line">        x = torch.zeros(<span class="number">2</span>, <span class="number">1</span>, size, size)</span><br><span class="line">        expected = [(<span class="number">2</span>, c, s, s) <span class="keyword">for</span> c, s <span class="keyword">in</span></span><br><span class="line">                    <span class="built_in">zip</span>([<span class="number">64</span>, <span class="number">64</span>, <span class="number">128</span>, <span class="number">256</span>, <span class="number">512</span>, <span class="number">512</span>], sides)]</span><br><span class="line">        expected.extend([(<span class="number">2</span>, <span class="number">512</span>), (<span class="number">2</span>, <span class="number">10</span>)])</span><br><span class="line">        <span class="keyword">for</span> layer, shape <span class="keyword">in</span> <span class="built_in">zip</span>(net, expected, strict=<span class="literal">True</span>):</span><br><span class="line">            x = layer(x)</span><br><span class="line">            <span class="keyword">assert</span> <span class="built_in">tuple</span>(x.shape) == shape, (layer, x.shape, shape)</span><br><span class="line">        <span class="built_in">print</span>(size, <span class="built_in">tuple</span>(x.shape))</span><br></pre></td></tr></table></figure></div>
 
-<h3 id="ResNet模型"><a href="#ResNet模型" class="headerlink" title="ResNet模型"></a>ResNet模型</h3><p>ResNet的前两层跟之前介绍的GoogLeNet中的一样： 在输出通道数为64、步幅为2的7<em>7卷积层后，接步幅为2的3</em>3的最大汇聚层。 不同之处在于ResNet每个卷积层后增加了批量规范化层。</p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">b1 = nn.Sequential(nn.Conv2d(<span class="number">1</span>, <span class="number">64</span>, kernel_size=<span class="number">7</span>, stride=<span class="number">2</span>, padding=<span class="number">3</span>),</span><br><span class="line">                   nn.BatchNorm2d(<span class="number">64</span>), nn.ReLU(),</span><br><span class="line">                   nn.MaxPool2d(kernel_size=<span class="number">3</span>, stride=<span class="number">2</span>, padding=<span class="number">1</span>))</span><br></pre></td></tr></table></figure></div>
+<p>Windows、Python 3.12.10、PyTorch 2.16.0+cpu 实测输出：</p>
+<div class="code-container" data-rel="Text"><figure class="iseeu highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">96 (2, 10)</span><br><span class="line">224 (2, 10)</span><br></pre></td></tr></table></figure></div>
 
-<p>GoogLeNet在后面接了4个由Inception块组成的模块。 ResNet则使用4个由残差块组成的模块，每个模块使用若干个同样输出通道数的残差块。 第一个模块的通道数同输入通道数一致。 由于之前已经使用了步幅为2的最大汇聚层，所以无须减小高和宽。 之后的每个模块在第一个残差块里将上一个模块的通道数翻倍，并将高和宽减半。</p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">resnet_block</span>(<span class="params">input_channels, num_channels, num_residuals,</span></span><br><span class="line"><span class="params">                 first_block=<span class="literal">False</span></span>):</span><br><span class="line">    blk = []</span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(num_residuals):</span><br><span class="line">        <span class="keyword">if</span> i == <span class="number">0</span> <span class="keyword">and</span> <span class="keyword">not</span> first_block:</span><br><span class="line">            blk.append(Residual(input_channels, num_channels,</span><br><span class="line">                                use_1x1conv=<span class="literal">True</span>, strides=<span class="number">2</span>))</span><br><span class="line">        <span class="keyword">else</span>:</span><br><span class="line">            blk.append(Residual(num_channels, num_channels))</span><br><span class="line">    <span class="keyword">return</span> blk</span><br><span class="line">    </span><br><span class="line">  </span><br><span class="line"><span class="comment"># ( 每个模块使用2个残差块  )</span></span><br><span class="line">b2 = nn.Sequential(*resnet_block(<span class="number">64</span>, <span class="number">64</span>, <span class="number">2</span>, first_block=<span class="literal">True</span>))</span><br><span class="line">b3 = nn.Sequential(*resnet_block(<span class="number">64</span>, <span class="number">128</span>, <span class="number">2</span>))</span><br><span class="line">b4 = nn.Sequential(*resnet_block(<span class="number">128</span>, <span class="number">256</span>, <span class="number">2</span>))</span><br><span class="line">b5 = nn.Sequential(*resnet_block(<span class="number">256</span>, <span class="number">512</span>, <span class="number">2</span>))</span><br><span class="line"></span><br><span class="line"><span class="comment"># (在ResNet中加入全局平均汇聚层，以及全连接层输出。)</span></span><br><span class="line">net = nn.Sequential(b1, b2, b3, b4, b5,</span><br><span class="line">                    nn.AdaptiveAvgPool2d((<span class="number">1</span>,<span class="number">1</span>)),</span><br><span class="line">                    nn.Flatten(), nn.Linear(<span class="number">512</span>, <span class="number">10</span>))</span><br></pre></td></tr></table></figure></div>
-
-<h3 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h3><ul>
-<li>学习嵌套函数（nested function）是训练神经网络的理想情况。在深层神经网络中，学习另一层作为恒等映射（identity function）较容易（尽管这是一个极端情况）。</li>
-<li>残差映射可以更容易地学习同一函数，例如将权重层中的参数近似为零。</li>
-<li>利用残差块（residual blocks）可以训练出一个有效的深层神经网络：输入可以通过层间的残余连接更快地向前传播。</li>
-<li>残差网络（ResNet）对随后的深层神经网络设计产生了深远影响。</li>
+<p>每个样本有 10 个未归一化的类别分数，首维的 2 是批量大小。零输入与随机初始化只能验证网络连接和形状，不能衡量分类能力。</p>
+<h2 id="哪一层先出错"><a href="#哪一层先出错" class="headerlink" title="哪一层先出错"></a>哪一层先出错</h2><ul>
+<li><strong>入口报通道不匹配</strong>：这里的 <code>1</code> 表示灰度图。如果数据是 RGB，先核对张量是否按批量、通道、高、宽排列，再决定是否把首层改成接收 3 个通道。</li>
+<li><strong>阶段内的加法出错</strong>：检查该阶段第一个块是否同时调整了主路径和快捷路径的步幅与通道。第二个块不要重复下采样。</li>
+<li><strong>最后一层矩阵维度不符</strong>：如果跳过全局平均池化就展平，96×96 的输入会得到 <code>512 × 3 × 3 = 4608</code> 个特征，而不是 512。不要只为当前图像大小写死全连接层。</li>
 </ul>
+<p>延伸阅读：<a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%85%AD%E8%8A%82-%E6%B1%87%E8%81%9A%E5%B1%82%E4%B8%8E%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9CLeNet/">汇聚层与 LeNet</a>。</p>
 
 		</div>
 
@@ -527,7 +580,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2022-08-16 15:00:46
+                    :</strong> 2026-12-25 13:52:40
             </li>
         
         <li>
@@ -678,7 +731,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">深度学习-李沐-第七节-Residual Networks</div>
-		<ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E6%AE%8B%E5%B7%AE%E7%BD%91%E7%BB%9C"><span class="nav-number">1.</span> <span class="nav-text">残差网络</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AE%8B%E5%B7%AE%E5%9D%97"><span class="nav-number">1.1.</span> <span class="nav-text">残差块</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#ResNet%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.2.</span> <span class="nav-text">ResNet模型</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B0%8F%E7%BB%93"><span class="nav-number">1.3.</span> <span class="nav-text">小结</span></a></li></ol></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E4%B8%AA%E9%98%B6%E6%AE%B5%E6%80%8E%E4%B9%88%E6%8E%A5"><span class="nav-number">1.</span> <span class="nav-text">四个阶段怎么接</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9C%A8-CPU-%E4%B8%8A%E9%80%90%E6%AE%B5%E6%A3%80%E6%9F%A5"><span class="nav-number">2.</span> <span class="nav-text">在 CPU 上逐段检查</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%93%AA%E4%B8%80%E5%B1%82%E5%85%88%E5%87%BA%E9%94%99"><span class="nav-number">3.</span> <span class="nav-text">哪一层先出错</span></a></li></ol>
 
 	</div>
 </div>
