@@ -12,7 +12,7 @@
     "server": "hexo server",
     "migrate": "node scripts/migrate-drafts.js",
     "vercel-build": "npm run clean && npm run build",
-    "test": "node --test tools/haru/content.test.js tools/seo/content-inventory.test.js",
+    "test": "node --test tools/haru/content.test.js tools/seo/content-inventory.test.js tools/haru/analytics.test.js",
     "check": "node tools/haru/check.js"
   },
   "hexo": {

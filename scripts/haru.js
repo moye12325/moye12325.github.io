@@ -4,12 +4,11 @@ const path = require('node:path');
 const paginate = require('hexo-pagination');
 const { library, indexXML, searchRows, feed, summary, metadataSummary, isDaily, isPublic, essay, tagGuides, listingMeta, articleHeadings } = require('../tools/haru/content');
 const { icons, cards, cardPath } = require('../tools/haru/assets');
+const { analyticsSnippet } = require('../tools/haru/analytics');
 const layout = path.join(hexo.base_dir, 'themes/haru/layout');
 const theme = path.join(hexo.base_dir, 'node_modules/hexo-theme-redefine/layout');
 // The hosted script tracks initial loads and Swup history changes automatically.
-const vercelAnalyticsSnippet = process.env.VERCEL_ENV === 'production'
-  ? '<script defer src="/_vercel/insights/script.js"></script>'
-  : '';
+const vercelAnalyticsSnippet = analyticsSnippet();
 let catalog;
 
 // Production URLs were created on UTC builders. Only give the permalink
