@@ -153,16 +153,16 @@
     
     
         
-        <meta name="description" content="在Python开发中经常遇到ModuleNotFoundError，明明文件就在那里,Python就是找不到。原因很简单:Python只在sys.path列出的路径中查找模块,你的项目目录不在这个列表里。">
+        <meta name="description" content="Python 报 ModuleNotFoundError，先定位解释器和包来源，再用两个虚拟环境对比 .pth、可编辑安装和普通安装，排查本机正常而容器导入失败的问题。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Python模块导入报错-.pth到生产环境">
 <meta property="og:url" content="https://www.kanes.top/2025/11/24/Python%E6%A8%A1%E5%9D%97%E5%AF%BC%E5%85%A5%E6%8A%A5%E9%94%99-.pth%E5%88%B0%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="在Python开发中经常遇到ModuleNotFoundError，明明文件就在那里,Python就是找不到。原因很简单:Python只在sys.path列出的路径中查找模块,你的项目目录不在这个列表里。">
+<meta property="og:description" content="Python 报 ModuleNotFoundError，先定位解释器和包来源，再用两个虚拟环境对比 .pth、可编辑安装和普通安装，排查本机正常而容器导入失败的问题。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/1546b6d949d91b7a.jpg">
 <meta property="article:published_time" content="2025-11-24T16:00:00.000Z">
-<meta property="article:modified_time" content="2025-11-24T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-25T03:06:19.000Z">
 <meta property="article:author" content="Moye">
 <meta property="article:tag" content="Docker">
 <meta property="article:tag" content="Python">
@@ -225,7 +225,7 @@
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
 <link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2025/11/24/Python%E6%A8%A1%E5%9D%97%E5%AF%BC%E5%85%A5%E6%8A%A5%E9%94%99-.pth%E5%88%B0%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83/#webpage","name":"Python模块导入报错-.pth到生产环境","url":"https://www.kanes.top/2025/11/24/Python%E6%A8%A1%E5%9D%97%E5%AF%BC%E5%85%A5%E6%8A%A5%E9%94%99-.pth%E5%88%B0%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83/","description":"在Python开发中经常遇到ModuleNotFoundError，明明文件就在那里,Python就是找不到。原因很简单:Python只在sys.path列出的路径中查找模块,你的项目目录不在这个列表里。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2025/11/24/Python%E6%A8%A1%E5%9D%97%E5%AF%BC%E5%85%A5%E6%8A%A5%E9%94%99-.pth%E5%88%B0%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83/#article","headline":"Python模块导入报错-.pth到生产环境","description":"在Python开发中经常遇到ModuleNotFoundError，明明文件就在那里,Python就是找不到。原因很简单:Python只在sys.path列出的路径中查找模块,你的项目目录不在这个列表里。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2025/11/24/Python%E6%A8%A1%E5%9D%97%E5%AF%BC%E5%85%A5%E6%8A%A5%E9%94%99-.pth%E5%88%B0%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2025-11-24T16:00:00.000Z","dateModified":"2025-11-24T16:00:00.000Z","image":"https://www.kanes.top/images/share/1546b6d949d91b7a.jpg","keywords":"Python, 测试, Docker, 部署","articleSection":"Python开发"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"Python开发","item":"https://www.kanes.top/categories/Python开发/"},{"@type":"ListItem","position":4,"name":"Python模块导入报错-.pth到生产环境","item":"https://www.kanes.top/2025/11/24/Python%E6%A8%A1%E5%9D%97%E5%AF%BC%E5%85%A5%E6%8A%A5%E9%94%99-.pth%E5%88%B0%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83/"}]}]</script></head>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2025/11/24/Python%E6%A8%A1%E5%9D%97%E5%AF%BC%E5%85%A5%E6%8A%A5%E9%94%99-.pth%E5%88%B0%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83/#webpage","name":"Python模块导入报错-.pth到生产环境","url":"https://www.kanes.top/2025/11/24/Python%E6%A8%A1%E5%9D%97%E5%AF%BC%E5%85%A5%E6%8A%A5%E9%94%99-.pth%E5%88%B0%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83/","description":"Python 报 ModuleNotFoundError，先定位解释器和包来源，再用两个虚拟环境对比 .pth、可编辑安装和普通安装，排查本机正常而容器导入失败的问题。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2025/11/24/Python%E6%A8%A1%E5%9D%97%E5%AF%BC%E5%85%A5%E6%8A%A5%E9%94%99-.pth%E5%88%B0%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83/#article","headline":"Python模块导入报错-.pth到生产环境","description":"Python 报 ModuleNotFoundError，先定位解释器和包来源，再用两个虚拟环境对比 .pth、可编辑安装和普通安装，排查本机正常而容器导入失败的问题。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2025/11/24/Python%E6%A8%A1%E5%9D%97%E5%AF%BC%E5%85%A5%E6%8A%A5%E9%94%99-.pth%E5%88%B0%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2025-11-24T16:00:00.000Z","dateModified":"2026-12-25T03:06:19.000Z","image":"https://www.kanes.top/images/share/1546b6d949d91b7a.jpg","keywords":"Python, 测试, Docker, 部署","articleSection":"Python开发"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"Python开发","item":"https://www.kanes.top/categories/Python开发/"},{"@type":"ListItem","position":4,"name":"Python模块导入报错-.pth到生产环境","item":"https://www.kanes.top/2025/11/24/Python%E6%A8%A1%E5%9D%97%E5%AF%BC%E5%85%A5%E6%8A%A5%E9%94%99-.pth%E5%88%B0%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83/"}]}]</script></head>
 
 
 
@@ -418,6 +418,13 @@
         <span class="hover-info">创建</span>
     </span>
     
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-25 11:06:19</span>
+            <span class="mobile">2026-12-25 11:06:19</span>
+            <span class="hover-info">更新</span>
+        </span>
+    
 
     
         <span class="article-categories article-meta-item">
@@ -495,70 +502,61 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h2 id="问题的起点：找不到模块"><a href="#问题的起点：找不到模块" class="headerlink" title="问题的起点：找不到模块"></a>问题的起点：找不到模块</h2><p>在Python开发中经常遇到<code>ModuleNotFoundError</code>，明明文件就在那里,Python就是找不到。原因很简单:Python只在<code>sys.path</code>列出的路径中查找模块,你的项目目录不在这个列表里。</p>
-<h2 id="pth：开发环境的快速解决方案"><a href="#pth：开发环境的快速解决方案" class="headerlink" title=".pth：开发环境的快速解决方案"></a>.pth：开发环境的快速解决方案</h2><p>.pth文件提供了一个优雅的解决方式。Python启动时会自动读取site-packages目录下的.pth文件，把里面列出的路径加到<code>sys.path</code>中。</p>
-<h3 id="具体操作"><a href="#具体操作" class="headerlink" title="具体操作"></a>具体操作</h3><p>找到conda环境的site-packages：</p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> site</span><br><span class="line"><span class="built_in">print</span>(site.getsitepackages())</span><br></pre></td></tr></table></figure></div>
+			<p>同一份代码，IDE 里能导入，换到命令行或容器里就报 <code>ModuleNotFoundError</code>。我先看两件事：<strong>运行程序的是哪个 Python？它实际上从哪里加载了包？</strong> 在项目目录里能跑，不代表包装对了。</p>
+<h2 id="先找出缺的是谁"><a href="#先找出缺的是谁" class="headerlink" title="先找出缺的是谁"></a>先找出缺的是谁</h2><p>假设报错是 <code>No module named &#39;moye_demo&#39;</code>。在报错的环境和工作目录中运行下面几条命令。IDE 里则用相同的运行配置打印 <code>sys.executable</code> 和 <code>sys.path</code>，不要拿另一个终端的结果代替。</p>
+<div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">python -c <span class="string">&quot;import sys; print(sys.executable); print(*sys.path, sep=&#x27;\n&#x27;)&quot;</span></span><br><span class="line">python -m pip --version</span><br><span class="line">python -m pip show moye-demo</span><br><span class="line">python -c <span class="string">&quot;from importlib.util import find_spec; print(find_spec(&#x27;moye_demo&#x27;))&quot;</span></span><br></pre></td></tr></table></figure></div>
 
-<p>创建一个.pth文件（比如<code>my_project.pth</code>），每行写一个路径：</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">/home/username/my_project/src</span><br><span class="line">/home/username/another_project</span><br></pre></td></tr></table></figure></div>
-
-<p>重启Python后这些路径就自动加载了。不需要在代码里写<code>sys.path.append()</code>，也不需要设置环境变量。</p>
-<h3 id="为什么这么方便"><a href="#为什么这么方便" class="headerlink" title="为什么这么方便"></a>为什么这么方便</h3><p>假设你的项目结构是这样：</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">my_project/</span><br><span class="line">├── src/</span><br><span class="line">│   ├── module_a/</span><br><span class="line">│   └── module_b/</span><br><span class="line">└── tests/</span><br></pre></td></tr></table></figure></div>
-
-<p>配置好.pth后，在任何地方都能直接<code>from module_a import utils</code>，非常直观。</p>
-<h2 id="问题来了：什么是生产环境"><a href="#问题来了：什么是生产环境" class="headerlink" title="问题来了：什么是生产环境"></a>问题来了：什么是生产环境</h2><p>很多人搞不清开发环境和生产环境的区别。简单说：</p>
 <ul>
-<li><strong>开发环境</strong>：你写代码的地方，只有你自己用，可以随便折腾</li>
-<li><strong>生产环境</strong>：真实用户访问的系统，淘宝的服务器、微信的后台，必须稳定可靠</li>
+<li><code>python -m pip</code> 使用当前解释器的 pip。如果解释器不对，先切换虚拟环境，再安装。用 Conda 的话，先<a href="/2024/07/22/conda%E5%B8%B8%E8%A7%81%E5%91%BD%E4%BB%A4/">检查环境列表和激活状态</a>。</li>
+<li><code>pip show</code> 查的是发行包名，<code>find_spec</code> 查的是导入名。例子里分别是 <code>moye-demo</code> 和 <code>moye_demo</code>，其他项目不一定只差一个连字符。</li>
+<li><code>find_spec</code> 返回 <code>None</code> 表示当前找不到这个顶层包；如果指向意外的同名文件，先查路径遮蔽。如果回溯最后缺的是包内部导入的另一个依赖，要查那个依赖，别一直重装外层包。</li>
 </ul>
-<p>就像厨师试菜（开发）和餐厅营业（生产）的区别。</p>
-<h2 id="pth在生产环境的致命问题"><a href="#pth在生产环境的致命问题" class="headerlink" title=".pth在生产环境的致命问题"></a>.pth在生产环境的致命问题</h2><h3 id="环境不一致"><a href="#环境不一致" class="headerlink" title="环境不一致"></a>环境不一致</h3><p>你在本地配了.pth，代码能跑。但部署到服务器上，忘记配置.pth了，代码直接报错。更糟的是，你有10台服务器，每台都要手动配置，漏了一台就出问题。</p>
-<h3 id="依赖不透明"><a href="#依赖不透明" class="headerlink" title="依赖不透明"></a>依赖不透明</h3><p>别人拿到你的代码和<code>requirements.txt</code>，安装完依赖后运行，发现还是报错找不到模块。因为.pth配置的路径根本不在<code>requirements.txt</code>里，他们完全不知道还需要配置什么。</p>
-<h3 id="容器化部署崩溃"><a href="#容器化部署崩溃" class="headerlink" title="容器化部署崩溃"></a>容器化部署崩溃</h3><p>现在很多项目用Docker部署。你在Dockerfile里写好了：</p>
-<div class="code-container" data-rel="Dockerfile"><figure class="iseeu highlight dockerfile"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">COPY</span><span class="language-bash"> . /app</span></span><br><span class="line"><span class="keyword">RUN</span><span class="language-bash"> pip install -r requirements.txt</span></span><br></pre></td></tr></table></figure></div>
+<h2 id="为什么加了-pth-就能跑"><a href="#为什么加了-pth-就能跑" class="headerlink" title="为什么加了 .pth 就能跑"></a>为什么加了 .pth 就能跑</h2><p>正常启动时，Python 的 <a class="link"   target="_blank" rel="noopener" href="https://docs.python.org/3.12/library/site.html" >site 模块<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>会处理特定站点目录中的 <code>.pth</code> 文件。普通路径行指向现有位置时，才会将其加入搜索路径；相对路径以所在站点目录为基准，不是以你运行命令的目录为基准。<code>python -S</code> 会跳过自动加载 <code>site</code>，并非每个进程都会读到这份配置。</p>
+<p>如果包在 <code>project/src/moye_demo/</code> 下，要让解释器找到 <code>moye_demo</code>，搜索路径里应该有 <code>project/src</code>，不是 <code>project/src/moye_demo</code>。把本机的绝对路径写进 <code>.pth</code> 后，另一台机器上若没有这个目录，这行就不会生效。</p>
+<p>还有一个容易忽略的区别：<code>.pth</code> 可以包含启动时执行的 <code>import</code> 行，不要复制来源不明的文件。反过来，<strong>看到 <code>.pth</code> 也不要一律删除</strong>。<a class="link"   target="_blank" rel="noopener" href="https://setuptools.pypa.io/en/latest/userguide/development_mode.html" >setuptools 的可编辑安装<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>本身就可能生成它。</p>
+<h2 id="用两个环境验证安装方式"><a href="#用两个环境验证安装方式" class="headerlink" title="用两个环境验证安装方式"></a>用两个环境验证安装方式</h2><p>下面是一个不依赖第三方运行库的最小项目，采用 PyPA 的 <a class="link"   target="_blank" rel="noopener" href="https://packaging.python.org/en/latest/discussions/src-layout-vs-flat-layout/" >src 目录布局<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>。在空目录里创建这两个文件：</p>
+<div class="code-container" data-rel="Text"><figure class="iseeu highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">project/</span><br><span class="line">├── pyproject.toml</span><br><span class="line">└── src/</span><br><span class="line">    └── moye_demo/</span><br><span class="line">        └── __init__.py</span><br></pre></td></tr></table></figure></div>
 
-<p>但.pth指向的是<code>/home/username/my_project</code>，这个路径在容器里根本不存在，代码直接挂掉。</p>
-<h3 id="路径硬编码"><a href="#路径硬编码" class="headerlink" title="路径硬编码"></a>路径硬编码</h3><p>开发机路径是<code>/home/zhangsan/projects</code>，测试服务器是<code>/opt/apps</code>，生产服务器是<code>/var/www</code>。每个环境都要单独配置.pth，维护成本极高。</p>
-<p>这些问题的本质是：.pth把路径配置从代码层面移到了系统层面，但没有任何版本控制和管理机制。</p>
-<h2 id="正确的解决方案"><a href="#正确的解决方案" class="headerlink" title="正确的解决方案"></a>正确的解决方案</h2><p>那不用.pth的话，难道要大规模修改代码吗？其实不用。</p>
-<h3 id="可编辑安装：零改动的标准方案"><a href="#可编辑安装：零改动的标准方案" class="headerlink" title="可编辑安装：零改动的标准方案"></a>可编辑安装：零改动的标准方案</h3><p>在项目根目录创建一个<code>setup.py</code>：</p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> setuptools <span class="keyword">import</span> setup, find_packages</span><br><span class="line"></span><br><span class="line">setup(</span><br><span class="line">    name=<span class="string">&quot;my_project&quot;</span>,</span><br><span class="line">    version=<span class="string">&quot;0.1.0&quot;</span>,</span><br><span class="line">    packages=find_packages(),</span><br><span class="line">)</span><br></pre></td></tr></table></figure></div>
+<p><code>src/moye_demo/__init__.py</code> 只写一行 <code>VALUE = 1</code>。参照 <a class="link"   target="_blank" rel="noopener" href="https://packaging.python.org/en/latest/tutorials/packaging-projects/" >PyPA 打包教程<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>写 <code>pyproject.toml</code>：</p>
+<div class="code-container" data-rel="Toml"><figure class="iseeu highlight toml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[build-system]</span></span><br><span class="line"><span class="attr">requires</span> = [<span class="string">&quot;setuptools&gt;=77&quot;</span>]</span><br><span class="line"><span class="attr">build-backend</span> = <span class="string">&quot;setuptools.build_meta&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="section">[project]</span></span><br><span class="line"><span class="attr">name</span> = <span class="string">&quot;moye-demo&quot;</span></span><br><span class="line"><span class="attr">version</span> = <span class="string">&quot;0.1.0&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="section">[tool.setuptools.packages.find]</span></span><br><span class="line"><span class="attr">where</span> = [<span class="string">&quot;src&quot;</span>]</span><br></pre></td></tr></table></figure></div>
 
-<p>然后执行：</p>
-<div class="code-container" data-rel="Bash"><figure class="iseeu highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">pip install -e .</span><br></pre></td></tr></table></figure></div>
+<p>进入 <code>project</code>，在两个全新的虚拟环境中分别安装。这里用 Windows PowerShell，不依赖当前激活状态；Linux 或 macOS 把两个 <code>Scripts/python.exe</code> 换成 <code>bin/python</code>，创建环境时使用对应的 Python 3 解释器。构建需要能从可信源取得 <code>setuptools</code>。</p>
+<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">python <span class="literal">-m</span> venv ../dev</span><br><span class="line">python <span class="literal">-m</span> venv ../prod</span><br><span class="line">../dev/Scripts/python.exe <span class="literal">-m</span> pip install <span class="literal">-e</span> .</span><br><span class="line">../prod/Scripts/python.exe <span class="literal">-m</span> pip install .</span><br></pre></td></tr></table></figure></div>
 
-<p>就这样，完成了。代码一行不用改，导入方式完全不变。</p>
-<p><code>-e</code>是editable的意思，修改代码后不需要重新安装，效果和.pth一模一样。区别是它走的是标准的Python包安装机制，不是搞一个本地配置文件。</p>
-<h3 id="为什么这样更好"><a href="#为什么这样更好" class="headerlink" title="为什么这样更好"></a>为什么这样更好</h3><p>当你需要部署到生产环境时，把<code>pip install -e .</code>改成<code>pip install .</code>就行了，会把代码正式安装到Python环境中。或者直接上传到私有PyPI服务器，其他服务器用<code>pip install my_project</code>统一安装。</p>
-<p>整个过程可以写进CI&#x2F;CD流程，可以做版本管理，可以回滚到任意版本。</p>
-<h3 id="如果项目结构特殊"><a href="#如果项目结构特殊" class="headerlink" title="如果项目结构特殊"></a>如果项目结构特殊</h3><p>代码在src目录下：</p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">setup(</span><br><span class="line">    name=<span class="string">&quot;my_project&quot;</span>,</span><br><span class="line">    version=<span class="string">&quot;0.1.0&quot;</span>,</span><br><span class="line">    package_dir=&#123;<span class="string">&#x27;&#x27;</span>: <span class="string">&#x27;src&#x27;</span>&#125;,</span><br><span class="line">    packages=find_packages(where=<span class="string">&#x27;src&#x27;</span>),</span><br><span class="line">)</span><br></pre></td></tr></table></figure></div>
+<p>两次安装完成后，把源码改成 <code>VALUE = 22</code>，再到 <code>project</code> 的上一级目录运行：</p>
+<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">./dev/Scripts/python.exe <span class="literal">-I</span> <span class="literal">-c</span> <span class="string">&quot;import moye_demo as m; print(m.__file__, m.VALUE)&quot;</span></span><br><span class="line">./prod/Scripts/python.exe <span class="literal">-I</span> <span class="literal">-c</span> <span class="string">&quot;import moye_demo as m; print(m.__file__, m.VALUE)&quot;</span></span><br></pre></td></tr></table></figure></div>
 
-<p>多个分散的模块：</p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">setup(</span><br><span class="line">    name=<span class="string">&quot;my_project&quot;</span>,</span><br><span class="line">    version=<span class="string">&quot;0.1.0&quot;</span>,</span><br><span class="line">    packages=[<span class="string">&#x27;module_a&#x27;</span>, <span class="string">&#x27;module_b&#x27;</span>],</span><br><span class="line">    package_dir=&#123;</span><br><span class="line">        <span class="string">&#x27;module_a&#x27;</span>: <span class="string">&#x27;src/module_a&#x27;</span>,</span><br><span class="line">        <span class="string">&#x27;module_b&#x27;</span>: <span class="string">&#x27;lib/module_b&#x27;</span>,</span><br><span class="line">    &#125;</span><br><span class="line">)</span><br></pre></td></tr></table></figure></div>
+<p><code>-I</code> 用来排除当前目录和用户环境等干扰。2026-12-25 用 Windows、CPython 3.12.10、pip 25.0.1、setuptools 84.2.1 得到的结果如下：</p>
+<table>
+<thead>
+<tr>
+<th>检查项</th>
+<th>可编辑安装 <code>-e .</code></th>
+<th>普通安装 <code>.</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加载位置</td>
+<td>项目的 <code>src/moye_demo</code></td>
+<td>环境的 <code>Lib/site-packages/moye_demo</code></td>
+</tr>
+<tr>
+<td>修改源码后，新进程读到的值</td>
+<td>22</td>
+<td>1</td>
+</tr>
+<tr>
+<td>临时移走项目目录后</td>
+<td>找不到包</td>
+<td>仍能导入，值为 1</td>
+</tr>
+</tbody></table>
+<p>这次只有开发环境生成了 <code>__editable__</code> 开头的 <code>.pth</code>。不同构建后端的实现可能不同；可编辑安装也不保证所有修改立刻生效，改了入口点、版本等元数据需要重新安装，编译扩展可能要重新构建。具体见 <a class="link"   target="_blank" rel="noopener" href="https://pip.pypa.io/en/stable/topics/local-project-installs/" >pip 的本地项目安装说明<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>。</p>
+<h2 id="部署时，别让工作目录替安装兜底"><a href="#部署时，别让工作目录替安装兜底" class="headerlink" title="部署时，别让工作目录替安装兜底"></a>部署时，别让工作目录替安装兜底</h2><p>只执行 <code>pip install -r requirements.txt</code> 不一定会装上项目本身，取决于清单里有没有它。对上面的示例，下面是一份最小 Dockerfile，构建上下文是 <code>project</code> 目录。它刻意切到另一个目录再检查导入：</p>
+<div class="code-container" data-rel="Dockerfile"><figure class="iseeu highlight dockerfile"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">FROM</span> python:<span class="number">3.12</span>-slim</span><br><span class="line"><span class="keyword">WORKDIR</span><span class="language-bash"> /build</span></span><br><span class="line"><span class="keyword">COPY</span><span class="language-bash"> pyproject.toml ./</span></span><br><span class="line"><span class="keyword">COPY</span><span class="language-bash"> src/ ./src/</span></span><br><span class="line"><span class="keyword">RUN</span><span class="language-bash"> python -m pip install .</span></span><br><span class="line"><span class="keyword">WORKDIR</span><span class="language-bash"> /app</span></span><br><span class="line"><span class="keyword">RUN</span><span class="language-bash"> python -I -c <span class="string">&quot;import moye_demo; print(moye_demo.__file__)&quot;</span></span></span><br></pre></td></tr></table></figure></div>
 
-<p><code>setup.py</code>的配置非常灵活，基本能适配任何项目结构。</p>
-<h3 id="现代化的pyproject-toml"><a href="#现代化的pyproject-toml" class="headerlink" title="现代化的pyproject.toml"></a>现代化的pyproject.toml</h3><p>如果不想用<code>setup.py</code>，可以用更现代的<code>pyproject.toml</code>：</p>
-<div class="code-container" data-rel="Toml"><figure class="iseeu highlight toml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="section">[build-system]</span></span><br><span class="line"><span class="attr">requires</span> = [<span class="string">&quot;setuptools&quot;</span>, <span class="string">&quot;wheel&quot;</span>]</span><br><span class="line"><span class="attr">build-backend</span> = <span class="string">&quot;setuptools.build_meta&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="section">[project]</span></span><br><span class="line"><span class="attr">name</span> = <span class="string">&quot;my_project&quot;</span></span><br><span class="line"><span class="attr">version</span> = <span class="string">&quot;0.1.0&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="section">[tool.setuptools.packages.find]</span></span><br><span class="line"><span class="attr">where</span> = [<span class="string">&quot;src&quot;</span>]</span><br></pre></td></tr></table></figure></div>
-
-<p>安装方式完全一样：<code>pip install -e .</code></p>
-<h3 id="实在不想动结构"><a href="#实在不想动结构" class="headerlink" title="实在不想动结构"></a>实在不想动结构</h3><p>如果项目很混乱，暂时不想整理，可以在入口脚本加几行：</p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> sys</span><br><span class="line"><span class="keyword">from</span> pathlib <span class="keyword">import</span> Path</span><br><span class="line"></span><br><span class="line">sys.path.insert(<span class="number">0</span>, <span class="built_in">str</span>(Path(__file__).parent / <span class="string">&#x27;src&#x27;</span>))</span><br><span class="line"></span><br><span class="line"><span class="comment"># 后面正常写业务代码</span></span><br><span class="line"><span class="keyword">from</span> module_a <span class="keyword">import</span> utils</span><br></pre></td></tr></table></figure></div>
-
-<p>虽然不够优雅，但至少把路径配置放回了代码里，可以进版本控制。</p>
-<h2 id="三分钟迁移指南"><a href="#三分钟迁移指南" class="headerlink" title="三分钟迁移指南"></a>三分钟迁移指南</h2><p>你现在的项目用着.pth，想改成标准方式：</p>
-<ol>
-<li>在项目根目录创建<code>setup.py</code>（5行代码）</li>
-<li>运行<code>pip install -e .</code></li>
-<li>删除.pth文件</li>
-</ol>
-<p>完成。代码不用动一个字。</p>
-<h2 id="什么时候该用哪个方案"><a href="#什么时候该用哪个方案" class="headerlink" title="什么时候该用哪个方案"></a>什么时候该用哪个方案</h2><p>开发阶段，自己一个人写代码，用.pth完全没问题，方便快捷。</p>
-<p>但凡涉及到多人协作、部署上线、容器化，就应该用标准的包安装方式。因为这不是你一个人的事，需要保证团队里任何人拿到代码都能正常运行。</p>
-<p>.pth是个人配置，<code>pip install -e .</code>是项目标准。前者只在你的机器上生效，后者在任何机器上都能复现。</p>
-<p>最关键的是：这两者的使用体验几乎一样，从开发到生产只需要把<code>-e</code>参数去掉，为什么不用更规范的方式呢？</p>
+<p>按 <a class="link"   target="_blank" rel="noopener" href="https://docs.docker.com/reference/dockerfile/" >Dockerfile 的 COPY 和 WORKDIR 规则<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>，目标是镜像内的路径，不会沿用开发机上的虚拟环境。如果实际项目声明了 README、包数据等构建输入，也要复制进去。多阶段构建还要在<strong>最终运行阶段</strong>安装构建好的包并检查导入。这里演示的是路径关系，不是完整生产镜像；本次 Docker 引擎不可用，未实建镜像。</p>
+<p>从手写 <code>.pth</code> 迁移时，先在干净环境里完成上述导入检查和项目测试，再备份并停用自己添加的路径配置，重启解释器复查。工具生成的文件交给对应工具管理。更多环境检查见<a href="/guides/dev-environment/">开发环境排错指南</a>。</p>
 
 		</div>
 
@@ -573,7 +571,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2025-11-25 00:00:00
+                    :</strong> 2026-12-25 11:06:19
             </li>
         
         <li>
@@ -722,7 +720,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">Python模块导入报错-.pth到生产环境</div>
-		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%97%AE%E9%A2%98%E7%9A%84%E8%B5%B7%E7%82%B9%EF%BC%9A%E6%89%BE%E4%B8%8D%E5%88%B0%E6%A8%A1%E5%9D%97"><span class="nav-number">1.</span> <span class="nav-text">问题的起点：找不到模块</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#pth%EF%BC%9A%E5%BC%80%E5%8F%91%E7%8E%AF%E5%A2%83%E7%9A%84%E5%BF%AB%E9%80%9F%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88"><span class="nav-number">2.</span> <span class="nav-text">.pth：开发环境的快速解决方案</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%85%B7%E4%BD%93%E6%93%8D%E4%BD%9C"><span class="nav-number">2.1.</span> <span class="nav-text">具体操作</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E4%B9%88%E6%96%B9%E4%BE%BF"><span class="nav-number">2.2.</span> <span class="nav-text">为什么这么方便</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%97%AE%E9%A2%98%E6%9D%A5%E4%BA%86%EF%BC%9A%E4%BB%80%E4%B9%88%E6%98%AF%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83"><span class="nav-number">3.</span> <span class="nav-text">问题来了：什么是生产环境</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#pth%E5%9C%A8%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83%E7%9A%84%E8%87%B4%E5%91%BD%E9%97%AE%E9%A2%98"><span class="nav-number">4.</span> <span class="nav-text">.pth在生产环境的致命问题</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%8E%AF%E5%A2%83%E4%B8%8D%E4%B8%80%E8%87%B4"><span class="nav-number">4.1.</span> <span class="nav-text">环境不一致</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BE%9D%E8%B5%96%E4%B8%8D%E9%80%8F%E6%98%8E"><span class="nav-number">4.2.</span> <span class="nav-text">依赖不透明</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%B9%E5%99%A8%E5%8C%96%E9%83%A8%E7%BD%B2%E5%B4%A9%E6%BA%83"><span class="nav-number">4.3.</span> <span class="nav-text">容器化部署崩溃</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%B7%AF%E5%BE%84%E7%A1%AC%E7%BC%96%E7%A0%81"><span class="nav-number">4.4.</span> <span class="nav-text">路径硬编码</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%AD%A3%E7%A1%AE%E7%9A%84%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88"><span class="nav-number">5.</span> <span class="nav-text">正确的解决方案</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%8F%AF%E7%BC%96%E8%BE%91%E5%AE%89%E8%A3%85%EF%BC%9A%E9%9B%B6%E6%94%B9%E5%8A%A8%E7%9A%84%E6%A0%87%E5%87%86%E6%96%B9%E6%A1%88"><span class="nav-number">5.1.</span> <span class="nav-text">可编辑安装：零改动的标准方案</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E8%BF%99%E6%A0%B7%E6%9B%B4%E5%A5%BD"><span class="nav-number">5.2.</span> <span class="nav-text">为什么这样更好</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A6%82%E6%9E%9C%E9%A1%B9%E7%9B%AE%E7%BB%93%E6%9E%84%E7%89%B9%E6%AE%8A"><span class="nav-number">5.3.</span> <span class="nav-text">如果项目结构特殊</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%8E%B0%E4%BB%A3%E5%8C%96%E7%9A%84pyproject-toml"><span class="nav-number">5.4.</span> <span class="nav-text">现代化的pyproject.toml</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9E%E5%9C%A8%E4%B8%8D%E6%83%B3%E5%8A%A8%E7%BB%93%E6%9E%84"><span class="nav-number">5.5.</span> <span class="nav-text">实在不想动结构</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E5%88%86%E9%92%9F%E8%BF%81%E7%A7%BB%E6%8C%87%E5%8D%97"><span class="nav-number">6.</span> <span class="nav-text">三分钟迁移指南</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E8%AF%A5%E7%94%A8%E5%93%AA%E4%B8%AA%E6%96%B9%E6%A1%88"><span class="nav-number">7.</span> <span class="nav-text">什么时候该用哪个方案</span></a></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E6%89%BE%E5%87%BA%E7%BC%BA%E7%9A%84%E6%98%AF%E8%B0%81"><span class="nav-number">1.</span> <span class="nav-text">先找出缺的是谁</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%8A%A0%E4%BA%86-pth-%E5%B0%B1%E8%83%BD%E8%B7%91"><span class="nav-number">2.</span> <span class="nav-text">为什么加了 .pth 就能跑</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%94%A8%E4%B8%A4%E4%B8%AA%E7%8E%AF%E5%A2%83%E9%AA%8C%E8%AF%81%E5%AE%89%E8%A3%85%E6%96%B9%E5%BC%8F"><span class="nav-number">3.</span> <span class="nav-text">用两个环境验证安装方式</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%83%A8%E7%BD%B2%E6%97%B6%EF%BC%8C%E5%88%AB%E8%AE%A9%E5%B7%A5%E4%BD%9C%E7%9B%AE%E5%BD%95%E6%9B%BF%E5%AE%89%E8%A3%85%E5%85%9C%E5%BA%95"><span class="nav-number">4.</span> <span class="nav-text">部署时，别让工作目录替安装兜底</span></a></li></ol>
 
 	</div>
 </div>
