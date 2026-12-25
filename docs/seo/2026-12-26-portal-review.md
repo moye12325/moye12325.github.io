@@ -42,3 +42,9 @@
 - `hexo-theme-redefine/layout/pages/page-template.ejs` 在无 `pageData` 时先输出 `page.title`，再渲染 `page.content`。[本站模板扩展](../../scripts/haru.js)对专题沿用该分支；Markdown 首行标题随正文再输出一次。
 - [构建检查](../../tools/haru/check.js)已有三篇链接和回链断言；单 H1 检查匹配归档、`blog/`、`topics/` 和年份文章，不含 `guides/`。这解释了为什么构建通过仍会看到重复标题。
 - 最小方案：先为这一页单独断言仅一个 H1、旧 `#开发环境与-Git-排错指南` 定位仍有效。仅对该专题省略模板的额外标题，保留带原锚点的正文标题；不直接编辑依赖、不用全局 CSS 隐藏。验证原链接、站内跳转、两端布局、三篇双向链接和其他普通页标题，并运行 Node 22 测试与生产构建。此处为方案，不代表修复已上线。
+
+## G06
+
+2026-12-26，#69。原工作区的 pnpm 安装缺主题依赖 `js-yaml`，未覆盖本机安装。以下均以独立目录、锁文件 `npm ci`、Node 22.22.3、`VERCEL_ENV=production` 验证。修复前 [check.js](../../tools/haru/check.js) 新检查单独失败，原始 HTML 两个 H1。仅在 [Haru 扩展](../../scripts/haru.js) 匹配专题路径，跳过 Redefine 额外标题，保留 Markdown H1 与 `#开发环境与-Git-排错指南`。
+
+`npm test` 17/17，`npm run vercel-build` 通过（571 页，含三篇互链检查）。Chrome 158 使用本地构建静态响应，不向正式站发请求。1440×900、390×844 触控模拟：带原锚点直达、VS Code 文章正文进入，均只有一个可见 H1，ID 未变；再到 WSL2 成功。未改文章、URL、索引或线上站点。
