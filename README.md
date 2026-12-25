@@ -13,7 +13,7 @@
 
 ## 📖 简介
 
-这是 moye12325 的个人技术博客，专注于 Python、全栈开发实战经验、编程技巧分享与深入的技术解析。
+这是 Moye 的个人主页、技术博客与开源项目入口，记录 Python、AI 工程实践、开发问题排查和个人成长。
 
 **站点入口**：[光波主页](https://www.kanes.top/) · [樱花博客](https://www.kanes.top/blog/)
 
@@ -98,7 +98,7 @@ git push origin main
 
 ### Vercel 构建与部署
 
-博客主域名 `www.kanes.top` 通过阿里云 DNS 的默认 CNAME 直接指向 Vercel。更换目标时以 Vercel 项目 Domains 中给出的值为准。电信、联通、移动线路不再单独指向腾讯云 CDN。GitHub Pages 保留独立部署，主域名不经它回源。
+**单线正式站（维护者于 2026-12-26 确认）**：博客主域名 `www.kanes.top` 通过阿里云 DNS 的默认 CNAME 直接指向 Vercel。更换目标时以 Vercel 项目 Domains 中给出的值为准。电信、联通、移动线路不再单独指向腾讯云 CDN。GitHub Pages 保留独立部署，主域名不经它回源。
 
 ```bash
 npm run vercel-build
@@ -110,7 +110,7 @@ npm run vercel-build
 
 ### 访问统计
 
-博客页脚的访客数、访问量和文章阅读量由 Vercount 提供。光波主页不展示计数。Vercel 生产构建（`VERCEL_ENV=production`）还会在主页和博客中加载 Web Analytics，在 Vercel 项目后台查看流量。脚本自动跟踪页面切换，Swup 不再手动上报。普通本地构建、预览部署和 GitHub Pages 不加载该脚本。
+博客页脚的访客数、访问量和文章阅读量由 Vercount 提供。光波主页不展示计数。Vercel 生产构建（`VERCEL_ENV=production`）还会在主页和博客中加载 Web Analytics，在 Vercel 项目后台查看流量。脚本自动跟踪页面切换，Swup 不再手动上报。普通本地构建、预览部署和 GitHub Pages 不加载该脚本。Pages 的脚本差异不能推断主站漏报。[公开抽查与读者路径](docs/seo/2026-12-26-portal-review.md)只验证入口；真实 PV 需普通浏览器与授权后台汇总对照。
 
 ### 搜索收录与旧链接
 
@@ -324,7 +324,7 @@ npm run migrate
 4. 部署到 `gh-pages` 分支
 5. GitHub Pages 自动发布
 
-查看部署状态: [Actions](../../actions)
+查看部署状态: [Actions](https://github.com/moye12325/moye12325.github.io/actions)
 
 ## 📜 许可证
 
