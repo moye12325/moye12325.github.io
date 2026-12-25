@@ -153,12 +153,12 @@
     
     
         
-        <meta name="description" content="博客 · 第 19 页，本页收录《深度学习-李沐-第十三节-转置卷积》、《深度学习-李沐-第十二节-参数服务器-分布式计算》、《深度学习-李沐-第十二节-多GPU训练》。">
+        <meta name="description" content="博客 · 第 19 页，本页收录《深度学习-李沐-第十三节-常用图像增广方法》、《深度学习-李沐-第十二节-参数服务器-分布式计算》、《深度学习-李沐-第十二节-硬件、CPU、GPU》。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="博客 · 第 19 页">
 <meta property="og:url" content="https://www.kanes.top/blog/page/19/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="博客 · 第 19 页，本页收录《深度学习-李沐-第十三节-转置卷积》、《深度学习-李沐-第十二节-参数服务器-分布式计算》、《深度学习-李沐-第十二节-多GPU训练》。">
+<meta property="og:description" content="博客 · 第 19 页，本页收录《深度学习-李沐-第十三节-常用图像增广方法》、《深度学习-李沐-第十二节-参数服务器-分布式计算》、《深度学习-李沐-第十二节-硬件、CPU、GPU》。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/haru/coast.webp">
 <meta property="article:author" content="Moye">
@@ -406,8 +406,8 @@
         <article class="haru-post">
           
           <div class="haru-copy">
-            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E8%BD%AC%E7%BD%AE%E5%8D%B7%E7%A7%AF/">深度学习-李沐-第十三节-转置卷积</a></h2>
-            <p>转置卷积 在空间维度被卷积神经网络层缩小后，可以使用转置卷积用于逆转下采样导致的空间尺寸减小。 基本操作 填充、步幅和多通道 与矩阵变换的联系 小结 与通过卷积核减少输入元素的常规卷积相反，转置卷积通过卷积核广播输...</p>
+            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%B8%89%E8%8A%82-%E5%B8%B8%E7%94%A8%E5%9B%BE%E5%83%8F%E5%A2%9E%E5%B9%BF%E6%96%B9%E6%B3%95/">深度学习-李沐-第十三节-常用图像增广方法</a></h2>
+            <p>apply(img, torchvision.transforms.RandomHorizontalFlip())</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
@@ -430,8 +430,8 @@
         <article class="haru-post">
           
           <div class="haru-copy">
-            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%BA%8C%E8%8A%82-%E5%A4%9AGPU%E8%AE%AD%E7%BB%83/">深度学习-李沐-第十二节-多GPU训练</a></h2>
-            <p>1. 第一种方法，在多个GPU之间拆分网络。 也就是说，每个GPU将流入特定层的数据作为输入，跨多个后续层对数据进行处理，然后将数据发送到下一个GPU。 与单个GPU所能处理的数据相比，我们可以用更大的网络处理数据。</p>
+            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%BA%8C%E8%8A%82-%E7%A1%AC%E4%BB%B6%E3%80%81CPU%E3%80%81GPU/">深度学习-李沐-第十二节-硬件、CPU、GPU</a></h2>
+            <p>一个处理器（也被称为CPU），它除了能够运行操作系统和许多其他功能之外，还能够执行我们给它的程序，通常由8个或更多个核心组成。 内存（随机访问存储，RAM）用于存储和检索计算结果，如权重向量和激活参数，以及训练数据。</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
@@ -442,8 +442,8 @@
         <article class="haru-post">
           
           <div class="haru-copy">
-            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%BA%8C%E8%8A%82-%E7%A1%AC%E4%BB%B6%E3%80%81CPU%E3%80%81GPU/">深度学习-李沐-第十二节-硬件、CPU、GPU</a></h2>
-            <p>一个处理器（也被称为CPU），它除了能够运行操作系统和许多其他功能之外，还能够执行我们给它的程序，通常由8个或更多个核心组成。 内存（随机访问存储，RAM）用于存储和检索计算结果，如权重向量和激活参数，以及训练数据。</p>
+            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E4%BA%8C%E8%8A%82-%E5%A4%9AGPU%E8%AE%AD%E7%BB%83/">深度学习-李沐-第十二节-多GPU训练</a></h2>
+            <p>1. 第一种方法，在多个GPU之间拆分网络。 也就是说，每个GPU将流入特定层的数据作为输入，跨多个后续层对数据进行处理，然后将数据发送到下一个GPU。 与单个GPU所能处理的数据相比，我们可以用更大的网络处理数据。</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
@@ -468,18 +468,6 @@
           <div class="haru-copy">
             <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-%E5%BE%AE%E8%B0%83BERT/">深度学习-李沐-第十四节-微调BERT</a></h2>
             <p>从判断句子是否合乎语法到在段落中找答案，对照四类下游任务，理解 BERT 微调时怎样选择输出位置和预测目标。</p>
-            <div class="haru-meta">
-              <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
-              <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
-            </div>
-          </div>
-        </article>
-      
-        <article class="haru-post">
-          
-          <div class="haru-copy">
-            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E8%8A%82-BahdanauAttention/">深度学习-李沐-第十节-BahdanauAttention</a></h2>
-            <p>一个没有严格单向对齐限制的可微注意力模型。在预测词元时，如果不是所有输入词元都相关，模型将仅对齐（或参与）输入序列中与当前预测相关的部分。这是通过将上下文变量视为注意力集中的输出来实现的。</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
@@ -516,6 +504,18 @@
           <div class="haru-copy">
             <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E8%8A%82-%E6%B3%A8%E6%84%8F%E5%8A%9B%E6%B1%87%E8%81%9A%EF%BC%9ANadaraya-Watson%E6%A0%B8%E5%9B%9E%E5%BD%92/">深度学习-李沐-第十节-注意力汇聚：Nadaraya-Watson核回归</a></h2>
             <p>注意力机制的主要成分：查询（自主提示）和键（非自主提示）之间的交互形成了注意力汇聚， 注意力汇聚有选择地聚合了值（感官输入）以生成最终的输出。</p>
+            <div class="haru-meta">
+              <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
+              <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
+            </div>
+          </div>
+        </article>
+      
+        <article class="haru-post">
+          
+          <div class="haru-copy">
+            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E8%8A%82-BahdanauAttention/">深度学习-李沐-第十节-BahdanauAttention</a></h2>
+            <p>一个没有严格单向对齐限制的可微注意力模型。在预测词元时，如果不是所有输入词元都相关，模型将仅对齐（或参与）输入序列中与当前预测相关的部分。这是通过将上下文变量视为注意力集中的输出来实现的。</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
@@ -569,7 +569,7 @@
     <section class="haru-topics">
       <h2>文章分类</h2>
       
-        <a href="/categories/AI%E6%97%A5%E6%8A%A5/">AI日报<span>69</span></a>
+        <a href="/categories/AI%E6%97%A5%E6%8A%A5/">AI日报<span>70</span></a>
       
         <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/">深度学习<span>62</span></a>
       

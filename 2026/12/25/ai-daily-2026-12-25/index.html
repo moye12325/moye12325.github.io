@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Python, 人工智能, 深度学习, 量子计算, 软件工程, moye12325">
+    
+    <meta name="author" content="Moye">
+    
+    <script>
+  // Swup can enter the blog from a page without a banner.
+  function haruScene(mode) {
+    if (!mode) {
+      try { mode = localStorage.getItem('haru:scene'); } catch {}
+    }
+    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
+    const root = document.documentElement;
+    const dark = root.classList.contains('dark');
+    const hour = new Date().getHours();
+    let scene = mode;
+    if (mode === 'theme') scene = dark ? 'night' : 'coast';
+    if (mode === 'auto') {
+      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
+    }
+    root.dataset.scene = scene;
+    return mode;
+  }
+</script>
+
+
+    <!-- Completely eliminate flash of wrong theme -->
+    <script>
+        (function() {
+            const THEME_KEY = "REDEFINE-THEME-STATUS";
+            const DARK = "dark", LIGHT = "light";
+            
+            // Get preferred theme
+            function getTheme() {
+                try {
+                    const saved = localStorage.getItem(THEME_KEY);
+                    if (saved) {
+                        const { isDark } = JSON.parse(saved);
+                        return isDark ? DARK : LIGHT;
+                    }
+                } catch (e) {}
+                
+                return matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
+            }
+            
+            // Apply theme to document
+            function applyTheme(theme) {
+                const isDark = theme === DARK;
+                const root = document.documentElement;
+                
+                // Set data attribute for CSS variables
+                root.setAttribute("data-theme", theme);
+                
+                // Set classes for compatibility
+                root.classList.add(theme);
+                root.classList.remove(isDark ? LIGHT : DARK);
+                root.style.colorScheme = theme;
+            }
+            
+            // Initial application
+            const theme = getTheme();
+            applyTheme(theme);
+            
+            // Listen for system preference changes
+            matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
+                // Only update if using system preference (no localStorage entry)
+                if (!localStorage.getItem(THEME_KEY)) {
+                    applyTheme(matches ? DARK : LIGHT);
+                }
+            });
+            
+            // Set body classes once DOM is ready
+            if (document.readyState !== "loading") {
+                document.body.classList.add(theme + "-mode");
+            } else {
+                document.addEventListener("DOMContentLoaded", () => {
+                    document.body.classList.add(theme + "-mode");
+                    document.body.classList.remove((theme === DARK ? LIGHT : DARK) + "-mode");
+                });
+            }
+        })();
+    </script>
+    
+    <!-- Critical CSS to prevent flash -->
+    <style>
+        :root[data-theme="dark"] {
+            --background-color: #202124;
+            --background-color-transparent: rgba(32, 33, 36, 0.6);
+            --second-background-color: #2d2e32;
+            --third-background-color: #34353a;
+            --third-background-color-transparent: rgba(32, 33, 36, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #ffffff;
+            --second-text-color: #eeeeee;
+            --third-text-color: #bebec6;
+            --fourth-text-color: #999999;
+            --default-text-color: #bebec6;
+            --invert-text-color: #373D3F;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(255, 255, 255, 0.08);
+            --shadow-color-2: rgba(255, 255, 255, 0.05);
+        }
+        
+        :root[data-theme="light"] {
+            --background-color: #fff;
+            --background-color-transparent: rgba(255, 255, 255, 0.6);
+            --second-background-color: #f8f8f8;
+            --third-background-color: #f2f2f2;
+            --third-background-color-transparent: rgba(241, 241, 241, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #16171a;
+            --second-text-color: #2f3037;
+            --third-text-color: #5e5e5e;
+            --fourth-text-color: #eeeeee;
+            --default-text-color: #373D3F;
+            --invert-text-color: #bebec6;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(0, 0, 0, 0.08);
+            --shadow-color-2: rgba(0, 0, 0, 0.05);
+        }
+        
+        body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+        
+        /* Apply body classes as soon as DOM is ready */
+        :root[data-theme="dark"] body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+    </style>
+    
+    <!-- preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    
+    <!--- Seo Part-->
+    
+    
+    <link rel="canonical" href="https://www.kanes.top/2026/12/25/ai-daily-2026-12-25/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+    
+    
+    
+        
+        <meta name="description" content="AI 日报 2026-12-25：上游 anacron 被植入后门，影响 2.3-46 至 2.3-53；AirDrop TLS 漏洞串联 PDF 形成零点击 iOS 攻击链；荷兰法院下令 Meta 停止在该国销售智能眼镜。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 日报 · 2026-12-25">
+<meta property="og:url" content="https://www.kanes.top/2026/12/25/ai-daily-2026-12-25/">
+<meta property="og:site_name" content="Moye的日常">
+<meta property="og:description" content="AI 日报 2026-12-25：上游 anacron 被植入后门，影响 2.3-46 至 2.3-53；AirDrop TLS 漏洞串联 PDF 形成零点击 iOS 攻击链；荷兰法院下令 Meta 停止在该国销售智能眼镜。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.kanes.top/images/haru/coast.webp">
+<meta property="article:published_time" content="2026-12-25T01:05:22.000Z">
+<meta property="article:modified_time" content="2026-12-25T01:05:22.000Z">
+<meta property="article:author" content="Moye">
+<meta property="article:tag" content="AI 日报">
+<meta property="article:tag" content="Horizon">
+<meta property="article:tag" content="周刊">
+<meta property="article:tag" content="自动生成">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kanes.top/images/haru/coast.webp">
+    
+    
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="/images/haru/favicon.png" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/haru/favicon.png">
+    <meta name="theme-color" content="#3775bb">
+    <link rel="shortcut icon" href="/images/haru/favicon.png">
+    <!--- Page Info-->
+    
+    <title>
+        
+            AI 日报 · 2026-12-25 | Moye的日常
+        
+    </title>
+
+    
+
+    <!--- Inject Part-->
+    
+
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    
+        
+<link rel="stylesheet" href="/css/build/tailwind.css">
+
+    
+
+    
+<link rel="stylesheet" href="/fonts/GeistMono/geist-mono.css">
+
+    
+<link rel="stylesheet" href="/fonts/Geist/geist.css">
+
+    <!--- Font Part-->
+    
+    
+    
+    
+    
+    
+
+    <script id="hexo-configurations">
+    window.config = {"hostname":"www.kanes.top","root":"/","language":"zh-CN"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.85,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":false,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":true,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#3775bb","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"290px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":false,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/haru/coast.webp","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/haru/coast.webp","dark":"/images/haru/night.webp"},"title":null,"subtitle":{"text":[],"hitokoto":{"enable":false,"show_author":true,"api":"https://v1.hitokoto.cn/?c=a&c=d&c=i&c=k"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/moye12325","instagram":null,"zhihu":null,"twitter":null,"email":null,"music":"https://music.163.com/#/user/home?id=609685181","bilibili":"https://space.bilibili.com/180380237"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","style":{"light":"neutral","dark":"dark"}}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#e7f6ff","right":"#fff0f6","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-house"},"博客":{"path":"/blog/","icon":"fa-book-open"},"探索":{"icon":"fa-folders","submenus":{"专题":"/series/","开发环境排错":"/guides/dev-environment/","日记":"/journal/","归档":"/archives/","分类":"/categories/","标签":"/tags/"}},"随笔":{"path":"/categories/随笔/","icon":"fa-pen-nib"},"AI日报":{"path":"/categories/AI日报/","icon":"fa-newspaper"},"项目":{"path":"/projects/","icon":"fa-folder"},"友链":{"path":"/links/","icon":"fa-link"},"关于":{"path":"/about/","icon":"fa-user"},"联系":{"path":"/contact/","icon":"fa-envelope"}},"search":{"enable":false,"preload":false}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":false,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":110,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
+    window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
+    window.data = {"masonry":false};
+  </script>
+    
+    <link rel="stylesheet" href="/css/haru-icons.css">
+<!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
+<link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2026/12/25/ai-daily-2026-12-25/#webpage","name":"AI 日报 · 2026-12-25","url":"https://www.kanes.top/2026/12/25/ai-daily-2026-12-25/","description":"AI 日报 2026-12-25：上游 anacron 被植入后门，影响 2.3-46 至 2.3-53；AirDrop TLS 漏洞串联 PDF 形成零点击 iOS 攻击链；荷兰法院下令 Meta 停止在该国销售智能眼镜。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2026/12/25/ai-daily-2026-12-25/#article","headline":"AI 日报 · 2026-12-25","description":"AI 日报 2026-12-25：上游 anacron 被植入后门，影响 2.3-46 至 2.3-53；AirDrop TLS 漏洞串联 PDF 形成零点击 iOS 攻击链；荷兰法院下令 Meta 停止在该国销售智能眼镜。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2026/12/25/ai-daily-2026-12-25/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2026-12-25T01:05:22.000Z","dateModified":"2026-12-25T01:05:22.000Z","image":"https://www.kanes.top/images/haru/coast.webp","keywords":"AI 日报, 自动生成, Horizon, 周刊","articleSection":"AI日报"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"AI日报","item":"https://www.kanes.top/categories/AI日报/"},{"@type":"ListItem","position":4,"name":"AI 日报 · 2026-12-25","item":"https://www.kanes.top/2026/12/25/ai-daily-2026-12-25/"}]}]</script></head>
+
+
+
+<body>
+	<div class="progress-bar-container">
+	
+
+	
+	<span class="pjax-progress-bar"></span>
+	<!--        <span class="swup-progress-icon">-->
+	<!--            <i class="fa-solid fa-circle-notch fa-spin"></i>-->
+	<!--        </span>-->
+	
+</div>
+
+<main class="page-container" id="swup">
+
+	
+
+	<div class="main-content-container flex flex-col justify-between min-h-dvh">
+		<div class="main-content-header">
+			<header class="navbar-container haru-header">
+  <div class="navbar-content">
+    <a class="logo-title" href="/" data-no-swup><img src="/images/haru/sakura.svg" alt="" width="33" height="33">Moye的日常</a>
+    <nav class="haru-nav" aria-label="主导航">
+      
+        
+          <a href="/" data-no-swup>
+            <i class="fa-regular fa-house"></i>首页
+          </a>
+        
+      
+        
+          <a href="/blog/">
+            <i class="fa-regular fa-book-open"></i>博客
+          </a>
+        
+      
+        
+          <details>
+            <summary><i class="fa-regular fa-folders"></i>探索<i class="fa-solid fa-chevron-down"></i></summary>
+            <div>
+              <a href="/series/">专题</a>
+            
+              <a href="/guides/dev-environment/">开发环境排错</a>
+            
+              <a href="/journal/">日记</a>
+            
+              <a href="/archives/">归档</a>
+            
+              <a href="/categories/">分类</a>
+            
+              <a href="/tags/">标签</a>
+            </div>
+          </details>
+        
+      
+        
+          <a href="/categories/%E9%9A%8F%E7%AC%94/">
+            <i class="fa-regular fa-pen-nib"></i>随笔
+          </a>
+        
+      
+        
+          <a href="/categories/AI%E6%97%A5%E6%8A%A5/">
+            <i class="fa-regular fa-newspaper"></i>AI日报
+          </a>
+        
+      
+        
+          <a href="/projects/">
+            <i class="fa-regular fa-folder"></i>项目
+          </a>
+        
+      
+        
+          <a href="/links/">
+            <i class="fa-regular fa-link"></i>友链
+          </a>
+        
+      
+        
+          <a href="/about/">
+            <i class="fa-regular fa-user"></i>关于
+          </a>
+        
+      
+        
+          <a href="/contact/">
+            <i class="fa-regular fa-envelope"></i>联系
+          </a>
+        
+      
+    </nav>
+    <div class="haru-actions">
+      <button class="haru-search-trigger" aria-haspopup="dialog" aria-keyshortcuts="/" aria-label="搜索文章"><i class="fa-regular fa-magnifying-glass"></i></button>
+      <button class="haru-mode" aria-label="切换明暗模式"><i class="fa-regular fa-moon"></i><i class="fa-regular fa-sun"></i></button>
+      <button class="navbar-bar" aria-label="切换导航菜单" aria-controls="mobile-navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i><i class="fa-solid fa-x"></i></button>
+    </div>
+  </div>
+  <nav class="navbar-drawer" id="mobile-navigation" aria-label="移动导航">
+    <div class="drawer-navbar-list">
+      
+        
+          <a class="drawer-navbar-item" href="/" data-no-swup><i class="fa-regular fa-house fa-fw"></i>首页</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/blog/"><i class="fa-regular fa-book-open fa-fw"></i>博客</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/series/"><i class="fa-regular fa-folders fa-fw"></i>专题</a>
+        
+          <a class="drawer-navbar-item" href="/guides/dev-environment/"><i class="fa-regular fa-folders fa-fw"></i>开发环境排错</a>
+        
+          <a class="drawer-navbar-item" href="/journal/"><i class="fa-regular fa-folders fa-fw"></i>日记</a>
+        
+          <a class="drawer-navbar-item" href="/archives/"><i class="fa-regular fa-folders fa-fw"></i>归档</a>
+        
+          <a class="drawer-navbar-item" href="/categories/"><i class="fa-regular fa-folders fa-fw"></i>分类</a>
+        
+          <a class="drawer-navbar-item" href="/tags/"><i class="fa-regular fa-folders fa-fw"></i>标签</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/categories/%E9%9A%8F%E7%AC%94/"><i class="fa-regular fa-pen-nib fa-fw"></i>随笔</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/categories/AI%E6%97%A5%E6%8A%A5/"><i class="fa-regular fa-newspaper fa-fw"></i>AI日报</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/projects/"><i class="fa-regular fa-folder fa-fw"></i>项目</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/links/"><i class="fa-regular fa-link fa-fw"></i>友链</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/about/"><i class="fa-regular fa-user fa-fw"></i>关于</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/contact/"><i class="fa-regular fa-envelope fa-fw"></i>联系</a>
+        
+      
+    </div>
+  </nav>
+  <div class="window-mask"></div>
+</header>
+
+		</div>
+
+		<div class="main-content-body transition-fade-up">
+			
+
+			<div class="main-content">
+				<div class="post-page-container flex relative justify-between box-border w-full h-full">
+	<div class="article-content-container">
+
+		<div class="article-title relative w-full">
+			
+			<div class="w-full flex items-center pt-6 justify-start">
+				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">AI 日报 · 2026-12-25</h1>
+			</div>
+			
+		</div>
+
+		
+		<div class="article-header flex flex-row gap-2 items-center px-2 sm:px-6 md:px-8">
+			<div class="avatar w-[46px] h-[46px] flex-shrink-0 rounded-medium border border-border-color p-[1px]">
+				<img src="/images/haru/avatar.webp">
+			</div>
+			<div class="info flex flex-col justify-between">
+				<div class="author flex items-center">
+					<span class="name text-default-text-color text-lg font-semibold">Moye</span>
+					
+					<span class="author-label ml-1.5 text-xs px-2 py-0.5 rounded-small text-third-text-color border border-shadow-color-1">Lv6</span>
+					
+				</div>
+				<div class="meta-info">
+					<div class="article-meta-info">
+    <span class="article-date article-meta-item">
+        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
+        <span class="desktop">2026-12-25 09:05:22</span>
+        <span class="mobile">2026-12-25 09:05:22</span>
+        <span class="hover-info">创建</span>
+    </span>
+    
+
+    
+        <span class="article-categories article-meta-item">
+            <i class="fa-regular fa-folders"></i>&nbsp;
+            <ul>
+                
+                
+                    
+                        
+                        <li>
+                            <a href="/categories/AI%E6%97%A5%E6%8A%A5/">AI日报</a>&nbsp;
+                        </li>
+                    
+                    
+                
+            </ul>
+        </span>
+    
+    
+        <span class="article-tags article-meta-item">
+            <i class="fa-regular fa-tags"></i>&nbsp;
+            <ul>
+                
+                    <li>
+                        <span>AI 日报</span>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <span>自动生成</span>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <span>Horizon</span>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <span>周刊</span>&nbsp;
+                    </li>
+                
+            </ul>
+        </span>
+    
+
+    
+    
+    
+    
+        <span class="article-pv article-meta-item">
+            <i class="fa-regular fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
+        </span>
+    
+</div>
+
+				</div>
+			</div>
+		</div>
+		
+
+		
+
+
+		
+<div class="haru-reader">
+  <button type="button" data-read="focus" aria-pressed="false">专注阅读</button>
+  <button type="button" data-read="smaller" aria-label="缩小字号">A−</button>
+  <button type="button" data-read="larger" aria-label="放大字号">A+</button>
+  <button type="button" data-read="width" aria-pressed="false">收窄正文</button>
+  <button type="button" data-read="toc" hidden>目录</button>
+</div>
+<div class="haru-resume" hidden>
+  <button type="button" data-read="resume"></button>
+  <button type="button" data-read="dismiss">从头读</button>
+</div>
+
+
+
+		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
+			<blockquote>
+<p>从 24 条内容中筛选出 10 条重要资讯。</p>
+</blockquote>
+<hr>
+<p><strong>科技新闻</strong></p>
+<ol>
+<li><a href="#item-tech-news-1">上游 anacron 被植入后门，影响 2.3-46 至 2.3-53</a> ⭐️ 8.0&#x2F;10</li>
+<li><a href="#item-tech-news-2">AirDrop TLS 漏洞串联 PDF 形成零点击 iOS 攻击链</a> ⭐️ 7.0&#x2F;10</li>
+<li><a href="#item-tech-news-3">荷兰法院下令 Meta 停止在该国销售智能眼镜</a> ⭐️ 7.0&#x2F;10</li>
+<li><a href="#item-tech-news-4">黄仁勋称 Nvidia 将转型前沿 AI 模型公司</a> ⭐️ 7.0&#x2F;10</li>
+</ol>
+<p><strong>科技博客</strong></p>
+<ol>
+<li><a href="#item-tech-blog-1">Arm Hackintosh 与 AMD RDNA3 的 Metal 驱动</a> ⭐️ 7.0&#x2F;10</li>
+</ol>
+<p><strong>中文周刊</strong></p>
+<ol>
+<li><a href="#item-weekly-1">独立开发变现周刊第 171 期导读</a> ⭐️ 6.0&#x2F;10</li>
+<li><a href="#item-weekly-2">不死鸟 2026 年 12 月每日分享：本期未见 AI 相关内容</a> ⭐️ 5.0&#x2F;10</li>
+<li><a href="#item-weekly-3">科技爱好者周刊第 425 期导读：数学末日</a> ⭐️ 5.0&#x2F;10</li>
+<li><a href="#item-weekly-4">1Link.Fun 科技周刊导读卡</a> ⭐️ 1.0&#x2F;10</li>
+<li><a href="#item-weekly-5">1Link.Fun 科技周刊 · 本期导读</a> ⭐️ 1.0&#x2F;10</li>
+</ol>
+<hr>
+<h2 id="科技新闻"><a href="#科技新闻" class="headerlink" title="科技新闻"></a>科技新闻</h2><div id="item-tech-news-1"></div>
+
+<h3 id="上游-anacron-被植入后门，影响-2-3-46-至-2-3-53-⭐️-8-0-10"><a href="#上游-anacron-被植入后门，影响-2-3-46-至-2-3-53-⭐️-8-0-10" class="headerlink" title="上游 anacron 被植入后门，影响 2.3-46 至 2.3-53 ⭐️ 8.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://www.openwall.com/lists/oss-security/2026/12/24/12" >上游 anacron 被植入后门，影响 2.3-46 至 2.3-53<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 8.0&#x2F;10</h3><p>上游 anacron 被发现植入后门，受影响版本为 2.3-46 至 2.3-53；Debian 稳定版不受影响，部分测试版、滚动发行版及较新的 Ubuntu、Kali 安装涉及其中。社区评论称 Ubuntu 26.10 与 Kali Linux 已发布受影响包，而 Debian trixie 的 2.3-43 不受影响，使用 Debian testing 或 sid 的用户需要检查。该后门从 &#x2F;tmp 读取载荷，攻击者因此至少需要具备写入文件的能力，且载荷依赖多个环节协同工作。</p>
+<p>hackernews · amlweems · 12月24日 19:48 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=51041924" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景：anacron 与版本谱系」</strong> anacron 是面向不常开机或会休眠的机器的定时任务工具，常被桌面和笔记本环境用来补跑错过的 cron 任务。此次受影响的 2.3-46 至 2.3-53 上游版本晚于 Debian 稳定版 trixie 使用的 2.3-43，因此未进入 Debian 稳定发行版，但已被部分测试、滚动分支以及较新的 Ubuntu、Kali 镜像采用。</p>
+<p><strong>「影响与处置」</strong> 对 Debian 稳定版用户而言，风险窗口较窄：trixie 仅提供 2.3-43，早于受影响的 2.3-46 至 2.3-53，因而未受影响；但 Ubuntu 26.10 和 Kali 已发布受影响包，这些系统的管理员应核对 anacron 版本，并升级到排除该后门的版本或暂时停用。由于后门从 &#x2F;tmp 读取载荷，且运行后文件大小会被改写，有评论者建议检查 &#x2F;tmp&#x2F;anacron-* 中是否残留 anacron 添加的 Message-ID 邮件头，而不能只按固定的 4096 字节大小搜索。</p>
+<p><strong>「社区讨论」</strong> 有用户质疑为何一个体积巨大、对老旧稳定软件包没有实际价值的改动会被合并，担心审核只是走过场。另有用户报告，按 4096 字节文件查找会漏掉已经执行过的载荷，因为 anacron 会追加邮件头使文件约为 4300 字节，因而需要在 &#x2F;tmp&#x2F;anacron-* 中检索特定 Message-ID，且文件未被删除时才有效。</p>
+<p><strong>标签</strong>: <code>#supply-chain-security</code>, <code>#open-source</code>, <code>#linux</code>, <code>#security</code>, <code>#package-management</code></p>
+<hr>
+<div id="item-tech-news-2"></div>
+
+<h3 id="AirDrop-TLS-漏洞串联-PDF-形成零点击-iOS-攻击链-⭐️-7-0-10"><a href="#AirDrop-TLS-漏洞串联-PDF-形成零点击-iOS-攻击链-⭐️-7-0-10" class="headerlink" title="AirDrop TLS 漏洞串联 PDF 形成零点击 iOS 攻击链 ⭐️ 7.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://calif.io/research/airdrop" >AirDrop TLS 漏洞串联 PDF 形成零点击 iOS 攻击链<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 7.0&#x2F;10</h3><p>一项安全研究描述了一条完整的零点击 iOS 攻击链：它先利用 AirDrop 的 TLS 漏洞投递 PDF，再借助 PDF 查看器漏洞完成入侵。相关讨论指出，AirDrop 漏洞已被修复，手机仍需处于解锁状态，并且攻击链的其余部分尚未得到充分证实。</p>
+<p>hackernews · tech234a · 12月24日 21:42 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=51043148" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景」</strong> AirDrop 通过 TLS 传输文件；本次讨论的前提是相关 AirDrop 漏洞已被修复，并且利用仍需手机处于解锁状态，因此这条利用链并非在默认条件下对任意设备都有效。评论还指出 iOS 的 PDF 查看器屡次成为攻击入口，并提到即使在 Lockdown Mode 下仍需用户确认才会接收文件，但伪造身份发起的请求依然可能被处理。</p>
+<p><strong>「影响」</strong> 如果用户已安装包含修复的版本，那么已披露的 AirDrop 入口就无法再被利用；但评论称，开启 Lockdown Mode 后，设备虽然会先询问是否接收文件，伪造的身份仍可让请求看起来来自用户自己的设备或其他可信设备，因此用户需要自行判断。</p>
+<p><strong>「社区讨论」</strong> 有评论者质疑 iOS 的 PDF 查看器为何频繁出现此类漏洞，并认为 AirDrop 与 PDF 漏洞的组合尤其危险；另一位评论者则追问，研究方据称持有的三个关键 iOS 漏洞（包括沙箱逃逸）是否已向 Apple 披露。也有评论认为这项研究更像宣传：AirDrop 漏洞已修复、手机需解锁、攻击链其余部分缺乏证据，而且内存中的载荷可通过重启清除。</p>
+<p><strong>标签</strong>: <code>#security</code>, <code>#iOS</code>, <code>#AirDrop</code>, <code>#exploit chain</code>, <code>#vulnerability research</code></p>
+<hr>
+<div id="item-tech-news-3"></div>
+
+<h3 id="荷兰法院下令-Meta-停止在该国销售智能眼镜-⭐️-7-0-10"><a href="#荷兰法院下令-Meta-停止在该国销售智能眼镜-⭐️-7-0-10" class="headerlink" title="荷兰法院下令 Meta 停止在该国销售智能眼镜 ⭐️ 7.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://www.reuters.com/world/dutch-court-orders-meta-halt-sales-smart-glasses-netherlands-2026-12-24/" >荷兰法院下令 Meta 停止在该国销售智能眼镜<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 7.0&#x2F;10</h3><p>据路透社 2026 年 12 月 24 日报道，荷兰一家法院已下令 Meta 停止在荷兰销售智能眼镜。该报道本身仅有标题，未给出判决的完整内容；因此，禁令的适用范围、是否附带期限或罚款、适用哪些产品型号，以及 Meta 是否会上诉等情况均未在现有材料中说明。相关法律依据目前只能从讨论区引用的法院说理中找到片段，仍需查阅原始判决核实。</p>
+<p>hackernews · jacquesm · 12月24日 11:23 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=51036098" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「案件背景」</strong> 该案由消费者组织 Offlimits 与 The Firewall 通过荷兰简易程序（kort geding）提起，媒体标题称法院裁定 Meta 智能眼镜立即停售。据评论区引述的判决理由，法院关注的是佩戴普及后的辨认负担：旁观者必须自行判断眼前的是普通眼镜还是 Meta 眼镜，并查看是否有 LED 指示灯以确认自己是否正在被拍摄。</p>
+<p><strong>「影响」</strong> 对荷兰消费者和零售商而言，裁决意味着 Ray-Ban Meta 眼镜在当地暂停销售，用户只能通过跨境购买或等待上诉结果。裁决理由指出，旁观者不得不自行判断眼前是否为 Meta 眼镜、能否看清录制指示灯，这给可穿戴摄像设备提出明确要求：录制状态必须让周围人无需依赖佩戴者配合即可识别；评论区亦提到 Luxottica 同为被告，且荷兰刑法（第 139a–b、441b 条）本就禁止隐蔽拍摄。</p>
+<p><strong>「社区讨论」</strong> 有评论者引述法院说理称，一群人日常佩戴 Meta 眼镜，会让旁观者此后不得不把任何“外观正常的眼镜”都当作可能的 Meta 眼镜，并自行查看 LED 指示灯来判断是否在被拍摄。另一些人则以街头店面监控和口袋里的手机摄像头作类比，质疑为何商业用途的拍摄不受同等限制；还有评论者称，荷兰刑法第 139a–b 条和第 441b 条以及民事责任规则已禁止秘密拍摄陌生人。此外，有评论者称 Luxottica 也是被告之一，Meta 的眼镜产品使用 Ray-Ban 品牌。以上均为社区意见或转述，未经独立核实。</p>
+<p><strong>标签</strong>: <code>#privacy</code>, <code>#smart glasses</code>, <code>#Meta</code>, <code>#regulation</code>, <code>#wearable technology</code></p>
+<hr>
+<div id="item-tech-news-4"></div>
+
+<h3 id="黄仁勋称-Nvidia-将转型前沿-AI-模型公司-⭐️-7-0-10"><a href="#黄仁勋称-Nvidia-将转型前沿-AI-模型公司-⭐️-7-0-10" class="headerlink" title="黄仁勋称 Nvidia 将转型前沿 AI 模型公司 ⭐️ 7.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://vectorwire.ai/article/jensen-huang-says-nvidia-will-now-be-a-frontier-ai-model-company-9abdda" >黄仁勋称 Nvidia 将转型前沿 AI 模型公司<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 7.0&#x2F;10</h3><p>据报道，英伟达首席执行官黄仁勋表示，英伟达将转型为前沿 AI 模型公司，并在存在终端用途疑问的场景把芯片业务从销售转向出租。该说法目前仅有转述和社区讨论，缺少原始讲话全文、技术细节、时间表及独立确认，因此具体产品范围和商业模式仍不明确。</p>
+<p>hackernews · theanonymousone · 12月24日 11:33 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=51036170" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景」</strong> 英伟达长期以销售 GPU、整机系统和软件栈为主要商业模式，客户包括 OpenAI、Anthropic 等自建模型训练与推理集群的 AI 公司。此次报道只有一句归纳性的说法，没有给出原始讲话出处或公司声明，因此其“转型为前沿模型公司”和“转向出租芯片”的时间表、适用范围均无法从现有材料核实。评论中提及的芯片追踪与监管要求，是讨论者用来解释黄仁勋为何主张“在存在疑问的地方保留技术所有权”的动因，属于社区推测而非已确认事实。</p>
+<p><strong>「影响」</strong> 若该方向落地，英伟达将在模型层与使用其 GPU 的 OpenAI、Anthropic 等客户形成直接竞争，客户也可能更积极地自研 GPU 或 ASIC；同时，芯片由出售转为租用会改变客户的成本结构、部署方式与对供应链的控制权。由于尚无实施细节，这些影响的时间和范围仍待确认。</p>
+<p><strong>「社区讨论」</strong> 评论者对其战略动机和风险看法不一：有人认为租用模式是把芯片追踪和监管需求转化为订阅收入，也有人担心英伟达与现有客户竞争会重演 3dfx 的结局，并指出现有客户可能自研 GPU 或 ASIC。另有观点认为，前沿模型竞争的最大门槛是稀缺人才，英伟达未必具备 OpenAI、Anthropic 那样的安全研究文化；机器人本地推理的需求也被视为租用模式的潜在阻力。</p>
+<p><strong>标签</strong>: <code>#Nvidia</code>, <code>#AI industry</code>, <code>#frontier models</code>, <code>#hardware-as-a-service</code>, <code>#business strategy</code></p>
+<hr>
+<h2 id="科技博客"><a href="#科技博客" class="headerlink" title="科技博客"></a>科技博客</h2><div id="item-tech-blog-1"></div>
+
+<h3 id="Arm-Hackintosh-与-AMD-RDNA3-的-Metal-驱动-⭐️-7-0-10"><a href="#Arm-Hackintosh-与-AMD-RDNA3-的-Metal-驱动-⭐️-7-0-10" class="headerlink" title="Arm Hackintosh 与 AMD RDNA3 的 Metal 驱动 ⭐️ 7.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://www.jeffgeerling.com/blog/2026/thelio-astra-hackintosh-with-amd-gpu/" >Arm Hackintosh 与 AMD RDNA3 的 Metal 驱动<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 7.0&#x2F;10</h3><p>hackernews · trollied · 12月24日 15:42 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=51039008" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景」</strong> Hackintosh 长期依赖 Intel Mac 的软硬件生态。随着 Apple 转向自研 Arm 芯片并逐步停止 Intel 支持，在 Arm 硬件上运行 macOS 已变得更困难；如果还要驱动 AMD RDNA3 显卡，就必须处理 macOS 图形栈中的 Metal。</p>
+<p><strong>「方案」</strong> Jeff Geerling 的文章标题称，他搭建了一套 Arm Hackintosh，并为 AMD RDNA3 GPU 实现了 Metal 驱动。评论者指出，Metal 不为 GPU 驱动作者提供规范，实现起来相当复杂；一位维护 metal2vulkan 项目的开发者建议用该项目的一致性测试套件验证这套驱动，另一位则感叹 Hackintosh 在 Intel 支持结束后仍能延续，只是成本可能更高。现有材料只有标题和评论，未给出驱动架构、实现路径或性能数据，因此无法核实技术细节与可复现性。</p>
+<p><strong>「启示」</strong> 这项工作把 Hackintosh 推向 Arm 平台，并触及通常由厂商闭源完成的 Metal 驱动层；但其实际完成度和工程价值，仍需原文中的实现与测试证据来判断。</p>
+<p><strong>标签</strong>: <code>#hackintosh</code>, <code>#arm</code>, <code>#amd-rdna3</code>, <code>#metal</code>, <code>#gpu-drivers</code></p>
+<hr>
+<h2 id="中文周刊"><a href="#中文周刊" class="headerlink" title="中文周刊"></a>中文周刊</h2><div id="item-weekly-1"></div>
+
+<h3 id="独立开发变现周刊第-171-期导读-⭐️-6-0-10"><a href="#独立开发变现周刊第-171-期导读-⭐️-6-0-10" class="headerlink" title="独立开发变现周刊第 171 期导读 ⭐️ 6.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://www.ezindie.com/weekly/issue-171" >独立开发变现周刊第 171 期导读<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 6.0&#x2F;10</h3><p>这是独立开发变现周刊第 171 期，该周刊每周五发布，分享独立开发产品变现相关的内容。本期主标题讲的是“一句提示生成落地页，月入 5 万美元”的变现案例，属于 AI 应用方向。目前能确认的 AI 相关内容只有这一条；原始材料没有给出本期的完整条目清单和其他栏目细节，因此无法判断本期是否还有 skill、MCP 或 Python 相关内容。</p>
+<p>rss · 独立开发变现周刊 · 12月25日 00:00</p>
+<p><strong>标签</strong>: <code>#独立开发</code>, <code>#产品变现</code>, <code>#AI落地页生成</code>, <code>#案例分享</code>, <code>#周刊更新</code></p>
+<hr>
+<div id="item-weekly-2"></div>
+
+<h3 id="不死鸟-2026-年-12-月每日分享：本期未见-AI-相关内容-⭐️-5-0-10"><a href="#不死鸟-2026-年-12-月每日分享：本期未见-AI-相关内容-⭐️-5-0-10" class="headerlink" title="不死鸟 2026 年 12 月每日分享：本期未见 AI 相关内容 ⭐️ 5.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://iui.su/216/" >不死鸟 2026 年 12 月每日分享：本期未见 AI 相关内容<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 5.0&#x2F;10</h3><p>本期为不死鸟「每日分享」栏目的 2026 年 12 月月度汇总页，用来集中列出当月投稿推荐的零散资源。RSS 源中的摘要被截断，目前可看到的只有 12 月 24 日的两条：知轩藏书备份提供了 2024 年以前精校小说的下载，以及一条名为「套娃扑克」的休闲小游戏。本期可见条目中 AI、Skill、MCP 与 Python 相关内容为 0 条；由于摘要不完整，无法判断整月实际条目数量与质量，本期 AI 相关内容不多，不点开大概率也不会错过此类信息。</p>
+<p>rss · 不死鸟月刊分享 · 12月24日 01:44</p>
+<p><strong>标签</strong>: <code>#每日分享</code>, <code>#资源分享</code>, <code>#电子书备份</code>, <code>#休闲娱乐</code></p>
+<hr>
+<div id="item-weekly-3"></div>
+
+<h3 id="科技爱好者周刊第-425-期导读：数学末日-⭐️-5-0-10"><a href="#科技爱好者周刊第-425-期导读：数学末日-⭐️-5-0-10" class="headerlink" title="科技爱好者周刊第 425 期导读：数学末日 ⭐️ 5.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="http://www.ruanyifeng.com/blog/2026/12/weekly-issue-425.html" >科技爱好者周刊第 425 期导读：数学末日<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 5.0&#x2F;10</h3><p>这是阮一峰的科技爱好者周刊第 425 期，标题为“数学末日”，仍按惯例在周五发布，记录一周内值得分享的科技内容。</p>
+<p>本期目前只能获取到标题和一句固定开场白，正文条目全部缺失，因此无法列出具体的 AI、Skill、MCP 或 Python 相关内容，也无法确定它们在这期内容中占多少比例。标题里的“数学末日”是唯一可辨认的议题线索，建议点开原文查看完整内容。</p>
+<p>rss · 科技爱好者周刊 · 12月25日 00:21</p>
+<p><strong>标签</strong>: <code>#科技爱好者周刊</code>, <code>#阮一峰</code>, <code>#数学末日</code>, <code>#每周科技资讯</code>, <code>#正文缺失</code></p>
+<hr>
+<div id="item-weekly-4"></div>
+
+<h3 id="1Link-Fun-科技周刊导读卡-⭐️-1-0-10"><a href="#1Link-Fun-科技周刊导读卡-⭐️-1-0-10" class="headerlink" title="1Link.Fun 科技周刊导读卡 ⭐️ 1.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://techhub.social/@1link/117840810027341848" >1Link.Fun 科技周刊导读卡<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 1.0&#x2F;10</h3><p>本期材料是一条发布在社交平台上的个人动态，作者随缘求外企技术岗内推机会，列举了自己 11+ 年经验的技术栈（Java、云、CI&#x2F;CD、K8s、Vue、MySQL、MongoDB、Redis、MQ、Kafka、ZooKeeper）以及电信、银行、生物识别、移动互联网 App 后端、CRM 等行业经历，并提到会用 Codex 和 Claude Code、中英文流利沟通。这不是 1Link.Fun 科技周刊的正文或更新，没有期号，也没有可供导读的栏目内容，因此本期 AI&#x2F;skill&#x2F;MCP&#x2F;Python 相关内容为零。</p>
+<p>rss · 1Link.Fun 科技周刊 · 12月24日 10:27</p>
+<p><strong>标签</strong>: <code>#个人求职</code>, <code>#内推</code>, <code>#社交动态</code>, <code>#非周刊正文</code></p>
+<hr>
+<div id="item-weekly-5"></div>
+
+<h3 id="1Link-Fun-科技周刊-·-本期导读-⭐️-1-0-10"><a href="#1Link-Fun-科技周刊-·-本期导读-⭐️-1-0-10" class="headerlink" title="1Link.Fun 科技周刊 · 本期导读 ⭐️ 1.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://techhub.social/@1link/117840339990261801" >1Link.Fun 科技周刊 · 本期导读<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 1.0&#x2F;10</h3><p>这条内容只是 1Link.Fun 科技周刊社交账号上的一句日常短帖，感慨幼儿园班级名字起得不错。它不是周刊正文，也没有包含任何栏目、条目或主题信息。因此本期没有 AI、skill、MCP 或 Python 相关的内容，也没有可供点开的链接。</p>
+<p>rss · 1Link.Fun 科技周刊 · 12月24日 08:28</p>
+<p><strong>标签</strong>: <code>#非周刊正文</code>, <code>#社交动态</code>, <code>#无关杂项</code></p>
+<hr>
+<p><em>本文由 <a class="link"   target="_blank" rel="noopener" href="https://github.com/Thysrael/Horizon" >Horizon<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> 自动采集公开信息源生成，摘要与点评为机器产出，链接均指向原文。</em></p>
+<!-- flag of hidden posts -->
+		</div>
+
+		
+		<div class="post-copyright-info w-full my-8 px-2 sm:px-6 md:px-8">
+			<div class="article-copyright-info-container">
+    <ul>
+        <li><strong>标题:</strong> AI 日报 · 2026-12-25</li>
+        <li><strong>作者:</strong> Moye</li>
+        <li><strong>创建于
+                :</strong> 2026-12-25 09:05:22</li>
+        
+            <li>
+                <strong>更新于
+                    :</strong> 2026-12-25 09:05:22
+            </li>
+        
+        <li>
+            <strong>链接:</strong> https://www.kanes.top/2026/12/25/ai-daily-2026-12-25/
+        </li>
+        <li>
+            <strong>
+                版权声明:
+            </strong>
+            
+
+            
+                本文章采用 <a class="license" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY-NC-SA 4.0</a> 进行许可。
+            
+        </li>
+    </ul>
+</div>
+
+		</div>
+		
+
+		
+		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
+			
+			<li class="tag-item mx-0.5">
+				<span>#AI 日报</span>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<span>#自动生成</span>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<span>#Horizon</span>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<span>#周刊</span>&nbsp;
+			</li>
+			
+		</ul>
+		
+
+		
+
+
+
+
+		
+
+
+		
+		<div class="comment-container px-2 sm:px-6 md:px-8 pb-8">
+			<div class="comments-container mt-10 w-full ">
+    <div id="comment-anchor" class="w-full h-2.5"></div>
+    <div class="comment-area-title w-full my-1.5 md:my-2.5 text-xl md:text-3xl font-bold">
+        评论
+    </div>
+    
+
+        
+            
+    <div id="giscus-container"></div>
+    <script data-swup-reload-script defer>
+        async function loadGiscus() {
+            const giscusConfig = {
+                'src': 'https://giscus.app/client.js',
+                'data-repo': 'moye12325/moye12325.github.io',
+                'data-repo-id': 'R_kgDOQMk3jQ',
+                'data-category': 'General',
+                'data-category-id': 'DIC_kwDOQMk3jc4DCzwZ',
+                'data-mapping': 'pathname',
+                'data-strict': '0',
+                'data-reactions-enabled': '1',
+                'data-emit-metadata': '1',
+                'data-theme': 'preferred_color_scheme',
+                'data-lang': 'zh-CN',
+                'data-input-position': 'bottom',
+                'data-loading': 'lazy',
+                'crossorigin': 'anonymous',
+                'async': true
+            }
+            const giscusScript = document.createElement('script');
+            for (const key in giscusConfig) {
+                giscusScript.setAttribute(key, giscusConfig[key]);
+            }
+            document.getElementById('giscus-container').appendChild(giscusScript);
+        }
+        if ('true') {
+            let loadGiscusTimeout = setTimeout(() => {
+                loadGiscus();
+                clearTimeout(loadGiscusTimeout);
+            }, 1000);
+        } else {
+            document.addEventListener('DOMContentLoaded', loadGiscus);
+        }
+    </script>
+
+
+        
+        
+    
+</div>
+
+		</div>
+		
+	</div>
+
+	
+	<div class="toc-content-container">
+		<div class="post-toc-wrap">
+	<div class="post-toc">
+		<div class="toc-title">目录</div>
+		<div class="page-title">AI 日报 · 2026-12-25</div>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A7%91%E6%8A%80%E6%96%B0%E9%97%BB"><span class="nav-number">1.</span> <span class="nav-text">科技新闻</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8A%E6%B8%B8-anacron-%E8%A2%AB%E6%A4%8D%E5%85%A5%E5%90%8E%E9%97%A8%EF%BC%8C%E5%BD%B1%E5%93%8D-2-3-46-%E8%87%B3-2-3-53-%E2%AD%90%EF%B8%8F-8-0-10"><span class="nav-number">1.1.</span> <span class="nav-text">上游 anacron 被植入后门，影响 2.3-46 至 2.3-53 ⭐️ 8.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#AirDrop-TLS-%E6%BC%8F%E6%B4%9E%E4%B8%B2%E8%81%94-PDF-%E5%BD%A2%E6%88%90%E9%9B%B6%E7%82%B9%E5%87%BB-iOS-%E6%94%BB%E5%87%BB%E9%93%BE-%E2%AD%90%EF%B8%8F-7-0-10"><span class="nav-number">1.2.</span> <span class="nav-text">AirDrop TLS 漏洞串联 PDF 形成零点击 iOS 攻击链 ⭐️ 7.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%8D%B7%E5%85%B0%E6%B3%95%E9%99%A2%E4%B8%8B%E4%BB%A4-Meta-%E5%81%9C%E6%AD%A2%E5%9C%A8%E8%AF%A5%E5%9B%BD%E9%94%80%E5%94%AE%E6%99%BA%E8%83%BD%E7%9C%BC%E9%95%9C-%E2%AD%90%EF%B8%8F-7-0-10"><span class="nav-number">1.3.</span> <span class="nav-text">荷兰法院下令 Meta 停止在该国销售智能眼镜 ⭐️ 7.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%BB%84%E4%BB%81%E5%8B%8B%E7%A7%B0-Nvidia-%E5%B0%86%E8%BD%AC%E5%9E%8B%E5%89%8D%E6%B2%BF-AI-%E6%A8%A1%E5%9E%8B%E5%85%AC%E5%8F%B8-%E2%AD%90%EF%B8%8F-7-0-10"><span class="nav-number">1.4.</span> <span class="nav-text">黄仁勋称 Nvidia 将转型前沿 AI 模型公司 ⭐️ 7.0&#x2F;10</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A7%91%E6%8A%80%E5%8D%9A%E5%AE%A2"><span class="nav-number">2.</span> <span class="nav-text">科技博客</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Arm-Hackintosh-%E4%B8%8E-AMD-RDNA3-%E7%9A%84-Metal-%E9%A9%B1%E5%8A%A8-%E2%AD%90%EF%B8%8F-7-0-10"><span class="nav-number">2.1.</span> <span class="nav-text">Arm Hackintosh 与 AMD RDNA3 的 Metal 驱动 ⭐️ 7.0&#x2F;10</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%AD%E6%96%87%E5%91%A8%E5%88%8A"><span class="nav-number">3.</span> <span class="nav-text">中文周刊</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%8B%AC%E7%AB%8B%E5%BC%80%E5%8F%91%E5%8F%98%E7%8E%B0%E5%91%A8%E5%88%8A%E7%AC%AC-171-%E6%9C%9F%E5%AF%BC%E8%AF%BB-%E2%AD%90%EF%B8%8F-6-0-10"><span class="nav-number">3.1.</span> <span class="nav-text">独立开发变现周刊第 171 期导读 ⭐️ 6.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8D%E6%AD%BB%E9%B8%9F-2026-%E5%B9%B4-12-%E6%9C%88%E6%AF%8F%E6%97%A5%E5%88%86%E4%BA%AB%EF%BC%9A%E6%9C%AC%E6%9C%9F%E6%9C%AA%E8%A7%81-AI-%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9-%E2%AD%90%EF%B8%8F-5-0-10"><span class="nav-number">3.2.</span> <span class="nav-text">不死鸟 2026 年 12 月每日分享：本期未见 AI 相关内容 ⭐️ 5.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A7%91%E6%8A%80%E7%88%B1%E5%A5%BD%E8%80%85%E5%91%A8%E5%88%8A%E7%AC%AC-425-%E6%9C%9F%E5%AF%BC%E8%AF%BB%EF%BC%9A%E6%95%B0%E5%AD%A6%E6%9C%AB%E6%97%A5-%E2%AD%90%EF%B8%8F-5-0-10"><span class="nav-number">3.3.</span> <span class="nav-text">科技爱好者周刊第 425 期导读：数学末日 ⭐️ 5.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1Link-Fun-%E7%A7%91%E6%8A%80%E5%91%A8%E5%88%8A%E5%AF%BC%E8%AF%BB%E5%8D%A1-%E2%AD%90%EF%B8%8F-1-0-10"><span class="nav-number">3.4.</span> <span class="nav-text">1Link.Fun 科技周刊导读卡 ⭐️ 1.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1Link-Fun-%E7%A7%91%E6%8A%80%E5%91%A8%E5%88%8A-%C2%B7-%E6%9C%AC%E6%9C%9F%E5%AF%BC%E8%AF%BB-%E2%AD%90%EF%B8%8F-1-0-10"><span class="nav-number">3.5.</span> <span class="nav-text">1Link.Fun 科技周刊 · 本期导读 ⭐️ 1.0&#x2F;10</span></a></li></ol></li></ol>
+
+	</div>
+</div>
+	</div>
+	
+</div>
+			</div>
+
+			
+		</div>
+
+		<div class="main-content-footer">
+			<footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
+    <div class="info-container py-3 text-center">
+        
+        <div class="text-center">
+            &copy;
+            
+              <span>2022</span>
+              -
+            
+            2026&nbsp;&nbsp;<img src="/images/haru/sakura.svg" alt="" width="18" height="18" style="display:inline">&nbsp;&nbsp;<a href="/" data-no-swup>Moye</a>
+            
+                
+                <p class="post-count space-x-0.5">
+                    <span>
+                        共撰写了 197 篇文章
+                    </span>
+                    
+                </p>
+            
+        </div>
+        
+            <script async data-swup-reload-script src="https://cn.vercount.one/js"></script>
+            <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
+                
+                    <span id="busuanzi_container_site_uv" class="lg:!block">
+                        <span class="text-sm">访问人数</span>
+                        <span id="busuanzi_value_site_uv"></span>
+                    </span>
+                
+                
+                    <span id="busuanzi_container_site_pv" class="lg:!block">
+                        <span class="text-sm">总访问量</span>
+                        <span id="busuanzi_value_site_pv"></span>
+                    </span>
+                
+            </div>
+        
+        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
+            <span class="lg:block text-sm">由 <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="relative top-[2px] inline-block align-baseline" version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" class="text-base" href="https://hexo.io">Hexo</a> 驱动</span>
+            <span class="text-sm lg:block">主题&nbsp;<a class="text-base" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.8.5</a></span>
+        </div>
+        
+            <div class="icp-info my-1"><a target="_blank" rel="nofollow" href="
+                
+                    https://beian.miit.gov.cn/
+                
+                ">浙ICP备2024104483号-1</a></div>
+        
+        
+        
+        
+        
+    </div>  
+</footer>
+		</div>
+	</div>
+
+	
+	<div class="post-tools">
+		<div class="post-tools-container">
+	<ul class="article-tools-list">
+		<!-- TOC aside toggle -->
+		
+		<li class="right-bottom-tools page-aside-toggle">
+			<i class="fa-regular fa-outdent"></i>
+		</li>
+		
+
+		<!-- go comment -->
+		
+		<li class="go-comment">
+			<i class="fa-regular fa-comments"></i>
+		</li>
+		
+	</ul>
+</div>
+	</div>
+	
+
+	<div class="right-side-tools-container">
+		<div class="side-tools-container">
+	<ul class="hidden-tools-list">
+		<li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-plus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-minus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
+			<i class="fa-regular fa-moon"></i>
+		</li>
+
+		<!-- rss -->
+		
+
+		
+
+		<li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
+			<i class="fa-regular fa-arrow-down"></i>
+		</li>
+	</ul>
+
+	<ul class="visible-tools-list">
+		<li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
+			<i class="fa-regular fa-cog "></i>
+		</li>
+		
+		<li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
+			<i class="arrow-up fas fa-arrow-up"></i>
+			<span class="percent"></span>
+		</li>
+		
+		
+	</ul>
+</div>
+	</div>
+
+	<div class="image-viewer-container">
+	<img src="">
+</div>
+
+	
+
+</main>
+
+
+
+<script src="/js/build/libs/Swup.min.js"></script>
+
+<script src="/js/build/libs/SwupSlideTheme.min.js"></script>
+
+<script src="/js/build/libs/SwupScriptsPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupProgressPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupScrollPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupPreloadPlugin.min.js"></script>
+
+<script>
+    const swup = new Swup({
+        plugins: [
+            new SwupScriptsPlugin({
+                optin: true,
+            }),
+            new SwupProgressPlugin(),
+            new SwupScrollPlugin({
+                offset: 80,
+            }),
+            new SwupSlideTheme({
+                mainElement: ".main-content-body",
+            }),
+            new SwupPreloadPlugin(),
+        ],
+        containers: ["#swup"],
+    });
+</script>
+
+
+
+
+	
+<script src="/js/build/tools/imageViewer.js" type="module"></script>
+
+<script src="/js/build/utils.js" type="module"></script>
+
+<script src="/js/build/main.js" type="module"></script>
+
+<script src="/js/build/layouts/navbarShrink.js" type="module"></script>
+
+<script src="/js/build/tools/scrollTopBottom.js" type="module"></script>
+
+<script src="/js/build/tools/lightDarkSwitch.js" type="module"></script>
+
+<script src="/js/build/layouts/categoryList.js" type="module"></script>
+
+
+
+
+
+
+
+    
+<script src="/js/build/layouts/lazyload.js" type="module"></script>
+
+
+
+
+
+
+  
+<script src="/js/build/libs/Typed.min.js"></script>
+
+  
+<script src="/js/build/plugins/typed.js" type="module"></script>
+
+
+
+
+
+
+
+
+    
+<script src="/js/build/libs/anime.min.js"></script>
+
+
+
+
+
+    
+<script src="/js/build/tools/tocToggle.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/layouts/toc.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/plugins/tabs.js" type="module" data-swup-reload-script=""></script>
+
+
+
+
+
+
+
+
+
+	
+<script src="/js/haru.js" defer></script>
+</body>
+
+</html>
