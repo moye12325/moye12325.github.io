@@ -94,6 +94,8 @@ hexo.extend.filter.register('before_generate', function () {
     ]);
   }
   extendView(this, 'pages/page-template', [
+    // The guide already has an anchored Markdown H1. Keep it for inbound links.
+    ['<% if (!pageData) { %>', `<% if (!pageData && page.path !== 'guides/dev-environment/index.html') { %>`],
     ['<div class="page-template-content markdown-body">', `<% if (['series','journal','notes','about','projects','contact'].includes(page.haru)) { %>
       <%- partial('pages/haru/' + page.haru) %>
     <% } else { %>$&`],

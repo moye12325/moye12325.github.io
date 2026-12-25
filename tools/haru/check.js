@@ -174,6 +174,9 @@ const spa404 = fs.readFileSync(path.join(source, '前后端分离部署部分页
 check(spa404.includes('try_files $uri $uri/ /index.html') && spa404.includes('不要用 SPA fallback 掩盖它'), 'SPA 404 指南应区分前端 history fallback 和 API 路由');
 check(!spa404.includes('bi.kanes.top') && !spa404.includes('172.16.105.65') && !spa404.includes('cpolar.cn'), 'SPA 404 指南不得暴露历史部署域名或内部地址');
 const troubleshootingHub = read('guides/dev-environment/index.html');
+const hubHeadings = troubleshootingHub.match(/<h1\b[^>]*>/gi) || [];
+check(hubHeadings.length === 1 && hubHeadings[0].includes('id="开发环境与-Git-排错指南"'),
+  '开发环境排错专题应只有一个 H1 并保留原锚点');
 check(troubleshootingHub.includes('GitHub HTTPS 连接超时') && troubleshootingHub.includes('WSL2 中 Git TLS') && troubleshootingHub.includes('VS Code 清理缓存'), '开发环境排错专题应按症状链接到三篇已审文章');
 check(troubleshootingHub.includes('href="/2024/07/22/Github%E4%B8%8A%E4%BC%A0%E4%B8%8B%E8%BD%BD%E7%BD%91%E7%BB%9C%E9%97%AE%E9%A2%98/"') && troubleshootingHub.includes('href="/2025/06/09/WSL2%20%E4%B8%AD%20%60git%20pull%60%20%E5%A4%B1%E8%B4%A5%E7%9A%84%20TLS%20%E6%8F%A1%E6%89%8B%E9%94%99%E8%AF%AF%E6%8E%92%E6%9F%A5%E4%B8%8E%E8%A7%A3%E5%86%B3/"') && troubleshootingHub.includes('href="/2025/11/25/vscode%E6%B8%85%E7%90%86%E7%BC%93%E5%AD%98/"'), '开发环境排错专题包含失效或错误的文章地址');
 for (const file of ['Github上传下载网络问题.md', 'WSL2 中 `git pull` 失败的 TLS 握手错误排查与解决.md', 'vscode清理缓存.md']) {
