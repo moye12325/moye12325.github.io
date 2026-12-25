@@ -4,8 +4,8 @@
 
 ## 当前交接
 
-- **接手 C31**：按最新库存为剩余公开文章分批，列出 URL、稳定 ID 和排序理由；C17 仍阻塞，C28、C30 待搜索证据；C23–C30 待合并、发布复核。
-- **发布复核**：[正式站 #7–#12](docs/seo/2026-12-25-production-review.md#c07-c12) 已通过；[正式站 #13–#16](docs/seo/2026-12-25-production-review.md#c13-c16) 已通过；[正式站 #18–#22](docs/seo/2026-12-25-production-review.md#c18-c22) 已通过。
+- **接手 C31**：按最新公开库存分批，列出 URL、稳定 ID 和排序理由；C17 仍阻塞，C28、C30 待搜索证据。
+- **发布复核**：[正式站 #7–#12](docs/seo/2026-12-25-production-review.md#c07-c12) 已通过；[正式站 #13–#16](docs/seo/2026-12-25-production-review.md#c13-c16) 已通过；[正式站 #18–#22](docs/seo/2026-12-25-production-review.md#c18-c22) 已通过；[正式站 #23–#30](docs/seo/2026-12-25-production-review.md#c23-c30) 页面复核通过。
 - **待验证**：A03 正式站导航可达，但统计脚本跳过自动化浏览器，需普通浏览器与获准的后台汇总；S02 需搜索平台数据。C03–C06 仍需厂商依据、匹配环境或搜索数据，不用页面抽查代替。
 - **内容进度**：[公开库存](docs/seo/content-inventory.csv) 195 篇，29 篇有人工审计记录，166 篇待盘点；[首批队列](docs/seo/2026-12-22-editorial-priority-queue.md) 已记录 29/30，仅 #17 受阻未计；后续按 C31 分批。有记录不等于全部复测或线上验收。
 - **更新方式**：`[ ]` 未验收（未开始 / 进行中 / 待验证 / 阻塞），`[x]` 已通过本项验收。每解决一项立即更新该行和这里的下一步。详细证据写在链接文档，不另维护一份总进度。
@@ -43,6 +43,7 @@ node -e "process.env.VERCEL_ENV='production'; require('./tools/haru/analytics.te
 - [ ] **S02** 待验证｜按[采集规则](docs/seo/README.md)保存 GSC 页面/查询和 Bing 表现；检查 `/contact/`、VS Code、WSL2、GitHub 排错页的索引、最后抓取和 canonical。分开记录 sitemap、Site Scan 告警与 IndexNow 接收，不重复提交抓取请求。
 - [ ] **S03** 未开始｜对照[历史基线](docs/seo/2026-12-22-search-baseline.md)，按相同平台、周期长度、维度和筛选条件复盘展示、点击、CTR、排名与访问量。注明缺失数据及低样本限制；列出下一批优先 URL 和原因，不把变化直接归因于改版。
 - [ ] **R02** 未开始｜在隔离副本用 Node 22、`npm ci` 复核依赖维护状态。12 月 22 日的 15 项是历史安装报告，不是当前结论。记录锁文件、受影响依赖和升级兼容性，单独评估更新并回归测试、构建和主题页面；不自动修复。
+- [x] **R03** 2026-12-25（Issue #39）｜`a118bd4e` 的 Actions `51737722521`、Vercel Production `8837882538` 成功，C23–C30 正式站 8/8 复核通过。搜索数据另见 S02。
 
 ## P1–P2 · 逐篇内容治理
 
@@ -75,14 +76,14 @@ node -e "process.env.VERCEL_ENV='production'; require('./tools/haru/analytics.te
 - [x] **C20** 2026-12-25｜[Windows Server 安装 Compose](source/_posts/Windows%20Server%E5%AE%89%E8%A3%85Docker%20Compose.md)：区分 Compose v1、v2/v5 与安装入口；桌面环境 v5.1.4 两种入口均通过配置校验，未测 Server 安装或目标 Engine。 `npm test` 17/17、生产构建、原地址和内链通过；[原 URL 200，正文一致](docs/seo/2026-12-25-production-review.md#c18-c22)。
 - [x] **C21** 2026-12-25｜[Windows Server 安装 Nginx](source/_posts/windows%20server2019%E5%AE%89%E8%A3%85nginx%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE.md)：核对原生 Windows 限制、运行账号、TLS 与防火墙边界；桌面环境 1.31.11 回环验证 200、404、重载和退出，未测 Server 2019 与证书。 `npm test` 17/17、生产构建、原地址和内链通过；[原 URL 200，正文一致](docs/seo/2026-12-25-production-review.md#c18-c22)。
 - [x] **C22** 2026-12-25｜[计算机网络](source/_posts/计算机网络.md)：对照 12 份 RFC 抽查 DNS、HTTP/1.1–3、WebSocket、TCP 和地址解析；构建页 11 处页内链接指向 10 个有效目标，9 张原图保留，非全文复核。 `npm test` 17/17、生产构建、原地址和内链通过；[原 URL 200，正文一致](docs/seo/2026-12-25-production-review.md#c18-c22)。
-- [x] **C23** 2026-12-25（Issue #23）｜[MyBatis 知识总结](source/_posts/MyBatis知识总结.md)：用 JDK 25.0.5、MyBatis 3.5.19 和 H2 2.3.232 实测注解与 XML 查询，移走 XML 复现找不到语句，恢复后通过。未测 MySQL、Spring 或缓存性能。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
-- [x] **C24** 2026-12-25（Issue #25）｜[pip 主机名校验报错](source/_posts/最正确的解决ValueError.md)：CPython 3.12.10 离线复现主机名异常，pip 25.0.1 临时指定 HTTP 代理成功下载 wheel，未安装；不能据此还原旧客户端根因。保留原 URL。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
-- [x] **C25** 2026-12-25（Issue #27）｜[NLP 自监督学习](source/_posts/NLP自监督学习.md)：核对台大 2022 春课程索引中的 2021 BERT 讲义、BERT 和 GPT-3 原论文；区分自监督、半监督、微调与上下文学习，保留 33 张原图。未重跑训练或历史指标。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
-- [x] **C26** 2026-12-25（Issue #29）｜[微调 BERT](source/_posts/深度学习-李沐-第十四节-微调BERT.md)：对照 D2L 中文在线版 19.6、19.7 和 SNLI 原论文，Python 3.12.10 句对布局与标签读取自检通过；原图 4/4，与 #25 双向可达。未训练模型。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
-- [x] **C27** 2026-12-25（Issue #31）｜[ResNet 残差块](source/_posts/深度学习-李沐-第七节-ResNet.md)：原稿与 #28 同章同图，三个代码块归一化空白后相同；修正不可见字符造成的编译错误。PyTorch 2.16.0+cpu 四组形状与故障对照通过，未训练。保留两 URL。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
-- [ ] **C28** 待验证（2026-12-25，`content/33-resnet-stages`，Issue #33）｜[整网笔记](source/_posts/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-Residual%20Networks.md)：由 #27 单块组装四阶段网络，实测 96 与 224 两种输入逐层形状，输出均为 (2, 10)，两页互链。 `npm test` 17/17、生产构建与原地址通过。GSC 2026-09-20 至 12-19 页面前 10 行未见两 URL，不等于零展示；缺完整页面/查询及 Bing 数据。按 S02 补齐后再决策；保留两 URL。
-- [x] **C29** 2026-12-25（Issue #35）｜[线性回归：手算梯度](source/_posts/深度学习-李沐-第二节-线性回归.md)：与 #30 原稿对照：同摘要同图、归一后正文相同，原无实验。Python 3.12.10 验证一步更新和损失下降；保留两 URL。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
-- [ ] **C30** 待验证（2026-12-25，`content/37-linear-experiment`，Issue #37）｜[线性回归实验](source/_posts/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%89%E8%8A%82-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92.md)：原摘要与 #29 完全一致，无记录可确认是否误复制。改为独立训练循环，比较两种学习率并复核第 0、1、10 步和千步拟合。 `npm test` 17/17、生产构建与原地址通过。GSC 2026-09-20 至 12-19 页面前 10 行未见两 URL，不等于零展示；缺完整页面/查询及 Bing 数据。按 S02 补齐后再决策；保留两 URL。
+- [x] **C23** 2026-12-25（Issue #23）｜[MyBatis 知识总结](source/_posts/MyBatis知识总结.md)：用 JDK 25.0.5、MyBatis 3.5.19 和 H2 2.3.232 实测注解与 XML 查询，移走 XML 复现找不到语句，恢复后通过。未测 MySQL、Spring 或缓存性能。 `npm test` 17/17、生产构建、原地址和内链通过；正式站复核通过，见 R03。
+- [x] **C24** 2026-12-25（Issue #25）｜[pip 主机名校验报错](source/_posts/最正确的解决ValueError.md)：CPython 3.12.10 离线复现主机名异常，pip 25.0.1 临时指定 HTTP 代理成功下载 wheel，未安装；不能据此还原旧客户端根因。保留原 URL。 `npm test` 17/17、生产构建、原地址和内链通过；正式站复核通过，见 R03。
+- [x] **C25** 2026-12-25（Issue #27）｜[NLP 自监督学习](source/_posts/NLP自监督学习.md)：核对台大 2022 春课程索引中的 2021 BERT 讲义、BERT 和 GPT-3 原论文；区分自监督、半监督、微调与上下文学习，保留 33 张原图。未重跑训练或历史指标。 `npm test` 17/17、生产构建、原地址和内链通过；正式站复核通过，见 R03。
+- [x] **C26** 2026-12-25（Issue #29）｜[微调 BERT](source/_posts/深度学习-李沐-第十四节-微调BERT.md)：对照 D2L 中文在线版 19.6、19.7 和 SNLI 原论文，Python 3.12.10 句对布局与标签读取自检通过；原图 4/4，与 #25 双向可达。未训练模型。 `npm test` 17/17、生产构建、原地址和内链通过；正式站复核通过，见 R03。
+- [x] **C27** 2026-12-25（Issue #31）｜[ResNet 残差块](source/_posts/深度学习-李沐-第七节-ResNet.md)：原稿与 #28 同章同图，三个代码块归一化空白后相同；修正不可见字符造成的编译错误。PyTorch 2.16.0+cpu 四组形状与故障对照通过，未训练。保留两 URL。 `npm test` 17/17、生产构建、原地址和内链通过；正式站复核通过，见 R03。
+- [ ] **C28** 待验证（2026-12-25，`content/33-resnet-stages`，Issue #33）｜[整网笔记](source/_posts/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-Residual%20Networks.md)：由 #27 单块组装四阶段网络，实测 96 与 224 两种输入逐层形状，输出均为 (2, 10)，两页互链。 `npm test` 17/17、生产构建与正式站复核通过（R03）。GSC 2026-09-20 至 12-19 页面前 10 行未见两 URL，不等于零展示；缺完整页面/查询及 Bing 数据。按 S02 补齐后再决策；保留两 URL。
+- [x] **C29** 2026-12-25（Issue #35）｜[线性回归：手算梯度](source/_posts/深度学习-李沐-第二节-线性回归.md)：与 #30 原稿对照：同摘要同图、归一后正文相同，原无实验。Python 3.12.10 验证一步更新和损失下降；保留两 URL。 `npm test` 17/17、生产构建、原地址和内链通过；正式站复核通过，见 R03。
+- [ ] **C30** 待验证（2026-12-25，`content/37-linear-experiment`，Issue #37）｜[线性回归实验](source/_posts/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%89%E8%8A%82-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92.md)：原摘要与 #29 完全一致，无记录可确认是否误复制。改为独立训练循环，比较两种学习率并复核第 0、1、10 步和千步拟合。 `npm test` 17/17、生产构建与正式站复核通过（R03）。GSC 2026-09-20 至 12-19 页面前 10 行未见两 URL，不等于零展示；缺完整页面/查询及 Bing 数据。按 S02 补齐后再决策；保留两 URL。
 - [ ] **C31** 未开始｜首批之后按最新库存分批列出具体 URL、任务 ID 和排序理由。每篇有审计记录才计入进度，证据不足保留原 URL，不擅自合并、删除或重定向。
 
 ## P2 · 读者路径与增长实验
