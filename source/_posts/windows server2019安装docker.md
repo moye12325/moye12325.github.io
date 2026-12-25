@@ -1,296 +1,57 @@
 ---
-description: "在Windows Server 2019上安装Docker的步骤如下："
+description: "Windows Server 2019 历史部署笔记：区分 Docker Desktop、Moby、Mirantis Container Runtime 和 containerd，先核对宿主机与镜像版本，再检查服务端。"
 title: windows server2019安装docker
 date: 2024-07-22 18:01:07
+updated: 2026-12-25 11:48:01
 categories: [开发工具]
 tags: ['Docker', 'Git', '测试']
 ---
-# windows server2019安装docker
 
-## 安装
+**适用范围：维护已有的 Windows Server 2019 主机，目标是运行 Windows 容器。** 这是对旧安装记录的修订，不是新建生产环境的通用安装脚本。原文固定版本的压缩包、直接执行远程脚本和自动重启步骤不再作为推荐方案。
 
-在Windows Server 2019上安装Docker的步骤如下：
+如果手里的是一个 Linux 镜像，先确认能否使用 Linux 宿主机或虚拟机。安装一个 Windows 版命令行工具不会改变镜像所需的内核。[Docker Desktop 的 Windows 系统要求](https://docs.docker.com/desktop/setup/install/windows-install/)明确排除了 Windows Server 2019 和 2022，不要把桌面安装流程照搬到服务器。
 
-### 1\. 系统要求
+## 第一步：确认系统、功能和镜像
 
-确保你的Windows Server 2019版本支持容器功能。建议更新系统到最新的修补程序和服务包。
+在目标服务器的 Windows PowerShell 中做只读检查。`Get-WindowsFeature` 依赖 ServerManager 模块，普通桌面环境可能没有这个命令。
 
-### 2\. 启用容器功能
-
-1. 打开PowerShell，以管理员身份运行以下命令启用容器和Hyper-V功能：
-
-powershell
-
-复制代码
-```
-Install-WindowsFeature -Name containers -IncludeAllSubFeature
-Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart
+```powershell
+Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, BuildNumber
+Get-WindowsFeature -Name Containers, Hyper-V | Select-Object Name, InstallState
+Get-Service -Name docker, containerd -ErrorAction SilentlyContinue
+Get-Command docker.exe -All -ErrorAction SilentlyContinue
 ```
 
-1. 系统会提示重启服务器，重启后继续下一步。
+记录宿主机构建号、镜像的基础版本及隔离方式。例如，2019 主机上要运行 Windows Server Core 镜像，先按[微软兼容性矩阵](https://learn.microsoft.com/en-us/virtualization/windowscontainers/deploy-containers/version-compatibility)核对与 2019 匹配的 `ltsc2019` 系列，而不是凭 `latest` 猜测。镜像若要求更新的内核，先调整镜像或更换兼容宿主机。
 
-### 3\. 安装Docker
+进程隔离共享宿主机内核；Hyper-V 隔离有额外的虚拟化要求。只有选用相应隔离方式时才评估 Hyper-V 角色。如果服务器本身是虚拟机，还要核对平台的嵌套虚拟化条件。不要把安装 Hyper-V 和立即重启当作所有场景的第一步。
 
-1. 下载Docker安装脚本：  
-   * 打开PowerShell，以管理员身份运行以下命令下载并安装Docker：
+## 第二步：选定一条安装路线
 
-powershell
+[微软 Windows 容器环境设置](https://learn.microsoft.com/en-us/virtualization/windowscontainers/quick-start/set-up-environment)列出了不同运行时。文档提供安装入口，不等于每个版本、每种部署方式都具有相同的商业支持。
 
-复制代码
-```
-Invoke-WebRequest -Uri https://download.docker.com/components/engine/windows-server/20H2/docker-20.10.6.zip -OutFile docker-20.10.6.zip
-Expand-Archive docker-20.10.6.zip -DestinationPath $Env:ProgramFiles
-```
+| 需求 | 查哪个入口 | 安装前确认 |
+| --- | --- | --- |
+| 需要 Docker Engine 接口，维护社区方案 | 微软文档的 Moby / Docker CE 小节 | 脚本 `install-docker-ce.ps1` 所选二进制版本、功能变更、重启行为与维护责任 |
+| 生产环境要求厂商支持 | Mirantis Container Runtime 的厂商文档 | 具体发行版对 Server 2019 的支持矩阵、授权与补丁渠道 |
+| 平台已有 containerd 管理流程 | 微软文档的 containerd 小节 | 网络插件、命名空间和平台工具；不要假定随附 Docker API |
 
-1. 将Docker目录添加到系统路径中：
+以第一条为例，先从微软文档进入 Windows-Containers 项目，定位安装脚本并保存经审核的固定修订。核对脚本下载的软件包、来源和校验信息，确认版本适配目标主机后，在等价测试机按该修订说明执行。变更前记录已有服务、数据目录和回退办法，预留维护窗口；发现已有运行时时，不要直接覆盖安装。生产支持责任另见[微软本地 Windows 容器支持政策](https://learn.microsoft.com/en-us/troubleshoot/windows-server/containers/support-for-windows-containers-docker-on-premises-scenarios)。
 
-powershell
+## 第三步：不要只看 CLI 版本
 
-复制代码
-```
-$env:Path += ";C:\Program Files\Docker"
-[Environment]::SetEnvironmentVariable("Path", $env:Path, [EnvironmentVariableTarget]::Machine)
-```
+仅对已选择 Docker 兼容服务端的路线，在确认当前上下文指向预期主机后运行后两条：
 
-1. 安装并启动Docker服务：
-
-powershell
-
-复制代码
-```
-dockerd --register-service
-Start-Service docker
-```
-
-### 4\. 验证Docker安装
-
-1. 检查Docker版本，确保安装成功：
-
-powershell
-
-复制代码
-```
+```powershell
+docker context show
 docker version
+docker info --format '{{.OSType}}'
 ```
 
-1. 运行测试容器，确保Docker正常工作：
+- `docker --version` 只能证明客户端可用。`docker version` 应同时返回 Client 与 Server 信息。如果只有客户端，先检查上下文、服务状态与当前账号权限。
+- `docker info` 的操作系统类型应与预期一致，这里的目标是 `windows`。若连到了其他主机，不要继续部署。
+- 最后在测试机上用已批准、版本匹配的 Windows 镜像执行应用自检，确认运行和退出状态。不能把 CLI 输出或镜像下载成功当成容器启动成功。
 
-powershell
+若后续需要编排多个服务，再看 [Windows Server 上的 Compose](/2024/07/22/Windows%20Server安装Docker%20Compose/)。若只需要托管一组静态文件，也可对照 [Windows 版 Nginx 本地部署](/2024/07/22/windows%20server2019安装nginx部署项目/)，不必把安装容器运行时作为前提。
 
-复制代码
-```
-docker run hello-world
-```
-
-### 5\. 设置Docker为开机自启动（可选）
-
-1. 设置Docker服务为开机自启动：
-
-powershell
-
-复制代码
-```
-Set-Service -Name docker -StartupType Automatic
-```
-
-# 常见问题及解决方法
-
-* **权限问题**：确保使用管理员权限运行PowerShell。
-* **网络问题**：确保服务器可以访问外部网络以下载Docker和容器镜像。
-
-## 问题1
-```
-Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/microsoft/Windows-Containers/Main/helpful\_tools/Install-DockerCE/install-docker-ce.ps1" -o install-docker-ce.ps1 .\\install-docker-ce.ps1
-```
-
-可以使用Microsoft提供的脚本来安装Docker CE。这是一个简化的安装方法。以下是详细步骤：
-
-### 1\. 下载并运行安装脚本
-
-1. 打开PowerShell，以管理员身份运行以下命令以下载安装脚本：
-
-powershell
-
-复制代码
-```
-Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/microsoft/Windows-Containers/Main/helpful_tools/Install-DockerCE/install-docker-ce.ps1" -OutFile install-docker-ce.ps1
-```
-
-1. 运行安装脚本：
-
-powershell
-
-复制代码
-```
-.\install-docker-ce.ps1
-```
-
-### 2\. 运行安装脚本后验证安装
-
-1. 验证Docker是否成功安装：
-
-powershell
-
-复制代码
-```
-docker version
-```
-
-1. 运行一个简单的容器以确认Docker功能正常：
-
-powershell
-
-复制代码
-```
-docker run hello-world
-```
-
-### 常见问题及解决方法
-
-1. **脚本执行策略**：  
-   * 如果遇到脚本执行策略限制的问题，可以临时允许脚本运行：
-
-powershell
-
-复制代码
-```
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-```
-
-1. **网络问题**：  
-   * 确保你的服务器可以访问互联网，以便下载Docker和所需的组件。
-2. **服务启动失败**：  
-   * 如果Docker服务未能启动，可以尝试手动启动服务并查看日志：
-
-powershell
-
-复制代码
-```
-Start-Service docker
-Get-EventLog -LogName Application -Source Docker
-```
-
-
-## 问题2
-
-```
-PS C:\\Windows\\system32> Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/microsoft/Windows-Containe rs/Main/helpful\_tools/Install-DockerCE/install-docker-ce.ps1" -o install-docker-ce.ps1 PS C:\\Windows\\system32> .\\install-docker-ce.ps1 Querying status of Windows feature: Containers... Enabling feature Containers... 警告: 必须重新启动此服务器才能完成安装过程。 Restart is required; restarting now... Creating scheduled task action (C:\\Windows\\system32\\install-docker-ce.ps1 )... Creating scheduled task trigger... Registering script to re-run at next user logon... Restart-Computer : 无法重新启动计算机 WIN-IGD6VS6HTO6，并显示以下错误消息: 无法启动系统关机，因为有其他用户登录到计算机 。。 所在位置 C:\\Windows\\system32\\install-docker-ce.ps1:167 字符: 13 + Restart-Computer + \~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~ + CategoryInfo : OperationStopped: (WIN-IGD6VS6HTO6:String) \[Restart-Computer\], InvalidOperationException + FullyQualifiedErrorId : RestartcomputerFailed,Microsoft.PowerShell.Commands.RestartComputerCommand
-```
-
-### 
-由于脚本需要重启计算机并在重启后继续执行，但当前计算机上有其他用户登录，导致无法自动重启。你可以手动重启计算机，然后再次运行安装脚本。以下是详细步骤：
-
-### 1\. 手动重启计算机
-
-1. 先保存好当前工作，然后手动重启计算机。
-
-### 2\. 重启后重新运行脚本
-
-1. 重启后，重新以管理员身份打开PowerShell，然后再次运行安装脚本：
-
-powershell
-
-复制代码
-```
-.\install-docker-ce.ps1
-```
-
-### 3\. 验证Docker安装
-
-1. 验证Docker是否成功安装：
-
-powershell
-
-复制代码
-```
-docker version
-```
-
-1. 运行一个简单的容器以确认Docker功能正常：
-
-powershell
-
-复制代码
-```
-docker run hello-world
-```
-
-## 问题3
-
-```
-PS C:\\Windows\\system32> .\\install-docker-ce.ps1 Querying status of Windows feature: Containers... Feature Containers is already enabled. DOCKER default Checking Docker versions C:\\Windows\\system32\\install-docker-ce.ps1 : 无法连接到远程服务器 所在位置 行:1 字符: 1 + .\\install-docker-ce.ps1 + \~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~ + CategoryInfo : NotSpecified: (:) \[Write-Error\], WriteErrorException + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,install-docker-ce.ps1
-```
-
-看起来脚本在检查Docker版本时无法连接到远程服务器。这可能是由于网络连接问题、DNS问题或防火墙阻止访问Docker下载服务器导致的。你可以尝试以下几种解决方法：
-
-### 方法一：检查网络连接
-
-1. **检查互联网连接**：  
-   * 确保你的服务器可以访问互联网。尝试在PowerShell中运行以下命令，确认可以访问外部网站：
-
-powershell
-
-复制代码
-```
-Invoke-WebRequest -UseBasicParsing "https://www.google.com"
-```
-
-1. **检查DNS解析**：  
-   * 确保DNS解析正常。尝试在PowerShell中运行以下命令，确认DNS解析正常：
-
-powershell
-
-复制代码
-```
-nslookup www.google.com
-```
-
-### 方法二：手动下载Docker
-
-1. **手动下载Docker二进制文件**：  
-   * 如果无法通过脚本自动下载Docker，可以手动下载Docker二进制文件。  
-   * 访问Docker官网下载最新的Docker二进制文件。
-2. **解压并配置Docker**：  
-   * 将下载的压缩包解压到适当的位置，例如 `C:\Program Files\Docker`。
-3. **配置环境变量**：  
-   * 将Docker目录添加到系统路径中：
-
-powershell
-
-复制代码
-```
-$env:Path += ";C:\Program Files\Docker"
-[Environment]::SetEnvironmentVariable("Path", $env:Path, [EnvironmentVariableTarget]::Machine)
-```
-
-1. **安装并启动Docker服务**：
-
-powershell
-
-复制代码
-```
-dockerd --register-service
-Start-Service docker
-```
-
-### 方法三：使用离线安装包
-
-1. **下载离线安装包**：  
-   * 从Docker官网或其他可信来源下载Docker的离线安装包。
-2. **安装Docker**：  
-   * 根据下载的离线安装包中的说明进行安装。
-
-### 方法四：检查防火墙和代理设置
-
-1. **检查防火墙设置**：  
-   * 确保防火墙没有阻止PowerShell或HTTP流量。
-2. **检查代理设置**：  
-   * 如果你的网络使用代理，请确保在PowerShell中配置代理设置：
-
-powershell
-
-复制代码
-```
-[system.net.webrequest]::defaultwebproxy = New-Object system.net.webproxy('http://问题r-proxy-url:port')
-[system.net.webrequest]::defaultwebproxy.credentials = [System.Net.CredentialCache]::DefaultCredentials
-```
+本次只核对官方资料和 PowerShell 语法，未在 Windows Server 2019 上启用功能、安装服务或运行容器。实际验收需记录宿主机版本、运行时版本、镜像标识和隔离模式。
