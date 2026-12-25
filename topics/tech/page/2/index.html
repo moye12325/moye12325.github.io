@@ -407,7 +407,7 @@
           
           <div class="haru-copy">
             <h2><a href="/2025/11/24/Python%E6%A8%A1%E5%9D%97%E5%AF%BC%E5%85%A5%E6%8A%A5%E9%94%99-.pth%E5%88%B0%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83/">Python模块导入报错-.pth到生产环境</a></h2>
-            <p>在Python开发中经常遇到ModuleNotFoundError，明明文件就在那里,Python就是找不到。原因很简单:Python只在sys.path列出的路径中查找模块,你的项目目录不在这个列表里。</p>
+            <p>Python 报 ModuleNotFoundError，先定位解释器和包来源，再用两个虚拟环境对比 .pth、可编辑安装和普通安装，排查本机正常而容器导入失败的问题。</p>
             <div class="haru-meta">
               <time datetime="2025-11-25"><i class="fa-regular fa-calendar-days"></i>2025-11-25</time>
               <a href="/categories/Python%E5%BC%80%E5%8F%91/"><i class="fa-regular fa-folder-open"></i>Python开发</a>
@@ -479,7 +479,7 @@
           
           <div class="haru-copy">
             <h2><a href="/2025/04/24/%E5%B0%8F%E7%99%BD%E4%B9%9F%E8%83%BD%E6%87%82%E7%9A%84Python%E5%8D%8F%E7%A8%8B%E4%B8%8Easyncio%E6%8C%87%E5%8D%97/">小白也能懂的Python协程与asyncio指南</a></h2>
-            <p>一、从生活场景理解异步编程 1.1 买奶茶的两种方式 假设你要买三杯奶茶，每杯制作需要2分钟： 传统方式（同步）： 123456 def 买奶茶_同步(): for _ in range(3): 等待2分钟() #...</p>
+            <p>用三个可以直接运行的 Python asyncio 示例，看懂顺序 await 和 gather 的区别、阻塞调用为何卡住事件循环，以及取消任务后如何清理并确认退出。</p>
             <div class="haru-meta">
               <time datetime="2025-04-25"><i class="fa-regular fa-calendar-days"></i>2025-04-25</time>
               <a href="/categories/Python%E5%BC%80%E5%8F%91/"><i class="fa-regular fa-folder-open"></i>Python开发</a>

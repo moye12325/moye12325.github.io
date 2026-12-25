@@ -153,16 +153,16 @@
     
     
         
-        <meta name="description" content="一、从生活场景理解异步编程 1.1 买奶茶的两种方式 假设你要买三杯奶茶，每杯制作需要2分钟： 传统方式（同步）： 123456 def 买奶茶_同步(): for _ in range(3): 等待2分钟() # 干等着不动 拿奶茶()# 总耗时：3×2&#x3D;6分钟 ❌ 聪明方式（异步）： 12345 async def">
+        <meta name="description" content="用三个可以直接运行的 Python asyncio 示例，看懂顺序 await 和 gather 的区别、阻塞调用为何卡住事件循环，以及取消任务后如何清理并确认退出。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="小白也能懂的Python协程与asyncio指南">
 <meta property="og:url" content="https://www.kanes.top/2025/04/24/%E5%B0%8F%E7%99%BD%E4%B9%9F%E8%83%BD%E6%87%82%E7%9A%84Python%E5%8D%8F%E7%A8%8B%E4%B8%8Easyncio%E6%8C%87%E5%8D%97/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="一、从生活场景理解异步编程 1.1 买奶茶的两种方式 假设你要买三杯奶茶，每杯制作需要2分钟： 传统方式（同步）： 123456 def 买奶茶_同步(): for _ in range(3): 等待2分钟() # 干等着不动 拿奶茶()# 总耗时：3×2&#x3D;6分钟 ❌ 聪明方式（异步）： 12345 async def">
+<meta property="og:description" content="用三个可以直接运行的 Python asyncio 示例，看懂顺序 await 和 gather 的区别、阻塞调用为何卡住事件循环，以及取消任务后如何清理并确认退出。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/77ebbc09e3752286.jpg">
 <meta property="article:published_time" content="2025-04-24T22:07:12.000Z">
-<meta property="article:modified_time" content="2025-04-24T22:07:12.000Z">
+<meta property="article:modified_time" content="2026-12-25T03:08:45.000Z">
 <meta property="article:author" content="Moye">
 <meta property="article:tag" content="Python">
 <meta name="twitter:card" content="summary_large_image">
@@ -222,7 +222,7 @@
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
 <link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2025/04/24/%E5%B0%8F%E7%99%BD%E4%B9%9F%E8%83%BD%E6%87%82%E7%9A%84Python%E5%8D%8F%E7%A8%8B%E4%B8%8Easyncio%E6%8C%87%E5%8D%97/#webpage","name":"小白也能懂的Python协程与asyncio指南","url":"https://www.kanes.top/2025/04/24/%E5%B0%8F%E7%99%BD%E4%B9%9F%E8%83%BD%E6%87%82%E7%9A%84Python%E5%8D%8F%E7%A8%8B%E4%B8%8Easyncio%E6%8C%87%E5%8D%97/","description":"一、从生活场景理解异步编程 1.1 买奶茶的两种方式 假设你要买三杯奶茶，每杯制作需要2分钟： 传统方式（同步）： 123456 def 买奶茶_同步(): for _ in range(3): 等待2分钟() # 干等着不动 拿奶茶()# 总耗时：3×2=6分钟 ❌ 聪明方式（异步）： 12345 async def","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2025/04/24/%E5%B0%8F%E7%99%BD%E4%B9%9F%E8%83%BD%E6%87%82%E7%9A%84Python%E5%8D%8F%E7%A8%8B%E4%B8%8Easyncio%E6%8C%87%E5%8D%97/#article","headline":"小白也能懂的Python协程与asyncio指南","description":"一、从生活场景理解异步编程 1.1 买奶茶的两种方式 假设你要买三杯奶茶，每杯制作需要2分钟： 传统方式（同步）： 123456 def 买奶茶_同步(): for _ in range(3): 等待2分钟() # 干等着不动 拿奶茶()# 总耗时：3×2=6分钟 ❌ 聪明方式（异步）： 12345 async def","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2025/04/24/%E5%B0%8F%E7%99%BD%E4%B9%9F%E8%83%BD%E6%87%82%E7%9A%84Python%E5%8D%8F%E7%A8%8B%E4%B8%8Easyncio%E6%8C%87%E5%8D%97/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2025-04-24T22:07:12.000Z","dateModified":"2025-04-24T22:07:12.000Z","image":"https://www.kanes.top/images/share/77ebbc09e3752286.jpg","keywords":"Python","articleSection":"Python开发"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"Python开发","item":"https://www.kanes.top/categories/Python开发/"},{"@type":"ListItem","position":4,"name":"小白也能懂的Python协程与asyncio指南","item":"https://www.kanes.top/2025/04/24/%E5%B0%8F%E7%99%BD%E4%B9%9F%E8%83%BD%E6%87%82%E7%9A%84Python%E5%8D%8F%E7%A8%8B%E4%B8%8Easyncio%E6%8C%87%E5%8D%97/"}]}]</script></head>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2025/04/24/%E5%B0%8F%E7%99%BD%E4%B9%9F%E8%83%BD%E6%87%82%E7%9A%84Python%E5%8D%8F%E7%A8%8B%E4%B8%8Easyncio%E6%8C%87%E5%8D%97/#webpage","name":"小白也能懂的Python协程与asyncio指南","url":"https://www.kanes.top/2025/04/24/%E5%B0%8F%E7%99%BD%E4%B9%9F%E8%83%BD%E6%87%82%E7%9A%84Python%E5%8D%8F%E7%A8%8B%E4%B8%8Easyncio%E6%8C%87%E5%8D%97/","description":"用三个可以直接运行的 Python asyncio 示例，看懂顺序 await 和 gather 的区别、阻塞调用为何卡住事件循环，以及取消任务后如何清理并确认退出。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2025/04/24/%E5%B0%8F%E7%99%BD%E4%B9%9F%E8%83%BD%E6%87%82%E7%9A%84Python%E5%8D%8F%E7%A8%8B%E4%B8%8Easyncio%E6%8C%87%E5%8D%97/#article","headline":"小白也能懂的Python协程与asyncio指南","description":"用三个可以直接运行的 Python asyncio 示例，看懂顺序 await 和 gather 的区别、阻塞调用为何卡住事件循环，以及取消任务后如何清理并确认退出。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2025/04/24/%E5%B0%8F%E7%99%BD%E4%B9%9F%E8%83%BD%E6%87%82%E7%9A%84Python%E5%8D%8F%E7%A8%8B%E4%B8%8Easyncio%E6%8C%87%E5%8D%97/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2025-04-24T22:07:12.000Z","dateModified":"2026-12-25T03:08:45.000Z","image":"https://www.kanes.top/images/share/77ebbc09e3752286.jpg","keywords":"Python","articleSection":"Python开发"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"Python开发","item":"https://www.kanes.top/categories/Python开发/"},{"@type":"ListItem","position":4,"name":"小白也能懂的Python协程与asyncio指南","item":"https://www.kanes.top/2025/04/24/%E5%B0%8F%E7%99%BD%E4%B9%9F%E8%83%BD%E6%87%82%E7%9A%84Python%E5%8D%8F%E7%A8%8B%E4%B8%8Easyncio%E6%8C%87%E5%8D%97/"}]}]</script></head>
 
 
 
@@ -415,6 +415,13 @@
         <span class="hover-info">创建</span>
     </span>
     
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-25 11:08:45</span>
+            <span class="mobile">2026-12-25 11:08:45</span>
+            <span class="hover-info">更新</span>
+        </span>
+    
 
     
         <span class="article-categories article-meta-item">
@@ -480,182 +487,39 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h2 id="小白也能懂的Python协程与asyncio指南"><a href="#小白也能懂的Python协程与asyncio指南" class="headerlink" title="小白也能懂的Python协程与asyncio指南"></a>小白也能懂的Python协程与asyncio指南</h2><h3 id="一、从生活场景理解异步编程"><a href="#一、从生活场景理解异步编程" class="headerlink" title="一、从生活场景理解异步编程"></a>一、从生活场景理解异步编程</h3><h4 id="1-1-买奶茶的两种方式"><a href="#1-1-买奶茶的两种方式" class="headerlink" title="1.1 买奶茶的两种方式"></a>1.1 买奶茶的两种方式</h4><p>假设你要买三杯奶茶，每杯制作需要2分钟：</p>
-<p><strong>传统方式（同步）：</strong></p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">买奶茶_同步</span>():</span><br><span class="line">    <span class="keyword">for</span> _ <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">3</span>):</span><br><span class="line">        等待<span class="number">2</span>分钟()  <span class="comment"># 干等着不动</span></span><br><span class="line">        拿奶茶()</span><br><span class="line"></span><br><span class="line"><span class="comment"># 总耗时：3×2=6分钟 ❌</span></span><br></pre></td></tr></table></figure></div>
+			<p>小明和小红各点了一杯奶茶。你可以等小明拿到，再替小红下单；也可以两单一起下。第二种方式能不能更快，取决于店里能不能同时处理两单。<strong>协程让等待有机会重叠，不会让一台制茶机变成两台。</strong></p>
+<p>下面三个例子只用标准库，分别存成 <code>.py</code> 文件运行即可。本文以 Python 3.12 为例，2026-12-25 用 CPython 3.12.10 验证。先运行 <code>python --version</code>，如果和 IDE 中的不一致，先<a href="/2025/11/24/Python%E6%A8%A1%E5%9D%97%E5%AF%BC%E5%85%A5%E6%8A%A5%E9%94%99-.pth%E5%88%B0%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83/">核对解释器和环境路径</a>。</p>
+<h2 id="为什么写了两个-await-还是一个接一个？"><a href="#为什么写了两个-await-还是一个接一个？" class="headerlink" title="为什么写了两个 await 还是一个接一个？"></a>为什么写了两个 await 还是一个接一个？</h2><p>先只看“下单”和“取餐”的打印顺序。这里用 <code>asyncio.sleep(1)</code> 模拟等待取餐通知。</p>
+<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> asyncio</span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">order</span>(<span class="params">name</span>):</span><br><span class="line">    <span class="built_in">print</span>(name, <span class="string">&quot;下单&quot;</span>)</span><br><span class="line">    <span class="keyword">await</span> asyncio.sleep(<span class="number">1</span>)</span><br><span class="line">    <span class="built_in">print</span>(name, <span class="string">&quot;取餐&quot;</span>)</span><br><span class="line">    <span class="keyword">return</span> name</span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;顺序&quot;</span>)</span><br><span class="line">    <span class="keyword">await</span> order(<span class="string">&quot;小明&quot;</span>)</span><br><span class="line">    <span class="keyword">await</span> order(<span class="string">&quot;小红&quot;</span>)</span><br><span class="line"></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;并发&quot;</span>)</span><br><span class="line">    result = <span class="keyword">await</span> asyncio.gather(order(<span class="string">&quot;小明&quot;</span>), order(<span class="string">&quot;小红&quot;</span>))</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;返回值&quot;</span>, result)</span><br><span class="line"></span><br><span class="line">asyncio.run(main())</span><br></pre></td></tr></table></figure></div>
 
-
-
-<p><strong>聪明方式（异步）：</strong></p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">买奶茶_异步</span>():</span><br><span class="line">    订单列表 = [下单(), 下单(), 下单()]  <span class="comment"># 同时下单</span></span><br><span class="line">    <span class="keyword">await</span> asyncio.gather(*订单列表)  <span class="comment"># 边等边玩手机</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 总耗时：2分钟 ✅</span></span><br></pre></td></tr></table></figure></div>
-
-
-<h4 id="1-2-协程就像外卖小哥"><a href="#1-2-协程就像外卖小哥" class="headerlink" title="1.2 协程就像外卖小哥"></a>1.2 协程就像外卖小哥</h4><p>想象一个外卖小哥同时处理多个订单：</p>
+<p>顺序那一轮，小明取餐后小红才下单。并发那一轮，两人都先下单，再陆续取餐。区别就在于<strong>什么时候把第二个任务交给事件循环</strong>。</p>
 <ul>
-<li>到A店取餐（等待时去B店）</li>
-<li>途中接新订单（灵活调整路线）</li>
-<li>送达后立即接下一单（不浪费时间）</li>
+<li><code>async def</code> 定义协程函数。只调用 <code>order(&quot;小明&quot;)</code> 会得到一个协程对象，函数体还没有开始执行。</li>
+<li><code>await order(...)</code> 等这个协程返回才执行下一行。等待期间别的任务可以运行，但下一行还没创建的小红订单当然不会动。</li>
+<li><a class="link"   target="_blank" rel="noopener" href="https://docs.python.org/3.12/library/asyncio-task.html#asyncio.gather" >asyncio.gather<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> 把传入的协程调度为任务。全部成功时，返回值按<strong>传入顺序</strong>排列，即使小红先拿到，列表仍是 <code>[&#39;小明&#39;, &#39;小红&#39;]</code>。</li>
 </ul>
-<p>这就是协程的工作方式！不需要多个小哥（线程），一个就能高效完成任务。</p>
-<hr>
-<h3 id="二、最简协程入门（附可运行代码）"><a href="#二、最简协程入门（附可运行代码）" class="headerlink" title="二、最简协程入门（附可运行代码）"></a>二、最简协程入门（附可运行代码）</h3><h4 id="2-1-Hello协程版"><a href="#2-1-Hello协程版" class="headerlink" title="2.1 Hello协程版"></a>2.1 Hello协程版</h4><div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> asyncio</span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">打招呼</span>(<span class="params">name</span>):  <span class="comment"># 关键1：async定义协程</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;name&#125;</span>开始做事&quot;</span>)</span><br><span class="line">    <span class="keyword">await</span> asyncio.sleep(<span class="number">1</span>)  <span class="comment"># 关键2：遇到等待就挂起</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;name&#125;</span>事情做完啦&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">主任务</span>():</span><br><span class="line">    <span class="keyword">await</span> asyncio.gather(</span><br><span class="line">        打招呼(<span class="string">&quot;小明&quot;</span>),</span><br><span class="line">        打招呼(<span class="string">&quot;小红&quot;</span>)</span><br><span class="line">    )</span><br><span class="line"></span><br><span class="line">asyncio.run(主任务())  <span class="comment"># 关键3：启动事件循环</span></span><br></pre></td></tr></table></figure></div>
-
-
-<p><strong>输出结果：</strong></p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">小明开始做事</span><br><span class="line">小红开始做事</span><br><span class="line">（等待1秒）</span><br><span class="line">小明事情做完啦</span><br><span class="line">小红事情做完啦</span><br></pre></td></tr></table></figure></div>
-
-
-<h4 id="2-2-执行过程图解"><a href="#2-2-执行过程图解" class="headerlink" title="2.2 执行过程图解"></a>2.2 执行过程图解</h4><p><img  
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/154916547.png"
-                      alt="|700x615"
+                      alt="事件循环在两份订单分别等待一秒期间调度小明和小红的协程"
                 ></p>
-<hr>
-<h3 id="三、必须掌握的3个核心概念"><a href="#三、必须掌握的3个核心概念" class="headerlink" title="三、必须掌握的3个核心概念"></a>三、必须掌握的3个核心概念</h3><h4 id="3-1-协程三要素"><a href="#3-1-协程三要素" class="headerlink" title="3.1 协程三要素"></a>3.1 协程三要素</h4><table>
-<thead>
-<tr>
-<th>要素</th>
-<th>说明</th>
-<th>类比</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>async def</td>
-<td>声明协程函数</td>
-<td>给外卖订单贴上”加急”标签</td>
-</tr>
-<tr>
-<td>await</td>
-<td>暂停并让出控制权</td>
-<td>小哥暂时离开去送其他订单</td>
-</tr>
-<tr>
-<td>事件循环</td>
-<td>协调所有任务的调度员</td>
-<td>外卖平台派单系统</td>
-</tr>
-</tbody></table>
-<h4 id="3-2-常见误区清单"><a href="#3-2-常见误区清单" class="headerlink" title="3.2 常见误区清单"></a>3.2 常见误区清单</h4><ol>
-<li><p>错误：在普通函数中使用await</p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">普通函数</span>():</span><br><span class="line">    <span class="keyword">await</span> asyncio.sleep(<span class="number">1</span>)  <span class="comment"># 报错！</span></span><br></pre></td></tr></table></figure></div>
+<p>图里两个“一秒”是从各自开始等待时算起的，不是先后各等一秒。这里真正让出执行机会的是尚未完成的等待；如果结果已就绪，<code>await</code> 不一定会切换任务。</p>
+<p>脚本里用 <a class="link"   target="_blank" rel="noopener" href="https://docs.python.org/3.12/library/asyncio-runner.html#asyncio.run" >asyncio.run<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> 启动入口。如果你在支持顶层 <code>await</code> 且已经运行事件循环的交互环境中，最后一行直接写 <code>await main()</code>，不要在同一线程再套一层 <code>asyncio.run()</code>。</p>
+<h2 id="为什么一个函数让其他任务也卡住？"><a href="#为什么一个函数让其他任务也卡住？" class="headerlink" title="为什么一个函数让其他任务也卡住？"></a>为什么一个函数让其他任务也卡住？</h2><p>给程序加一个“心跳”：等一小会儿，看看它能不能在同步操作结束前打印。先故意阻塞事件循环，再把同一段等待交给工作线程。</p>
+<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> asyncio</span><br><span class="line"><span class="keyword">import</span> time</span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">heartbeat</span>():</span><br><span class="line">    <span class="keyword">await</span> asyncio.sleep(<span class="number">0.05</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;心跳&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">demo</span>(<span class="params">use_thread</span>):</span><br><span class="line">    task = asyncio.create_task(heartbeat())</span><br><span class="line">    <span class="keyword">await</span> asyncio.sleep(<span class="number">0</span>)  <span class="comment"># 让心跳任务先开始等待</span></span><br><span class="line">    <span class="keyword">if</span> use_thread:</span><br><span class="line">        <span class="keyword">await</span> asyncio.to_thread(time.sleep, <span class="number">0.3</span>)</span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line">        time.sleep(<span class="number">0.3</span>)  <span class="comment"># 故意演示阻塞，不要照搬到业务里</span></span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;操作结束&quot;</span>)</span><br><span class="line">    <span class="keyword">await</span> task</span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;直接调用&quot;</span>)</span><br><span class="line">    <span class="keyword">await</span> demo(<span class="literal">False</span>)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">&quot;交给线程&quot;</span>)</span><br><span class="line">    <span class="keyword">await</span> demo(<span class="literal">True</span>)</span><br><span class="line"></span><br><span class="line">asyncio.run(main())</span><br></pre></td></tr></table></figure></div>
 
-</li>
-<li><p>错误：忘记创建任务</p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">错误示例</span>():</span><br><span class="line">    <span class="comment"># 顺序执行，没有并发！</span></span><br><span class="line">    <span class="keyword">await</span> 任务<span class="number">1</span>()</span><br><span class="line">    <span class="keyword">await</span> 任务<span class="number">2</span>()</span><br></pre></td></tr></table></figure></div>
+<p>本机第一轮先打印“操作结束”，再打印“心跳”。<code>time.sleep</code> 占住了事件循环所在的线程，心跳即使到点也得等。第二轮先打印“心跳”，再打印“操作结束”。这个顺序用来观察现象，不是对调度时延的保证。</p>
+<p>如果只是定时等待，直接用 <code>await asyncio.sleep(...)</code>。遇到只能同步调用的阻塞 I&#x2F;O，确认它可以在线程中使用后，再考虑 Python 3.9 引入的 <a class="link"   target="_blank" rel="noopener" href="https://docs.python.org/3.12/library/asyncio-task.html#running-in-threads" >asyncio.to_thread<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>。传入函数和参数，不要写成 <code>to_thread(time.sleep(0.3))</code>，否则调用之前就已阻塞。取消等待也不等于强制停止已经运行的线程，真实 I&#x2F;O 仍要设置超时。</p>
+<h2 id="取消订单后，怎么知道任务收尾了？"><a href="#取消订单后，怎么知道任务收尾了？" class="headerlink" title="取消订单后，怎么知道任务收尾了？"></a>取消订单后，怎么知道任务收尾了？</h2><p><code>create_task</code> 返回可以跟踪的任务对象。先等任务进入工作状态，再调用 <code>cancel()</code> 发出取消请求，最后 <code>await task</code> 确认它确实退出。这里用 <a class="link"   target="_blank" rel="noopener" href="https://docs.python.org/3.12/library/asyncio-sync.html#asyncio.Event" >Event<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> 通知主任务，不靠猜测暂停几秒。</p>
+<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> asyncio</span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">worker</span>(<span class="params">started</span>):</span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;开始处理&quot;</span>)</span><br><span class="line">        started.<span class="built_in">set</span>()</span><br><span class="line">        <span class="keyword">await</span> asyncio.sleep(<span class="number">60</span>)</span><br><span class="line">    <span class="keyword">finally</span>:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;执行清理&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">    started = asyncio.Event()</span><br><span class="line">    task = asyncio.create_task(worker(started))</span><br><span class="line">    <span class="keyword">await</span> started.wait()</span><br><span class="line">    task.cancel()</span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        <span class="keyword">await</span> task</span><br><span class="line">    <span class="keyword">except</span> asyncio.CancelledError:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">&quot;确认已取消&quot;</span>, task.cancelled())</span><br><span class="line"></span><br><span class="line">asyncio.run(main())</span><br></pre></td></tr></table></figure></div>
 
-</li>
-<li><p>正确做法：</p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">正确示例</span>():</span><br><span class="line">    task1 = asyncio.create_task(任务<span class="number">1</span>())</span><br><span class="line">    task2 = asyncio.create_task(任务<span class="number">2</span>())</span><br><span class="line">    <span class="keyword">await</span> task1</span><br><span class="line">    <span class="keyword">await</span> task2</span><br></pre></td></tr></table></figure></div></li>
-</ol>
-<hr>
-<h3 id="四、手把手实战：下载多张图片"><a href="#四、手把手实战：下载多张图片" class="headerlink" title="四、手把手实战：下载多张图片"></a>四、手把手实战：下载多张图片</h3><h4 id="4-1-同步版本（龟速）"><a href="#4-1-同步版本（龟速）" class="headerlink" title="4.1 同步版本（龟速）"></a>4.1 同步版本（龟速）</h4><div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> requests</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">下载图片</span>(<span class="params">url</span>):</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;开始下载 <span class="subst">&#123;url&#125;</span>&quot;</span>)</span><br><span class="line">    data = requests.get(url).content</span><br><span class="line">    <span class="keyword">with</span> <span class="built_in">open</span>(<span class="string">&quot;图片.jpg&quot;</span>, <span class="string">&quot;wb&quot;</span>) <span class="keyword">as</span> f:</span><br><span class="line">        f.write(data)</span><br><span class="line">    <span class="built_in">print</span>(<span class="string">f&quot;下载完成 <span class="subst">&#123;url&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">主函数</span>():</span><br><span class="line">    urls = [<span class="string">&quot;url1&quot;</span>, <span class="string">&quot;url2&quot;</span>, <span class="string">&quot;url3&quot;</span>]  <span class="comment"># 假设3个图片地址</span></span><br><span class="line">    <span class="keyword">for</span> url <span class="keyword">in</span> urls:</span><br><span class="line">        下载图片(url)</span><br><span class="line"></span><br><span class="line"><span class="comment"># 总耗时：单张耗时 × 数量</span></span><br></pre></td></tr></table></figure></div>
+<p>预期不必等满一分钟，就会依次看到：</p>
+<div class="code-container" data-rel="Text"><figure class="iseeu highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">开始处理</span><br><span class="line">执行清理</span><br><span class="line">确认已取消 True</span><br></pre></td></tr></table></figure></div>
 
-<h4 id="4-2-异步版本（飞一般的感觉）"><a href="#4-2-异步版本（飞一般的感觉）" class="headerlink" title="4.2 异步版本（飞一般的感觉）"></a>4.2 异步版本（飞一般的感觉）</h4><div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> aiohttp</span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">异步下载</span>(<span class="params">url</span>):</span><br><span class="line">    <span class="keyword">async</span> <span class="keyword">with</span> aiohttp.ClientSession() <span class="keyword">as</span> session:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;开始下载 <span class="subst">&#123;url&#125;</span>&quot;</span>)</span><br><span class="line">        <span class="keyword">async</span> <span class="keyword">with</span> session.get(url) <span class="keyword">as</span> response:</span><br><span class="line">            data = <span class="keyword">await</span> response.read()</span><br><span class="line">        <span class="keyword">with</span> <span class="built_in">open</span>(<span class="string">f&quot;<span class="subst">&#123;url.split(<span class="string">&#x27;/&#x27;</span>)[-<span class="number">1</span>]&#125;</span>&quot;</span>, <span class="string">&quot;wb&quot;</span>) <span class="keyword">as</span> f:</span><br><span class="line">            f.write(data)</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;下载完成 <span class="subst">&#123;url&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">async</span> <span class="keyword">def</span> <span class="title function_">主任务</span>():</span><br><span class="line">    urls = [<span class="string">&quot;url1&quot;</span>, <span class="string">&quot;url2&quot;</span>, <span class="string">&quot;url3&quot;</span>]</span><br><span class="line">    <span class="keyword">await</span> asyncio.gather(*[异步下载(url) <span class="keyword">for</span> url <span class="keyword">in</span> urls])</span><br><span class="line"></span><br><span class="line">asyncio.run(主任务())</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="4-3-性能对比"><a href="#4-3-性能对比" class="headerlink" title="4.3 性能对比"></a>4.3 性能对比</h4><table>
-<thead>
-<tr>
-<th>图片数量</th>
-<th>同步耗时</th>
-<th>异步耗时</th>
-<th>速度提升</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>10</td>
-<td>20s</td>
-<td>2s</td>
-<td>10倍</td>
-</tr>
-<tr>
-<td>100</td>
-<td>200s</td>
-<td>5s</td>
-<td>40倍</td>
-</tr>
-</tbody></table>
-<hr>
-<h3 id="五、常见问题解答"><a href="#五、常见问题解答" class="headerlink" title="五、常见问题解答"></a>五、常见问题解答</h3><h4 id="Q1：协程和多线程有什么区别？"><a href="#Q1：协程和多线程有什么区别？" class="headerlink" title="Q1：协程和多线程有什么区别？"></a>Q1：协程和多线程有什么区别？</h4><table>
-<thead>
-<tr>
-<th>特性</th>
-<th>协程</th>
-<th>多线程</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>资源占用</td>
-<td>一个线程搞定所有</td>
-<td>每个线程需要独立资源</td>
-</tr>
-<tr>
-<td>切换方式</td>
-<td>主动让出控制权</td>
-<td>被系统强制切换</td>
-</tr>
-<tr>
-<td>适用场景</td>
-<td>适合大量IO操作</td>
-<td>适合计算密集型任务</td>
-</tr>
-<tr>
-<td>编程难度</td>
-<td>需要理解异步语法</td>
-<td>需要处理线程安全问题</td>
-</tr>
-</tbody></table>
-<h4 id="Q2：什么时候不能用协程？"><a href="#Q2：什么时候不能用协程？" class="headerlink" title="Q2：什么时候不能用协程？"></a>Q2：什么时候不能用协程？</h4><ul>
-<li>需要大量CPU计算的场景（如视频转码）</li>
-<li>使用不支持异步的库（比如传统的数据库驱动）</li>
-<li>需要跨核并行计算（需结合多进程）</li>
-</ul>
-<h4 id="Q3：如何调试协程程序？"><a href="#Q3：如何调试协程程序？" class="headerlink" title="Q3：如何调试协程程序？"></a>Q3：如何调试协程程序？</h4><ol>
-<li><p>使用<code>asyncio.run()</code>作为入口</p>
-</li>
-<li><p>在协程内使用普通print语句</p>
-</li>
-<li><p>使用专业调试器：</p>
-<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> logging</span><br><span class="line">logging.basicConfig(level=logging.DEBUG)</span><br></pre></td></tr></table></figure></div></li>
-</ol>
-<hr>
-<h3 id="六、最佳学习路线建议"><a href="#六、最佳学习路线建议" class="headerlink" title="六、最佳学习路线建议"></a>六、最佳学习路线建议</h3><h4 id="6-1-新手三步走"><a href="#6-1-新手三步走" class="headerlink" title="6.1 新手三步走"></a>6.1 新手三步走</h4><ol>
-<li>先写同步代码理解业务流程</li>
-<li>将耗时操作替换为async&#x2F;await</li>
-<li>用<code>asyncio.gather</code>实现并发</li>
-</ol>
-<h4 id="6-2-推荐练习项目"><a href="#6-2-推荐练习项目" class="headerlink" title="6.2 推荐练习项目"></a>6.2 推荐练习项目</h4><table>
-<thead>
-<tr>
-<th>项目类型</th>
-<th>实现功能</th>
-<th>技能点</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>天气查询器</td>
-<td>同时查询多个城市天气</td>
-<td>基础异步请求</td>
-</tr>
-<tr>
-<td>网页监控</td>
-<td>定时检查多个网站状态</td>
-<td>异步定时任务</td>
-</tr>
-<tr>
-<td>聊天机器人</td>
-<td>同时处理多个用户消息</td>
-<td>并发消息处理</td>
-</tr>
-</tbody></table>
-<hr>
-<h3 id="七、记住这5句话就够了"><a href="#七、记住这5句话就够了" class="headerlink" title="七、记住这5句话就够了"></a>七、记住这5句话就够了</h3><ol>
-<li><strong>async def</strong>：声明协程的起跑线</li>
-<li><strong>await</strong>：遇到IO就举手暂停</li>
-<li><strong>事件循环</strong>：幕后总调度员</li>
-<li><strong>create_task</strong>：把协程变成可执行任务</li>
-<li><strong>asyncio.run()</strong>：程序启动开关</li>
-</ol>
+<p>这个例子里，工作任务在等待时收到 <code>CancelledError</code>，进入 <code>finally</code>，清理后异常继续传给等待它的主任务。真实程序可以在这里关闭资源。如果在工作任务里捕获这个异常来记录日志，通常应在清理后用 <code>raise</code> 继续传递；不要把取消当成成功返回。细节见 <a class="link"   target="_blank" rel="noopener" href="https://docs.python.org/3.12/library/asyncio-task.html#task-cancellation" >Python 的任务取消说明<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>。</p>
+<h2 id="如果其中一单失败呢？"><a href="#如果其中一单失败呢？" class="headerlink" title="如果其中一单失败呢？"></a>如果其中一单失败呢？</h2><p>默认的 <code>gather</code> 会把第一个异常传给等待者，不会因此自动取消其他任务。若这些任务必须一起成功，Python 3.11 起可以用 <a class="link"   target="_blank" rel="noopener" href="https://docs.python.org/3.12/library/asyncio-task.html#asyncio.TaskGroup" >TaskGroup<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>：一个子任务因非取消异常失败时，任务组会取消其余未完成任务，并等待它们退出。已经完成的外部操作不会自动回滚。</p>
+<p>如果遇到 <code>coroutine was never awaited</code>，检查有没有只调用协程函数却忘了等待或调度它；也可以用 <code>asyncio.run(main(), debug=True)</code> 查看<a class="link"   target="_blank" rel="noopener" href="https://docs.python.org/3.12/library/asyncio-dev.html" >异步调试信息<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>。如果你的问题是计算任务该用哪种并发方式，再看<a href="/2025/05/07/%E6%B7%B1%E5%85%A5%E6%B5%85%E5%87%BAPython%E5%A4%9A%E7%BA%BF%E7%A8%8B%E3%80%81%E5%A4%9A%E8%BF%9B%E7%A8%8B%E3%80%81%E5%8D%8F%E7%A8%8B/">多线程、多进程与协程对比</a>。</p>
 
 		</div>
 
@@ -670,7 +534,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2025-04-25 06:07:12
+                    :</strong> 2026-12-25 11:08:45
             </li>
         
         <li>
@@ -807,7 +671,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">小白也能懂的Python协程与asyncio指南</div>
-		<ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%B0%8F%E7%99%BD%E4%B9%9F%E8%83%BD%E6%87%82%E7%9A%84Python%E5%8D%8F%E7%A8%8B%E4%B8%8Easyncio%E6%8C%87%E5%8D%97"><span class="nav-number">1.</span> <span class="nav-text">小白也能懂的Python协程与asyncio指南</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%BB%8E%E7%94%9F%E6%B4%BB%E5%9C%BA%E6%99%AF%E7%90%86%E8%A7%A3%E5%BC%82%E6%AD%A5%E7%BC%96%E7%A8%8B"><span class="nav-number">1.1.</span> <span class="nav-text">一、从生活场景理解异步编程</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-1-%E4%B9%B0%E5%A5%B6%E8%8C%B6%E7%9A%84%E4%B8%A4%E7%A7%8D%E6%96%B9%E5%BC%8F"><span class="nav-number">1.1.1.</span> <span class="nav-text">1.1 买奶茶的两种方式</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-2-%E5%8D%8F%E7%A8%8B%E5%B0%B1%E5%83%8F%E5%A4%96%E5%8D%96%E5%B0%8F%E5%93%A5"><span class="nav-number">1.1.2.</span> <span class="nav-text">1.2 协程就像外卖小哥</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E6%9C%80%E7%AE%80%E5%8D%8F%E7%A8%8B%E5%85%A5%E9%97%A8%EF%BC%88%E9%99%84%E5%8F%AF%E8%BF%90%E8%A1%8C%E4%BB%A3%E7%A0%81%EF%BC%89"><span class="nav-number">1.2.</span> <span class="nav-text">二、最简协程入门（附可运行代码）</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#2-1-Hello%E5%8D%8F%E7%A8%8B%E7%89%88"><span class="nav-number">1.2.1.</span> <span class="nav-text">2.1 Hello协程版</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-2-%E6%89%A7%E8%A1%8C%E8%BF%87%E7%A8%8B%E5%9B%BE%E8%A7%A3"><span class="nav-number">1.2.2.</span> <span class="nav-text">2.2 执行过程图解</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%BF%85%E9%A1%BB%E6%8E%8C%E6%8F%A1%E7%9A%843%E4%B8%AA%E6%A0%B8%E5%BF%83%E6%A6%82%E5%BF%B5"><span class="nav-number">1.3.</span> <span class="nav-text">三、必须掌握的3个核心概念</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#3-1-%E5%8D%8F%E7%A8%8B%E4%B8%89%E8%A6%81%E7%B4%A0"><span class="nav-number">1.3.1.</span> <span class="nav-text">3.1 协程三要素</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-2-%E5%B8%B8%E8%A7%81%E8%AF%AF%E5%8C%BA%E6%B8%85%E5%8D%95"><span class="nav-number">1.3.2.</span> <span class="nav-text">3.2 常见误区清单</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E6%89%8B%E6%8A%8A%E6%89%8B%E5%AE%9E%E6%88%98%EF%BC%9A%E4%B8%8B%E8%BD%BD%E5%A4%9A%E5%BC%A0%E5%9B%BE%E7%89%87"><span class="nav-number">1.4.</span> <span class="nav-text">四、手把手实战：下载多张图片</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#4-1-%E5%90%8C%E6%AD%A5%E7%89%88%E6%9C%AC%EF%BC%88%E9%BE%9F%E9%80%9F%EF%BC%89"><span class="nav-number">1.4.1.</span> <span class="nav-text">4.1 同步版本（龟速）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-2-%E5%BC%82%E6%AD%A5%E7%89%88%E6%9C%AC%EF%BC%88%E9%A3%9E%E4%B8%80%E8%88%AC%E7%9A%84%E6%84%9F%E8%A7%89%EF%BC%89"><span class="nav-number">1.4.2.</span> <span class="nav-text">4.2 异步版本（飞一般的感觉）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-3-%E6%80%A7%E8%83%BD%E5%AF%B9%E6%AF%94"><span class="nav-number">1.4.3.</span> <span class="nav-text">4.3 性能对比</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E8%A7%A3%E7%AD%94"><span class="nav-number">1.5.</span> <span class="nav-text">五、常见问题解答</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Q1%EF%BC%9A%E5%8D%8F%E7%A8%8B%E5%92%8C%E5%A4%9A%E7%BA%BF%E7%A8%8B%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9F"><span class="nav-number">1.5.1.</span> <span class="nav-text">Q1：协程和多线程有什么区别？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Q2%EF%BC%9A%E4%BB%80%E4%B9%88%E6%97%B6%E5%80%99%E4%B8%8D%E8%83%BD%E7%94%A8%E5%8D%8F%E7%A8%8B%EF%BC%9F"><span class="nav-number">1.5.2.</span> <span class="nav-text">Q2：什么时候不能用协程？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Q3%EF%BC%9A%E5%A6%82%E4%BD%95%E8%B0%83%E8%AF%95%E5%8D%8F%E7%A8%8B%E7%A8%8B%E5%BA%8F%EF%BC%9F"><span class="nav-number">1.5.3.</span> <span class="nav-text">Q3：如何调试协程程序？</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%AD%E3%80%81%E6%9C%80%E4%BD%B3%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF%E5%BB%BA%E8%AE%AE"><span class="nav-number">1.6.</span> <span class="nav-text">六、最佳学习路线建议</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#6-1-%E6%96%B0%E6%89%8B%E4%B8%89%E6%AD%A5%E8%B5%B0"><span class="nav-number">1.6.1.</span> <span class="nav-text">6.1 新手三步走</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-2-%E6%8E%A8%E8%8D%90%E7%BB%83%E4%B9%A0%E9%A1%B9%E7%9B%AE"><span class="nav-number">1.6.2.</span> <span class="nav-text">6.2 推荐练习项目</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%83%E3%80%81%E8%AE%B0%E4%BD%8F%E8%BF%995%E5%8F%A5%E8%AF%9D%E5%B0%B1%E5%A4%9F%E4%BA%86"><span class="nav-number">1.7.</span> <span class="nav-text">七、记住这5句话就够了</span></a></li></ol></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%86%99%E4%BA%86%E4%B8%A4%E4%B8%AA-await-%E8%BF%98%E6%98%AF%E4%B8%80%E4%B8%AA%E6%8E%A5%E4%B8%80%E4%B8%AA%EF%BC%9F"><span class="nav-number">1.</span> <span class="nav-text">为什么写了两个 await 还是一个接一个？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%80%E4%B8%AA%E5%87%BD%E6%95%B0%E8%AE%A9%E5%85%B6%E4%BB%96%E4%BB%BB%E5%8A%A1%E4%B9%9F%E5%8D%A1%E4%BD%8F%EF%BC%9F"><span class="nav-number">2.</span> <span class="nav-text">为什么一个函数让其他任务也卡住？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%96%E6%B6%88%E8%AE%A2%E5%8D%95%E5%90%8E%EF%BC%8C%E6%80%8E%E4%B9%88%E7%9F%A5%E9%81%93%E4%BB%BB%E5%8A%A1%E6%94%B6%E5%B0%BE%E4%BA%86%EF%BC%9F"><span class="nav-number">3.</span> <span class="nav-text">取消订单后，怎么知道任务收尾了？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A6%82%E6%9E%9C%E5%85%B6%E4%B8%AD%E4%B8%80%E5%8D%95%E5%A4%B1%E8%B4%A5%E5%91%A2%EF%BC%9F"><span class="nav-number">4.</span> <span class="nav-text">如果其中一单失败呢？</span></a></li></ol>
 
 	</div>
 </div>

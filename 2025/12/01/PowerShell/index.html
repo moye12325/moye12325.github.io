@@ -153,16 +153,16 @@
     
     
         
-        <meta name="description" content="最近想给自己的 PowerShell 终端来个大变身，毕竟每天对着黑底白字的命令行确实有点单调。网上搜了一圈，发现 Oh My Posh 这个工具挺火的，于是开始了这趟折腾之旅。">
+        <meta name="description" content="在 Windows Terminal 里配置 PowerShell 7 和 Oh My Posh：找到当前宿主的 $PROFILE，备份后合并提示符设置，排查字体缺字和启动报错，并能恢复原配置。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Windows Terminal + PowerShell 7 + Oh My Posh 美化折腾记">
 <meta property="og:url" content="https://www.kanes.top/2025/12/01/PowerShell/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="最近想给自己的 PowerShell 终端来个大变身，毕竟每天对着黑底白字的命令行确实有点单调。网上搜了一圈，发现 Oh My Posh 这个工具挺火的，于是开始了这趟折腾之旅。">
+<meta property="og:description" content="在 Windows Terminal 里配置 PowerShell 7 和 Oh My Posh：找到当前宿主的 $PROFILE，备份后合并提示符设置，排查字体缺字和启动报错，并能恢复原配置。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/b22df0ea324deabc.jpg">
 <meta property="article:published_time" content="2025-12-01T03:58:00.000Z">
-<meta property="article:modified_time" content="2025-12-01T03:58:00.000Z">
+<meta property="article:modified_time" content="2026-12-25T02:59:15.000Z">
 <meta property="article:author" content="Moye">
 <meta property="article:tag" content="Oh My Posh">
 <meta property="article:tag" content="PowerShell">
@@ -225,7 +225,7 @@
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
 <link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2025/12/01/PowerShell/#webpage","name":"Windows Terminal + PowerShell 7 + Oh My Posh 美化折腾记","url":"https://www.kanes.top/2025/12/01/PowerShell/","description":"最近想给自己的 PowerShell 终端来个大变身，毕竟每天对着黑底白字的命令行确实有点单调。网上搜了一圈，发现 Oh My Posh 这个工具挺火的，于是开始了这趟折腾之旅。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2025/12/01/PowerShell/#article","headline":"Windows Terminal + PowerShell 7 + Oh My Posh 美化折腾记","description":"最近想给自己的 PowerShell 终端来个大变身，毕竟每天对着黑底白字的命令行确实有点单调。网上搜了一圈，发现 Oh My Posh 这个工具挺火的，于是开始了这趟折腾之旅。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2025/12/01/PowerShell/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2025-12-01T03:58:00.000Z","dateModified":"2025-12-01T03:58:00.000Z","image":"https://www.kanes.top/images/share/b22df0ea324deabc.jpg","keywords":"PowerShell, Windows Terminal, Oh My Posh, 终端美化","articleSection":"工具配置"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"工具配置","item":"https://www.kanes.top/categories/工具配置/"},{"@type":"ListItem","position":4,"name":"Windows Terminal + PowerShell 7 + Oh My Posh 美化折腾记","item":"https://www.kanes.top/2025/12/01/PowerShell/"}]}]</script></head>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2025/12/01/PowerShell/#webpage","name":"Windows Terminal + PowerShell 7 + Oh My Posh 美化折腾记","url":"https://www.kanes.top/2025/12/01/PowerShell/","description":"在 Windows Terminal 里配置 PowerShell 7 和 Oh My Posh：找到当前宿主的 $PROFILE，备份后合并提示符设置，排查字体缺字和启动报错，并能恢复原配置。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2025/12/01/PowerShell/#article","headline":"Windows Terminal + PowerShell 7 + Oh My Posh 美化折腾记","description":"在 Windows Terminal 里配置 PowerShell 7 和 Oh My Posh：找到当前宿主的 $PROFILE，备份后合并提示符设置，排查字体缺字和启动报错，并能恢复原配置。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2025/12/01/PowerShell/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2025-12-01T03:58:00.000Z","dateModified":"2026-12-25T02:59:15.000Z","image":"https://www.kanes.top/images/share/b22df0ea324deabc.jpg","keywords":"PowerShell, Windows Terminal, Oh My Posh, 终端美化","articleSection":"工具配置"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"工具配置","item":"https://www.kanes.top/categories/工具配置/"},{"@type":"ListItem","position":4,"name":"Windows Terminal + PowerShell 7 + Oh My Posh 美化折腾记","item":"https://www.kanes.top/2025/12/01/PowerShell/"}]}]</script></head>
 
 
 
@@ -418,6 +418,13 @@
         <span class="hover-info">创建</span>
     </span>
     
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-25 10:59:15</span>
+            <span class="mobile">2026-12-25 10:59:15</span>
+            <span class="hover-info">更新</span>
+        </span>
+    
 
     
         <span class="article-categories article-meta-item">
@@ -495,91 +502,46 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<p>最近想给自己的 PowerShell 终端来个大变身，毕竟每天对着黑底白字的命令行确实有点单调。网上搜了一圈，发现 Oh My Posh 这个工具挺火的，于是开始了这趟折腾之旅。</p>
-<h2 id="安装遇到的第一个坑"><a href="#安装遇到的第一个坑" class="headerlink" title="安装遇到的第一个坑"></a>安装遇到的第一个坑</h2><p>按照网上的教程，我直接复制了这条安装命令：</p>
-<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Set-ExecutionPolicy</span> Bypass <span class="literal">-Scope</span> <span class="keyword">Process</span> <span class="literal">-Force</span>; <span class="built_in">Invoke-Expression</span> ((<span class="built_in">New-Object</span> System.Net.WebClient).DownloadString(<span class="string">&#x27;https://ohmyposh.dev/install.ps1&#x27;</span>))</span><br></pre></td></tr></table></figure></div>
+			<p>我第一次折腾提示符时，想的是换个主题，结果先碰上了两个问题：打开新标签页后配置不生效，彩色分隔符中间还夹着问号。后来发现，这两件事得分开查。<strong>Windows Terminal 管字体和显示，PowerShell 启动时加载配置，Oh My Posh 负责生成提示符。</strong></p>
+<p>这次把旧记录改成一套可以回退的步骤，针对 <strong>Windows 本机的 PowerShell 7</strong>，不适用于 WSL 里的 Linux Shell。2026-12-25 核对环境：Windows Terminal 1.25.3131.0、PowerShell 7.6.11、WinGet 1.30.320。备份和恢复在临时文件上测试；Oh My Posh 部分对照<a class="link"   target="_blank" rel="noopener" href="https://ohmyposh.dev/docs/installation/windows" >官方 Windows 安装说明<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>和 <a class="link"   target="_blank" rel="noopener" href="https://github.com/JanDeDobbeleer/oh-my-posh/releases/tag/v33.4.4" >v33.4.4 发布页<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>，没有在这台机器上重装或实测渲染。</p>
+<h2 id="先认清当前标签页"><a href="#先认清当前标签页" class="headerlink" title="先认清当前标签页"></a>先认清当前标签页</h2><p>在 <a class="link"   target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/terminal/install" >Windows Terminal<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> 里打开 <strong>PowerShell</strong> 标签页。不要只看标签名，运行：</p>
+<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$PSVersionTable</span>.PSVersion</span><br><span class="line"><span class="variable">$Host</span>.Name</span><br><span class="line"><span class="variable">$PROFILE</span>.CurrentUserCurrentHost</span><br><span class="line"><span class="built_in">Get-Command</span> pwsh, <span class="built_in">oh</span><span class="literal">-my-posh</span> <span class="literal">-CommandType</span> Application <span class="literal">-ErrorAction</span> SilentlyContinue |</span><br><span class="line">    <span class="built_in">Select-Object</span> Name, Source</span><br></pre></td></tr></table></figure></div>
 
-<p>结果立马遇到了权限问题。说实话，Windows 的权限机制有时候真的让人头疼。</p>
-<p>冷静下来想了想，其实解决办法也不复杂。最直接的方式就是<strong>以管理员身份运行 PowerShell</strong>，然后再执行安装命令。不过我发现还有更简单的路子——用 winget：</p>
-<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">winget install JanDeDobbeleer.OhMyPosh <span class="literal">-s</span> winget</span><br></pre></td></tr></table></figure></div>
+<p>如果版本显示 <code>5.1</code>，当前仍是 Windows PowerShell。已装 PowerShell 7 就运行 <code>pwsh</code>，再查一遍；找不到 <code>pwsh</code> 才需要安装。下面两条命令<strong>只执行缺少的那一条</strong>，确认 WinGet 显示的包名和来源后再继续：</p>
+<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">winget install <span class="literal">--id</span> Microsoft.PowerShell <span class="literal">--exact</span> <span class="literal">--source</span> winget</span><br><span class="line">winget install <span class="literal">--id</span> JanDeDobbeleer.OhMyPosh <span class="literal">--exact</span> <span class="literal">--source</span> winget</span><br></pre></td></tr></table></figure></div>
 
-<p>一行搞定，省心多了。</p>
-<h2 id="意外发现：其实已经装好了"><a href="#意外发现：其实已经装好了" class="headerlink" title="意外发现：其实已经装好了"></a>意外发现：其实已经装好了</h2><p>运行完命令后，系统提示找不到可用的升级，这才意识到我电脑上可能早就装过了。验证一下：</p>
-<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">oh</span><span class="literal">-my-posh</span> <span class="literal">--version</span></span><br></pre></td></tr></table></figure></div>
+<p>安装后重新打开 Terminal，进入 PowerShell 7，再运行 <code>oh-my-posh version</code>。如果命令仍找不到，先核对应用是否安装、终端是否读取了新的 PATH，不要反复改启动脚本。已有安装需要升级时，先完成下文备份，再按<a class="link"   target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/powershell/scripting/install/install-powershell-on-windows?view=powershell-7.6" >微软的 PowerShell 安装说明<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>或对应安装渠道升级。</p>
+<h2 id="改配置前，先备份"><a href="#改配置前，先备份" class="headerlink" title="改配置前，先备份"></a>改配置前，先备份</h2><p>PowerShell 7 控制台的当前用户配置通常在 <code>Documents\PowerShell\Microsoft.PowerShell_profile.ps1</code>。Windows PowerShell 5.1 用的是 <code>Documents\WindowsPowerShell</code>，VS Code 的 PowerShell 扩展宿主也可能使用另一份文件。文档目录还可能被重定向，所以<strong>以目标窗口的 <code>$PROFILE.CurrentUserCurrentHost</code> 输出为准</strong>，不要照抄别人的绝对路径。参见微软的 <a class="link"   target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_profiles?view=powershell-7.6" >PowerShell 配置文件说明<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>。</p>
+<p>在目标窗口执行下面这段，先保留这个窗口，等新窗口验证完再关。已有文件只做备份，不写入内容；没有文件才新建。若报错，先停下来检查路径和权限。</p>
+<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="variable">$profilePath</span> = <span class="variable">$PROFILE</span>.CurrentUserCurrentHost</span><br><span class="line"><span class="variable">$backup</span> = <span class="variable">$null</span></span><br><span class="line"><span class="keyword">if</span> (<span class="built_in">Test-Path</span> <span class="literal">-LiteralPath</span> <span class="variable">$profilePath</span> <span class="literal">-PathType</span> Leaf) &#123;</span><br><span class="line">    <span class="variable">$backup</span> = <span class="string">&quot;<span class="variable">$profilePath</span>.<span class="variable">$</span>(Get-Date -Format &#x27;yyyyMMdd-HHmmss-fff&#x27;).bak&quot;</span></span><br><span class="line">    [<span class="type">IO.File</span>]::<span class="built_in">Copy</span>(<span class="variable">$profilePath</span>, <span class="variable">$backup</span>, <span class="variable">$false</span>)</span><br><span class="line">    <span class="string">&quot;备份位置：<span class="variable">$backup</span>&quot;</span></span><br><span class="line">&#125; <span class="keyword">else</span> &#123;</span><br><span class="line">    [<span class="type">IO.Directory</span>]::CreateDirectory([<span class="type">IO.Path</span>]::GetDirectoryName(<span class="variable">$profilePath</span>)) | <span class="built_in">Out-Null</span></span><br><span class="line">    <span class="built_in">New-Item</span> <span class="literal">-ItemType</span> File <span class="literal">-Path</span> <span class="variable">$profilePath</span> <span class="literal">-ErrorAction</span> Stop | <span class="built_in">Out-Null</span></span><br><span class="line">    <span class="string">&quot;新建文件：<span class="variable">$profilePath</span>&quot;</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
 
-<p>果然，<code>28.1.0</code> 版本赫然在目。虽然安装脚本报了个 <code>Add-AppxPackage</code> 模块加载的错，但好在并不影响使用。</p>
-<h2 id="配置文件在哪里"><a href="#配置文件在哪里" class="headerlink" title="配置文件在哪里?"></a>配置文件在哪里?</h2><p>接下来就是配置环节了。按照惯例，应该编辑 PowerShell 的配置文件 <code>$PROFILE</code>。先检查一下这个文件存不存在：</p>
-<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Test-Path</span> <span class="variable">$PROFILE</span></span><br></pre></td></tr></table></figure></div>
+<p>记下实际备份位置。如果你还维护着自定义主题 JSON，升级前把它也单独备份；上面只复制了启动脚本。备份可能包含私人配置，不要上传到公开仓库。</p>
+<h2 id="只合并一段初始化代码"><a href="#只合并一段初始化代码" class="headerlink" title="只合并一段初始化代码"></a>只合并一段初始化代码</h2><p>先用 <code>Get-Command oh-my-posh -CommandType Application</code> 确认路径指向你安装并信任的程序。运行 <code>notepad $profilePath</code>，搜索 <code>oh-my-posh init</code>。已有这一行就修改原位置，没有才在末尾添加。保留原有的别名、模块和快捷键，不要拿示例覆盖整个文件。</p>
+<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (<span class="built_in">Get-Command</span> <span class="built_in">oh</span><span class="literal">-my-posh</span> <span class="literal">-CommandType</span> Application <span class="literal">-ErrorAction</span> SilentlyContinue) &#123;</span><br><span class="line">    <span class="built_in">oh</span><span class="literal">-my-posh</span> init pwsh | <span class="built_in">Invoke-Expression</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
 
-<p>返回 <code>False</code>。好吧，看来得从零开始创建。</p>
-<p>网上找到的配置模板大概是这样的：</p>
-<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">C:\\Users\\用户名\\AppData\\Local\\Programs\\oh<span class="literal">-my-posh</span>\\bin\\oh<span class="literal">-my-posh</span>.exe init pwsh <span class="literal">--config</span> <span class="variable">$env:POSH_THEMES_PATH</span>\montys.omp.json | <span class="built_in">Invoke-Expression</span></span><br><span class="line"></span><br><span class="line"><span class="built_in">Import-Module</span> posh<span class="literal">-git</span></span><br><span class="line"><span class="built_in">Import-Module</span> PSReadLine</span><br><span class="line"></span><br><span class="line"><span class="built_in">Set-PSReadLineOption</span> <span class="literal">-PredictionSource</span> <span class="built_in">History</span></span><br><span class="line"><span class="built_in">Set-PSReadLineKeyHandler</span> <span class="literal">-Key</span> <span class="string">&quot;Tab&quot;</span> <span class="literal">-Function</span> MenuComplete</span><br><span class="line"><span class="built_in">Set-PSReadLineOption</span> <span class="literal">-HistorySearchCursorMovesToEnd</span></span><br><span class="line"><span class="built_in">Set-PSReadLineKeyHandler</span> <span class="literal">-Key</span> UpArrow <span class="literal">-Function</span> HistorySearchBackward</span><br><span class="line"><span class="built_in">Set-PSReadLineKeyHandler</span> <span class="literal">-Key</span> DownArrow <span class="literal">-Function</span> HistorySearchForward</span><br></pre></td></tr></table></figure></div>
+<p>这里的 <code>Invoke-Expression</code> 会执行本机程序生成的初始化代码，不能把来源不明的脚本交给它。先按<a class="link"   target="_blank" rel="noopener" href="https://ohmyposh.dev/docs/installation/shell" >官方 Shell 配置<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>试默认提示符，无需先装 <code>posh-git</code> 或重装 <code>PSReadLine</code>。保存后另开一个相同的 PowerShell 7 标签页，看是否有启动错误、提示符是否变化。</p>
+<p>想换主题时，再按<a class="link"   target="_blank" rel="noopener" href="https://ohmyposh.dev/docs/installation/customize" >主题配置说明<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>给原来的 <code>init pwsh</code> 加 <code>--config</code>，指向自己保存的主题文件。例如，只有 <code>Test-Path -LiteralPath &quot;$HOME/mytheme.omp.json&quot;</code> 返回 <code>True</code> 时，才把原来的初始化行换成：</p>
+<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">oh</span><span class="literal">-my-posh</span> init pwsh <span class="literal">--config</span> <span class="string">&quot;<span class="variable">$HOME</span>/mytheme.omp.json&quot;</span> | <span class="built_in">Invoke-Expression</span></span><br></pre></td></tr></table></figure></div>
 
-<p>这个配置看起来挺全面的：Oh My Posh 负责美化提示符，posh-git 显示 Git 状态，PSReadLine 则让命令补全更智能。</p>
-<p>不过我发现了几个可以优化的地方：</p>
-<ol>
-<li><p><strong>硬编码路径没必要</strong>。既然 <code>oh-my-posh</code> 已经在 PATH 里了，直接写命令名就行，不用整那么长的绝对路径。</p>
-</li>
-<li><p><strong>加个容错处理</strong>。万一 posh-git 没装，脚本就会报错。加上 <code>-ErrorAction SilentlyContinue</code> 可以避免这个问题。</p>
-</li>
-<li><p><strong>编码要用 UTF8</strong>。否则配置文件里的中文注释可能乱码。</p>
-</li>
-</ol>
-<p>改进后的版本：</p>
-<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">New-Item</span> <span class="literal">-Path</span> <span class="variable">$PROFILE</span> <span class="literal">-Type</span> File <span class="literal">-Force</span></span><br><span class="line"></span><br><span class="line"><span class="string">@&quot;</span></span><br><span class="line"><span class="string"># Oh My Posh 初始化</span></span><br><span class="line"><span class="string">oh-my-posh init pwsh --config `$env:POSH_THEMES_PATH\montys.omp.json | Invoke-Expression</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string"># 引入 posh-git</span></span><br><span class="line"><span class="string">Import-Module posh-git -ErrorAction SilentlyContinue</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string"># 引入 PSReadLine</span></span><br><span class="line"><span class="string">Import-Module PSReadLine</span></span><br><span class="line"><span class="string"></span></span><br><span class="line"><span class="string"># 历史命令智能补全</span></span><br><span class="line"><span class="string">Set-PSReadLineOption -PredictionSource History</span></span><br><span class="line"><span class="string">Set-PSReadLineKeyHandler -Key &quot;Tab&quot; -Function MenuComplete</span></span><br><span class="line"><span class="string">Set-PSReadLineOption -HistorySearchCursorMovesToEnd</span></span><br><span class="line"><span class="string">Set-PSReadLineKeyHandler -Key UpArrow -Function HistorySearchBackward</span></span><br><span class="line"><span class="string">Set-PSReadLineKeyHandler -Key DownArrow -Function HistorySearchForward</span></span><br><span class="line"><span class="string">&quot;@</span> | <span class="built_in">Set-Content</span> <span class="literal">-Path</span> <span class="variable">$PROFILE</span> <span class="literal">-Encoding</span> UTF8</span><br></pre></td></tr></table></figure></div>
-
-<h2 id="只对-PowerShell-7-生效"><a href="#只对-PowerShell-7-生效" class="headerlink" title="只对 PowerShell 7 生效"></a>只对 PowerShell 7 生效</h2><p>电脑上还有 Windows PowerShell 5.1 和 CMD，这个配置对它们管用吗？</p>
-<p>答案是<strong>不管用</strong>。不同的 Shell 配置文件路径完全不同：</p>
-<ul>
-<li><strong>PowerShell 7</strong>: <code>~\Documents\PowerShell\Microsoft.PowerShell_profile.ps1</code></li>
-<li><strong>Windows PowerShell 5.1</strong>: <code>~\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1</code></li>
-<li><strong>CMD</strong>: 压根不支持这种配置方式</li>
-</ul>
-<p>如果你两个版本的 PowerShell 都在用，可以创建一个共享配置文件，然后在各自的 <code>$PROFILE</code> 里引用它。不过说实话，既然 PowerShell 7 才是未来，我建议就配置它一个就够了。</p>
-<h2 id="字体显示乱码"><a href="#字体显示乱码" class="headerlink" title="字体显示乱码"></a>字体显示乱码</h2><p>配置完重启终端，提示符确实变漂亮了，但仔细一看：</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">◆ DESKTOP-0M9LU6E ◆ ◆ ◆ ◆ 0ms ◆ 11:39 AM ◆ ◆</span><br><span class="line">⚡BY250013 ❯❯</span><br></pre></td></tr></table></figure></div>
-
-<p><img  
+<p>别再加第二条初始化命令，也不要假设每种安装方式都有 <code>$env:POSH_THEMES_PATH</code>。</p>
+<h2 id="有颜色，但图标变成方框或问号"><a href="#有颜色，但图标变成方框或问号" class="headerlink" title="有颜色，但图标变成方框或问号"></a>有颜色，但图标变成方框或问号</h2><p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/20251201115836486.png"
-                      alt="image.png"
+                      alt="旧版提示符局部：时间和耗时旁的符号显示为问号"
                 ></p>
-<p>一开始我以为是字体问题，后来发现其实是 <code>montys</code> 这个主题本身就爱用菱形分隔符。要彻底解决，得换个主题。</p>
-<p>先看看都有哪些主题可选：</p>
-<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Get-ChildItem</span> <span class="variable">$env:POSH_THEMES_PATH</span></span><br></pre></td></tr></table></figure></div>
-
-<p>然后直接测试几个常用的：</p>
-<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 简洁风格</span></span><br><span class="line"><span class="built_in">oh</span><span class="literal">-my-posh</span> init pwsh <span class="literal">--config</span> <span class="variable">$env:POSH_THEMES_PATH</span>\jandedobbeleer.omp.json | <span class="built_in">Invoke-Expression</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 极简风格</span></span><br><span class="line"><span class="built_in">oh</span><span class="literal">-my-posh</span> init pwsh <span class="literal">--config</span> <span class="variable">$env:POSH_THEMES_PATH</span>\pure.omp.json | <span class="built_in">Invoke-Expression</span></span><br><span class="line"></span><br><span class="line"><span class="comment"># 经典 agnoster</span></span><br><span class="line"><span class="built_in">oh</span><span class="literal">-my-posh</span> init pwsh <span class="literal">--config</span> <span class="variable">$env:POSH_THEMES_PATH</span>\agnoster.omp.json | <span class="built_in">Invoke-Expression</span></span><br></pre></td></tr></table></figure></div>
-
-<p>每执行一个命令，提示符立马就变样，实时预览效果相当直观。</p>
-<p>我最后选了 <code>jandedobbeleer</code>，这是 Oh My Posh 作者自己在用的主题，显示效果稳定，信息该有的都有，又不会过分花哨。</p>
-<p>找到心仪的主题后，打开配置文件：</p>
-<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">notepad <span class="variable">$PROFILE</span></span><br></pre></td></tr></table></figure></div>
-
-<p>把第一行的主题名改掉：</p>
-<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">oh</span><span class="literal">-my-posh</span> init pwsh <span class="literal">--config</span> <span class="variable">$env:POSH_THEMES_PATH</span>\jandedobbeleer.omp.json | <span class="built_in">Invoke-Expression</span></span><br></pre></td></tr></table></figure></div>
-
-<p>保存，重启 PowerShell，搞定。</p>
-<h2 id="安装依赖模块"><a href="#安装依赖模块" class="headerlink" title="安装依赖模块"></a>安装依赖模块</h2><p>配置文件里用到了 <code>posh-git</code> 和 <code>PSReadLine</code>，记得先装上：</p>
-<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Install-Module</span> posh<span class="literal">-git</span> <span class="literal">-Scope</span> CurrentUser <span class="literal">-Force</span></span><br><span class="line"><span class="built_in">Install-Module</span> PSReadLine <span class="literal">-Scope</span> CurrentUser <span class="literal">-Force</span> <span class="literal">-SkipPublisherCheck</span></span><br></pre></td></tr></table></figure></div>
-
-<p><code>PSReadLine</code> 一般系统都自带了，但保险起见还是跑一遍。</p>
-<p>装完之后重新加载配置：</p>
-<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">. <span class="variable">$PROFILE</span></span><br></pre></td></tr></table></figure></div>
-
-<p>这些配置带来的体验提升还挺明显的：</p>
+<p>这是旧截图。单凭菱形或问号不能认定是主题设计。先按 <a class="link"   target="_blank" rel="noopener" href="https://ohmyposh.dev/docs/installation/fonts" >Oh My Posh 字体说明<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>安装支持所需字形的 Nerd Font，例如 <code>oh-my-posh font install meslo</code>。然后到 <strong>Windows Terminal → 设置 → 当前 PowerShell 配置文件 → 外观 → 字体</strong>，选刚装好的字体并保存。只装字体、不在<a class="link"   target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/windows/terminal/customize-settings/profile-appearance" >对应配置文件的外观设置<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>里选用，当前窗口可能仍用原字体。</p>
+<p>如果只在某个主题出问题，先切回默认提示符对比。如果只是看不到 Git 分支，进仓库运行 <code>git status -sb</code>，确认当前目录和分支，再看主题有没有 Git 段。分支操作见 <a href="/2025/12/04/Git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/">Git 常用命令速查</a>。</p>
+<h2 id="新窗口报错，怎么撤回"><a href="#新窗口报错，怎么撤回" class="headerlink" title="新窗口报错，怎么撤回"></a>新窗口报错，怎么撤回</h2><p>如果旧窗口还在，优先用它恢复。如果已经关了，从 Terminal 打开 <code>pwsh -NoProfile</code>，确认当前宿主和路径与原来一致，再把 <code>$profilePath</code> 设为原文件的完整路径，把 <code>$backup</code> 设为刚才记下的备份完整路径。</p>
 <ul>
-<li>输入命令开头几个字母，按 ↑ 就能快速翻到历史命令</li>
-<li>Tab 补全会弹出菜单，不用一个个试</li>
-<li>Git 仓库里工作时，提示符会直接显示分支名和状态</li>
+<li><strong>原来有配置</strong>：先核实两个路径，下面的操作会用备份覆盖当前文件。若刚刚还有其他改动，先另存或手工合并。</li>
 </ul>
-<h2 id="写在最后"><a href="#写在最后" class="headerlink" title="写在最后"></a>写在最后</h2><p>折腾了一下午，终端总算变得顺眼多了。回过头来看，整个过程其实也没那么复杂，主要就是三步：</p>
-<ol>
-<li>装 Oh My Posh（winget 一行搞定）</li>
-<li>创建配置文件（选个主题，配点快捷键）</li>
-<li>装依赖模块（posh-git 和 PSReadLine）</li>
-</ol>
+<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (<span class="variable">$backup</span> <span class="operator">-and</span> (<span class="built_in">Test-Path</span> <span class="literal">-LiteralPath</span> <span class="variable">$backup</span> <span class="literal">-PathType</span> Leaf)) &#123;</span><br><span class="line">    [<span class="type">IO.File</span>]::<span class="built_in">Copy</span>(<span class="variable">$backup</span>, <span class="variable">$profilePath</span>, <span class="variable">$true</span>)</span><br><span class="line">&#125; <span class="keyword">else</span> &#123;</span><br><span class="line">    <span class="keyword">throw</span> <span class="string">&#x27;找不到备份，请核对路径。&#x27;</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<ul>
+<li><strong>原来没有配置</strong>：没有备份是正常的。用编辑器只移除刚添加的初始化段，保留其他内容。</li>
+</ul>
+<p>最后另开普通标签页复查。如果受组织策略限制无法加载脚本，先向管理员确认，不要为了换提示符绕过策略。其他环境问题见<a href="/guides/dev-environment/">开发环境排错指南</a>。</p>
 
 		</div>
 
@@ -594,7 +556,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2025-12-01 11:58:00
+                    :</strong> 2026-12-25 10:59:15
             </li>
         
         <li>
@@ -743,7 +705,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">Windows Terminal + PowerShell 7 + Oh My Posh 美化折腾记</div>
-		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%89%E8%A3%85%E9%81%87%E5%88%B0%E7%9A%84%E7%AC%AC%E4%B8%80%E4%B8%AA%E5%9D%91"><span class="nav-number">1.</span> <span class="nav-text">安装遇到的第一个坑</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%84%8F%E5%A4%96%E5%8F%91%E7%8E%B0%EF%BC%9A%E5%85%B6%E5%AE%9E%E5%B7%B2%E7%BB%8F%E8%A3%85%E5%A5%BD%E4%BA%86"><span class="nav-number">2.</span> <span class="nav-text">意外发现：其实已经装好了</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%85%8D%E7%BD%AE%E6%96%87%E4%BB%B6%E5%9C%A8%E5%93%AA%E9%87%8C"><span class="nav-number">3.</span> <span class="nav-text">配置文件在哪里?</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%AA%E5%AF%B9-PowerShell-7-%E7%94%9F%E6%95%88"><span class="nav-number">4.</span> <span class="nav-text">只对 PowerShell 7 生效</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AD%97%E4%BD%93%E6%98%BE%E7%A4%BA%E4%B9%B1%E7%A0%81"><span class="nav-number">5.</span> <span class="nav-text">字体显示乱码</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%89%E8%A3%85%E4%BE%9D%E8%B5%96%E6%A8%A1%E5%9D%97"><span class="nav-number">6.</span> <span class="nav-text">安装依赖模块</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%99%E5%9C%A8%E6%9C%80%E5%90%8E"><span class="nav-number">7.</span> <span class="nav-text">写在最后</span></a></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E8%AE%A4%E6%B8%85%E5%BD%93%E5%89%8D%E6%A0%87%E7%AD%BE%E9%A1%B5"><span class="nav-number">1.</span> <span class="nav-text">先认清当前标签页</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%94%B9%E9%85%8D%E7%BD%AE%E5%89%8D%EF%BC%8C%E5%85%88%E5%A4%87%E4%BB%BD"><span class="nav-number">2.</span> <span class="nav-text">改配置前，先备份</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%8F%AA%E5%90%88%E5%B9%B6%E4%B8%80%E6%AE%B5%E5%88%9D%E5%A7%8B%E5%8C%96%E4%BB%A3%E7%A0%81"><span class="nav-number">3.</span> <span class="nav-text">只合并一段初始化代码</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%9C%89%E9%A2%9C%E8%89%B2%EF%BC%8C%E4%BD%86%E5%9B%BE%E6%A0%87%E5%8F%98%E6%88%90%E6%96%B9%E6%A1%86%E6%88%96%E9%97%AE%E5%8F%B7"><span class="nav-number">4.</span> <span class="nav-text">有颜色，但图标变成方框或问号</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%96%B0%E7%AA%97%E5%8F%A3%E6%8A%A5%E9%94%99%EF%BC%8C%E6%80%8E%E4%B9%88%E6%92%A4%E5%9B%9E"><span class="nav-number">5.</span> <span class="nav-text">新窗口报错，怎么撤回</span></a></li></ol>
 
 	</div>
 </div>
