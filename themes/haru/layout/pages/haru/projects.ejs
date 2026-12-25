@@ -10,7 +10,7 @@
       <h2><%= project.name %></h2>
       <h3><%= project.tagline %></h3>
       <p><%= project.description %></p>
-      <p><%= project.work %> <a href="<%= project.repo %>/commit/<%= project.commit %>">看这次提交 ↗</a></p>
+      <p><%= project.work %> <a class="project-commit" href="<%= project.repo %>/commit/<%= project.commit %>" aria-label="查看 <%= project.name %> 的这次提交">看这次提交 ↗</a></p>
       <p class="project-note"><%= project.note %></p>
       <nav aria-label="<%= project.name %> 相关链接">
         <a href="<%= project.repo %>#<%= project.guide %>">使用说明</a>

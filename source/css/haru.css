@@ -317,6 +317,10 @@ html[data-scene="night"] .haru-sign { color: #fff7ff; text-shadow: 0 2px 7px #13
 .haru-projects article { border-top: 1px solid var(--line); padding: 24px 0; }
 .haru-projects h2 { margin: 0 0 8px; }
 .haru-projects > nav { margin-bottom: 24px; }
+.project-commit { white-space: nowrap; }
+@media (max-width: 370px) {
+  .haru-about h1 { font-size: 21px; }
+}
 .haru-projects .project-note { font-size: 15px; padding-left: 12px; border-left: 3px solid var(--line); }
 .haru-projects small { display: block; margin-top: 12px; color: var(--muted); }
 .haru-about img { float: right; width: 82px; border-radius: 50%; margin: 0 0 16px 20px; }

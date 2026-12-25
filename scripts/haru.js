@@ -145,7 +145,10 @@ hexo.extend.generator.register('haru', async function (locals) {
   const posts = locals.posts.sort('-date').toArray().filter(isPublic);
   const all = this.locals.get('all_posts').sort('-date').toArray();
   const routes = [
-    {path:'index.html', layout:'intro', data:{title:'光波主页'}},
+    {path:'index.html', layout:'intro', data:{
+      title: this.config.title + '｜AI 应用、摄影工具与工程笔记',
+      description: 'Moye 的个人主页。用 Vestige 挑照片，用 MailMind 整理邮件，用 Codex Provider Hub 切换模型服务。这里也写 Python 排错笔记和日记。'
+    }},
     {path:'css/haru-icons.css', data:icons()},
     {path:'search.json', data:JSON.stringify(searchRows(posts))},
     {path:'search.xml', data:indexXML(posts)},
