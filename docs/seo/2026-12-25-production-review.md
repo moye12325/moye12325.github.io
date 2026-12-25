@@ -52,3 +52,9 @@ S01 检查窗口：2026-12-25 10:15–10:17（UTC+8）。对应推送 `5333fac8`
 2026-12-25 11:23（UTC+8）复核 `e4ece3d7`。GitHub Actions `gh run view 51716289407` 和 Vercel Production 部署 `8835554171` 的状态均为 `success`。另从 `www.kanes.top` 逐一请求[库存](content-inventory.csv)中队列 #7–#12 的原 permalink，禁止跟随重定向，6/6 直接返回 200。
 
 将页面 `.article-content` 的非空文本、链接和图片地址按出现顺序与该提交的本地生产构建对比，六页均一致；description 与库存一致，canonical 自指，robots 为 `index,follow`，原地址均在正式 sitemap 中。#10 的裁剪截图与本地 PNG 字节一致。结果只覆盖当前公开响应，不代表旧缓存已全部过期、搜索收录或实际统计上报。
+
+## C13-C16
+
+2026-12-25 11:43（UTC+8）复核 `1514b4f3`。GitHub Actions `gh run view 51718878962` 与 Vercel Production 部署 `8835840047` 均为 `success`。按[库存](content-inventory.csv)的原 permalink 访问 #13–#16，不跟随重定向，4/4 直接返回 200。
+
+四页 `.article-content` 非空文本、链接与图片地址的有序列表均与该提交的本地生产构建一致；description 与库存一致，canonical 自指，robots 为 `index,follow`，原地址均在正式 sitemap 中。仅确认页面发布，不代表搜索收录，也未补测 Conda 环境或 GPU。
