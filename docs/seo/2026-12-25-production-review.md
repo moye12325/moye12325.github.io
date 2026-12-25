@@ -64,3 +64,11 @@ S01 检查窗口：2026-12-25 10:15–10:17（UTC+8）。对应推送 `5333fac8`
 2026-12-25 12:06（UTC+8，Issue #21）复核 `45e6d556`。GitHub Actions `gh run view 51721591457` 与 Vercel Production 部署 `8836129261` 均为 `success`。按[库存](content-inventory.csv)的原 permalink 访问队列 #18–#22，不跟随重定向，5/5 直接返回 200。
 
 逐页比较 `.article-content` 的非空文本、链接和图片地址，顺序及内容均与本地生产构建一致。五页的 description 与库存一致、canonical 自指、robots 为 `index,follow`，原地址均在正式 sitemap 中。这是发布复核，不代表搜索收录、图片逐字节比对或 Windows Server 环境实测。
+
+## C23-C30
+
+2026-12-25 14:15（UTC+8，Issue #39）复核 `a118bd4e`。PR #22、#24、#26、#28、#30、#32、#34、#36、#38 依次合入 `main`；提交树与 `55be69b9` 一致。Vercel Production `8837882538` 为 `success`。GitHub Actions `gh run view 51737722521` 于 14:18 复查为 `success`。中间提交的工作流因并发策略被取消，验收以最终提交为准。
+
+按[队列](2026-12-22-editorial-priority-queue.md) #23–#30 的源文件定位[库存](content-inventory.csv)中的原 permalink，不跟随重定向，正式域名 8/8 直接返回 200。逐页比较 `.article-content` 非空文本、链接和图片地址，顺序及内容均与本地生产构建一致；description 与库存一致，canonical 自指，robots 为 `index,follow`，八个地址均在正式 sitemap 中。没有逐张下载图片做字节比对。
+
+仅确认页面已发布。C28 和 C30 缺两组页面的搜索证据，Issue #33、#37 继续开放，按 S02 核查；不以发布状态推断收录或流量，不改 URL。
