@@ -153,16 +153,16 @@
     
     
         
-        <meta name="description" content="线性回归 难点、疑点 梯度下降 线性回归的代码实现 定义 回归（regression）是能为一个或多个自变量与因变量之间关系建模的一类方法。在自然科学和社会科学领域，回归经常用来表示输入和输出之间的关系。y &#x3D; w1x1 + w2x2 + w3x3 + b 损失评估 梯度下降">
+        <meta name="description" content="用两个样本手算线性回归的一步梯度下降，区分权重和偏置的梯度，再用 Python 复核损失为什么从 8.5 降到 3.673125。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="深度学习-李沐-第二节-线性回归">
 <meta property="og:url" content="https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="线性回归 难点、疑点 梯度下降 线性回归的代码实现 定义 回归（regression）是能为一个或多个自变量与因变量之间关系建模的一类方法。在自然科学和社会科学领域，回归经常用来表示输入和输出之间的关系。y &#x3D; w1x1 + w2x2 + w3x3 + b 损失评估 梯度下降">
+<meta property="og:description" content="用两个样本手算线性回归的一步梯度下降，区分权重和偏置的梯度，再用 Python 复核损失为什么从 8.5 降到 3.673125。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/fb746ca6cf0b18af.jpg">
 <meta property="article:published_time" content="2022-08-16T07:00:46.000Z">
-<meta property="article:modified_time" content="2022-08-16T07:00:46.000Z">
+<meta property="article:modified_time" content="2026-12-25T05:57:28.000Z">
 <meta property="article:author" content="Moye">
 <meta property="article:tag" content="深度学习">
 <meta name="twitter:card" content="summary_large_image">
@@ -222,7 +222,7 @@
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
 <link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/#webpage","name":"深度学习-李沐-第二节-线性回归","url":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/","description":"线性回归 难点、疑点 梯度下降 线性回归的代码实现 定义 回归（regression）是能为一个或多个自变量与因变量之间关系建模的一类方法。在自然科学和社会科学领域，回归经常用来表示输入和输出之间的关系。y = w1x1 + w2x2 + w3x3 + b 损失评估 梯度下降","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/#article","headline":"深度学习-李沐-第二节-线性回归","description":"线性回归 难点、疑点 梯度下降 线性回归的代码实现 定义 回归（regression）是能为一个或多个自变量与因变量之间关系建模的一类方法。在自然科学和社会科学领域，回归经常用来表示输入和输出之间的关系。y = w1x1 + w2x2 + w3x3 + b 损失评估 梯度下降","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2022-08-16T07:00:46.000Z","dateModified":"2022-08-16T07:00:46.000Z","image":"https://www.kanes.top/images/share/fb746ca6cf0b18af.jpg","keywords":"深度学习","articleSection":"深度学习"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"深度学习","item":"https://www.kanes.top/categories/深度学习/"},{"@type":"ListItem","position":4,"name":"深度学习-李沐-第二节-线性回归","item":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/"}]}]</script></head>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/#webpage","name":"深度学习-李沐-第二节-线性回归","url":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/","description":"用两个样本手算线性回归的一步梯度下降，区分权重和偏置的梯度，再用 Python 复核损失为什么从 8.5 降到 3.673125。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/#article","headline":"深度学习-李沐-第二节-线性回归","description":"用两个样本手算线性回归的一步梯度下降，区分权重和偏置的梯度，再用 Python 复核损失为什么从 8.5 降到 3.673125。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2022-08-16T07:00:46.000Z","dateModified":"2026-12-25T05:57:28.000Z","image":"https://www.kanes.top/images/share/fb746ca6cf0b18af.jpg","keywords":"深度学习","articleSection":"深度学习"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"深度学习","item":"https://www.kanes.top/categories/深度学习/"},{"@type":"ListItem","position":4,"name":"深度学习-李沐-第二节-线性回归","item":"https://www.kanes.top/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/"}]}]</script></head>
 
 
 
@@ -415,6 +415,13 @@
         <span class="hover-info">创建</span>
     </span>
     
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-25 13:57:28</span>
+            <span class="mobile">2026-12-25 13:57:28</span>
+            <span class="hover-info">更新</span>
+        </span>
+    
 
     
         <span class="article-categories article-meta-item">
@@ -480,33 +487,80 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h2 id="线性回归"><a href="#线性回归" class="headerlink" title="线性回归"></a>线性回归</h2><h3 id="难点、疑点"><a href="#难点、疑点" class="headerlink" title="难点、疑点"></a>难点、疑点</h3><ul>
-<li>梯度下降  </li>
-<li>线性回归的代码实现</li>
-</ul>
-<h3 id="定义"><a href="#定义" class="headerlink" title="定义"></a>定义</h3><p>回归（regression）是能为一个或多个自变量与因变量之间关系建模的一类方法。在自然科学和社会科学领域，回归经常用来表示输入和输出之间的关系。<br>y &#x3D; w1x1 + w2x2 + w3x3 + b</p>
-<h3 id="损失评估"><a href="#损失评估" class="headerlink" title="损失评估"></a>损失评估</h3><p><img  
+			<p>给定两个点 <code>(1, 3)</code>、<code>(2, 5)</code>，从水平线 <code>ŷ = 0</code> 出发，怎么让直线向这两个点靠近？先只做一次更新，看看斜率和截距各走了多远。</p>
+<h2 id="先算损失：为什么除以-4？"><a href="#先算损失：为什么除以-4？" class="headerlink" title="先算损失：为什么除以 4？"></a>先算损失：为什么除以 4？</h2><p>模型是 <code>ŷ = wx + b</code>，把残差定义为 <code>r = ŷ - y</code>。每个点的损失取 <code>r² / 2</code>，这样求导时平方带下来的 2 正好抵消。再对两个点取平均，所以总损失是 <code>(r₁² + r₂²) / 4</code>。如果直接用均方误差，损失和梯度都会翻倍。</p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/bed98b5c.png"
-                      alt="深度学习-李沐-第二节-线性回归 配图 1"
-                ><br><img  
+                      alt="单个样本的平方损失包含二分之一系数"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/0d37a25d.png"
-                      alt="深度学习-李沐-第二节-线性回归 配图 2"
+                      alt="对样本损失求平均并寻找使平均损失最小的参数"
                 ></p>
-<h3 id="梯度下降"><a href="#梯度下降" class="headerlink" title="梯度下降"></a>梯度下降</h3><p><img  
+<h2 id="两个梯度为什么不同？"><a href="#两个梯度为什么不同？" class="headerlink" title="两个梯度为什么不同？"></a>两个梯度为什么不同？</h2><p>初始 <code>w = b = 0</code>。偏置每增加 1，所有预测都增加 1；权重每增加 1，预测增加的是各自的 <code>x</code>。用<a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E3%80%81%E5%BE%AE%E7%A7%AF%E5%88%86%E3%80%81%E6%A6%82%E7%8E%87/">链式法则</a>求导，单个样本对权重的梯度是 <code>r × x</code>，对偏置的梯度则是 <code>r</code>。</p>
+<table>
+<thead>
+<tr>
+<th>x</th>
+<th>y</th>
+<th>预测</th>
+<th>残差 r</th>
+<th>r × x</th>
+<th>单点损失</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>3</td>
+<td>0</td>
+<td>-3</td>
+<td>-3</td>
+<td>4.5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5</td>
+<td>0</td>
+<td>-5</td>
+<td>-10</td>
+<td>12.5</td>
+</tr>
+<tr>
+<td>平均</td>
+<td>—</td>
+<td>—</td>
+<td>-4</td>
+<td>-6.5</td>
+<td>8.5</td>
+</tr>
+</tbody></table>
+<p>第二个点对斜率的影响更大，不光因为它离直线更远，还因为它的输入是第一个点的两倍。</p>
+<h2 id="同时更新斜率和截距"><a href="#同时更新斜率和截距" class="headerlink" title="同时更新斜率和截距"></a>同时更新斜率和截距</h2><p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/4a431c7a.png"
-                      alt="深度学习-李沐-第二节-线性回归 配图 3"
-                ><br><img  
+                      alt="沿负梯度方向迭代，学习率控制一次移动的距离"
+                ></p>
+<p>学习率取 0.1。两个梯度都在<strong>更新前的同一条直线</strong>上计算，然后分别相减：</p>
+<ul>
+<li><code>w = 0 - 0.1 × (-6.5) = 0.65</code></li>
+<li><code>b = 0 - 0.1 × (-4) = 0.4</code></li>
+</ul>
+<p>新预测为 1.05 和 1.7。把新残差代回去，损失是 <code>(1.95² + 3.3²) / 4 = 3.673125</code>。用 Python 3 的标准库可以独立复核：</p>
+<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> math <span class="keyword">import</span> isclose</span><br><span class="line"></span><br><span class="line">points = [(<span class="number">1</span>, <span class="number">3</span>), (<span class="number">2</span>, <span class="number">5</span>)]</span><br><span class="line">w = b = <span class="number">0.0</span></span><br><span class="line">n = <span class="built_in">len</span>(points)</span><br><span class="line">r = [w * x + b - y <span class="keyword">for</span> x, y <span class="keyword">in</span> points]</span><br><span class="line"><span class="keyword">assert</span> <span class="built_in">sum</span>(e**<span class="number">2</span> <span class="keyword">for</span> e <span class="keyword">in</span> r) / (<span class="number">2</span> * n) == <span class="number">8.5</span></span><br><span class="line">dw = <span class="built_in">sum</span>(e * x <span class="keyword">for</span> e, (x, _) <span class="keyword">in</span> <span class="built_in">zip</span>(r, points)) / n</span><br><span class="line">db = <span class="built_in">sum</span>(r) / n</span><br><span class="line"><span class="keyword">assert</span> (dw, db) == (-<span class="number">6.5</span>, -<span class="number">4.0</span>)</span><br><span class="line">w, b = w - <span class="number">0.1</span> * dw, b - <span class="number">0.1</span> * db</span><br><span class="line">loss = <span class="built_in">sum</span>((w * x + b - y)**<span class="number">2</span> <span class="keyword">for</span> x, y <span class="keyword">in</span> points) / (<span class="number">2</span> * n)</span><br><span class="line"><span class="keyword">assert</span> isclose(loss, <span class="number">3.673125</span>)</span><br><span class="line"><span class="built_in">print</span>(w, b, <span class="built_in">round</span>(loss, <span class="number">6</span>))</span><br></pre></td></tr></table></figure></div>
+
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/59c82878.png"
-                      alt="深度学习-李沐-第二节-线性回归 配图 4"
+                      alt="用随机抽取的小批量样本估计整体梯度"
                 ></p>
+<p>这里每步都用两个点，算的是全量梯度。如果只抽到第一个点，权重梯度就变成了 -3，而不是 -6.5。比较两份计算时，除了损失定义，也要检查用的是不是同一批样本。</p>
+<p>这一步只说明损失下降了，离穿过两点的 <code>y = 2x + 1</code> 还有距离。继续看<a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%89%E8%8A%82-%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92/">第三节的线性回归笔记</a>。公式参考《动手学深度学习》<a class="link"   target="_blank" rel="noopener" href="https://zh.d2l.ai/chapter_linear-regression/linear-regression.html" >线性回归<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>，两个点是为手算选的例子。</p>
 
 		</div>
 
@@ -521,7 +575,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2022-08-16 15:00:46
+                    :</strong> 2026-12-25 13:57:28
             </li>
         
         <li>
@@ -556,9 +610,9 @@
 		
 
   <nav class="haru-more haru-neighbors" aria-label="专题导航">
-    <h2><a href="/series/#deep-learning">跟李沐学深度学习 · 2 / 52</a></h2>
-    <a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%80%E8%8A%82/">上一篇 · 深度学习-李沐-第一节</a>
-    <a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86%E4%B8%8E%E6%93%8D%E4%BD%9C/">下一篇 · 深度学习-李沐-第二节-数据处理与操作</a>
+    <h2><a href="/series/#deep-learning">跟李沐学深度学习 · 4 / 52</a></h2>
+    <a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E3%80%81%E5%BE%AE%E7%A7%AF%E5%88%86%E3%80%81%E6%A6%82%E7%8E%87/">上一篇 · 深度学习-李沐-第二节-线性代数、微积分、概率</a>
+    <a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%89%E8%8A%82-%E6%84%9F%E7%9F%A5%E6%9C%BA/">下一篇 · 深度学习-李沐-第三节-感知机</a>
   </nav>
 
 
@@ -573,12 +627,12 @@
 		<div class="article-nav my-8 flex justify-between items-center px-2 sm:px-6 md:px-8">
 			
 			<div class="article-prev border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
-				<a class="prev" rel="prev" href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B9%9D%E8%8A%82-%E9%95%BF%E7%9F%AD%E6%9C%9F%E8%AE%B0%E5%BF%86%E7%BD%91%E7%BB%9C%EF%BC%88LSTM%EF%BC%89/">
+				<a class="prev" rel="prev" href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E3%80%81%E5%BE%AE%E7%A7%AF%E5%88%86%E3%80%81%E6%A6%82%E7%8E%87/">
 					<span class="left arrow-icon flex justify-center items-center">
 						<i class="fa-solid fa-chevron-left"></i>
 					</span>
 					<span class="title flex justify-center items-center">
-						<span class="post-nav-title-item truncate max-w-48">深度学习-李沐-第九节-长短期记忆网络（LSTM）</span>
+						<span class="post-nav-title-item truncate max-w-48">深度学习-李沐-第二节-线性代数、微积分、概率</span>
 						<span class="post-nav-item">上一篇</span>
 					</span>
 				</a>
@@ -586,9 +640,9 @@
 			
 			
 			<div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
-				<a class="next" rel="next" href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%8C%E8%8A%82-%E6%95%B0%E6%8D%AE%E5%A4%84%E7%90%86%E4%B8%8E%E6%93%8D%E4%BD%9C/">
+				<a class="next" rel="next" href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%BA%94%E8%8A%82-%E5%B1%82%E5%92%8C%E5%9D%97/">
 					<span class="title flex justify-center items-center">
-						<span class="post-nav-title-item truncate max-w-48">深度学习-李沐-第二节-数据处理与操作</span>
+						<span class="post-nav-title-item truncate max-w-48">深度学习-李沐-第五节-层和块</span>
 						<span class="post-nav-item">下一篇</span>
 					</span>
 					<span class="right arrow-icon flex justify-center items-center">
@@ -664,7 +718,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">深度学习-李沐-第二节-线性回归</div>
-		<ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E7%BA%BF%E6%80%A7%E5%9B%9E%E5%BD%92"><span class="nav-number">1.</span> <span class="nav-text">线性回归</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%9A%BE%E7%82%B9%E3%80%81%E7%96%91%E7%82%B9"><span class="nav-number">1.1.</span> <span class="nav-text">难点、疑点</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%9A%E4%B9%89"><span class="nav-number">1.2.</span> <span class="nav-text">定义</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8D%9F%E5%A4%B1%E8%AF%84%E4%BC%B0"><span class="nav-number">1.3.</span> <span class="nav-text">损失评估</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%A2%AF%E5%BA%A6%E4%B8%8B%E9%99%8D"><span class="nav-number">1.4.</span> <span class="nav-text">梯度下降</span></a></li></ol></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%85%88%E7%AE%97%E6%8D%9F%E5%A4%B1%EF%BC%9A%E4%B8%BA%E4%BB%80%E4%B9%88%E9%99%A4%E4%BB%A5-4%EF%BC%9F"><span class="nav-number">1.</span> <span class="nav-text">先算损失：为什么除以 4？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%A4%E4%B8%AA%E6%A2%AF%E5%BA%A6%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E5%90%8C%EF%BC%9F"><span class="nav-number">2.</span> <span class="nav-text">两个梯度为什么不同？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%90%8C%E6%97%B6%E6%9B%B4%E6%96%B0%E6%96%9C%E7%8E%87%E5%92%8C%E6%88%AA%E8%B7%9D"><span class="nav-number">3.</span> <span class="nav-text">同时更新斜率和截距</span></a></li></ol>
 
 	</div>
 </div>

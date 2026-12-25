@@ -153,16 +153,16 @@
     
     
         
-        <meta name="description" content="用一句话中的空缺理解自监督学习，比较 BERT 的掩码预测与 GPT 的下一词预测，再看预训练模型如何用于分类和抽取式问答。">
+        <meta name="description" content="用同一句话比较 BERT 的掩码预测与 GPT 的下一 token 预测，再区分自监督预训练、有监督微调、半监督学习和上下文学习。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="NLP自监督学习">
 <meta property="og:url" content="https://www.kanes.top/2022/08/16/NLP%E8%87%AA%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="用一句话中的空缺理解自监督学习，比较 BERT 的掩码预测与 GPT 的下一词预测，再看预训练模型如何用于分类和抽取式问答。">
+<meta property="og:description" content="用同一句话比较 BERT 的掩码预测与 GPT 的下一 token 预测，再区分自监督预训练、有监督微调、半监督学习和上下文学习。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/7cb13ed826684dbc.jpg">
 <meta property="article:published_time" content="2022-08-16T07:01:08.000Z">
-<meta property="article:modified_time" content="2026-12-17T03:50:00.000Z">
+<meta property="article:modified_time" content="2026-12-25T05:37:46.000Z">
 <meta property="article:author" content="Moye">
 <meta property="article:tag" content="NLP">
 <meta property="article:tag" content="Transformer">
@@ -225,7 +225,7 @@
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
 <link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/NLP%E8%87%AA%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/#webpage","name":"NLP自监督学习","url":"https://www.kanes.top/2022/08/16/NLP%E8%87%AA%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/","description":"用一句话中的空缺理解自监督学习，比较 BERT 的掩码预测与 GPT 的下一词预测，再看预训练模型如何用于分类和抽取式问答。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2022/08/16/NLP%E8%87%AA%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/#article","headline":"NLP自监督学习","description":"用一句话中的空缺理解自监督学习，比较 BERT 的掩码预测与 GPT 的下一词预测，再看预训练模型如何用于分类和抽取式问答。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/NLP%E8%87%AA%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2022-08-16T07:01:08.000Z","dateModified":"2026-12-17T03:50:00.000Z","image":"https://www.kanes.top/images/share/7cb13ed826684dbc.jpg","keywords":"测试, Transformer, 计算机视觉, NLP","articleSection":"深度学习"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"深度学习","item":"https://www.kanes.top/categories/深度学习/"},{"@type":"ListItem","position":4,"name":"NLP自监督学习","item":"https://www.kanes.top/2022/08/16/NLP%E8%87%AA%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/"}]}]</script></head>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/NLP%E8%87%AA%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/#webpage","name":"NLP自监督学习","url":"https://www.kanes.top/2022/08/16/NLP%E8%87%AA%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/","description":"用同一句话比较 BERT 的掩码预测与 GPT 的下一 token 预测，再区分自监督预训练、有监督微调、半监督学习和上下文学习。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2022/08/16/NLP%E8%87%AA%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/#article","headline":"NLP自监督学习","description":"用同一句话比较 BERT 的掩码预测与 GPT 的下一 token 预测，再区分自监督预训练、有监督微调、半监督学习和上下文学习。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2022/08/16/NLP%E8%87%AA%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2022-08-16T07:01:08.000Z","dateModified":"2026-12-25T05:37:46.000Z","image":"https://www.kanes.top/images/share/7cb13ed826684dbc.jpg","keywords":"测试, Transformer, 计算机视觉, NLP","articleSection":"深度学习"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"深度学习","item":"https://www.kanes.top/categories/深度学习/"},{"@type":"ListItem","position":4,"name":"NLP自监督学习","item":"https://www.kanes.top/2022/08/16/NLP%E8%87%AA%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0/"}]}]</script></head>
 
 
 
@@ -420,8 +420,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-17 11:50</span>
-            <span class="mobile">2026-12-17 11:50</span>
+            <span class="desktop">2026-12-25 13:37:46</span>
+            <span class="mobile">2026-12-25 13:37:46</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -502,221 +502,253 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h2 id="NLP自监督学习"><a href="#NLP自监督学习" class="headerlink" title="NLP自监督学习"></a>NLP自监督学习</h2><p>把“猫趴在窗台上晒太阳”中的“窗台”遮住，剩下的句子就是输入，被遮住的词就是答案。如果改成只给出“猫趴在”，让模型预测后面的内容，模型能用的线索就少了右半句。这是理解 BERT 和 GPT 训练任务差别的一个起点。</p>
-<p><img  
+			<p>把“猫趴在窗台上晒太阳”里的“窗台”遮住，读者还能看见后面的“晒太阳”。如果只给出“猫趴在”，下一个词可能是“窗台”，也可能是“地毯”。两道题都能从原句取出答案，区别在于模型作答时可以看见哪些线索。</p>
+<p>这篇复习笔记按台大<a class="link"   target="_blank" rel="noopener" href="https://speech.ee.ntu.edu.tw/~hylee/ml/2022-spring.php" >机器学习 2022 春季课程索引<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>中标为 <strong>2021</strong> 的 <a class="link"   target="_blank" rel="noopener" href="https://speech.ee.ntu.edu.tw/~hylee/ml/ml2021-course-data/bert_v8.pdf" >BERT 讲义<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>整理。原配图可对照讲义第 10–25、40–49、51–55 和 57 页等；不是把 2022 年的另一份 PLM 讲义当成图源。下文讨论原版 BERT 和 GPT 系列的基础训练任务，不把旧课件上的得分当作当前模型表现。</p>
+<h2 id="自监督的标签从哪里来"><a href="#自监督的标签从哪里来" class="headerlink" title="自监督的标签从哪里来"></a>自监督的标签从哪里来</h2><p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/70724fa1.png"
-                      alt="NLP自监督学习 配图 1"
+                      alt="课程举例：文本、语音和图像如何从数据本身构造任务"
                 ></p>
-<h3 id="Self-supervised-Learning"><a href="#Self-supervised-Learning" class="headerlink" title="Self-supervised Learning"></a>Self-supervised Learning</h3><p>自监督学习不需要人为逐条标注样本。训练时，输入和监督信号都来自原始数据，例如用被遮住的词作为预测目标。</p>
+<p>自监督学习会从数据构造监督信号。遮住一个位置，原来的 token 就是目标；把序列错开一位，后一个 token 就是前一个位置要预测的目标。这里的 token 是分词后的单位，不一定是完整的词或单个汉字。</p>
 <p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/882534dd.png"
-                      alt="NLP自监督学习 配图 2"
+                      alt="人工给出的标签与从同一份数据生成的训练目标"
                 ></p>
-<h3 id="BERT"><a href="#BERT" class="headerlink" title="BERT"></a>BERT</h3><p>输入一排，输出一排，长度一致。输入换成语音也是一样的</p>
-<p>BERT是一个transformer的Encoder，BERT可以输入一行向量，然后输出另一行向量，输出的长度与输入的长度相同。BERT一般用于自然语言处理，一般来说，它的输入是一串文本。当然，也可以输入语音、图像等“序列”。</p>
-<p>作为transformer，理论上BERT的输入长度没有限制。但是为了避免过大的计算代价，在实践中并不能输入太长的序列。 事实上，在训练中，会将文章截成片段输入BERT进行训练，而不是使用整篇文章，避免距离过长的问题。</p>
-<h4 id="Masking-Input"><a href="#Masking-Input" class="headerlink" title="Masking Input"></a>Masking Input</h4><p><img  
+<table>
+<thead>
+<tr>
+<th>说法</th>
+<th>判断时看什么</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>自监督预训练</td>
+<td>训练目标来自哪里</td>
+<td>根据原文恢复被选中的 token</td>
+</tr>
+<tr>
+<td>有监督微调</td>
+<td>下游训练用什么标签，是否更新参数</td>
+<td>用人工标注的情感类别训练分类头并更新编码器</td>
+</tr>
+<tr>
+<td>半监督学习</td>
+<td>如何结合有标签与无标签数据解决目标任务</td>
+<td>同时使用已标注文档和未标注文档训练分类器</td>
+</tr>
+<tr>
+<td>上下文学习</td>
+<td>推理时怎样使用示例</td>
+<td>给出几个翻译示例，不做梯度更新，再让模型翻译新句子</td>
+</tr>
+</tbody></table>
+<p>一个系统可以先自监督预训练，再有监督微调。宽泛地说，它利用了未标注和已标注两类数据；只说“半监督”却没说明各阶段的标签来源，读者仍然不知道怎样重做实验。</p>
+<h2 id="BERT-怎样学填空"><a href="#BERT-怎样学填空" class="headerlink" title="BERT 怎样学填空"></a>BERT 怎样学填空</h2><p>原版 BERT 用双向 Transformer 编码器为每个输入位置生成上下文表示。标准文本模型需要分词、位置等输入，不能直接接收原始音频或图像。原论文预训练的输入长度上限为 512 个 token，包括特殊标记；实际使用还要看具体模型的配置。</p>
+<h3 id="掩码语言模型（MLM）"><a href="#掩码语言模型（MLM）" class="headerlink" title="掩码语言模型（MLM）"></a>掩码语言模型（MLM）</h3><p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/c37f499b.png"
-                      alt="NLP自监督学习 配图 3"
+                      alt="为被选中的位置构造输入，并预测原 token"
                 ></p>
-<ol>
-<li>用一个特殊的符号替换句子中的一个词，用 “MASK “标记来表示这个特殊符号，把它看作一个新字，这个字完全是一个新词，它不在你的字典里，这意味着mask了原文。</li>
-<li>另外一种方法，随机把某一个字换成另一个字。中文的 “湾”字被放在这里，选择另一个中文字来替换它，它可以变成 “一 “字，变成 “天 “字，变成 “大 “字，或者变成 “小 “字，随机选择的某个字来替换它</li>
-</ol>
-<h5 id="训练流程"><a href="#训练流程" class="headerlink" title="训练流程"></a>训练流程</h5><ol>
-<li><p>向BERT输入一个句子，先随机决定哪一部分的汉字将被mask。</p>
-</li>
-<li><p>输入一个序列，我们把BERT的相应输出看作是另一个序列</p>
-</li>
-<li><p>在输入序列中寻找mask部分的相应输出，将这个向量通过一个Linear transform（矩阵相乘），并做Softmax得到一个分布。</p>
-</li>
-<li><p>用一个one-hot vector(独热编码)来表示MASK的字符，并使输出和one-hot vector之间的交叉熵损失最小。</p>
-</li>
-</ol>
-<h5 id="下一条语句预测"><a href="#下一条语句预测" class="headerlink" title="下一条语句预测"></a>下一条语句预测</h5><p><img  
+<p>根据 <a class="link"   target="_blank" rel="noopener" href="https://aclanthology.org/N19-1423/" >BERT 论文 §3.1 和附录 A<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>，随机选择约 15% 的 WordPiece 位置作为预测目标。以下比例的分母是<strong>选中的位置</strong>：约 80% 换成词表中的特殊标记 <code>[MASK]</code>，10% 换成随机 token，10% 保持原样。三种情况的答案都是原 token。</p>
+<p>例如，假设有 2,000 个候选位置，按比例预计抽中 300 个，其中约 240 个换成 <code>[MASK]</code>、30 个随机替换、30 个保留。训练时从选中位置的表示计算词表分布，再用原 token 的编号计算交叉熵。不能只数输入里的 <code>[MASK]</code> 来确定哪些位置有损失。</p>
+<h3 id="下一句预测（NSP）"><a href="#下一句预测（NSP）" class="headerlink" title="下一句预测（NSP）"></a>下一句预测（NSP）</h3><p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/bead0a33.png"
-                      alt="NLP自监督学习 配图 4"
+                      alt="用句对的整体表示判断第二段是不是原文的后续"
                 ></p>
-<p>从数据库中拿出两个句子，两个句子之间添加一个特殊标记[SEP]，在句子的开头添加一个特殊标记[CLS]。这样，BERT就可以知道，这两个句子是不同的句子。</p>
-<p>通过CLS的输出，把它做一个Linear transform,输出yes&#x2F;no，预测两句是否是相接的。</p>
-<h4 id="BERT的能力"><a href="#BERT的能力" class="headerlink" title="BERT的能力"></a>BERT的能力</h4><p><img  
+<p>原版 BERT 还把两段文本排成 <code>[CLS] A [SEP] B [SEP]</code>，用 <code>[CLS]</code> 对应的表示做二分类。正例中的 B 是 A 的后续，负例从语料中随机抽取。这不同于预测下一个 token，也不同于判断两句话在逻辑上是否相互蕴含。后续模型可以改变或省略这项任务。</p>
+<h2 id="从预训练迁移到四种输出"><a href="#从预训练迁移到四种输出" class="headerlink" title="从预训练迁移到四种输出"></a>从预训练迁移到四种输出</h2><p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/61efce88.png"
-                      alt="NLP自监督学习 配图 5"
+                      alt="复用预训练参数，分别适配下游任务"
                 ></p>
-<p>为了测试Self-supervised学习的能力，通常，会在一个任务集上测试它的准确性，取其平均值得到总分。<br><img  
+<p>评估时要先看任务和指标。GLUE 包含多个任务，不能把所有分数简单称作准确率；例如句子相似度还会用到相关系数。</p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/45312115.png"
-                      alt="NLP自监督学习 配图 6"
+                      alt="课件列出的 GLUE 任务示例"
                 ></p>
-<h4 id="How-to-use-BERT-–-Case-1"><a href="#How-to-use-BERT-–-Case-1" class="headerlink" title="How to use BERT – Case 1"></a>How to use BERT – Case 1</h4><p><img  
+<h3 id="一段话给一个类别"><a href="#一段话给一个类别" class="headerlink" title="一段话给一个类别"></a>一段话给一个类别</h3><p>例如情感分类。在预训练编码器上接一个分类头，用已标注的样本训练。全量微调会同时更新编码器和分类头，只训练分类头则是另一种实验设置。</p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/ef4657de.png"
-                      alt="NLP自监督学习 配图 7"
+                      alt="情感分类用整段表示预测一个类别"
                 ></p>
-<p>inear transform和BERT模型都是利用Gradient descent来更新参数，Linear transform的参数是随机初始化的，而BERT的参数是由学会填空的BERT初始化的</p>
-<p>使用BERT的整个过程是连续应用Pre-Train+Fine-Tune，它可以被视为一种半监督方法(semi-supervised learning)</p>
-<h4 id="How-to-use-BERT-–-Case-2"><a href="#How-to-use-BERT-–-Case-2" class="headerlink" title="How to use BERT – Case 2"></a>How to use BERT – Case 2</h4><p>Input: sequence    output: same as input<br><img  
+<h3 id="每个位置给一个标签"><a href="#每个位置给一个标签" class="headerlink" title="每个位置给一个标签"></a>每个位置给一个标签</h3><p>例如词性标注。分词器可能把一个词拆成多个子词，需要说明如何对齐标签，哪些位置不参与损失。</p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/4c8083e4.png"
-                      alt="NLP自监督学习 配图 8"
+                      alt="词性标注使用各位置的表示"
                 ></p>
-<h4 id="How-to-use-BERT-–-Case-3"><a href="#How-to-use-BERT-–-Case-3" class="headerlink" title="How to use BERT – Case 3"></a>How to use BERT – Case 3</h4><p>Input: two sequences<br>Output: a class<br>可以同样用作语音、图像上。给出前提和假设，机器要做的是判断，是否有可能从前提中推断出假设。⇒预测“赞成、反对”<br><img  
+<h3 id="两段话给一个关系"><a href="#两段话给一个关系" class="headerlink" title="两段话给一个关系"></a>两段话给一个关系</h3><p>自然语言推断中，给定前提和假设，可能的关系包括蕴含、矛盾和中立。例如前提是“有人在骑车”，假设是“骑车的人穿着蓝衣服”，仅凭前提无法判断衣服颜色，应选中立。</p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/efc89e64.png"
-                      alt="NLP自监督学习 配图 9"
-                ><br>给它两个句子，我们在这两个句子之间放一个特殊的标记SEP，并在最开始放CLS标记。最终考察CLS标记对应的输出向量，将其放入Linear transform的输入得到分类。<br><img  
+                      alt="自然语言推断的前提、假设与关系标签"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/be37e570.png"
-                      alt="NLP自监督学习 配图 10"
+                      alt="两段输入合并后使用分类头预测关系"
                 ></p>
-<h4 id="How-to-use-BERT-–-Case-4-作业7问答系统"><a href="#How-to-use-BERT-–-Case-4-作业7问答系统" class="headerlink" title="How to use BERT – Case 4  作业7问答系统"></a>How to use BERT – Case 4  作业7问答系统</h4><p>答案一定出现在文章里面</p>
-<p>入序列包含一篇文章和一个问题，文章和问题都是一个序列。对于中文来说，每个d代表一个汉字，每个q代表一个汉字。你把d和q放入QA模型中，我们希望它输出两个正整数s和e。根据这两个正整数，我们可以直接从文章中截取一段，它就是答案。这个片段就是正确的答案<br><img  
+<h3 id="从原文抽取答案"><a href="#从原文抽取答案" class="headerlink" title="从原文抽取答案"></a>从原文抽取答案</h3><p>在有答案的抽取式问答中，给出问题和文档，模型为候选位置分别计算起点和终点分数。解码时只在文档区域中选择合法区间，起点不能晚于终点。包含无答案样本的任务还要单独处理拒答。</p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/58564029.png"
-                      alt="NLP自监督学习 配图 11"
+                      alt="抽取式问答从文档中定位连续片段"
                 ></p>
 <p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/01ceade8.png"
-                      alt="NLP自监督学习 配图 12"
+                      alt="为文档中的候选起点打分"
                 ></p>
-<p>计算这个橙色向量和那些与document相对应的输出向量（黄色向量）的内积,计算内积,通过softmax函数，找到数值最大的位置，即为答案的开始位置。</p>
 <p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/9fb80f64.png"
-                      alt="NLP自监督学习 配图 13"
-                ><br>蓝色向量类似找到答案的结尾位置。</p>
-<h3 id="Why-does-BERT-work"><a href="#Why-does-BERT-work" class="headerlink" title="Why does BERT work?"></a>Why does BERT work?</h3><p>每个文本都有一个对应的向量，称之为embedding<br><img  
+                      alt="为候选终点打分并组成答案区间"
+                ></p>
+<h2 id="上下文表示与跨语言迁移"><a href="#上下文表示与跨语言迁移" class="headerlink" title="上下文表示与跨语言迁移"></a>上下文表示与跨语言迁移</h2><p>“苹果上市了”可能谈水果，也可能谈公司。可以比较同一个词在不同句子中的表示，观察它如何随上下文变化。相似度热图是分析工具，本身不是任务效果的证明。</p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/f12a57d8.png"
-                      alt="NLP自监督学习 配图 14"
-                ><br><img  
+                      alt="相同字形在不同上下文中的表示"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/2211ecd5.png"
-                      alt="NLP自监督学习 配图 15"
-                ><br><img  
+                      alt="比较两个位置的向量相似度"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/eacc087b.png"
-                      alt="NLP自监督学习 配图 16"
+                      alt="课件中的相似度矩阵"
                 ></p>
 <p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/b5d53f88.png"
-                      alt="NLP自监督学习 配图 17"
-                ><br>了解一次词汇取决于他的上下文。W2遮起来，看上下文预测W2。</p>
+                      alt="用周围词语理解当前词义"
+                ></p>
+<p>下面是课件中的跨领域实验例子：要先定义序列如何编码、输入怎样映射、用什么基线比较。不能因为都能写成序列，就断言一种文本模型适用于所有数据。</p>
 <p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/411c16b2.png"
-                      alt="NLP自监督学习 配图 18"
-                ><br><img  
+                      alt="将不同来源的数据表示为符号序列"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/e733f89f.png"
-                      alt="NLP自监督学习 配图 19"
-                ><br><img  
+                      alt="课程示例中的输入映射与分类头"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/3058f37f.png"
-                      alt="NLP自监督学习 配图 20"
-                ><br>把一个DNA序列&#x2F;蛋白质&#x2F;音乐预处理成一个无意义的token序列，并使用BERT进行分类，也能得到比较好的结果。</p>
-<h3 id="Multi-lingual-BERT"><a href="#Multi-lingual-BERT" class="headerlink" title="Multi-lingual BERT"></a>Multi-lingual BERT</h3><p>它是由很多语言来训练的，比如中文、英文、德文、法文等等，用填空题来训练BERT，这就是Multi-lingual BERT的训练方式。</p>
+                      alt="课件所展示的特定任务结果，非本站复测"
+                ></p>
+<h3 id="多语言-BERT"><a href="#多语言-BERT" class="headerlink" title="多语言 BERT"></a>多语言 BERT</h3><p>用多种语言的文本预训练后，可以只用一种语言的下游标签微调，再在另一种语言上评估。这种零样本迁移中的“零”，指未使用目标语言的该任务标注，不是说模型从没见过目标语言。</p>
 <p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/2d069bc6.png"
-                      alt="NLP自监督学习 配图 21"
-                ><br><img  
+                      alt="多语言预训练的填空任务"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/cd9905b9.png"
-                      alt="NLP自监督学习 配图 22"
-                ><br><img  
+                      alt="一种语言微调、另一种语言测试的阅读理解设置"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/c5382466.png"
-                      alt="NLP自监督学习 配图 23"
-                ><br>英文训练，能回答中文的测试集</p>
-<p>原因：<br><img  
+                      alt="课件中 SQuAD 与 DRCD 的实验对照"
+                ></p>
+<p>跨语言对齐程度可以用检索或下游任务衡量。语义相近的词可能有接近的表示，但模型仍能保留语言信息。不能据此保证任意语言对都能成功迁移。</p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/a49e0d68.png"
-                      alt="NLP自监督学习 配图 24"
-                ><br><img  
+                      alt="跨语言向量是否对齐的示意"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/c6e59821.png"
-                      alt="NLP自监督学习 配图 25"
-                ><br>不同的语言并没有那么大的差异。无论你用中文还是英文显示，对于具有相同含义的单词，它们的embedding都很接近。</p>
-<p>数据量是一个非常关键的因素。资源大才能够被观察到。</p>
+                      alt="用平均倒数排名比较候选排序"
+                ></p>
 <p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/aa089946.png"
-                      alt="NLP自监督学习 配图 26"
-                ><br><img  
+                      alt="相似语义与语言差异同时存在的问题"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/fb9f2328.png"
-                      alt="NLP自监督学习 配图 27"
-                ><br><img  
+                      alt="比较不同语言中表示的平均值"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/2443e159.png"
-                      alt="NLP自监督学习 配图 28"
-                ><br>当训练多语言的BERT时，如果给它英语，它可以用英语填空，如果给它中文，它可以用中文填空，它不会混在一起，这说明它知道语言的信息也是不同的。</p>
-<h3 id="GPT系列模型"><a href="#GPT系列模型" class="headerlink" title="GPT系列模型"></a>GPT系列模型</h3><p>GPT要做的是接下来会出现的token是什么<br><img  
+                      alt="课件中的语言方向调整实验"
+                ></p>
+<h2 id="GPT-怎样学续写"><a href="#GPT-怎样学续写" class="headerlink" title="GPT 怎样学续写"></a>GPT 怎样学续写</h2><p>因果语言模型在每个位置使用前缀预测下一个 token。例如用“猫、趴、在、窗台”作简化分词，输入前三个位置，目标依次是“趴、在、窗台”。训练时可通过因果掩码并行计算各位置的损失；生成时则把新选出的 token 接到已有前缀，再继续预测。</p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/f5ba0407.png"
-                      alt="NLP自监督学习 配图 29"
-                ><br>给个token，输出一个embedding名为h1，用这个embedding预测下一个出现的token是什么，根据这笔资料，下一个出现的应该是台。再拿台作为token去预测下一个。</p>
-<hr>
-<p>GPT可以把一句话补完<br><img  
+                      alt="下一 token 预测的输入和目标错开一位"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/2a57be90.png"
-                      alt="NLP自监督学习 配图 30"
+                      alt="课程中的文本续写演示"
                 ></p>
-<hr>
+<p><a class="link"   target="_blank" rel="noopener" href="https://arxiv.org/abs/2005.14165" >GPT-3 论文<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>讨论了不做梯度更新的上下文学习。给出任务说明和少量示例，再要求模型续写新输入的答案，是在改变上下文，并未训练新的分类头。评价时应说明任务、提示格式和指标，不能凭一次续写判断模型优劣。</p>
 <p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/8ae10095.png"
-                      alt="NLP自监督学习 配图 31"
-                ><br>GPT给前半段文字，给几个例子做翻译<br><img  
+                      alt="任务说明和少量上下文示例"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/4f9f9120.png"
-                      alt="NLP自监督学习 配图 32"
-                ><br>正确率有点低<br><img  
+                      alt="零示例、单示例与少量示例的提示区别"
+                ></p>
+<p><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="/images/qiniu/33f0a5d9.png"
-                      alt="NLP自监督学习 配图 33"
+                      alt="课件展示的历史多任务汇总结果"
                 ></p>
+<p>继续阅读：<a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-BERT_%20Bidirectional%20Encoder%20Representations%20from%20Transformers/">BERT 编码器与预训练笔记</a> · <a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E5%8D%81%E5%9B%9B%E8%8A%82-%E5%BE%AE%E8%B0%83BERT/">微调 BERT 做句对分类</a>。</p>
 
 		</div>
 
@@ -731,7 +763,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-17 11:50:00
+                    :</strong> 2026-12-25 13:37:46
             </li>
         
         <li>
@@ -880,7 +912,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">NLP自监督学习</div>
-		<ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#NLP%E8%87%AA%E7%9B%91%E7%9D%A3%E5%AD%A6%E4%B9%A0"><span class="nav-number">1.</span> <span class="nav-text">NLP自监督学习</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Self-supervised-Learning"><span class="nav-number">1.1.</span> <span class="nav-text">Self-supervised Learning</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#BERT"><span class="nav-number">1.2.</span> <span class="nav-text">BERT</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Masking-Input"><span class="nav-number">1.2.1.</span> <span class="nav-text">Masking Input</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#BERT%E7%9A%84%E8%83%BD%E5%8A%9B"><span class="nav-number">1.2.2.</span> <span class="nav-text">BERT的能力</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#How-to-use-BERT-%E2%80%93-Case-1"><span class="nav-number">1.2.3.</span> <span class="nav-text">How to use BERT – Case 1</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#How-to-use-BERT-%E2%80%93-Case-2"><span class="nav-number">1.2.4.</span> <span class="nav-text">How to use BERT – Case 2</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#How-to-use-BERT-%E2%80%93-Case-3"><span class="nav-number">1.2.5.</span> <span class="nav-text">How to use BERT – Case 3</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#How-to-use-BERT-%E2%80%93-Case-4-%E4%BD%9C%E4%B8%9A7%E9%97%AE%E7%AD%94%E7%B3%BB%E7%BB%9F"><span class="nav-number">1.2.6.</span> <span class="nav-text">How to use BERT – Case 4  作业7问答系统</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Why-does-BERT-work"><span class="nav-number">1.3.</span> <span class="nav-text">Why does BERT work?</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Multi-lingual-BERT"><span class="nav-number">1.4.</span> <span class="nav-text">Multi-lingual BERT</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#GPT%E7%B3%BB%E5%88%97%E6%A8%A1%E5%9E%8B"><span class="nav-number">1.5.</span> <span class="nav-text">GPT系列模型</span></a></li></ol></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E8%87%AA%E7%9B%91%E7%9D%A3%E7%9A%84%E6%A0%87%E7%AD%BE%E4%BB%8E%E5%93%AA%E9%87%8C%E6%9D%A5"><span class="nav-number">1.</span> <span class="nav-text">自监督的标签从哪里来</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#BERT-%E6%80%8E%E6%A0%B7%E5%AD%A6%E5%A1%AB%E7%A9%BA"><span class="nav-number">2.</span> <span class="nav-text">BERT 怎样学填空</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%A9%E7%A0%81%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%EF%BC%88MLM%EF%BC%89"><span class="nav-number">2.1.</span> <span class="nav-text">掩码语言模型（MLM）</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8B%E4%B8%80%E5%8F%A5%E9%A2%84%E6%B5%8B%EF%BC%88NSP%EF%BC%89"><span class="nav-number">2.2.</span> <span class="nav-text">下一句预测（NSP）</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BB%8E%E9%A2%84%E8%AE%AD%E7%BB%83%E8%BF%81%E7%A7%BB%E5%88%B0%E5%9B%9B%E7%A7%8D%E8%BE%93%E5%87%BA"><span class="nav-number">3.</span> <span class="nav-text">从预训练迁移到四种输出</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E6%AE%B5%E8%AF%9D%E7%BB%99%E4%B8%80%E4%B8%AA%E7%B1%BB%E5%88%AB"><span class="nav-number">3.1.</span> <span class="nav-text">一段话给一个类别</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%AF%8F%E4%B8%AA%E4%BD%8D%E7%BD%AE%E7%BB%99%E4%B8%80%E4%B8%AA%E6%A0%87%E7%AD%BE"><span class="nav-number">3.2.</span> <span class="nav-text">每个位置给一个标签</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%A4%E6%AE%B5%E8%AF%9D%E7%BB%99%E4%B8%80%E4%B8%AA%E5%85%B3%E7%B3%BB"><span class="nav-number">3.3.</span> <span class="nav-text">两段话给一个关系</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%BB%8E%E5%8E%9F%E6%96%87%E6%8A%BD%E5%8F%96%E7%AD%94%E6%A1%88"><span class="nav-number">3.4.</span> <span class="nav-text">从原文抽取答案</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%8A%E4%B8%8B%E6%96%87%E8%A1%A8%E7%A4%BA%E4%B8%8E%E8%B7%A8%E8%AF%AD%E8%A8%80%E8%BF%81%E7%A7%BB"><span class="nav-number">4.</span> <span class="nav-text">上下文表示与跨语言迁移</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%A4%9A%E8%AF%AD%E8%A8%80-BERT"><span class="nav-number">4.1.</span> <span class="nav-text">多语言 BERT</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#GPT-%E6%80%8E%E6%A0%B7%E5%AD%A6%E7%BB%AD%E5%86%99"><span class="nav-number">5.</span> <span class="nav-text">GPT 怎样学续写</span></a></li></ol>
 
 	</div>
 </div>

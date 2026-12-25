@@ -153,16 +153,16 @@
     
     
         
-        <meta name="description" content="网上一众博客解决方式全是关闭代理。 但当你下载一个包，发现国内镜像源没有这个包，不得不使用这个包时，你只能去国外下载。 这个时候不通过代理下载无疑是一种很慢的做法。">
+        <meta name="description" content="pip 报 check_hostname requires server_hostname 时，先用 Python 离线复现，再区分代理协议和目标站协议，用只下载、不安装的方式核对配置。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="最正确的解决ValueError">
+<meta property="og:title" content="pip 报 ValueError: check_hostname requires server_hostname 怎么排查">
 <meta property="og:url" content="https://www.kanes.top/2024/07/22/%E6%9C%80%E6%AD%A3%E7%A1%AE%E7%9A%84%E8%A7%A3%E5%86%B3ValueError/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="网上一众博客解决方式全是关闭代理。 但当你下载一个包，发现国内镜像源没有这个包，不得不使用这个包时，你只能去国外下载。 这个时候不通过代理下载无疑是一种很慢的做法。">
+<meta property="og:description" content="pip 报 check_hostname requires server_hostname 时，先用 Python 离线复现，再区分代理协议和目标站协议，用只下载、不安装的方式核对配置。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/84dec881a4d69485.jpg">
 <meta property="article:published_time" content="2024-07-22T09:46:56.000Z">
-<meta property="article:modified_time" content="2024-07-22T09:46:56.000Z">
+<meta property="article:modified_time" content="2026-12-25T05:32:49.000Z">
 <meta property="article:author" content="Moye">
 <meta property="article:tag" content="Git">
 <meta property="article:tag" content="Python">
@@ -179,7 +179,7 @@
     
     <title>
         
-            最正确的解决ValueError | Moye的日常
+            pip 报 ValueError: check_hostname requires server_hostname 怎么排查 | Moye的日常
         
     </title>
 
@@ -223,7 +223,7 @@
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
 <link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2024/07/22/%E6%9C%80%E6%AD%A3%E7%A1%AE%E7%9A%84%E8%A7%A3%E5%86%B3ValueError/#webpage","name":"最正确的解决ValueError","url":"https://www.kanes.top/2024/07/22/%E6%9C%80%E6%AD%A3%E7%A1%AE%E7%9A%84%E8%A7%A3%E5%86%B3ValueError/","description":"网上一众博客解决方式全是关闭代理。 但当你下载一个包，发现国内镜像源没有这个包，不得不使用这个包时，你只能去国外下载。 这个时候不通过代理下载无疑是一种很慢的做法。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2024/07/22/%E6%9C%80%E6%AD%A3%E7%A1%AE%E7%9A%84%E8%A7%A3%E5%86%B3ValueError/#article","headline":"最正确的解决ValueError","description":"网上一众博客解决方式全是关闭代理。 但当你下载一个包，发现国内镜像源没有这个包，不得不使用这个包时，你只能去国外下载。 这个时候不通过代理下载无疑是一种很慢的做法。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2024/07/22/%E6%9C%80%E6%AD%A3%E7%A1%AE%E7%9A%84%E8%A7%A3%E5%86%B3ValueError/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2024-07-22T09:46:56.000Z","dateModified":"2024-07-22T09:46:56.000Z","image":"https://www.kanes.top/images/share/84dec881a4d69485.jpg","keywords":"Python, Git","articleSection":"Python开发"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"Python开发","item":"https://www.kanes.top/categories/Python开发/"},{"@type":"ListItem","position":4,"name":"最正确的解决ValueError","item":"https://www.kanes.top/2024/07/22/%E6%9C%80%E6%AD%A3%E7%A1%AE%E7%9A%84%E8%A7%A3%E5%86%B3ValueError/"}]}]</script></head>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2024/07/22/%E6%9C%80%E6%AD%A3%E7%A1%AE%E7%9A%84%E8%A7%A3%E5%86%B3ValueError/#webpage","name":"pip 报 ValueError: check_hostname requires server_hostname 怎么排查","url":"https://www.kanes.top/2024/07/22/%E6%9C%80%E6%AD%A3%E7%A1%AE%E7%9A%84%E8%A7%A3%E5%86%B3ValueError/","description":"pip 报 check_hostname requires server_hostname 时，先用 Python 离线复现，再区分代理协议和目标站协议，用只下载、不安装的方式核对配置。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2024/07/22/%E6%9C%80%E6%AD%A3%E7%A1%AE%E7%9A%84%E8%A7%A3%E5%86%B3ValueError/#article","headline":"pip 报 ValueError: check_hostname requires server_hostname 怎么排查","description":"pip 报 check_hostname requires server_hostname 时，先用 Python 离线复现，再区分代理协议和目标站协议，用只下载、不安装的方式核对配置。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2024/07/22/%E6%9C%80%E6%AD%A3%E7%A1%AE%E7%9A%84%E8%A7%A3%E5%86%B3ValueError/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2024-07-22T09:46:56.000Z","dateModified":"2026-12-25T05:32:49.000Z","image":"https://www.kanes.top/images/share/84dec881a4d69485.jpg","keywords":"Python, Git","articleSection":"Python开发"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"Python开发","item":"https://www.kanes.top/categories/Python开发/"},{"@type":"ListItem","position":4,"name":"pip 报 ValueError: check_hostname requires server_hostname 怎么排查","item":"https://www.kanes.top/2024/07/22/%E6%9C%80%E6%AD%A3%E7%A1%AE%E7%9A%84%E8%A7%A3%E5%86%B3ValueError/"}]}]</script></head>
 
 
 
@@ -390,7 +390,7 @@
 		<div class="article-title relative w-full">
 			
 			<div class="w-full flex items-center pt-6 justify-start">
-				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">最正确的解决ValueError</h1>
+				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">pip 报 ValueError: check_hostname requires server_hostname 怎么排查</h1>
 			</div>
 			
 		</div>
@@ -415,6 +415,13 @@
         <span class="mobile">2024-07-22 17:46:56</span>
         <span class="hover-info">创建</span>
     </span>
+    
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-25 13:32:49</span>
+            <span class="mobile">2026-12-25 13:32:49</span>
+            <span class="hover-info">更新</span>
+        </span>
     
 
     
@@ -485,19 +492,51 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h2 id="Clash代理最正确的解决ValueError-check-hostname-requires-server-hostname"><a href="#Clash代理最正确的解决ValueError-check-hostname-requires-server-hostname" class="headerlink" title="Clash代理最正确的解决ValueError: check_hostname requires server_hostname"></a>Clash代理最正确的解决ValueError: check_hostname requires server_hostname</h2><p>网上一众博客解决方式全是关闭代理。<br>但当你下载一个包，发现国内镜像源没有这个包，不得不使用这个包时，你只能去国外下载。<br>这个时候不通过代理下载无疑是一种很慢的做法。</p>
-<h3 id="解决方式"><a href="#解决方式" class="headerlink" title="解决方式"></a>解决方式</h3><p>去你所用的代理软件的GitHub去翻issue。<br>例如，启用clash的启用Specify Protocol<br><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/images/qiniu/image-20231213194532896.png"
-                      alt="image-20231213194532896"
-                ></p>
-<p>在pip时设置代理，直接在pip时设置代理即可：pip install some-package –proxy&#x3D;http:&#x2F;&#x2F; 代理服务器IP:端口号<br><img  
-                     lazyload
-                     src="/images/loading.svg"
-                     data-src="/images/qiniu/18c94582.png"
-                      alt="image-20231213194532896"
-                ></p>
+			<p>运行 pip 时看到 <code>ValueError: check_hostname requires server_hostname</code>，先保留完整的异常类型和最后一行。它表示 TLS 客户端要检查主机名，却没有拿到用于检查的服务器名称。<strong>仅凭这句话，无法确定是哪个代理设置、哪个库或哪个版本出了问题。</strong></p>
+<p>原笔记记的是切换本地代理客户端的协议选项后，pip 恢复下载的一次经历。当时没有记下 Python、pip、客户端版本或完整调用栈，因此不能把某个客户端里的开关当成通用答案。下面分两步检查：先不联网观察异常，再用一条临时命令验证下载路径。</p>
+<h2 id="第一步：离线复现同一条异常"><a href="#第一步：离线复现同一条异常" class="headerlink" title="第一步：离线复现同一条异常"></a>第一步：离线复现同一条异常</h2><p>在运行 pip 的那个环境中执行 <code>python --version</code> 和 <code>python -m pip --version</code>。确认解释器和 pip 对应，再运行下面的 Python 脚本。示例只创建未连接的套接字，不访问 <code>example.org</code>。</p>
+<div class="code-container" data-rel="Python"><figure class="iseeu highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> socket</span><br><span class="line"><span class="keyword">import</span> ssl</span><br><span class="line"></span><br><span class="line">ctx = ssl.create_default_context()</span><br><span class="line"><span class="keyword">with</span> socket.socket() <span class="keyword">as</span> raw:</span><br><span class="line">    <span class="keyword">try</span>:</span><br><span class="line">        ctx.wrap_socket(raw, do_handshake_on_connect=<span class="literal">False</span>)</span><br><span class="line">    <span class="keyword">except</span> ValueError <span class="keyword">as</span> exc:</span><br><span class="line">        <span class="built_in">print</span>(<span class="string">f&quot;<span class="subst">&#123;<span class="built_in">type</span>(exc).__name__&#125;</span>: <span class="subst">&#123;exc&#125;</span>&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">with</span> socket.socket() <span class="keyword">as</span> raw:</span><br><span class="line">    <span class="keyword">with</span> ctx.wrap_socket(raw, server_hostname=<span class="string">&quot;example.org&quot;</span>,</span><br><span class="line">                         do_handshake_on_connect=<span class="literal">False</span>) <span class="keyword">as</span> tls:</span><br><span class="line">        <span class="built_in">print</span>(tls.server_hostname)</span><br></pre></td></tr></table></figure></div>
+
+<p>在 Windows、CPython 3.12.10 上得到：</p>
+<div class="code-container" data-rel="Text"><figure class="iseeu highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">ValueError: check_hostname requires server_hostname</span><br><span class="line">example.org</span><br></pre></td></tr></table></figure></div>
+
+<p>两次都没有执行 TLS 握手。第二次只说明封装时提供了主机名，并不表示证书已验证。这个实验复现了 <a class="link"   target="_blank" rel="noopener" href="https://docs.python.org/3.12/library/ssl.html#ssl.SSLContext.check_hostname" >Python ssl 的检查条件<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>，没有复现旧版代理客户端的调用链。使用 pip 的读者不需要去改 Python 标准库。</p>
+<h2 id="第二步：分清代理监听协议与包索引协议"><a href="#第二步：分清代理监听协议与包索引协议" class="headerlink" title="第二步：分清代理监听协议与包索引协议"></a>第二步：分清代理监听协议与包索引协议</h2><p>假设目标是 <code>https://pypi.org/simple/</code>，本机代理提供的是 <strong>HTTP 代理端口</strong>。此时代理地址以 <code>http://</code> 开头，包索引仍然是 <code>https://</code>。客户端通常通过 HTTP CONNECT 建立隧道，再与目标站建立 TLS 连接。若代理入口本身使用 HTTPS，连接到代理的第一段也需要 TLS，不能凭目标站使用 HTTPS 就替代理改协议。</p>
+<ol>
+<li>在获准使用的代理客户端中核对监听地址、端口和协议，不要拿管理端口或仅支持 SOCKS 的端口当作 HTTP 入口。</li>
+<li>核对当前终端的 <code>HTTP_PROXY</code>、<code>HTTPS_PROXY</code>、<code>NO_PROXY</code>、<code>PIP_PROXY</code> 和 pip 配置文件。<code>HTTPS_PROXY</code> 表示它适用于 HTTPS 目标，并不要求变量值一定以 <code>https://</code> 开头。不要把含账号、口令、订阅信息或内网地址的配置贴到公开讨论中。</li>
+<li>确认允许访问目标索引。公司要求使用内部源时，应使用获准的地址和测试包，不要为排查改掉全局配置。</li>
+</ol>
+<p>下面的 <code>8080</code> 仅是占位端口。换成确认过的本机 HTTP 代理端口，在空目录执行。该命令只下载一个固定版本的 wheel，不安装、不解析其依赖，也不写入全局代理设置。</p>
+<div class="code-container" data-rel="Sh"><figure class="iseeu highlight sh"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python -m pip download --disable-pip-version-check --no-cache-dir --no-deps --only-binary=:all: --index-url https://pypi.org/simple/ --proxy http://127.0.0.1:8080 --dest ./wheel-test packaging==24.2</span><br></pre></td></tr></table></figure></div>
+
+<p>实测 pip 25.0.1：替换端口后得到 <code>wheel-test/packaging-24.2-py3-none-any.whl</code>。这证明这次下载成功，不代表原来的包有兼容版本，也不能单靠成功输出证明请求经过了哪条网络路径。</p>
+<h2 id="如何判断下一步"><a href="#如何判断下一步" class="headerlink" title="如何判断下一步"></a>如何判断下一步</h2><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>显式指定代理后可以下载</td>
+<td>对比原终端与可用命令的解释器、索引、代理协议和端口，逐项缩小差异。不要一次改多个全局设置。</td>
+</tr>
+<tr>
+<td>仍然报同一个 <code>ValueError</code></td>
+<td>在本地查看调用栈中进入 <code>ssl</code> 之前的调用方，记录 Python 和 pip 版本，区分 pip 自带的网络组件与项目自己的依赖。</td>
+</tr>
+<tr>
+<td>报 <code>CERTIFICATE_VERIFY_FAILED</code></td>
+<td>改查目标主机名、系统时间和受信任证书链。企业代理的证书按管理员要求配置，不关闭主机名或证书校验。</td>
+</tr>
+<tr>
+<td>报 <code>No matching distribution found</code></td>
+<td>先确认前面没有索引连接失败的提示，再检查源是否提供该包、Python 版本、平台和 wheel 类型是否匹配。</td>
+</tr>
+</tbody></table>
+<p>延伸阅读：<a class="link"   target="_blank" rel="noopener" href="https://pip.pypa.io/en/stable/user_guide/#using-a-proxy-server" >pip 代理配置<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>、<a class="link"   target="_blank" rel="noopener" href="https://pip.pypa.io/en/stable/topics/configuration/" >pip 配置来源<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>、<a class="link"   target="_blank" rel="noopener" href="https://pip.pypa.io/en/stable/cli/pip_download/" >pip download<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>、<a class="link"   target="_blank" rel="noopener" href="https://urllib3.readthedocs.io/en/stable/advanced-usage.html#proxies" >urllib3 的代理与目标协议组合<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>。</p>
+<p>如果包已经安装却无法导入，转到 <a href="/2025/11/24/Python%E6%A8%A1%E5%9D%97%E5%AF%BC%E5%85%A5%E6%8A%A5%E9%94%99-.pth%E5%88%B0%E7%94%9F%E4%BA%A7%E7%8E%AF%E5%A2%83/">Python 模块导入排查</a>；如果想了解 HTTP 代理怎样转发请求，可对照<a href="/2024/10/28/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C/">计算机网络笔记</a>。</p>
 
 		</div>
 
@@ -505,14 +544,14 @@
 		<div class="post-copyright-info w-full my-8 px-2 sm:px-6 md:px-8">
 			<div class="article-copyright-info-container">
     <ul>
-        <li><strong>标题:</strong> 最正确的解决ValueError</li>
+        <li><strong>标题:</strong> pip 报 ValueError: check_hostname requires server_hostname 怎么排查</li>
         <li><strong>作者:</strong> Moye</li>
         <li><strong>创建于
                 :</strong> 2024-07-22 17:46:56</li>
         
             <li>
                 <strong>更新于
-                    :</strong> 2024-07-22 17:46:56
+                    :</strong> 2026-12-25 13:32:49
             </li>
         
         <li>
@@ -652,8 +691,8 @@
 		<div class="post-toc-wrap">
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
-		<div class="page-title">最正确的解决ValueError</div>
-		<ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#Clash%E4%BB%A3%E7%90%86%E6%9C%80%E6%AD%A3%E7%A1%AE%E7%9A%84%E8%A7%A3%E5%86%B3ValueError-check-hostname-requires-server-hostname"><span class="nav-number">1.</span> <span class="nav-text">Clash代理最正确的解决ValueError: check_hostname requires server_hostname</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%A7%A3%E5%86%B3%E6%96%B9%E5%BC%8F"><span class="nav-number">1.1.</span> <span class="nav-text">解决方式</span></a></li></ol></li></ol>
+		<div class="page-title">pip 报 ValueError: check_hostname requires server_hostname 怎么排查</div>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E7%A6%BB%E7%BA%BF%E5%A4%8D%E7%8E%B0%E5%90%8C%E4%B8%80%E6%9D%A1%E5%BC%82%E5%B8%B8"><span class="nav-number">1.</span> <span class="nav-text">第一步：离线复现同一条异常</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E5%88%86%E6%B8%85%E4%BB%A3%E7%90%86%E7%9B%91%E5%90%AC%E5%8D%8F%E8%AE%AE%E4%B8%8E%E5%8C%85%E7%B4%A2%E5%BC%95%E5%8D%8F%E8%AE%AE"><span class="nav-number">2.</span> <span class="nav-text">第二步：分清代理监听协议与包索引协议</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A6%82%E4%BD%95%E5%88%A4%E6%96%AD%E4%B8%8B%E4%B8%80%E6%AD%A5"><span class="nav-number">3.</span> <span class="nav-text">如何判断下一步</span></a></li></ol>
 
 	</div>
 </div>
