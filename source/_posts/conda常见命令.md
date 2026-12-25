@@ -1,339 +1,78 @@
 ---
-description: "Conda is a powerful package management system that allows you to create and manage isolated environments for different"
+description: "Conda 环境常用命令：先定位解释器，再按用途选择 YAML 或显式清单，用新环境验证恢复，最后预演删除操作。"
 title: conda常见命令
 date: 2024-07-22 17:47:41
+updated: 2026-12-25 11:29:22
 categories: [Python开发]
 tags: ['Python']
 ---
-# An In-Depth Guide to Conda Commands
 
-Conda is a powerful package management system that allows you to create and manage isolated environments for different projects, making it easier to work with different sets of dependencies. Whether you're a beginner or an experienced user, understanding the various Conda commands is essential for efficient package management. In this blog post, we will explore the detailed use of Conda commands in markdown format.
+装过 NumPy，运行脚本却报 `ModuleNotFoundError`？先确认**哪个 Python 在运行**。下文用 `demo-qa` 表示一个新的实验环境。已有同名环境时请换名，不要覆盖；导出文件也请放在新的空目录里。
 
-## Installation
+## 1. 找环境，核对解释器
 
-Before we dive into the various commands, let's start with the installation process for Conda. You can download and install Conda by following the instructions provided on the official Conda website (https://conda.io). Once installed, you can open your terminal or command prompt and begin using Conda.
-
-## Creating and Managing Environments
-
-### Creating a New Environment
-
-To create a new environment with Conda, use the `conda create` command followed by the desired environment name. You can also specify the Python version you want to use:
-
-```
-conda create --name myenv python=3.9
-```
-
-### Activating an Environment
-
-To activate an environment, use the `conda activate` command followed by the environment name:
-
-```
-conda activate myenv
-```
-
-### Deactivating an Environment
-
-To deactivate the current environment and return to the base environment, use the `conda deactivate` command:
-
-```
-conda deactivate
-```
-
-### Listing Environments
-
-To list all the environments created with Conda, you can use the `conda env list` command:
-
-```
-conda env list
-```
-
-### Removing an Environment
-
-To remove an environment, use the `conda env remove` command followed by the environment name:
-
-```
-conda env remove --name myenv
-```
-
-## Managing Packages
-
-### Installing Packages
-
-To install packages into your active environment, you can use the `conda install` command followed by the package names:
-
-```
-conda install numpy pandas matplotlib
-```
-
-You can also specify the version of a package if needed:
-
-```
-conda install numpy=1.21.0
-```
-
-### Updating Packages
-
-To update packages to their latest versions, use the `conda update` command followed by the package names:
-
-```
-conda update numpy pandas matplotlib
-```
-
-To update all packages in the current environment, use the following command:
-
-```
-conda update --all
-```
-
-### Listing Installed Packages
-
-To list all the packages installed in the current environment, you can use the `conda list` command:
-
-```
-conda list
-```
-
-### Removing Packages
-
-To remove a specific package from the environment, use the `conda remove` command followed by the package name:
-
-```
-conda remove numpy
-```
-
-### Searching for Packages
-
-To search for packages available in the Conda repository, you can use the `conda search` command followed by the package name or keywords:
-
-```
-conda search pandas
-```
-
-## Managing Channels
-
-### Adding Channels
-
-Conda allows you to add additional channels to search for packages. To add a channel, use the `conda config` command with the `--add channels` flag followed by the channel name:
-
-```
-conda config --add channels conda-forge
-```
-
-### Removing Channels
-
-To remove a channel from the configuration, use the `conda config` command with the `--remove channels` flag followed by the channel name:
-
-```
-conda config --remove channels conda-forge
-```
-
-### Listing Channels
-
-To list all the channels in your Conda configuration, use the `conda config` command with the `--show channels` flag:
-
-```
-conda config --show channels
-```
-
-## Miscellaneous Commands
-
-### Creating an Environment from an Environment File
-
-To create an environment based on an environment file, you can use the `conda env create` command followed by the
-
- file name:
-
-```
-conda env create --file environment.yml
-```
-
-### Exporting an Environment
-
-To export the current environment to an environment file, use the `conda env export` command:
-
-```
-conda env export > environment.yml
-```
-
-### Activating Conda in a Shell
-
-If you're using a shell other than Bash or Zsh, you might need to activate Conda using the `conda init` command:
-
-```
-conda init <shell_name>
-```
-
-Replace `<shell_name>` with your shell name (e.g., `conda init fish`).
-
-## Conclusion
-
-Conda provides a comprehensive set of commands to create, manage, and maintain isolated environments with ease. Understanding and utilizing these commands effectively can significantly enhance your workflow and make package management a breeze. In this blog post, we covered the fundamental Conda commands for creating and managing environments, installing and updating packages, managing channels, and a few miscellaneous commands. With this knowledge, you're well on your way to becoming a Conda power user.
-
-Happy Conda-ing!
-
-
-
-# Conda 命令深入指南
-
-Conda 是一个功能强大的包管理系统，允许您为不同的项目创建和管理隔离的环境，从而更轻松地处理不同的依赖项集。 
-
-## 安装
-
-可以按照 Conda 官方网站 (https://conda.io) 上提供的说明下载并安装 Conda。 安装后，可以打开终端或命令提示符并开始使用 Conda。
-
-## 创建和管理环境
-
-### 创建新环境
-
-要使用 Conda 创建新环境，请使用“conda create”命令，后跟所需的环境名称。 您还可以指定要使用的 Python 版本：
-
-```
-conda create --name myenv python=3.9
-```
-
-### 激活环境
-
-要激活环境，请使用“conda activate”命令，后跟环境名称：
-
-```
-conda activate myenv
-```
-
-### 停用当前环
-
-要停用当前环境并返回到基本环境，请使用“conda deactivate”命令：
-
-```
-conda deactivate
-```
-
-### 列出环境
-
-要列出使用 Conda 创建的所有环境，可以使用 `conda env list` 命令：
-
-```
-conda env list
-```
-
-### 删除环境
-
-要删除环境，请使用“conda env remove”命令，后跟环境名称：
-
+```shell
+conda --version
+conda info --envs
+python -c "import sys; print(sys.executable)"
 ```
-conda env remove --name myenv
-```
-
-## 软件包管理
-
-### 软件包安装
-
-要将软件包安装到活动环境中，您可以使用“conda install”命令，后跟软件包名称：
-
-```
-conda install numpy pandas matplotlib
-```
-
-如果需要，您还可以指定包的版本：
-
-```
-conda install numpy=1.21.0
-```
-
-### 更新包
-
-要将软件包更新到最新版本，请使用“conda update”命令，后跟软件包名称：
-
-```
-conda update numpy pandas matplotlib
-```
-
-要更新当前环境中的所有软件包，请使用以下命令：
-
-```
-conda update --all
-```
-
-### 列出已安装的软件包
 
-要列出当前环境中安装的所有软件包，可以使用 `conda list` 命令：
+如果找不到 `conda`，先到安装时提供的终端核对，别急着改全局 PATH。若只找不到 `python`，可以跳过第三行，创建环境后使用 `conda run`。已存在的环境看列表里的完整路径；按路径创建的环境可将下文的 `--name demo-qa` 换成 `--prefix` 加带引号的实际路径，二者不要同时指定。
 
+```shell
+conda create --name demo-qa python=3.12 numpy
+conda list --name demo-qa numpy
+conda run --name demo-qa python -c "import sys, numpy; print(sys.executable, numpy.__version__)"
 ```
-conda list
-```
-
-### 删除包
-
-要从环境中删除特定包，请使用“conda remove”命令，后跟包名称：
-
-```
-conda remove numpy
-```
 
-### 搜索包
+第一行会安装软件，先检查求解结果和目标路径再确认。已有环境只需补包时，改用 `conda install --name demo-qa numpy`，检查是否会连带更换其他依赖。`list` 查看包记录，最后一行才真正测试导入。
 
-要搜索 Conda 存储库中可用的包，您可以使用“conda search”命令，后跟包名称或关键字：
-
-```
-conda search pandas
-```
+在已初始化的交互终端，可以 `conda activate demo-qa`，用完 `conda deactivate`。脚本里用 [conda run](https://docs.conda.io/projects/conda/en/stable/commands/run.html) 明确指定目标，更容易和 IDE 的解释器路径对照。路径相同却导入失败，再查[模块搜索路径和同名文件](/2025/11/24/Python模块导入报错-.pth到生产环境/)。
 
-## 管理渠道（安装源）
+## 2. 导出前先问：给另一台机器，还是复现这台机器？
 
-### 添加渠道
+先运行 `conda export --help`。若能看到 `--format` 和对应格式，再按下面的用途二选一。不要直接把两个分支都粘贴执行。
 
-Conda 允许您添加额外的渠道来搜索包。 要添加通道，请使用“conda config”命令和“--addchannels”标志，后跟通道名称：
+### 跨平台共享：只列主动请求的依赖
 
+```shell
+conda export --name demo-qa --from-history --format=environment-yaml --file environment.yml
 ```
-conda config --add channels conda-forge
-```
-
-### 删除渠道
 
-要从配置中删除通道，请使用“conda config”命令和“--removechannels”标志，后跟通道名称：
+若没有 `conda export` 子命令，先看 `conda env export --help`。旧接口支持以下选项时，可用这条替代上面一条：
 
+```shell
+conda env export --name demo-qa --from-history --file environment.yml
 ```
-conda config --remove channels conda-forge
-```
-
-### 列出渠道
 
-要列出 Conda 配置中的所有渠道，请使用带有“--showchannels”标志的“conda config”命令：
+`--from-history` 取自 Conda 的安装请求历史，不是当前包的完整快照。检查文件里的通道、版本约束和本机 `prefix:`，移除不应分享的本机路径，另行核对 pip 安装的依赖。目标系统会重新求解，显式请求的平台专有包仍可能失败。用没被占用的新名字验证：
 
+```shell
+conda env create --name demo-check --file environment.yml
+conda run --name demo-check python -c "import numpy; print(numpy.__version__)"
 ```
-conda config --show channels
-```
-
-## 杂项命令
-
-### 从环境文件创建环境
 
-要基于环境文件创建环境，可以使用 `conda env create` 命令，后跟
+### 同平台复现：保留具体的 Conda 包构建
 
-  文件名：
-
+```shell
+conda export --name demo-qa --format=explicit --file explicit.txt
+conda create --name demo-replay --file explicit.txt
+conda run --name demo-replay python -c "import numpy; print(numpy.__version__)"
 ```
-conda env create --file environment.yml
-```
-
-### 导出环境
 
-要将当前环境导出到环境文件，请使用“conda env export”命令：
+这条分支需支持 `explicit` 格式。不要加 `--from-history`。先确认系统和架构一致、包来源可信且仍可访问。显式清单可能带有私有仓库地址，不要直接公开。它不会备份项目文件、数据或系统驱动。
 
-```
-conda env export > environment.yml
-```
+上面使用 `--file`，避免不同终端重定向时的编码差异，相关背景见 [PowerShell 使用笔记](/2025/12/01/PowerShell/)。格式和选项对照：[export](https://docs.conda.io/projects/conda/en/stable/commands/export.html)、[env export](https://docs.conda.io/projects/conda/en/stable/commands/env/export.html)、[env create](https://docs.conda.io/projects/conda/en/stable/commands/env/create.html) 和 [create](https://docs.conda.io/projects/conda/en/stable/commands/create.html)。
 
-### 在 Shell 中激活 Conda
+## 3. 删除前，先确认能恢复
 
-如果您使用的是 Bash 或 Zsh 以外的 shell，则可能需要使用“conda init”命令激活 Conda：
+先在新环境跑项目自己的测试，不要只凭一次 NumPy 导入就删掉旧环境。备份环境目录内需要保留的文件，关闭使用它的 IDE、内核和进程。如果目标仍处于激活状态，先退出，再执行：
 
-```
-conda init <shell_name>
+```shell
+conda info --envs
+conda env remove --name demo-qa --dry-run
 ```
 
-将 `<shell_name>` 替换为您的 shell 名称（例如，`conda init Fish`）。
+核对预演输出中的路径与预期完全相同，且不是 `base` 或共享环境。若本机不支持预演，停下来查本机帮助，不要跳过核对。确实要删除整个实验环境时，才手动运行 `conda env remove --name demo-qa`，然后重新列出环境确认。只想不再自动进入某个环境，不需要删除它。详见 [env remove](https://docs.conda.io/projects/conda/en/stable/commands/env/remove.html)。
 
-## 额外链接（待整理）
-[重置base](https://blog.csdn.net/weixin_39967072/article/details/124628696)：https://blog.csdn.net/weixin_39967072/article/details/124628696
-[删除、关闭anaconda的base环境](https://blog.csdn.net/m0_46114594/article/details/110696046)：https://blog.csdn.net/m0_46114594/article/details/110696046
-[Conda清理缓存](https://blog.csdn.net/weixin_41481113/article/details/88411241)：https://blog.csdn.net/weixin_41481113/article/details/88411241
+本文按 Conda 官方命令文档核对，未在本机安装、重建或删除环境。实际可用选项以所用版本的 `--help` 为准。
