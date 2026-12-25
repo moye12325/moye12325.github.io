@@ -1,5 +1,7 @@
 # SEO/content operations data
 
+[当前任务与进度](../../TODO.md) · [Agent 工作约定](../../AGENTS.md)。本目录保存逐篇证据和按日期采集的快照，不单独维护下一步清单。
+
 此目录用于记录可复核的公开内容盘点和搜索表现。每次数据采集都写清采集时间、平台、报告时间窗口和筛选条件；不要把提交抓取请求或 IndexNow 接收当作已收录。
 
 ## Public content inventory

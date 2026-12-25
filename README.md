@@ -7,6 +7,10 @@
 [![Node.js](https://img.shields.io/badge/Node.js-22+-green)](https://nodejs.org/)
 [![Deploy](https://img.shields.io/badge/Deploy-GitHub%20Pages-orange)](https://www.kanes.top)
 
+## 项目进度与交接
+
+更新代码后先看 **[当前任务与下一步](TODO.md)** · [Agent 工作约定](AGENTS.md) · [博客增长长期方案](docs/superpowers/plans/2026-12-22-blog-growth-and-monetization.md)。每完成一项，立即把验证结果和下一步写回任务总表，随对应改动一起提交。只有合入远程 `main` 的进度才能通过更新主线跨机器同步。
+
 ## 📖 简介
 
 这是 moye12325 的个人技术博客，专注于 Python、全栈开发实战经验、编程技巧分享与深入的技术解析。
@@ -84,8 +88,11 @@ npm run check
 推送到 `main` 分支后，GitHub Actions 会自动构建并部署到 GitHub Pages。
 
 ```bash
-git add .
-git commit -m "your commit message"
+# 示例：按实际任务逐个指定文件，勿混入其他工作区草稿或额外锁文件
+git add -- TODO.md README.md
+git diff --cached --check
+git diff --cached --stat
+git commit -m "docs: update project handoff"
 git push origin main
 ```
 
