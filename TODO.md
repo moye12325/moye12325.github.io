@@ -1,13 +1,13 @@
 # Moye 博客 · 任务与交接
 
-> **2026-12-25 更新 · 下一项 C21。** 先读 [Agent 工作约定](AGENTS.md)。先让访问统计可信，再验证搜索入口、逐篇维护技术文章，最后用真实反馈决定是否做商业实验。
+> **2026-12-25 更新 · 下一项 C22。** 先读 [Agent 工作约定](AGENTS.md)。先让访问统计可信，再验证搜索入口、逐篇维护技术文章，最后用真实反馈决定是否做商业实验。
 
 ## 当前交接
 
-- **接手 C21**：核对 Windows 原生 Nginx 分发与运行账号、TLS 边界，对照容器部署路线；#18–#20 待发布复核。
+- **接手 C22**：抽查协议版本、关键事实、章节导航和权威来源；#18–#21 待发布复核。
 - **发布复核**：[正式站 #7–#12](docs/seo/2026-12-25-production-review.md#c07-c12) 已通过；[正式站 #13–#16](docs/seo/2026-12-25-production-review.md#c13-c16) 已通过。
 - **待验证**：A03 正式站导航可达，但统计脚本跳过自动化浏览器，需普通浏览器与获准的后台汇总；S02 需搜索平台数据。C03–C06 仍需厂商依据、匹配环境或搜索数据，不用页面抽查代替。
-- **内容进度**：[公开库存](docs/seo/content-inventory.csv) 195 篇，19 篇有人工审计记录，176 篇待盘点；[首批队列](docs/seo/2026-12-22-editorial-priority-queue.md) 已记录 19/30，下一篇 #21 Windows Server 安装 Nginx。有记录不等于全部复测或线上验收。
+- **内容进度**：[公开库存](docs/seo/content-inventory.csv) 195 篇，20 篇有人工审计记录，175 篇待盘点；[首批队列](docs/seo/2026-12-22-editorial-priority-queue.md) 已记录 20/30，下一篇 #22 计算机网络。有记录不等于全部复测或线上验收。
 - **更新方式**：`[ ]` 未验收（未开始 / 进行中 / 待验证 / 阻塞），`[x]` 已通过本项验收。每解决一项立即更新该行和这里的下一步。详细证据写在链接文档，不另维护一份总进度。
 
 ## P0 · 收尾访问统计与构建保护
@@ -73,7 +73,7 @@ node -e "process.env.VERCEL_ENV='production'; require('./tools/haru/analytics.te
 - [x] **C18** 2026-12-25｜[Nginx 端口转发](source/_posts/项目部署--nginx--端口转发.md)：移除凭据传参和对外开放示例；Windows Nginx 1.31.11 回环实测路径保留、替换、查询参数及未匹配 404，未测公网部署。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
 - [x] **C19** 2026-12-25｜[Windows Server 2019 安装 Docker](source/_posts/windows%20server2019%E5%AE%89%E8%A3%85docker.md)：改为历史环境维护指南，核对 Desktop 不适用、三种运行时、隔离与版本矩阵。两段 PowerShell 语法通过，未在 Server 2019 安装。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
 - [x] **C20** 2026-12-25｜[Windows Server 安装 Compose](source/_posts/Windows%20Server%E5%AE%89%E8%A3%85Docker%20Compose.md)：区分 Compose v1、v2/v5 与安装入口；桌面环境 v5.1.4 两种入口均通过配置校验，未测 Server 安装或目标 Engine。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
-- [ ] **C21** 未开始｜Windows Server Nginx：复核来源、运行账号、TLS 和与 C19–20 的关联。
+- [x] **C21** 2026-12-25｜[Windows Server 安装 Nginx](source/_posts/windows%20server2019%E5%AE%89%E8%A3%85nginx%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE.md)：核对原生 Windows 限制、运行账号、TLS 与防火墙边界；桌面环境 1.31.11 回环验证 200、404、重载和退出，未测 Server 2019 与证书。 `npm test` 17/17、生产构建、原地址和内链通过；待发布复核，见库存。
 - [ ] **C22** 未开始｜计算机网络：抽查协议版本、关键事实、章节导航与来源。
 - [ ] **C23** 未开始｜MyBatis：抽查版本、配置、可运行示例与重复小节。
 - [ ] **C24** 未开始｜ValueError：补案例上下文，判断是否有独立解法，记录处置建议。
