@@ -153,16 +153,16 @@
     
     
         
-        <meta name="description" content="安装 在Windows Server 2019上安装Docker的步骤如下： 1. 系统要求 确保你的Windows Server 2019版本支持容器功能。建议更新系统到最新的修补程序和服务包。 2. 启用容器功能 打开PowerShell，以管理员身份运行以下命令启用容器和Hyper-V功能： powershell">
+        <meta name="description" content="Windows Server 2019 历史部署笔记：区分 Docker Desktop、Moby、Mirantis Container Runtime 和 containerd，先核对宿主机与镜像版本，再检查服务端。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="windows server2019安装docker">
 <meta property="og:url" content="https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85docker/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="安装 在Windows Server 2019上安装Docker的步骤如下： 1. 系统要求 确保你的Windows Server 2019版本支持容器功能。建议更新系统到最新的修补程序和服务包。 2. 启用容器功能 打开PowerShell，以管理员身份运行以下命令启用容器和Hyper-V功能： powershell">
+<meta property="og:description" content="Windows Server 2019 历史部署笔记：区分 Docker Desktop、Moby、Mirantis Container Runtime 和 containerd，先核对宿主机与镜像版本，再检查服务端。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/d90060320b36fd75.jpg">
 <meta property="article:published_time" content="2024-07-22T10:01:07.000Z">
-<meta property="article:modified_time" content="2024-07-22T10:01:07.000Z">
+<meta property="article:modified_time" content="2026-12-25T03:48:01.000Z">
 <meta property="article:author" content="Moye">
 <meta property="article:tag" content="Docker">
 <meta property="article:tag" content="Git">
@@ -224,7 +224,7 @@
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
 <link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85docker/#webpage","name":"windows server2019安装docker","url":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85docker/","description":"安装 在Windows Server 2019上安装Docker的步骤如下： 1. 系统要求 确保你的Windows Server 2019版本支持容器功能。建议更新系统到最新的修补程序和服务包。 2. 启用容器功能 打开PowerShell，以管理员身份运行以下命令启用容器和Hyper-V功能： powershell","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85docker/#article","headline":"windows server2019安装docker","description":"安装 在Windows Server 2019上安装Docker的步骤如下： 1. 系统要求 确保你的Windows Server 2019版本支持容器功能。建议更新系统到最新的修补程序和服务包。 2. 启用容器功能 打开PowerShell，以管理员身份运行以下命令启用容器和Hyper-V功能： powershell","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85docker/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2024-07-22T10:01:07.000Z","dateModified":"2024-07-22T10:01:07.000Z","image":"https://www.kanes.top/images/share/d90060320b36fd75.jpg","keywords":"Git, 测试, Docker","articleSection":"开发工具"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"开发工具","item":"https://www.kanes.top/categories/开发工具/"},{"@type":"ListItem","position":4,"name":"windows server2019安装docker","item":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85docker/"}]}]</script></head>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85docker/#webpage","name":"windows server2019安装docker","url":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85docker/","description":"Windows Server 2019 历史部署笔记：区分 Docker Desktop、Moby、Mirantis Container Runtime 和 containerd，先核对宿主机与镜像版本，再检查服务端。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85docker/#article","headline":"windows server2019安装docker","description":"Windows Server 2019 历史部署笔记：区分 Docker Desktop、Moby、Mirantis Container Runtime 和 containerd，先核对宿主机与镜像版本，再检查服务端。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85docker/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2024-07-22T10:01:07.000Z","dateModified":"2026-12-25T03:48:01.000Z","image":"https://www.kanes.top/images/share/d90060320b36fd75.jpg","keywords":"Git, 测试, Docker","articleSection":"开发工具"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"开发工具","item":"https://www.kanes.top/categories/开发工具/"},{"@type":"ListItem","position":4,"name":"windows server2019安装docker","item":"https://www.kanes.top/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85docker/"}]}]</script></head>
 
 
 
@@ -417,6 +417,13 @@
         <span class="hover-info">创建</span>
     </span>
     
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-25 11:48:01</span>
+            <span class="mobile">2026-12-25 11:48:01</span>
+            <span class="hover-info">更新</span>
+        </span>
+    
 
     
         <span class="article-categories article-meta-item">
@@ -486,226 +493,53 @@
   <button type="button" data-read="resume"></button>
   <button type="button" data-read="dismiss">从头读</button>
 </div>
-<p class="haru-aged">这篇笔记最后更新于 2024-07-22，部分命令或配置可能随版本变化。</p>
+
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h2 id="windows-server2019安装docker"><a href="#windows-server2019安装docker" class="headerlink" title="windows server2019安装docker"></a>windows server2019安装docker</h2><h3 id="安装"><a href="#安装" class="headerlink" title="安装"></a>安装</h3><p>在Windows Server 2019上安装Docker的步骤如下：</p>
-<h4 id="1-系统要求"><a href="#1-系统要求" class="headerlink" title="1. 系统要求"></a>1. 系统要求</h4><p>确保你的Windows Server 2019版本支持容器功能。建议更新系统到最新的修补程序和服务包。</p>
-<h4 id="2-启用容器功能"><a href="#2-启用容器功能" class="headerlink" title="2. 启用容器功能"></a>2. 启用容器功能</h4><ol>
-<li>打开PowerShell，以管理员身份运行以下命令启用容器和Hyper-V功能：</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Install-WindowsFeature -Name containers -IncludeAllSubFeature</span><br><span class="line">Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart</span><br></pre></td></tr></table></figure></div>
+			<p><strong>适用范围：维护已有的 Windows Server 2019 主机，目标是运行 Windows 容器。</strong> 这是对旧安装记录的修订，不是新建生产环境的通用安装脚本。原文固定版本的压缩包、直接执行远程脚本和自动重启步骤不再作为推荐方案。</p>
+<p>如果手里的是一个 Linux 镜像，先确认能否使用 Linux 宿主机或虚拟机。安装一个 Windows 版命令行工具不会改变镜像所需的内核。<a class="link"   target="_blank" rel="noopener" href="https://docs.docker.com/desktop/setup/install/windows-install/" >Docker Desktop 的 Windows 系统要求<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>明确排除了 Windows Server 2019 和 2022，不要把桌面安装流程照搬到服务器。</p>
+<h2 id="第一步：确认系统、功能和镜像"><a href="#第一步：确认系统、功能和镜像" class="headerlink" title="第一步：确认系统、功能和镜像"></a>第一步：确认系统、功能和镜像</h2><p>在目标服务器的 Windows PowerShell 中做只读检查。<code>Get-WindowsFeature</code> 依赖 ServerManager 模块，普通桌面环境可能没有这个命令。</p>
+<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">Get-CimInstance</span> Win32_OperatingSystem | <span class="built_in">Select-Object</span> Caption, Version, BuildNumber</span><br><span class="line"><span class="built_in">Get-WindowsFeature</span> <span class="literal">-Name</span> Containers, Hyper<span class="literal">-V</span> | <span class="built_in">Select-Object</span> Name, InstallState</span><br><span class="line"><span class="built_in">Get-Service</span> <span class="literal">-Name</span> docker, containerd <span class="literal">-ErrorAction</span> SilentlyContinue</span><br><span class="line"><span class="built_in">Get-Command</span> docker.exe <span class="literal">-All</span> <span class="literal">-ErrorAction</span> SilentlyContinue</span><br></pre></td></tr></table></figure></div>
 
-<ol>
-<li>系统会提示重启服务器，重启后继续下一步。</li>
-</ol>
-<h4 id="3-安装Docker"><a href="#3-安装Docker" class="headerlink" title="3. 安装Docker"></a>3. 安装Docker</h4><ol>
-<li>下载Docker安装脚本：  <ul>
-<li>打开PowerShell，以管理员身份运行以下命令下载并安装Docker：</li>
+<p>记录宿主机构建号、镜像的基础版本及隔离方式。例如，2019 主机上要运行 Windows Server Core 镜像，先按<a class="link"   target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/virtualization/windowscontainers/deploy-containers/version-compatibility" >微软兼容性矩阵<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>核对与 2019 匹配的 <code>ltsc2019</code> 系列，而不是凭 <code>latest</code> 猜测。镜像若要求更新的内核，先调整镜像或更换兼容宿主机。</p>
+<p>进程隔离共享宿主机内核；Hyper-V 隔离有额外的虚拟化要求。只有选用相应隔离方式时才评估 Hyper-V 角色。如果服务器本身是虚拟机，还要核对平台的嵌套虚拟化条件。不要把安装 Hyper-V 和立即重启当作所有场景的第一步。</p>
+<h2 id="第二步：选定一条安装路线"><a href="#第二步：选定一条安装路线" class="headerlink" title="第二步：选定一条安装路线"></a>第二步：选定一条安装路线</h2><p><a class="link"   target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/virtualization/windowscontainers/quick-start/set-up-environment" >微软 Windows 容器环境设置<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>列出了不同运行时。文档提供安装入口，不等于每个版本、每种部署方式都具有相同的商业支持。</p>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>查哪个入口</th>
+<th>安装前确认</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>需要 Docker Engine 接口，维护社区方案</td>
+<td>微软文档的 Moby &#x2F; Docker CE 小节</td>
+<td>脚本 <code>install-docker-ce.ps1</code> 所选二进制版本、功能变更、重启行为与维护责任</td>
+</tr>
+<tr>
+<td>生产环境要求厂商支持</td>
+<td>Mirantis Container Runtime 的厂商文档</td>
+<td>具体发行版对 Server 2019 的支持矩阵、授权与补丁渠道</td>
+</tr>
+<tr>
+<td>平台已有 containerd 管理流程</td>
+<td>微软文档的 containerd 小节</td>
+<td>网络插件、命名空间和平台工具；不要假定随附 Docker API</td>
+</tr>
+</tbody></table>
+<p>以第一条为例，先从微软文档进入 Windows-Containers 项目，定位安装脚本并保存经审核的固定修订。核对脚本下载的软件包、来源和校验信息，确认版本适配目标主机后，在等价测试机按该修订说明执行。变更前记录已有服务、数据目录和回退办法，预留维护窗口；发现已有运行时时，不要直接覆盖安装。生产支持责任另见<a class="link"   target="_blank" rel="noopener" href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/containers/support-for-windows-containers-docker-on-premises-scenarios" >微软本地 Windows 容器支持政策<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>。</p>
+<h2 id="第三步：不要只看-CLI-版本"><a href="#第三步：不要只看-CLI-版本" class="headerlink" title="第三步：不要只看 CLI 版本"></a>第三步：不要只看 CLI 版本</h2><p>仅对已选择 Docker 兼容服务端的路线，在确认当前上下文指向预期主机后运行后两条：</p>
+<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">docker context show</span><br><span class="line">docker version</span><br><span class="line">docker info <span class="literal">--format</span> <span class="string">&#x27;&#123;&#123;.OSType&#125;&#125;&#x27;</span></span><br></pre></td></tr></table></figure></div>
+
+<ul>
+<li><code>docker --version</code> 只能证明客户端可用。<code>docker version</code> 应同时返回 Client 与 Server 信息。如果只有客户端，先检查上下文、服务状态与当前账号权限。</li>
+<li><code>docker info</code> 的操作系统类型应与预期一致，这里的目标是 <code>windows</code>。若连到了其他主机，不要继续部署。</li>
+<li>最后在测试机上用已批准、版本匹配的 Windows 镜像执行应用自检，确认运行和退出状态。不能把 CLI 输出或镜像下载成功当成容器启动成功。</li>
 </ul>
-</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Invoke-WebRequest -Uri https://download.docker.com/components/engine/windows-server/20H2/docker-20.10.6.zip -OutFile docker-20.10.6.zip</span><br><span class="line">Expand-Archive docker-20.10.6.zip -DestinationPath $Env:ProgramFiles</span><br></pre></td></tr></table></figure></div>
-
-<ol>
-<li>将Docker目录添加到系统路径中：</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">$env:Path += &quot;;C:\Program Files\Docker&quot;</span><br><span class="line">[Environment]::SetEnvironmentVariable(&quot;Path&quot;, $env:Path, [EnvironmentVariableTarget]::Machine)</span><br></pre></td></tr></table></figure></div>
-
-<ol>
-<li>安装并启动Docker服务：</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">dockerd --register-service</span><br><span class="line">Start-Service docker</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="4-验证Docker安装"><a href="#4-验证Docker安装" class="headerlink" title="4. 验证Docker安装"></a>4. 验证Docker安装</h4><ol>
-<li>检查Docker版本，确保安装成功：</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker version</span><br></pre></td></tr></table></figure></div>
-
-<ol>
-<li>运行测试容器，确保Docker正常工作：</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker run hello-world</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="5-设置Docker为开机自启动（可选）"><a href="#5-设置Docker为开机自启动（可选）" class="headerlink" title="5. 设置Docker为开机自启动（可选）"></a>5. 设置Docker为开机自启动（可选）</h4><ol>
-<li>设置Docker服务为开机自启动：</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Set-Service -Name docker -StartupType Automatic</span><br></pre></td></tr></table></figure></div>
-
-<h2 id="常见问题及解决方法"><a href="#常见问题及解决方法" class="headerlink" title="常见问题及解决方法"></a>常见问题及解决方法</h2><ul>
-<li><strong>权限问题</strong>：确保使用管理员权限运行PowerShell。</li>
-<li><strong>网络问题</strong>：确保服务器可以访问外部网络以下载Docker和容器镜像。</li>
-</ul>
-<h3 id="问题1"><a href="#问题1" class="headerlink" title="问题1"></a>问题1</h3><div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Invoke-WebRequest -UseBasicParsing &quot;https://raw.githubusercontent.com/microsoft/Windows-Containers/Main/helpful\_tools/Install-DockerCE/install-docker-ce.ps1&quot; -o install-docker-ce.ps1 .\\install-docker-ce.ps1</span><br></pre></td></tr></table></figure></div>
-
-<p>可以使用Microsoft提供的脚本来安装Docker CE。这是一个简化的安装方法。以下是详细步骤：</p>
-<h4 id="1-下载并运行安装脚本"><a href="#1-下载并运行安装脚本" class="headerlink" title="1. 下载并运行安装脚本"></a>1. 下载并运行安装脚本</h4><ol>
-<li>打开PowerShell，以管理员身份运行以下命令以下载安装脚本：</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Invoke-WebRequest -UseBasicParsing &quot;https://raw.githubusercontent.com/microsoft/Windows-Containers/Main/helpful_tools/Install-DockerCE/install-docker-ce.ps1&quot; -OutFile install-docker-ce.ps1</span><br></pre></td></tr></table></figure></div>
-
-<ol>
-<li>运行安装脚本：</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">.\install-docker-ce.ps1</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="2-运行安装脚本后验证安装"><a href="#2-运行安装脚本后验证安装" class="headerlink" title="2. 运行安装脚本后验证安装"></a>2. 运行安装脚本后验证安装</h4><ol>
-<li>验证Docker是否成功安装：</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker version</span><br></pre></td></tr></table></figure></div>
-
-<ol>
-<li>运行一个简单的容器以确认Docker功能正常：</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker run hello-world</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="常见问题及解决方法-1"><a href="#常见问题及解决方法-1" class="headerlink" title="常见问题及解决方法"></a>常见问题及解决方法</h4><ol>
-<li><strong>脚本执行策略</strong>：  <ul>
-<li>如果遇到脚本执行策略限制的问题，可以临时允许脚本运行：</li>
-</ul>
-</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass</span><br></pre></td></tr></table></figure></div>
-
-<ol>
-<li><strong>网络问题</strong>：  <ul>
-<li>确保你的服务器可以访问互联网，以便下载Docker和所需的组件。</li>
-</ul>
-</li>
-<li><strong>服务启动失败</strong>：  <ul>
-<li>如果Docker服务未能启动，可以尝试手动启动服务并查看日志：</li>
-</ul>
-</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">Start-Service docker</span><br><span class="line">Get-EventLog -LogName Application -Source Docker</span><br></pre></td></tr></table></figure></div>
-
-
-<h3 id="问题2"><a href="#问题2" class="headerlink" title="问题2"></a>问题2</h3><div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">PS C:\\Windows\\system32&gt; Invoke-WebRequest -UseBasicParsing &quot;https://raw.githubusercontent.com/microsoft/Windows-Containe rs/Main/helpful\_tools/Install-DockerCE/install-docker-ce.ps1&quot; -o install-docker-ce.ps1 PS C:\\Windows\\system32&gt; .\\install-docker-ce.ps1 Querying status of Windows feature: Containers... Enabling feature Containers... 警告: 必须重新启动此服务器才能完成安装过程。 Restart is required; restarting now... Creating scheduled task action (C:\\Windows\\system32\\install-docker-ce.ps1 )... Creating scheduled task trigger... Registering script to re-run at next user logon... Restart-Computer : 无法重新启动计算机 WIN-IGD6VS6HTO6，并显示以下错误消息: 无法启动系统关机，因为有其他用户登录到计算机 。。 所在位置 C:\\Windows\\system32\\install-docker-ce.ps1:167 字符: 13 + Restart-Computer + \~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~ + CategoryInfo : OperationStopped: (WIN-IGD6VS6HTO6:String) \[Restart-Computer\], InvalidOperationException + FullyQualifiedErrorId : RestartcomputerFailed,Microsoft.PowerShell.Commands.RestartComputerCommand</span><br></pre></td></tr></table></figure></div>
-
-<h4 id=""><a href="#" class="headerlink" title=""></a></h4><p>由于脚本需要重启计算机并在重启后继续执行，但当前计算机上有其他用户登录，导致无法自动重启。你可以手动重启计算机，然后再次运行安装脚本。以下是详细步骤：</p>
-<h4 id="1-手动重启计算机"><a href="#1-手动重启计算机" class="headerlink" title="1. 手动重启计算机"></a>1. 手动重启计算机</h4><ol>
-<li>先保存好当前工作，然后手动重启计算机。</li>
-</ol>
-<h4 id="2-重启后重新运行脚本"><a href="#2-重启后重新运行脚本" class="headerlink" title="2. 重启后重新运行脚本"></a>2. 重启后重新运行脚本</h4><ol>
-<li>重启后，重新以管理员身份打开PowerShell，然后再次运行安装脚本：</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">.\install-docker-ce.ps1</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="3-验证Docker安装"><a href="#3-验证Docker安装" class="headerlink" title="3. 验证Docker安装"></a>3. 验证Docker安装</h4><ol>
-<li>验证Docker是否成功安装：</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker version</span><br></pre></td></tr></table></figure></div>
-
-<ol>
-<li>运行一个简单的容器以确认Docker功能正常：</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker run hello-world</span><br></pre></td></tr></table></figure></div>
-
-<h3 id="问题3"><a href="#问题3" class="headerlink" title="问题3"></a>问题3</h3><div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">PS C:\\Windows\\system32&gt; .\\install-docker-ce.ps1 Querying status of Windows feature: Containers... Feature Containers is already enabled. DOCKER default Checking Docker versions C:\\Windows\\system32\\install-docker-ce.ps1 : 无法连接到远程服务器 所在位置 行:1 字符: 1 + .\\install-docker-ce.ps1 + \~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~\~ + CategoryInfo : NotSpecified: (:) \[Write-Error\], WriteErrorException + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,install-docker-ce.ps1</span><br></pre></td></tr></table></figure></div>
-
-<p>看起来脚本在检查Docker版本时无法连接到远程服务器。这可能是由于网络连接问题、DNS问题或防火墙阻止访问Docker下载服务器导致的。你可以尝试以下几种解决方法：</p>
-<h4 id="方法一：检查网络连接"><a href="#方法一：检查网络连接" class="headerlink" title="方法一：检查网络连接"></a>方法一：检查网络连接</h4><ol>
-<li><strong>检查互联网连接</strong>：  <ul>
-<li>确保你的服务器可以访问互联网。尝试在PowerShell中运行以下命令，确认可以访问外部网站：</li>
-</ul>
-</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">Invoke-WebRequest -UseBasicParsing &quot;https://www.google.com&quot;</span><br></pre></td></tr></table></figure></div>
-
-<ol>
-<li><strong>检查DNS解析</strong>：  <ul>
-<li>确保DNS解析正常。尝试在PowerShell中运行以下命令，确认DNS解析正常：</li>
-</ul>
-</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">nslookup www.google.com</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="方法二：手动下载Docker"><a href="#方法二：手动下载Docker" class="headerlink" title="方法二：手动下载Docker"></a>方法二：手动下载Docker</h4><ol>
-<li><strong>手动下载Docker二进制文件</strong>：  <ul>
-<li>如果无法通过脚本自动下载Docker，可以手动下载Docker二进制文件。  </li>
-<li>访问Docker官网下载最新的Docker二进制文件。</li>
-</ul>
-</li>
-<li><strong>解压并配置Docker</strong>：  <ul>
-<li>将下载的压缩包解压到适当的位置，例如 <code>C:\Program Files\Docker</code>。</li>
-</ul>
-</li>
-<li><strong>配置环境变量</strong>：  <ul>
-<li>将Docker目录添加到系统路径中：</li>
-</ul>
-</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">$env:Path += &quot;;C:\Program Files\Docker&quot;</span><br><span class="line">[Environment]::SetEnvironmentVariable(&quot;Path&quot;, $env:Path, [EnvironmentVariableTarget]::Machine)</span><br></pre></td></tr></table></figure></div>
-
-<ol>
-<li><strong>安装并启动Docker服务</strong>：</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">dockerd --register-service</span><br><span class="line">Start-Service docker</span><br></pre></td></tr></table></figure></div>
-
-<h4 id="方法三：使用离线安装包"><a href="#方法三：使用离线安装包" class="headerlink" title="方法三：使用离线安装包"></a>方法三：使用离线安装包</h4><ol>
-<li><strong>下载离线安装包</strong>：  <ul>
-<li>从Docker官网或其他可信来源下载Docker的离线安装包。</li>
-</ul>
-</li>
-<li><strong>安装Docker</strong>：  <ul>
-<li>根据下载的离线安装包中的说明进行安装。</li>
-</ul>
-</li>
-</ol>
-<h4 id="方法四：检查防火墙和代理设置"><a href="#方法四：检查防火墙和代理设置" class="headerlink" title="方法四：检查防火墙和代理设置"></a>方法四：检查防火墙和代理设置</h4><ol>
-<li><strong>检查防火墙设置</strong>：  <ul>
-<li>确保防火墙没有阻止PowerShell或HTTP流量。</li>
-</ul>
-</li>
-<li><strong>检查代理设置</strong>：  <ul>
-<li>如果你的网络使用代理，请确保在PowerShell中配置代理设置：</li>
-</ul>
-</li>
-</ol>
-<p>powershell</p>
-<p>复制代码</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">[system.net.webrequest]::defaultwebproxy = New-Object system.net.webproxy(&#x27;http://问题r-proxy-url:port&#x27;)</span><br><span class="line">[system.net.webrequest]::defaultwebproxy.credentials = [System.Net.CredentialCache]::DefaultCredentials</span><br></pre></td></tr></table></figure></div>
+<p>若后续需要编排多个服务，再看 <a href="/2024/07/22/Windows%20Server%E5%AE%89%E8%A3%85Docker%20Compose/">Windows Server 上的 Compose</a>。若只需要托管一组静态文件，也可对照 <a href="/2024/07/22/windows%20server2019%E5%AE%89%E8%A3%85nginx%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE/">Windows 版 Nginx 本地部署</a>，不必把安装容器运行时作为前提。</p>
+<p>本次只核对官方资料和 PowerShell 语法，未在 Windows Server 2019 上启用功能、安装服务或运行容器。实际验收需记录宿主机版本、运行时版本、镜像标识和隔离模式。</p>
 
 		</div>
 
@@ -720,7 +554,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2024-07-22 18:01:07
+                    :</strong> 2026-12-25 11:48:01
             </li>
         
         <li>
@@ -865,7 +699,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">windows server2019安装docker</div>
-		<ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#windows-server2019%E5%AE%89%E8%A3%85docker"><span class="nav-number">1.</span> <span class="nav-text">windows server2019安装docker</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%89%E8%A3%85"><span class="nav-number">1.1.</span> <span class="nav-text">安装</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E7%B3%BB%E7%BB%9F%E8%A6%81%E6%B1%82"><span class="nav-number">1.1.1.</span> <span class="nav-text">1. 系统要求</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%90%AF%E7%94%A8%E5%AE%B9%E5%99%A8%E5%8A%9F%E8%83%BD"><span class="nav-number">1.1.2.</span> <span class="nav-text">2. 启用容器功能</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%AE%89%E8%A3%85Docker"><span class="nav-number">1.1.3.</span> <span class="nav-text">3. 安装Docker</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E9%AA%8C%E8%AF%81Docker%E5%AE%89%E8%A3%85"><span class="nav-number">1.1.4.</span> <span class="nav-text">4. 验证Docker安装</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-%E8%AE%BE%E7%BD%AEDocker%E4%B8%BA%E5%BC%80%E6%9C%BA%E8%87%AA%E5%90%AF%E5%8A%A8%EF%BC%88%E5%8F%AF%E9%80%89%EF%BC%89"><span class="nav-number">1.1.5.</span> <span class="nav-text">5. 设置Docker为开机自启动（可选）</span></a></li></ol></li></ol></li><li class="nav-item nav-level-1"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E5%8F%8A%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95"><span class="nav-number">2.</span> <span class="nav-text">常见问题及解决方法</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%97%AE%E9%A2%981"><span class="nav-number">2.1.</span> <span class="nav-text">问题1</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E4%B8%8B%E8%BD%BD%E5%B9%B6%E8%BF%90%E8%A1%8C%E5%AE%89%E8%A3%85%E8%84%9A%E6%9C%AC"><span class="nav-number">2.1.1.</span> <span class="nav-text">1. 下载并运行安装脚本</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E8%BF%90%E8%A1%8C%E5%AE%89%E8%A3%85%E8%84%9A%E6%9C%AC%E5%90%8E%E9%AA%8C%E8%AF%81%E5%AE%89%E8%A3%85"><span class="nav-number">2.1.2.</span> <span class="nav-text">2. 运行安装脚本后验证安装</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E5%8F%8A%E8%A7%A3%E5%86%B3%E6%96%B9%E6%B3%95-1"><span class="nav-number">2.1.3.</span> <span class="nav-text">常见问题及解决方法</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%97%AE%E9%A2%982"><span class="nav-number">2.2.</span> <span class="nav-text">问题2</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link"><span class="nav-number">2.2.1.</span> <span class="nav-text"></span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E6%89%8B%E5%8A%A8%E9%87%8D%E5%90%AF%E8%AE%A1%E7%AE%97%E6%9C%BA"><span class="nav-number">2.2.2.</span> <span class="nav-text">1. 手动重启计算机</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E9%87%8D%E5%90%AF%E5%90%8E%E9%87%8D%E6%96%B0%E8%BF%90%E8%A1%8C%E8%84%9A%E6%9C%AC"><span class="nav-number">2.2.3.</span> <span class="nav-text">2. 重启后重新运行脚本</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E9%AA%8C%E8%AF%81Docker%E5%AE%89%E8%A3%85"><span class="nav-number">2.2.4.</span> <span class="nav-text">3. 验证Docker安装</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%97%AE%E9%A2%983"><span class="nav-number">2.3.</span> <span class="nav-text">问题3</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%B8%80%EF%BC%9A%E6%A3%80%E6%9F%A5%E7%BD%91%E7%BB%9C%E8%BF%9E%E6%8E%A5"><span class="nav-number">2.3.1.</span> <span class="nav-text">方法一：检查网络连接</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%BA%8C%EF%BC%9A%E6%89%8B%E5%8A%A8%E4%B8%8B%E8%BD%BDDocker"><span class="nav-number">2.3.2.</span> <span class="nav-text">方法二：手动下载Docker</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E4%B8%89%EF%BC%9A%E4%BD%BF%E7%94%A8%E7%A6%BB%E7%BA%BF%E5%AE%89%E8%A3%85%E5%8C%85"><span class="nav-number">2.3.3.</span> <span class="nav-text">方法三：使用离线安装包</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%96%B9%E6%B3%95%E5%9B%9B%EF%BC%9A%E6%A3%80%E6%9F%A5%E9%98%B2%E7%81%AB%E5%A2%99%E5%92%8C%E4%BB%A3%E7%90%86%E8%AE%BE%E7%BD%AE"><span class="nav-number">2.3.4.</span> <span class="nav-text">方法四：检查防火墙和代理设置</span></a></li></ol></li></ol></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5%EF%BC%9A%E7%A1%AE%E8%AE%A4%E7%B3%BB%E7%BB%9F%E3%80%81%E5%8A%9F%E8%83%BD%E5%92%8C%E9%95%9C%E5%83%8F"><span class="nav-number">1.</span> <span class="nav-text">第一步：确认系统、功能和镜像</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5%EF%BC%9A%E9%80%89%E5%AE%9A%E4%B8%80%E6%9D%A1%E5%AE%89%E8%A3%85%E8%B7%AF%E7%BA%BF"><span class="nav-number">2.</span> <span class="nav-text">第二步：选定一条安装路线</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5%EF%BC%9A%E4%B8%8D%E8%A6%81%E5%8F%AA%E7%9C%8B-CLI-%E7%89%88%E6%9C%AC"><span class="nav-number">3.</span> <span class="nav-text">第三步：不要只看 CLI 版本</span></a></li></ol>
 
 	</div>
 </div>

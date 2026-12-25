@@ -153,16 +153,16 @@
     
     
         
-        <meta name="description" content="项目部署–nginx–端口转发 内网与阿里云服务器的通信 1 docker run --rm --device &#x2F;dev&#x2F;net&#x2F;tun --cap-add NET_ADMIN -ti --net&#x3D;host -p 127.0.0.1:1080:1080 -p 127.0.0.1:8888:8888 -e EC_VER&#x3D;">
+        <meta name="description" content="用两个只监听本机的 Nginx HTTP 服务，验证 proxy_pass 末尾斜杠怎样影响 API 路径，区分反向代理、端口映射和网络连通问题。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="项目部署--nginx--端口转发">
 <meta property="og:url" content="https://www.kanes.top/2024/07/18/%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2--nginx--%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="项目部署–nginx–端口转发 内网与阿里云服务器的通信 1 docker run --rm --device &#x2F;dev&#x2F;net&#x2F;tun --cap-add NET_ADMIN -ti --net&#x3D;host -p 127.0.0.1:1080:1080 -p 127.0.0.1:8888:8888 -e EC_VER&#x3D;">
+<meta property="og:description" content="用两个只监听本机的 Nginx HTTP 服务，验证 proxy_pass 末尾斜杠怎样影响 API 路径，区分反向代理、端口映射和网络连通问题。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/share/468635e9e079bb8e.jpg">
 <meta property="article:published_time" content="2024-07-18T04:26:14.000Z">
-<meta property="article:modified_time" content="2024-07-18T04:26:14.000Z">
+<meta property="article:modified_time" content="2026-12-25T03:46:13.000Z">
 <meta property="article:author" content="Moye">
 <meta property="article:tag" content="Docker">
 <meta property="article:tag" content="Java">
@@ -227,7 +227,7 @@
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
 <link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2024/07/18/%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2--nginx--%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91/#webpage","name":"项目部署--nginx--端口转发","url":"https://www.kanes.top/2024/07/18/%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2--nginx--%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91/","description":"项目部署–nginx–端口转发 内网与阿里云服务器的通信 1 docker run --rm --device /dev/net/tun --cap-add NET_ADMIN -ti --net=host -p 127.0.0.1:1080:1080 -p 127.0.0.1:8888:8888 -e EC_VER=","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2024/07/18/%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2--nginx--%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91/#article","headline":"项目部署--nginx--端口转发","description":"项目部署–nginx–端口转发 内网与阿里云服务器的通信 1 docker run --rm --device /dev/net/tun --cap-add NET_ADMIN -ti --net=host -p 127.0.0.1:1080:1080 -p 127.0.0.1:8888:8888 -e EC_VER=","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2024/07/18/%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2--nginx--%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2024-07-18T04:26:14.000Z","dateModified":"2024-07-18T04:26:14.000Z","image":"https://www.kanes.top/images/share/468635e9e079bb8e.jpg","keywords":"Java, 测试, Docker, 部署, Spring, Nginx","articleSection":"Web开发"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"Web开发","item":"https://www.kanes.top/categories/Web开发/"},{"@type":"ListItem","position":4,"name":"项目部署--nginx--端口转发","item":"https://www.kanes.top/2024/07/18/%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2--nginx--%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91/"}]}]</script></head>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2024/07/18/%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2--nginx--%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91/#webpage","name":"项目部署--nginx--端口转发","url":"https://www.kanes.top/2024/07/18/%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2--nginx--%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91/","description":"用两个只监听本机的 Nginx HTTP 服务，验证 proxy_pass 末尾斜杠怎样影响 API 路径，区分反向代理、端口映射和网络连通问题。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2024/07/18/%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2--nginx--%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91/#article","headline":"项目部署--nginx--端口转发","description":"用两个只监听本机的 Nginx HTTP 服务，验证 proxy_pass 末尾斜杠怎样影响 API 路径，区分反向代理、端口映射和网络连通问题。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2024/07/18/%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2--nginx--%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2024-07-18T04:26:14.000Z","dateModified":"2026-12-25T03:46:13.000Z","image":"https://www.kanes.top/images/share/468635e9e079bb8e.jpg","keywords":"Java, 测试, Docker, 部署, Spring, Nginx","articleSection":"Web开发"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"Web开发","item":"https://www.kanes.top/categories/Web开发/"},{"@type":"ListItem","position":4,"name":"项目部署--nginx--端口转发","item":"https://www.kanes.top/2024/07/18/%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2--nginx--%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91/"}]}]</script></head>
 
 
 
@@ -420,6 +420,13 @@
         <span class="hover-info">创建</span>
     </span>
     
+        <span class="article-date article-meta-item">
+            <i class="fa-regular fa-wrench"></i>&nbsp;
+            <span class="desktop">2026-12-25 11:46:13</span>
+            <span class="mobile">2026-12-25 11:46:13</span>
+            <span class="hover-info">更新</span>
+        </span>
+    
 
     
         <span class="article-categories article-meta-item">
@@ -501,34 +508,58 @@
   <button type="button" data-read="resume"></button>
   <button type="button" data-read="dismiss">从头读</button>
 </div>
-<p class="haru-aged">这篇笔记最后更新于 2024-07-18，部分命令或配置可能随版本变化。</p>
+
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h2 id="项目部署–nginx–端口转发"><a href="#项目部署–nginx–端口转发" class="headerlink" title="项目部署–nginx–端口转发"></a>项目部署–nginx–端口转发</h2><h2 id="内网与阿里云服务器的通信"><a href="#内网与阿里云服务器的通信" class="headerlink" title="内网与阿里云服务器的通信"></a>内网与阿里云服务器的通信</h2><div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">docker run --rm --device /dev/net/tun --cap-add NET_ADMIN -ti --net=host -p 127.0.0.1:1080:1080 -p 127.0.0.1:8888:8888 -e EC_VER=7.6.7 -e CLI_OPTS=&quot;-d your_vpn_addr -u your_username -p your_pwd&quot; hagb/docker-easyconnect:cli</span><br></pre></td></tr></table></figure></div>
+			<p>前端请求 <code>/api/orders</code>，后端只提供 <code>/orders</code>，该怎么转发？在普通的 <code>location /api/</code> 中，把 <code>proxy_pass</code> 的目标写成以 <code>/</code> 结尾的地址，就能用 <code>/</code> 替换匹配到的 <code>/api/</code>。如果后端本来就提供 <code>/api/orders</code>，则不要加这个 <code>/</code>。</p>
+<p>这属于 <strong>HTTP 反向代理</strong>，不是把一个端口上的任意 TCP 或 UDP 流量原样转走。代理进程必须已经能通过获准的网络路径访问后端。给 Nginx 增加监听端口不会自动打通两张网络，也不需要把后端端口开放到公网。</p>
+<h2 id="用两个本地端口观察后端收到的地址"><a href="#用两个本地端口观察后端收到的地址" class="headerlink" title="用两个本地端口观察后端收到的地址"></a>用两个本地端口观察后端收到的地址</h2><p>在独立的 Nginx 测试副本中进行，确认 18080 和 18081 未被占用。将下列完整配置另存为 <code>conf/proxy-demo.conf</code>，不要覆盖已有站点。这里的两个服务都只监听 IPv4 回环地址，第一个代表后端，第二个代表前端访问的入口。</p>
+<div class="code-container" data-rel="Nginx"><figure class="iseeu highlight nginx"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line"><span class="attribute">worker_processes</span> <span class="number">1</span>;</span><br><span class="line"><span class="attribute">pid</span> logs/proxy-demo.pid;</span><br><span class="line"><span class="section">events</span> &#123; <span class="attribute">worker_connections</span> <span class="number">128</span>; &#125;</span><br><span class="line"><span class="section">http</span> &#123;</span><br><span class="line">    <span class="attribute">access_log</span> <span class="literal">off</span>;</span><br><span class="line">    <span class="attribute">default_type</span> text/plain;</span><br><span class="line">    <span class="section">server</span> &#123;</span><br><span class="line">        <span class="attribute">listen</span> <span class="number">127.0.0.1:18081</span>;</span><br><span class="line">        <span class="section">location</span> / &#123; <span class="attribute">return</span> <span class="number">200</span> <span class="string">&quot;<span class="variable">$request_uri</span>\n&quot;</span>; &#125;</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="section">server</span> &#123;</span><br><span class="line">        <span class="attribute">listen</span> <span class="number">127.0.0.1:18080</span>;</span><br><span class="line">        <span class="section">location</span> /api/ &#123;</span><br><span class="line">            <span class="attribute">proxy_http_version</span> <span class="number">1</span>.<span class="number">1</span>;</span><br><span class="line">            <span class="attribute">proxy_pass</span> http://127.0.0.1:18081/;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="section">location</span> /keep/ &#123;</span><br><span class="line">            <span class="attribute">proxy_http_version</span> <span class="number">1</span>.<span class="number">1</span>;</span><br><span class="line">            <span class="attribute">proxy_pass</span> http://127.0.0.1:18081;</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="section">location</span> / &#123; <span class="attribute">return</span> <span class="number">404</span>; &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
 
-<p> your_vpn_addr your_username your_pwd 三个替换成你的就可以了</p>
-<h2 id="端口转发-–-基于nginx"><a href="#端口转发-–-基于nginx" class="headerlink" title="端口转发 – 基于nginx"></a>端口转发 – 基于nginx</h2><p>用Nginx实现端口转发可以更灵活和高效。需要在阿里云服务器上安装并配置Nginx以实现从阿里云服务器到局域网服务器的请求转发。以下是详细步骤：</p>
-<h3 id="1-安装Nginx"><a href="#1-安装Nginx" class="headerlink" title="1. 安装Nginx"></a>1. 安装Nginx</h3><p>在阿里云服务器上安装Nginx：</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">sudo yum install epel-release -y </span><br><span class="line">sudo yum install nginx -y sudo systemctl start nginx </span><br><span class="line">sudo systemctl enable nginx</span><br></pre></td></tr></table></figure></div>
+<p>显式写出上游 HTTP 版本，不依赖安装包的默认值。在 Windows 解压目录中打开 PowerShell，先检查版本、语法和引用文件，再启动独立实例：</p>
+<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">.\nginx.exe <span class="literal">-v</span></span><br><span class="line">.\nginx.exe <span class="literal">-t</span> <span class="literal">-c</span> conf/proxy<span class="literal">-demo</span>.conf</span><br><span class="line"><span class="keyword">if</span> (<span class="variable">$LASTEXITCODE</span> <span class="operator">-eq</span> <span class="number">0</span>) &#123; .\nginx.exe <span class="literal">-c</span> conf/proxy<span class="literal">-demo</span>.conf &#125;</span><br></pre></td></tr></table></figure></div>
 
-<h3 id="2-配置Nginx"><a href="#2-配置Nginx" class="headerlink" title="2. 配置Nginx"></a>2. 配置Nginx</h3><p>编辑Nginx配置文件：</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">sudo vi /etc/nginx/nginx.conf</span><br></pre></td></tr></table></figure></div>
+<p>在同一目录打开另一个终端，依次请求后端和入口。使用虚构的查询参数，勿将凭据放入 URL。</p>
+<div class="code-container" data-rel="Powershell"><figure class="iseeu highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">curl.exe <span class="literal">--noproxy</span> <span class="string">&quot;*&quot;</span> <span class="string">&quot;http://127.0.0.1:18081/orders?page=2&quot;</span></span><br><span class="line">curl.exe <span class="literal">--noproxy</span> <span class="string">&quot;*&quot;</span> <span class="string">&quot;http://127.0.0.1:18080/api/orders?page=2&quot;</span></span><br><span class="line">curl.exe <span class="literal">--noproxy</span> <span class="string">&quot;*&quot;</span> <span class="string">&quot;http://127.0.0.1:18080/keep/orders?page=2&quot;</span></span><br><span class="line">curl.exe <span class="literal">--noproxy</span> <span class="string">&quot;*&quot;</span> <span class="literal">-i</span> <span class="string">&quot;http://127.0.0.1:18080/other&quot;</span></span><br></pre></td></tr></table></figure></div>
 
-<p>在<code>http</code>部分添加一个新的server块：</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line">http &#123;</span><br><span class="line">    server &#123;</span><br><span class="line">        listen 80;</span><br><span class="line">        server_name your_domain_or_ip;</span><br><span class="line"></span><br><span class="line">        location / &#123;</span><br><span class="line">            proxy_pass http://172.16.105.65:8080;</span><br><span class="line">            proxy_set_header Host $host;</span><br><span class="line">            proxy_set_header X-Real-IP $remote_addr;</span><br><span class="line">            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;</span><br><span class="line">            proxy_set_header X-Forwarded-Proto $scheme;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>将<code>your_domain_or_ip</code>替换为你的域名或阿里云服务器的IP地址。</p>
-<h3 id="3-检查Nginx配置并重启Nginx"><a href="#3-检查Nginx配置并重启Nginx" class="headerlink" title="3. 检查Nginx配置并重启Nginx"></a>3. 检查Nginx配置并重启Nginx</h3><p>检查Nginx配置是否正确：</p>
-<p><code>sudo nginx -t</code></p>
-<p>如果没有错误，重启Nginx：</p>
-<p><code>sudo systemctl restart nginx</code></p>
-<h3 id="4-配置安全组"><a href="#4-配置安全组" class="headerlink" title="4. 配置安全组"></a>4. 配置安全组</h3><p>确保在阿里云控制台的安全组设置中，80端口已经对外开放。</p>
-<h3 id="5-部署Vue前端和Spring-Boot后端"><a href="#5-部署Vue前端和Spring-Boot后端" class="headerlink" title="5. 部署Vue前端和Spring Boot后端"></a>5. 部署Vue前端和Spring Boot后端</h3><ul>
-<li>将Vue前端项目打包（生成<code>dist</code>目录），并将其放置在Spring Boot应用的<code>static</code>目录下。</li>
-<li>启动Spring Boot应用：<br>  <code>java -jar your-springboot-application.jar</code></li>
+<table>
+<thead>
+<tr>
+<th>请求</th>
+<th>Windows 版 Nginx 1.31.11 实测</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>直连后端</td>
+<td><code>200</code>，<code>/orders?page=2</code></td>
+<td>建立对照</td>
+</tr>
+<tr>
+<td>入口 <code>/api/orders</code></td>
+<td><code>200</code>，<code>/orders?page=2</code></td>
+<td>目标包含 URI <code>/</code>，替换匹配前缀</td>
+</tr>
+<tr>
+<td>入口 <code>/keep/orders</code></td>
+<td><code>200</code>，<code>/keep/orders?page=2</code></td>
+<td>目标没有 URI，保留原路径</td>
+</tr>
+<tr>
+<td>入口 <code>/other</code></td>
+<td><code>404</code></td>
+<td>入口直接拒绝未配置路径</td>
+</tr>
+</tbody></table>
+<p>实验结束后，在同一目录用 <code>.\nginx.exe -c conf/proxy-demo.conf -s quit</code> 退出测试实例。回显请求地址只是为了观察路径，不能直接作为公开业务接口。</p>
+<p>这里比较的是普通前缀匹配，没有加变量、正则或 <code>rewrite</code>。更复杂的情况请查 <a class="link"   target="_blank" rel="noopener" href="https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_pass" >proxy_pass 的 URI 规则<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> 和 <a class="link"   target="_blank" rel="noopener" href="https://nginx.org/en/docs/switches.html" >Nginx 启动参数<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a>。</p>
+<h2 id="换成真实服务前，先判断哪里出了问题"><a href="#换成真实服务前，先判断哪里出了问题" class="headerlink" title="换成真实服务前，先判断哪里出了问题"></a>换成真实服务前，先判断哪里出了问题</h2><ul>
+<li><strong>直连后端正常，代理后返回 404</strong>：对照后端路由前缀和实际收到的路径。前端刷新后才出现的 404，另看 <a href="/2024/08/20/%E5%89%8D%E5%90%8E%E7%AB%AF%E5%88%86%E7%A6%BB%E9%83%A8%E7%BD%B2%E9%83%A8%E5%88%86%E9%A1%B5%E9%9D%A2404/">SPA 与 API 的路由区分</a>。</li>
+<li><strong>502 或 504</strong>：从代理进程所在的环境确认上游地址、协议和监听状态，再看错误日志。容器中的 <code>127.0.0.1</code> 通常指容器自己，不是宿主机。不要先放开所有防火墙规则。</li>
+<li><strong>静态文件返回 403</strong>：先核对站点目录、索引文件和运行账号，参见 <a href="/2024/07/18/%E9%83%A8%E7%BD%B2%E9%A1%B9%E7%9B%AE--nginx--403/">Nginx 403 排查</a>。</li>
 </ul>
-<h3 id="6-测试"><a href="#6-测试" class="headerlink" title="6. 测试"></a>6. 测试</h3><p>通过访问你的域名，确认请求是否成功转发到局域网服务器上的Spring Boot应用。</p>
-<h2 id="TIPS"><a href="#TIPS" class="headerlink" title="TIPS"></a>TIPS</h2><p>前后端项目都部署在局域网服务器，则后端请求也得写成阿里云的 ip + port<br>并且配置端口转发，一定不要忘记开放安全规则！</p>
+<p>这份实验没有配置 TLS、身份验证或跨网络访问策略。对外服务需另行确定入口、授权范围和日志脱敏规则，不能只把回环地址改成全网监听。</p>
 
 		</div>
 
@@ -543,7 +574,7 @@
         
             <li>
                 <strong>更新于
-                    :</strong> 2024-07-18 12:26:14
+                    :</strong> 2026-12-25 11:46:13
             </li>
         
         <li>
@@ -700,7 +731,7 @@
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
 		<div class="page-title">项目部署--nginx--端口转发</div>
-		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E9%A1%B9%E7%9B%AE%E9%83%A8%E7%BD%B2%E2%80%93nginx%E2%80%93%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91"><span class="nav-number">1.</span> <span class="nav-text">项目部署–nginx–端口转发</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%86%85%E7%BD%91%E4%B8%8E%E9%98%BF%E9%87%8C%E4%BA%91%E6%9C%8D%E5%8A%A1%E5%99%A8%E7%9A%84%E9%80%9A%E4%BF%A1"><span class="nav-number">2.</span> <span class="nav-text">内网与阿里云服务器的通信</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AB%AF%E5%8F%A3%E8%BD%AC%E5%8F%91-%E2%80%93-%E5%9F%BA%E4%BA%8Enginx"><span class="nav-number">3.</span> <span class="nav-text">端口转发 – 基于nginx</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%AE%89%E8%A3%85Nginx"><span class="nav-number">3.1.</span> <span class="nav-text">1. 安装Nginx</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E9%85%8D%E7%BD%AENginx"><span class="nav-number">3.2.</span> <span class="nav-text">2. 配置Nginx</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E6%A3%80%E6%9F%A5Nginx%E9%85%8D%E7%BD%AE%E5%B9%B6%E9%87%8D%E5%90%AFNginx"><span class="nav-number">3.3.</span> <span class="nav-text">3. 检查Nginx配置并重启Nginx</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E9%85%8D%E7%BD%AE%E5%AE%89%E5%85%A8%E7%BB%84"><span class="nav-number">3.4.</span> <span class="nav-text">4. 配置安全组</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#5-%E9%83%A8%E7%BD%B2Vue%E5%89%8D%E7%AB%AF%E5%92%8CSpring-Boot%E5%90%8E%E7%AB%AF"><span class="nav-number">3.5.</span> <span class="nav-text">5. 部署Vue前端和Spring Boot后端</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#6-%E6%B5%8B%E8%AF%95"><span class="nav-number">3.6.</span> <span class="nav-text">6. 测试</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#TIPS"><span class="nav-number">4.</span> <span class="nav-text">TIPS</span></a></li></ol>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%94%A8%E4%B8%A4%E4%B8%AA%E6%9C%AC%E5%9C%B0%E7%AB%AF%E5%8F%A3%E8%A7%82%E5%AF%9F%E5%90%8E%E7%AB%AF%E6%94%B6%E5%88%B0%E7%9A%84%E5%9C%B0%E5%9D%80"><span class="nav-number">1.</span> <span class="nav-text">用两个本地端口观察后端收到的地址</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E6%8D%A2%E6%88%90%E7%9C%9F%E5%AE%9E%E6%9C%8D%E5%8A%A1%E5%89%8D%EF%BC%8C%E5%85%88%E5%88%A4%E6%96%AD%E5%93%AA%E9%87%8C%E5%87%BA%E4%BA%86%E9%97%AE%E9%A2%98"><span class="nav-number">2.</span> <span class="nav-text">换成真实服务前，先判断哪里出了问题</span></a></li></ol>
 
 	</div>
 </div>
