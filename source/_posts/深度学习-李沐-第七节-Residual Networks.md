@@ -1,110 +1,86 @@
 ---
-description: "核心思想：每个附加层都应该更容易地包含原始函数作为其元素之一"
+description: "从灰度图输入到十类输出，用 PyTorch 逐段检查 ResNet-18 风格网络的通道、下采样、全局平均池化和分类头。"
 title: 深度学习-李沐-第七节-Residual Networks
 date: 2022-08-16 15:00:46
+updated: 2026-12-25 13:52:40
 categories: [深度学习]
 tags: ['PyTorch', 'Python', '深度学习']
 ---
-# 残差网络
 
-核心思想：每个附加层都应该更容易地包含原始函数作为其元素之一
+为什么输入图像从 96×96 换成 224×224，最后一个全连接层的输入仍然是 512？关键在于最后的特征图有 512 个通道，而全局平均池化把每个通道压成了一个数。下面把一张图从入口跟到分类头。
 
-### 残差块
+这是《动手学深度学习》[残差网络](https://zh.d2l.ai/chapter_convolutional-modern/resnet.html)一节的整网复习笔记。单个块的加法与投影请先看[残差块的四组形状实验](/2022/08/16/深度学习-李沐-第七节-ResNet/)。本例沿用课程中的单通道输入和十分类设置，参考[原论文表 1](https://arxiv.org/abs/1512.03385)的四阶段布局，不是带预训练权重的 ImageNet 模型。
 
-![深度学习-李沐-第七节-Residu 配图 1](/images/qiniu/d3fc3ad6.png)
+## 四个阶段怎么接
 
-ResNet沿用了VGG完整3*3的卷积层设计。 残差块里首先有2个有相同输出通道数的3*3卷积层。 每个卷积层后接一个批量规范化层和ReLU激活函数。 然后我们通过跨层数据通路，跳过这2个卷积运算，将输入直接加在最后的ReLU激活函数前。 这样的设计要求2个卷积层的输出与输入形状一样，从而使它们可以相加。 如果想改变通道数，就需要引入一个额外的1*1卷积层来将输入变换成需要的形状后再做相加运算。
+![通道或空间分辨率改变时，快捷路径也需调整形状](/images/qiniu/d3fc3ad6.png)
 
-残差块实现代码：
+入口先用 7×7、步幅 2 的卷积，再接批量规范化、ReLU 和步幅 2 的最大池化。四个阶段各放两个基本块。第一阶段保留入口的通道数与分辨率；其余阶段只让第一个块下采样，第二个块保持形状。
+
+| 经过的位置 | 输出通道 | 96×96 输入的空间形状 | 224×224 输入的空间形状 |
+| --- | ---: | --- | --- |
+| 入口 | 64 | 24×24 | 56×56 |
+| 第一阶段 | 64 | 24×24 | 56×56 |
+| 第二阶段 | 128 | 12×12 | 28×28 |
+| 第三阶段 | 256 | 6×6 | 14×14 |
+| 第四阶段 | 512 | 3×3 | 7×7 |
+| 全局平均池化 | 512 | 1×1 | 1×1 |
+
+按主路径计数，入口卷积 1 层、八个基本块各 2 层卷积、最后的分类层 1 层，共 18 层。这里不把投影支路的卷积计入主路径深度。
+
+## 在 CPU 上逐段检查
+
+把上一篇的完整 Python 示例保存为 `block_demo.py`，在同一目录新建 `net_demo.py`，内容如下。前者的四个测试位于 `if __name__ == "__main__"` 下，导入 `Block` 时不会执行。运行 `python net_demo.py` 即可，不需要 `d2l` 包、数据集或模型权重。
 
 ```python
 import torch
 from torch import nn
-from torch.nn import functional as F
-from d2l import torch as d2l
+from block_demo import Block
 
+def stage(cin, cout, stride):
+    return nn.Sequential(Block(cin, cout, stride), Block(cout, cout))
 
-class Residual(nn.Module):  # @save
-    def __init__(self, input_channels, num_channels,
-                 use_1x1conv=False, strides=1):
-        super().__init__()
-        self.conv1 = nn.Conv2d(input_channels, num_channels,
-                               kernel_size=3, padding=1, stride=strides)
-        self.conv2 = nn.Conv2d(num_channels, num_channels,
-                               kernel_size=3, padding=1)
-        if use_1x1conv:
-            self.conv3 = nn.Conv2d(input_channels, num_channels,
-                                   kernel_size=1, stride=strides)
-        else:
-            self.conv3 = None
-        self.bn1 = nn.BatchNorm2d(num_channels)
-        self.bn2 = nn.BatchNorm2d(num_channels)
+net = nn.Sequential(
+    nn.Sequential(
+        nn.Conv2d(1, 64, 7, stride=2, padding=3, bias=False),
+        nn.BatchNorm2d(64), nn.ReLU(),
+        nn.MaxPool2d(3, stride=2, padding=1),
+    ),
+    stage(64, 64, 1),
+    stage(64, 128, 2),
+    stage(128, 256, 2),
+    stage(256, 512, 2),
+    nn.AdaptiveAvgPool2d((1, 1)),
+    nn.Flatten(),
+    nn.Linear(512, 10),
+).eval()
 
-    def forward(self, X):
-        Y = F.relu(self.bn1(self.conv1(X)))
-        Y = self.bn2(self.conv2(Y))
-        if self.conv3:
-            X = self.conv3(X)
-        Y += X
-        return F.relu(Y)
-
-# 输入和输出形状一致的情况。
-blk = Residual(3, 3)
-X = torch.rand(4, 3, 6, 6)
-Y = blk(X)
-print(Y.shape)
-# 输出结果：torch.Size([4, 3, 6, 6])
-
-
-
-# 增加输出通道数的同时，减半输出的高和宽。
-blk = Residual(3, 6, use_1x1conv=True, strides=2)
-print(blk(X).shape)
-# 输出结果：torch.Size([4, 6, 3, 3])
-
+with torch.no_grad():
+    for size, sides in [(96, [24, 24, 12, 6, 3, 1]),
+                        (224, [56, 56, 28, 14, 7, 1])]:
+        x = torch.zeros(2, 1, size, size)
+        expected = [(2, c, s, s) for c, s in
+                    zip([64, 64, 128, 256, 512, 512], sides)]
+        expected.extend([(2, 512), (2, 10)])
+        for layer, shape in zip(net, expected, strict=True):
+            x = layer(x)
+            assert tuple(x.shape) == shape, (layer, x.shape, shape)
+        print(size, tuple(x.shape))
 ```
 
-### ResNet模型
+Windows、Python 3.12.10、PyTorch 2.16.0+cpu 实测输出：
 
-ResNet的前两层跟之前介绍的GoogLeNet中的一样： 在输出通道数为64、步幅为2的7*7卷积层后，接步幅为2的3*3的最大汇聚层。 不同之处在于ResNet每个卷积层后增加了批量规范化层。
-
-```python
-b1 = nn.Sequential(nn.Conv2d(1, 64, kernel_size=7, stride=2, padding=3),
-                   nn.BatchNorm2d(64), nn.ReLU(),
-                   nn.MaxPool2d(kernel_size=3, stride=2, padding=1))
+```text
+96 (2, 10)
+224 (2, 10)
 ```
 
-GoogLeNet在后面接了4个由Inception块组成的模块。 ResNet则使用4个由残差块组成的模块，每个模块使用若干个同样输出通道数的残差块。 第一个模块的通道数同输入通道数一致。 由于之前已经使用了步幅为2的最大汇聚层，所以无须减小高和宽。 之后的每个模块在第一个残差块里将上一个模块的通道数翻倍，并将高和宽减半。
+每个样本有 10 个未归一化的类别分数，首维的 2 是批量大小。零输入与随机初始化只能验证网络连接和形状，不能衡量分类能力。
 
-```python
-def resnet_block(input_channels, num_channels, num_residuals,
-                 first_block=False):
-    blk = []
-    for i in range(num_residuals):
-        if i == 0 and not first_block:
-            blk.append(Residual(input_channels, num_channels,
-                                use_1x1conv=True, strides=2))
-        else:
-            blk.append(Residual(num_channels, num_channels))
-    return blk
-    
-  
-# ( 每个模块使用2个残差块  )
-b2 = nn.Sequential(*resnet_block(64, 64, 2, first_block=True))
-b3 = nn.Sequential(*resnet_block(64, 128, 2))
-b4 = nn.Sequential(*resnet_block(128, 256, 2))
-b5 = nn.Sequential(*resnet_block(256, 512, 2))
+## 哪一层先出错
 
-# (在ResNet中加入全局平均汇聚层，以及全连接层输出。)
-net = nn.Sequential(b1, b2, b3, b4, b5,
-                    nn.AdaptiveAvgPool2d((1,1)),
-                    nn.Flatten(), nn.Linear(512, 10))
-```
+- **入口报通道不匹配**：这里的 `1` 表示灰度图。如果数据是 RGB，先核对张量是否按批量、通道、高、宽排列，再决定是否把首层改成接收 3 个通道。
+- **阶段内的加法出错**：检查该阶段第一个块是否同时调整了主路径和快捷路径的步幅与通道。第二个块不要重复下采样。
+- **最后一层矩阵维度不符**：如果跳过全局平均池化就展平，96×96 的输入会得到 `512 × 3 × 3 = 4608` 个特征，而不是 512。不要只为当前图像大小写死全连接层。
 
-### 小结
-
-* 学习嵌套函数（nested function）是训练神经网络的理想情况。在深层神经网络中，学习另一层作为恒等映射（identity function）较容易（尽管这是一个极端情况）。
-* 残差映射可以更容易地学习同一函数，例如将权重层中的参数近似为零。
-* 利用残差块（residual blocks）可以训练出一个有效的深层神经网络：输入可以通过层间的残余连接更快地向前传播。
-* 残差网络（ResNet）对随后的深层神经网络设计产生了深远影响。
-
+延伸阅读：[汇聚层与 LeNet](/2022/08/16/深度学习-李沐-第六节-汇聚层与卷积神经网络LeNet/)。
