@@ -129,6 +129,7 @@ for (const tag of Object.keys(config.tag_guides || {})) {
   check(mapped.has('/' + route) && read(route + 'index.html').includes('class="haru-guide"'), `专题导读缺失 ${route}`);
 }
 const home = read('index.html');
+check(/<main class="terminal">[\s\S]*?<a [^>]*href="\/projects\/"/.test(home), '光波首页主区域应直达项目页');
 const missing = read('404.html');
 const sceneCSS = read('css/haru.css');
 for (const scene of ['morning','coast','dusk','night']) {

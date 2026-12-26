@@ -47,9 +47,12 @@
     <h1 aria-label="<%= config.title %>"><span aria-hidden="true">&gt;</span><span class="typed" aria-hidden="true"><%= name %></span></h1>
     <p class="hello"><span aria-hidden="true">👋🏻</span> 写程序，也写日记</p>
     <p class="tagline"><%= config.subtitle %></p>
-    <a class="command" href="<%= blog %>" aria-label="进入博客" aria-keyshortcuts="Enter">
-      <span aria-hidden="true">$</span> cd ~/blog <span>进入博客</span> <kbd>Enter ↵</kbd>
-    </a>
+    <div class="intro-actions">
+      <a class="command" href="<%= blog %>" aria-label="进入博客" aria-keyshortcuts="Enter">
+        <span aria-hidden="true">$</span> cd ~/blog <span>进入博客</span> <kbd>Enter ↵</kbd>
+      </a>
+      <a class="project-link" href="/projects/">看项目 <span aria-hidden="true">→</span></a>
+    </div>
   </main>
   <% if (theme.footer.icp.enable && theme.footer.icp.number) { %>
     <footer class="intro-icp">
