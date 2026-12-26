@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Python, 人工智能, 深度学习, 量子计算, 软件工程, moye12325">
+    
+    <meta name="author" content="Moye">
+    
+    <script>
+  // Swup can enter the blog from a page without a banner.
+  function haruScene(mode) {
+    if (!mode) {
+      try { mode = localStorage.getItem('haru:scene'); } catch {}
+    }
+    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
+    const root = document.documentElement;
+    const dark = root.classList.contains('dark');
+    const hour = new Date().getHours();
+    let scene = mode;
+    if (mode === 'theme') scene = dark ? 'night' : 'coast';
+    if (mode === 'auto') {
+      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
+    }
+    root.dataset.scene = scene;
+    return mode;
+  }
+</script>
+
+
+    <!-- Completely eliminate flash of wrong theme -->
+    <script>
+        (function() {
+            const THEME_KEY = "REDEFINE-THEME-STATUS";
+            const DARK = "dark", LIGHT = "light";
+            
+            // Get preferred theme
+            function getTheme() {
+                try {
+                    const saved = localStorage.getItem(THEME_KEY);
+                    if (saved) {
+                        const { isDark } = JSON.parse(saved);
+                        return isDark ? DARK : LIGHT;
+                    }
+                } catch (e) {}
+                
+                return matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
+            }
+            
+            // Apply theme to document
+            function applyTheme(theme) {
+                const isDark = theme === DARK;
+                const root = document.documentElement;
+                
+                // Set data attribute for CSS variables
+                root.setAttribute("data-theme", theme);
+                
+                // Set classes for compatibility
+                root.classList.add(theme);
+                root.classList.remove(isDark ? LIGHT : DARK);
+                root.style.colorScheme = theme;
+            }
+            
+            // Initial application
+            const theme = getTheme();
+            applyTheme(theme);
+            
+            // Listen for system preference changes
+            matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
+                // Only update if using system preference (no localStorage entry)
+                if (!localStorage.getItem(THEME_KEY)) {
+                    applyTheme(matches ? DARK : LIGHT);
+                }
+            });
+            
+            // Set body classes once DOM is ready
+            if (document.readyState !== "loading") {
+                document.body.classList.add(theme + "-mode");
+            } else {
+                document.addEventListener("DOMContentLoaded", () => {
+                    document.body.classList.add(theme + "-mode");
+                    document.body.classList.remove((theme === DARK ? LIGHT : DARK) + "-mode");
+                });
+            }
+        })();
+    </script>
+    
+    <!-- Critical CSS to prevent flash -->
+    <style>
+        :root[data-theme="dark"] {
+            --background-color: #202124;
+            --background-color-transparent: rgba(32, 33, 36, 0.6);
+            --second-background-color: #2d2e32;
+            --third-background-color: #34353a;
+            --third-background-color-transparent: rgba(32, 33, 36, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #ffffff;
+            --second-text-color: #eeeeee;
+            --third-text-color: #bebec6;
+            --fourth-text-color: #999999;
+            --default-text-color: #bebec6;
+            --invert-text-color: #373D3F;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(255, 255, 255, 0.08);
+            --shadow-color-2: rgba(255, 255, 255, 0.05);
+        }
+        
+        :root[data-theme="light"] {
+            --background-color: #fff;
+            --background-color-transparent: rgba(255, 255, 255, 0.6);
+            --second-background-color: #f8f8f8;
+            --third-background-color: #f2f2f2;
+            --third-background-color-transparent: rgba(241, 241, 241, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #16171a;
+            --second-text-color: #2f3037;
+            --third-text-color: #5e5e5e;
+            --fourth-text-color: #eeeeee;
+            --default-text-color: #373D3F;
+            --invert-text-color: #bebec6;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(0, 0, 0, 0.08);
+            --shadow-color-2: rgba(0, 0, 0, 0.05);
+        }
+        
+        body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+        
+        /* Apply body classes as soon as DOM is ready */
+        :root[data-theme="dark"] body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+    </style>
+    
+    <!-- preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    
+    <!--- Seo Part-->
+    
+    
+    <link rel="canonical" href="https://www.kanes.top/2026/12/26/ai-daily-2026-12-26/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+    
+    
+    
+        
+        <meta name="description" content="AI 日报 2026-12-26：用模板和 CI 构建并发布 Datasette 插件；Freenet 1.0 发布；BestBlogs.dev 第 127 期导读：睡一觉再说。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 日报 · 2026-12-26">
+<meta property="og:url" content="https://www.kanes.top/2026/12/26/ai-daily-2026-12-26/">
+<meta property="og:site_name" content="Moye的日常">
+<meta property="og:description" content="AI 日报 2026-12-26：用模板和 CI 构建并发布 Datasette 插件；Freenet 1.0 发布；BestBlogs.dev 第 127 期导读：睡一觉再说。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.kanes.top/images/haru/coast.webp">
+<meta property="article:published_time" content="2026-12-26T01:05:38.000Z">
+<meta property="article:modified_time" content="2026-12-26T01:05:38.000Z">
+<meta property="article:author" content="Moye">
+<meta property="article:tag" content="AI 日报">
+<meta property="article:tag" content="Horizon">
+<meta property="article:tag" content="周刊">
+<meta property="article:tag" content="自动生成">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kanes.top/images/haru/coast.webp">
+    
+    
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="/images/haru/favicon.png" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/haru/favicon.png">
+    <meta name="theme-color" content="#3775bb">
+    <link rel="shortcut icon" href="/images/haru/favicon.png">
+    <!--- Page Info-->
+    
+    <title>
+        
+            AI 日报 · 2026-12-26 | Moye的日常
+        
+    </title>
+
+    
+
+    <!--- Inject Part-->
+    
+
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    
+        
+<link rel="stylesheet" href="/css/build/tailwind.css">
+
+    
+
+    
+<link rel="stylesheet" href="/fonts/GeistMono/geist-mono.css">
+
+    
+<link rel="stylesheet" href="/fonts/Geist/geist.css">
+
+    <!--- Font Part-->
+    
+    
+    
+    
+    
+    
+
+    <script id="hexo-configurations">
+    window.config = {"hostname":"www.kanes.top","root":"/","language":"zh-CN"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.85,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":false,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":true,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#3775bb","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"290px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":false,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/haru/coast.webp","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/haru/coast.webp","dark":"/images/haru/night.webp"},"title":null,"subtitle":{"text":[],"hitokoto":{"enable":false,"show_author":true,"api":"https://v1.hitokoto.cn/?c=a&c=d&c=i&c=k"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/moye12325","instagram":null,"zhihu":null,"twitter":null,"email":null,"music":"https://music.163.com/#/user/home?id=609685181","bilibili":"https://space.bilibili.com/180380237"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","style":{"light":"neutral","dark":"dark"}}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#e7f6ff","right":"#fff0f6","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-house"},"博客":{"path":"/blog/","icon":"fa-book-open"},"探索":{"icon":"fa-folders","submenus":{"专题":"/series/","开发环境排错":"/guides/dev-environment/","日记":"/journal/","归档":"/archives/","分类":"/categories/","标签":"/tags/"}},"随笔":{"path":"/categories/随笔/","icon":"fa-pen-nib"},"AI日报":{"path":"/categories/AI日报/","icon":"fa-newspaper"},"项目":{"path":"/projects/","icon":"fa-folder"},"友链":{"path":"/links/","icon":"fa-link"},"关于":{"path":"/about/","icon":"fa-user"},"联系":{"path":"/contact/","icon":"fa-envelope"}},"search":{"enable":false,"preload":false}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":false,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":110,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
+    window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
+    window.data = {"masonry":false};
+  </script>
+    
+    <link rel="stylesheet" href="/css/haru-icons.css">
+<!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
+<link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2026/12/26/ai-daily-2026-12-26/#webpage","name":"AI 日报 · 2026-12-26","url":"https://www.kanes.top/2026/12/26/ai-daily-2026-12-26/","description":"AI 日报 2026-12-26：用模板和 CI 构建并发布 Datasette 插件；Freenet 1.0 发布；BestBlogs.dev 第 127 期导读：睡一觉再说。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2026/12/26/ai-daily-2026-12-26/#article","headline":"AI 日报 · 2026-12-26","description":"AI 日报 2026-12-26：用模板和 CI 构建并发布 Datasette 插件；Freenet 1.0 发布；BestBlogs.dev 第 127 期导读：睡一觉再说。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2026/12/26/ai-daily-2026-12-26/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2026-12-26T01:05:38.000Z","dateModified":"2026-12-26T01:05:38.000Z","image":"https://www.kanes.top/images/haru/coast.webp","keywords":"AI 日报, 自动生成, Horizon, 周刊","articleSection":"AI日报"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"AI日报","item":"https://www.kanes.top/categories/AI日报/"},{"@type":"ListItem","position":4,"name":"AI 日报 · 2026-12-26","item":"https://www.kanes.top/2026/12/26/ai-daily-2026-12-26/"}]}]</script></head>
+
+
+
+<body>
+	<div class="progress-bar-container">
+	
+
+	
+	<span class="pjax-progress-bar"></span>
+	<!--        <span class="swup-progress-icon">-->
+	<!--            <i class="fa-solid fa-circle-notch fa-spin"></i>-->
+	<!--        </span>-->
+	
+</div>
+
+<main class="page-container" id="swup">
+
+	
+
+	<div class="main-content-container flex flex-col justify-between min-h-dvh">
+		<div class="main-content-header">
+			<header class="navbar-container haru-header">
+  <div class="navbar-content">
+    <a class="logo-title" href="/" data-no-swup><img src="/images/haru/sakura.svg" alt="" width="33" height="33">Moye的日常</a>
+    <nav class="haru-nav" aria-label="主导航">
+      
+        
+          <a href="/" data-no-swup>
+            <i class="fa-regular fa-house"></i>首页
+          </a>
+        
+      
+        
+          <a href="/blog/">
+            <i class="fa-regular fa-book-open"></i>博客
+          </a>
+        
+      
+        
+          <details>
+            <summary><i class="fa-regular fa-folders"></i>探索<i class="fa-solid fa-chevron-down"></i></summary>
+            <div>
+              <a href="/series/">专题</a>
+            
+              <a href="/guides/dev-environment/">开发环境排错</a>
+            
+              <a href="/journal/">日记</a>
+            
+              <a href="/archives/">归档</a>
+            
+              <a href="/categories/">分类</a>
+            
+              <a href="/tags/">标签</a>
+            </div>
+          </details>
+        
+      
+        
+          <a href="/categories/%E9%9A%8F%E7%AC%94/">
+            <i class="fa-regular fa-pen-nib"></i>随笔
+          </a>
+        
+      
+        
+          <a href="/categories/AI%E6%97%A5%E6%8A%A5/">
+            <i class="fa-regular fa-newspaper"></i>AI日报
+          </a>
+        
+      
+        
+          <a href="/projects/">
+            <i class="fa-regular fa-folder"></i>项目
+          </a>
+        
+      
+        
+          <a href="/links/">
+            <i class="fa-regular fa-link"></i>友链
+          </a>
+        
+      
+        
+          <a href="/about/">
+            <i class="fa-regular fa-user"></i>关于
+          </a>
+        
+      
+        
+          <a href="/contact/">
+            <i class="fa-regular fa-envelope"></i>联系
+          </a>
+        
+      
+    </nav>
+    <div class="haru-actions">
+      <button class="haru-search-trigger" aria-haspopup="dialog" aria-keyshortcuts="/" aria-label="搜索文章"><i class="fa-regular fa-magnifying-glass"></i></button>
+      <button class="haru-mode" aria-label="切换明暗模式"><i class="fa-regular fa-moon"></i><i class="fa-regular fa-sun"></i></button>
+      <button class="navbar-bar" aria-label="切换导航菜单" aria-controls="mobile-navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i><i class="fa-solid fa-x"></i></button>
+    </div>
+  </div>
+  <nav class="navbar-drawer" id="mobile-navigation" aria-label="移动导航">
+    <div class="drawer-navbar-list">
+      
+        
+          <a class="drawer-navbar-item" href="/" data-no-swup><i class="fa-regular fa-house fa-fw"></i>首页</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/blog/"><i class="fa-regular fa-book-open fa-fw"></i>博客</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/series/"><i class="fa-regular fa-folders fa-fw"></i>专题</a>
+        
+          <a class="drawer-navbar-item" href="/guides/dev-environment/"><i class="fa-regular fa-folders fa-fw"></i>开发环境排错</a>
+        
+          <a class="drawer-navbar-item" href="/journal/"><i class="fa-regular fa-folders fa-fw"></i>日记</a>
+        
+          <a class="drawer-navbar-item" href="/archives/"><i class="fa-regular fa-folders fa-fw"></i>归档</a>
+        
+          <a class="drawer-navbar-item" href="/categories/"><i class="fa-regular fa-folders fa-fw"></i>分类</a>
+        
+          <a class="drawer-navbar-item" href="/tags/"><i class="fa-regular fa-folders fa-fw"></i>标签</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/categories/%E9%9A%8F%E7%AC%94/"><i class="fa-regular fa-pen-nib fa-fw"></i>随笔</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/categories/AI%E6%97%A5%E6%8A%A5/"><i class="fa-regular fa-newspaper fa-fw"></i>AI日报</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/projects/"><i class="fa-regular fa-folder fa-fw"></i>项目</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/links/"><i class="fa-regular fa-link fa-fw"></i>友链</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/about/"><i class="fa-regular fa-user fa-fw"></i>关于</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/contact/"><i class="fa-regular fa-envelope fa-fw"></i>联系</a>
+        
+      
+    </div>
+  </nav>
+  <div class="window-mask"></div>
+</header>
+
+		</div>
+
+		<div class="main-content-body transition-fade-up">
+			
+
+			<div class="main-content">
+				<div class="post-page-container flex relative justify-between box-border w-full h-full">
+	<div class="article-content-container">
+
+		<div class="article-title relative w-full">
+			
+			<div class="w-full flex items-center pt-6 justify-start">
+				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">AI 日报 · 2026-12-26</h1>
+			</div>
+			
+		</div>
+
+		
+		<div class="article-header flex flex-row gap-2 items-center px-2 sm:px-6 md:px-8">
+			<div class="avatar w-[46px] h-[46px] flex-shrink-0 rounded-medium border border-border-color p-[1px]">
+				<img src="/images/haru/avatar.webp">
+			</div>
+			<div class="info flex flex-col justify-between">
+				<div class="author flex items-center">
+					<span class="name text-default-text-color text-lg font-semibold">Moye</span>
+					
+					<span class="author-label ml-1.5 text-xs px-2 py-0.5 rounded-small text-third-text-color border border-shadow-color-1">Lv6</span>
+					
+				</div>
+				<div class="meta-info">
+					<div class="article-meta-info">
+    <span class="article-date article-meta-item">
+        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
+        <span class="desktop">2026-12-26 09:05:38</span>
+        <span class="mobile">2026-12-26 09:05:38</span>
+        <span class="hover-info">创建</span>
+    </span>
+    
+
+    
+        <span class="article-categories article-meta-item">
+            <i class="fa-regular fa-folders"></i>&nbsp;
+            <ul>
+                
+                
+                    
+                        
+                        <li>
+                            <a href="/categories/AI%E6%97%A5%E6%8A%A5/">AI日报</a>&nbsp;
+                        </li>
+                    
+                    
+                
+            </ul>
+        </span>
+    
+    
+        <span class="article-tags article-meta-item">
+            <i class="fa-regular fa-tags"></i>&nbsp;
+            <ul>
+                
+                    <li>
+                        <span>AI 日报</span>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <span>自动生成</span>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <span>Horizon</span>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <span>周刊</span>&nbsp;
+                    </li>
+                
+            </ul>
+        </span>
+    
+
+    
+    
+    
+    
+        <span class="article-pv article-meta-item">
+            <i class="fa-regular fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
+        </span>
+    
+</div>
+
+				</div>
+			</div>
+		</div>
+		
+
+		
+
+
+		
+<div class="haru-reader">
+  <button type="button" data-read="focus" aria-pressed="false">专注阅读</button>
+  <button type="button" data-read="smaller" aria-label="缩小字号">A−</button>
+  <button type="button" data-read="larger" aria-label="放大字号">A+</button>
+  <button type="button" data-read="width" aria-pressed="false">收窄正文</button>
+  <button type="button" data-read="toc" hidden>目录</button>
+</div>
+<div class="haru-resume" hidden>
+  <button type="button" data-read="resume"></button>
+  <button type="button" data-read="dismiss">从头读</button>
+</div>
+
+
+
+		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
+			<blockquote>
+<p>从 25 条内容中筛选出 3 条重要资讯。</p>
+</blockquote>
+<hr>
+<p><strong>AI 实战方法</strong></p>
+<ol>
+<li><a href="#item-ai-practice-1">用模板和 CI 构建并发布 Datasette 插件</a> ⭐️ 5.0&#x2F;10</li>
+</ol>
+<p><strong>科技新闻</strong></p>
+<ol>
+<li><a href="#item-tech-news-1">Freenet 1.0 发布</a> ⭐️ 7.0&#x2F;10</li>
+</ol>
+<p><strong>中文周刊</strong></p>
+<ol>
+<li><a href="#item-weekly-1">BestBlogs.dev 第 127 期导读：睡一觉再说</a> ⭐️ 6.0&#x2F;10</li>
+</ol>
+<hr>
+<h2 id="AI-实战方法"><a href="#AI-实战方法" class="headerlink" title="AI 实战方法"></a>AI 实战方法</h2><div id="item-ai-practice-1"></div>
+
+<h3 id="用模板和-CI-构建并发布-Datasette-插件-⭐️-5-0-10"><a href="#用模板和-CI-构建并发布-Datasette-插件-⭐️-5-0-10" class="headerlink" title="用模板和 CI 构建并发布 Datasette 插件 ⭐️ 5.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://simonwillison.net/2026/Dec/25/building-datasette-plugins/" >用模板和 CI 构建并发布 Datasette 插件<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 5.0&#x2F;10</h3><p>Simon Willison 展示了构建并发布 Datasette 插件的流程：基于 datasette-plugin cookiecutter 模板，配合 GitHub Actions，并在过程中得到 Claude Code 的少量帮助。示范插件 datasette-sparklines 把 JSON 数字数组转成内联小图表，已发布到 PyPI，并可在 Datasette Lite 中试用。文章本身是对视频的引介，具体操作步骤在视频里，文字部分没有给出耗时或成功率等量化收益，也没有与旧做法对比。</p>
+<p>rss · Simon Willison · 12月25日 11:31</p>
+<p><strong>「如何使用」</strong> 如果你想开发 Datasette 插件，可以先查看这段视频，再对照 datasette-plugin 模板和 datasette-sparklines 的仓库了解项目结构与发布配置。仅凭现有文字材料无法还原视频中的逐步操作，实操时需要查看视频或模板文档。</p>
+<p><strong>标签</strong>: <code>#datasette</code>, <code>#plugin-development</code>, <code>#cookiecutter</code>, <code>#github-actions</code>, <code>#claude-code</code>, <code>#workflow</code>, <code>#python-packaging</code></p>
+<hr>
+<h2 id="科技新闻"><a href="#科技新闻" class="headerlink" title="科技新闻"></a>科技新闻</h2><div id="item-tech-news-1"></div>
+
+<h3 id="Freenet-1-0-发布-⭐️-7-0-10"><a href="#Freenet-1-0-发布-⭐️-7-0-10" class="headerlink" title="Freenet 1.0 发布 ⭐️ 7.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://freenet.org/about/news/freenet-1-0/" >Freenet 1.0 发布<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 7.0&#x2F;10</h3><p>该条目宣布去中心化网络项目 Freenet 发布 1.0 版本，条目时间为 2026 年 12 月 25 日。可获取的材料未包含发布说明，因此无法确认 1.0 的具体功能、协议兼容性、匿名性保证或安装条件。评论者称，原 Java 版 Freenet 已更名为 Hyphanet，而现在的 Freenet 是与发起人 Ian Clarke 有关的 Rust 重写版本；这一区分来自社区讨论，并非项目方公告。</p>
+<p>hackernews · theanonymousone · 12月25日 18:01 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=51052051" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景」</strong> 据 Hacker News 讨论中用户 eps 的介绍，Freenet 这个名称对应两条代码脉络：Ian Clarke 早期的 Java 实现后来更名为 Hyphanet，而名为 Locutus 的项目随后改用 Freenet 名称，并采用 Rust 重写。这一沿革有助于区分当前的 Freenet 与 2000 年代初的同名网络：两者面向的目标相近，但实现语言和代码基础已经不同。</p>
+<p><strong>「试用与清理成本」</strong> 有试用者在评论中报告，在 macOS 上执行 <code>freenet service uninstall</code> 后服务仍在运行，关闭应用也未停止，最终需要手动删除由 root 所有的符号链接才能彻底清理。因此在本地评估 Freenet 1.0 的用户应事先确认可回滚的卸载路径，并在卸载后核查进程与残留文件。</p>
+<p><strong>「社区讨论」</strong> 有评论者认为，若 Freenet 不能提供强匿名性，它就难以与现有互联网形成实质区别；也有人报告，执行 <code>freenet service uninstall</code>、关闭 macOS 应用后节点仍在运行，并称安装留下了 root 所有的符号链接，因此认为当前版本过于侵入系统。另有老用户称，项目名称争议和社区纷争已持续多年，且他未能找到新项目继续使用 Freenet 名称的充分理由。</p>
+<p><strong>标签</strong>: <code>#Freenet</code>, <code>#decentralized systems</code>, <code>#peer-to-peer</code>, <code>#privacy</code>, <code>#Rust</code></p>
+<hr>
+<h2 id="中文周刊"><a href="#中文周刊" class="headerlink" title="中文周刊"></a>中文周刊</h2><div id="item-weekly-1"></div>
+
+<h3 id="BestBlogs-dev-第-127-期导读：睡一觉再说-⭐️-6-0-10"><a href="#BestBlogs-dev-第-127-期导读：睡一觉再说-⭐️-6-0-10" class="headerlink" title="BestBlogs.dev 第 127 期导读：睡一觉再说 ⭐️ 6.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://dujian.net/columns/ai-featured-weekly/issues/2026-W52?utm_source=rss&amp;utm_medium=feed&amp;utm_campaign=newsletter" >BestBlogs.dev 第 127 期导读：睡一觉再说<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 6.0&#x2F;10</h3><p>BestBlogs.dev 第 127 期 AI 精选周刊以圣诞与年终为背景，从 12 月 21 日 OpenAI、Anthropic、Kimi、Meta 同日发布模型切入，并结合爱范儿年度盘点讨论 token 成本下降后「先放一放、等下一代」的心态转向。本期列出的 10 条亮点全部与 AI 相关，其中一条涉及 Claude Code 开发工作流，未见专门的 MCP 或 Python 条目。</p>
+<p>rss · BestBlogs精选 · 12月25日 05:38</p>
+<p><strong>「值得点开的内容」</strong></p>
+<ul>
+<li>Anthropic 发布 Claude Opus 5.6 与 Sonnet 5.6，同一天 Google 发布 Gemini Helium：Sonnet 每 token 成本减半，Opus 在浏览器里搭出一台能跑的虚拟 Linux，高风险请求会被护栏转交给更弱的旧模型；Gemini Helium 主打同样分数下输出 token 少四成 —— 看头部模型在成本与安全上的取舍。</li>
+<li>月之暗面 Kimi K3.2 Flash：每百万 token 输入价压到 2 元，并用 72 个 Blender 场景演示由 Pro 出计划、Flash 并行执行 —— 看国内模型如何用价格和分工抢用量。</li>
+<li>OpenAI Skydive：用中等模型配一个专门输出鼠标键盘动作的解码器，比旧版 computer use 快 17 至 26 倍，代价是本机权限 —— 看 computer use 路线的速度与权限交换。</li>
+<li>Y Combinator 借 Claude Code 扩代码量：约 12 名工程师 9 个月把代码量从不到 100 万行写到 400 万行，有些 4 人团队做到 1000 万美元年收入，也坦言推理太贵 —— 一条具体的 AI 编程工作流案例。</li>
+<li>淘天 SRE Agent 与腾讯云复盘：前者用 12 个状态的显式状态机放行每一次动手，75% 的应用实现全托管值班；后者一次只读评审 7 分钟清空旁边的 Java 仓库、全程零报错 —— 看 agent 动手的边界与约束设计。</li>
+<li>Addy Osmani 与 WeClaw：验证已取代生成成为瓶颈，测试套件有多好就能交多少活；WeClaw 讲检查点还原进度、接手进程先查远端状态 —— 面向长跑 agent 的工程实践。</li>
+</ul>
+<p><strong>标签</strong>: <code>#AI周刊</code>, <code>#年度盘点</code>, <code>#模型发布</code>, <code>#推理成本</code>, <code>#行业趋势</code></p>
+<hr>
+<p><em>本文由 <a class="link"   target="_blank" rel="noopener" href="https://github.com/Thysrael/Horizon" >Horizon<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> 自动采集公开信息源生成，摘要与点评为机器产出，链接均指向原文。</em></p>
+<!-- flag of hidden posts -->
+		</div>
+
+		
+		<div class="post-copyright-info w-full my-8 px-2 sm:px-6 md:px-8">
+			<div class="article-copyright-info-container">
+    <ul>
+        <li><strong>标题:</strong> AI 日报 · 2026-12-26</li>
+        <li><strong>作者:</strong> Moye</li>
+        <li><strong>创建于
+                :</strong> 2026-12-26 09:05:38</li>
+        
+            <li>
+                <strong>更新于
+                    :</strong> 2026-12-26 09:05:38
+            </li>
+        
+        <li>
+            <strong>链接:</strong> https://www.kanes.top/2026/12/26/ai-daily-2026-12-26/
+        </li>
+        <li>
+            <strong>
+                版权声明:
+            </strong>
+            
+
+            
+                本文章采用 <a class="license" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY-NC-SA 4.0</a> 进行许可。
+            
+        </li>
+    </ul>
+</div>
+
+		</div>
+		
+
+		
+		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
+			
+			<li class="tag-item mx-0.5">
+				<span>#AI 日报</span>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<span>#自动生成</span>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<span>#Horizon</span>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<span>#周刊</span>&nbsp;
+			</li>
+			
+		</ul>
+		
+
+		
+
+
+
+
+		
+
+
+		
+		<div class="comment-container px-2 sm:px-6 md:px-8 pb-8">
+			<div class="comments-container mt-10 w-full ">
+    <div id="comment-anchor" class="w-full h-2.5"></div>
+    <div class="comment-area-title w-full my-1.5 md:my-2.5 text-xl md:text-3xl font-bold">
+        评论
+    </div>
+    
+
+        
+            
+    <div id="giscus-container"></div>
+    <script data-swup-reload-script defer>
+        async function loadGiscus() {
+            const giscusConfig = {
+                'src': 'https://giscus.app/client.js',
+                'data-repo': 'moye12325/moye12325.github.io',
+                'data-repo-id': 'R_kgDOQMk3jQ',
+                'data-category': 'General',
+                'data-category-id': 'DIC_kwDOQMk3jc4DCzwZ',
+                'data-mapping': 'pathname',
+                'data-strict': '0',
+                'data-reactions-enabled': '1',
+                'data-emit-metadata': '1',
+                'data-theme': 'preferred_color_scheme',
+                'data-lang': 'zh-CN',
+                'data-input-position': 'bottom',
+                'data-loading': 'lazy',
+                'crossorigin': 'anonymous',
+                'async': true
+            }
+            const giscusScript = document.createElement('script');
+            for (const key in giscusConfig) {
+                giscusScript.setAttribute(key, giscusConfig[key]);
+            }
+            document.getElementById('giscus-container').appendChild(giscusScript);
+        }
+        if ('true') {
+            let loadGiscusTimeout = setTimeout(() => {
+                loadGiscus();
+                clearTimeout(loadGiscusTimeout);
+            }, 1000);
+        } else {
+            document.addEventListener('DOMContentLoaded', loadGiscus);
+        }
+    </script>
+
+
+        
+        
+    
+</div>
+
+		</div>
+		
+	</div>
+
+	
+	<div class="toc-content-container">
+		<div class="post-toc-wrap">
+	<div class="post-toc">
+		<div class="toc-title">目录</div>
+		<div class="page-title">AI 日报 · 2026-12-26</div>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#AI-%E5%AE%9E%E6%88%98%E6%96%B9%E6%B3%95"><span class="nav-number">1.</span> <span class="nav-text">AI 实战方法</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%A8%E6%A8%A1%E6%9D%BF%E5%92%8C-CI-%E6%9E%84%E5%BB%BA%E5%B9%B6%E5%8F%91%E5%B8%83-Datasette-%E6%8F%92%E4%BB%B6-%E2%AD%90%EF%B8%8F-5-0-10"><span class="nav-number">1.1.</span> <span class="nav-text">用模板和 CI 构建并发布 Datasette 插件 ⭐️ 5.0&#x2F;10</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A7%91%E6%8A%80%E6%96%B0%E9%97%BB"><span class="nav-number">2.</span> <span class="nav-text">科技新闻</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Freenet-1-0-%E5%8F%91%E5%B8%83-%E2%AD%90%EF%B8%8F-7-0-10"><span class="nav-number">2.1.</span> <span class="nav-text">Freenet 1.0 发布 ⭐️ 7.0&#x2F;10</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%AD%E6%96%87%E5%91%A8%E5%88%8A"><span class="nav-number">3.</span> <span class="nav-text">中文周刊</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#BestBlogs-dev-%E7%AC%AC-127-%E6%9C%9F%E5%AF%BC%E8%AF%BB%EF%BC%9A%E7%9D%A1%E4%B8%80%E8%A7%89%E5%86%8D%E8%AF%B4-%E2%AD%90%EF%B8%8F-6-0-10"><span class="nav-number">3.1.</span> <span class="nav-text">BestBlogs.dev 第 127 期导读：睡一觉再说 ⭐️ 6.0&#x2F;10</span></a></li></ol></li></ol>
+
+	</div>
+</div>
+	</div>
+	
+</div>
+			</div>
+
+			
+		</div>
+
+		<div class="main-content-footer">
+			<footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
+    <div class="info-container py-3 text-center">
+        
+        <div class="text-center">
+            &copy;
+            
+              <span>2022</span>
+              -
+            
+            2026&nbsp;&nbsp;<img src="/images/haru/sakura.svg" alt="" width="18" height="18" style="display:inline">&nbsp;&nbsp;<a href="/" data-no-swup>Moye</a>
+            
+                
+                <p class="post-count space-x-0.5">
+                    <span>
+                        共撰写了 197 篇文章
+                    </span>
+                    
+                </p>
+            
+        </div>
+        
+            <script async data-swup-reload-script src="https://cn.vercount.one/js"></script>
+            <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
+                
+                    <span id="busuanzi_container_site_uv" class="lg:!block">
+                        <span class="text-sm">访问人数</span>
+                        <span id="busuanzi_value_site_uv"></span>
+                    </span>
+                
+                
+                    <span id="busuanzi_container_site_pv" class="lg:!block">
+                        <span class="text-sm">总访问量</span>
+                        <span id="busuanzi_value_site_pv"></span>
+                    </span>
+                
+            </div>
+        
+        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
+            <span class="lg:block text-sm">由 <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="relative top-[2px] inline-block align-baseline" version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" class="text-base" href="https://hexo.io">Hexo</a> 驱动</span>
+            <span class="text-sm lg:block">主题&nbsp;<a class="text-base" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.8.5</a></span>
+        </div>
+        
+            <div class="icp-info my-1"><a target="_blank" rel="nofollow" href="
+                
+                    https://beian.miit.gov.cn/
+                
+                ">浙ICP备2024104483号-1</a></div>
+        
+        
+        
+        
+        
+    </div>  
+</footer>
+		</div>
+	</div>
+
+	
+	<div class="post-tools">
+		<div class="post-tools-container">
+	<ul class="article-tools-list">
+		<!-- TOC aside toggle -->
+		
+		<li class="right-bottom-tools page-aside-toggle">
+			<i class="fa-regular fa-outdent"></i>
+		</li>
+		
+
+		<!-- go comment -->
+		
+		<li class="go-comment">
+			<i class="fa-regular fa-comments"></i>
+		</li>
+		
+	</ul>
+</div>
+	</div>
+	
+
+	<div class="right-side-tools-container">
+		<div class="side-tools-container">
+	<ul class="hidden-tools-list">
+		<li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-plus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-minus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
+			<i class="fa-regular fa-moon"></i>
+		</li>
+
+		<!-- rss -->
+		
+
+		
+
+		<li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
+			<i class="fa-regular fa-arrow-down"></i>
+		</li>
+	</ul>
+
+	<ul class="visible-tools-list">
+		<li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
+			<i class="fa-regular fa-cog "></i>
+		</li>
+		
+		<li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
+			<i class="arrow-up fas fa-arrow-up"></i>
+			<span class="percent"></span>
+		</li>
+		
+		
+	</ul>
+</div>
+	</div>
+
+	<div class="image-viewer-container">
+	<img src="">
+</div>
+
+	
+
+</main>
+
+
+
+<script src="/js/build/libs/Swup.min.js"></script>
+
+<script src="/js/build/libs/SwupSlideTheme.min.js"></script>
+
+<script src="/js/build/libs/SwupScriptsPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupProgressPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupScrollPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupPreloadPlugin.min.js"></script>
+
+<script>
+    const swup = new Swup({
+        plugins: [
+            new SwupScriptsPlugin({
+                optin: true,
+            }),
+            new SwupProgressPlugin(),
+            new SwupScrollPlugin({
+                offset: 80,
+            }),
+            new SwupSlideTheme({
+                mainElement: ".main-content-body",
+            }),
+            new SwupPreloadPlugin(),
+        ],
+        containers: ["#swup"],
+    });
+</script>
+
+
+
+
+	
+<script src="/js/build/tools/imageViewer.js" type="module"></script>
+
+<script src="/js/build/utils.js" type="module"></script>
+
+<script src="/js/build/main.js" type="module"></script>
+
+<script src="/js/build/layouts/navbarShrink.js" type="module"></script>
+
+<script src="/js/build/tools/scrollTopBottom.js" type="module"></script>
+
+<script src="/js/build/tools/lightDarkSwitch.js" type="module"></script>
+
+<script src="/js/build/layouts/categoryList.js" type="module"></script>
+
+
+
+
+
+
+
+    
+<script src="/js/build/layouts/lazyload.js" type="module"></script>
+
+
+
+
+
+
+  
+<script src="/js/build/libs/Typed.min.js"></script>
+
+  
+<script src="/js/build/plugins/typed.js" type="module"></script>
+
+
+
+
+
+
+
+
+    
+<script src="/js/build/libs/anime.min.js"></script>
+
+
+
+
+
+    
+<script src="/js/build/tools/tocToggle.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/layouts/toc.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/plugins/tabs.js" type="module" data-swup-reload-script=""></script>
+
+
+
+
+
+
+
+
+
+	
+<script src="/js/haru.js" defer></script>
+</body>
+
+</html>
