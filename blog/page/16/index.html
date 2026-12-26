@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="keywords" content="Python, 人工智能, 深度学习, 量子计算, 软件工程, moye12325">
+    <meta name="keywords" content="Moye, AI 应用, 摄影工具, Python, 深度学习, 量子计算, moye12325">
     
     <meta name="author" content="Moye">
     
@@ -153,16 +153,16 @@
     
     
         
-        <meta name="description" content="博客 · 第 16 页，本页收录《深度学习-李沐-第七节-深度卷积神经网络（AlexNet）》、《深度学习-李沐-第三节-感知机》、《深度学习-李沐-第三节-线性回归》。">
+        <meta name="description" content="博客 · 第 16 页，本页收录《深度学习-李沐-第七节-使用块中的网络》、《深度学习-李沐-第三节-SoftMax》、《深度学习-李沐-第三节-感知机》。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="博客 · 第 16 页">
 <meta property="og:url" content="https://www.kanes.top/blog/page/16/">
 <meta property="og:site_name" content="Moye的日常">
-<meta property="og:description" content="博客 · 第 16 页，本页收录《深度学习-李沐-第七节-深度卷积神经网络（AlexNet）》、《深度学习-李沐-第三节-感知机》、《深度学习-李沐-第三节-线性回归》。">
+<meta property="og:description" content="博客 · 第 16 页，本页收录《深度学习-李沐-第七节-使用块中的网络》、《深度学习-李沐-第三节-SoftMax》、《深度学习-李沐-第三节-感知机》。">
 <meta property="og:locale" content="zh_CN">
 <meta property="og:image" content="https://www.kanes.top/images/haru/coast.webp">
 <meta property="article:author" content="Moye">
-<meta property="article:tag" content="Python, 人工智能, 深度学习, 量子计算, 软件工程, moye12325">
+<meta property="article:tag" content="Moye, AI 应用, 摄影工具, Python, 深度学习, 量子计算, moye12325">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://www.kanes.top/images/haru/coast.webp">
     
@@ -220,7 +220,7 @@
 <!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
 <link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
 <link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
-<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/blog/page/16/#webpage","name":"Moye的日常","url":"https://www.kanes.top/blog/page/16/","description":"Moye（GitHub @moye12325）的个人博客，记录 Python 工程与问题排查、人工智能和深度学习实践、量子计算学习笔记，以及开源项目进展。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}}]</script></head>
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/blog/page/16/#webpage","name":"Moye的日常","url":"https://www.kanes.top/blog/page/16/","description":"Moye（GitHub @moye12325）写工具，也写日记。这里有我做的 AI 应用和摄影工具，也有 Python 排错记录、深度学习与量子计算笔记。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}}]</script></head>
 
 
 
@@ -406,8 +406,20 @@
         <article class="haru-post">
           
           <div class="haru-copy">
-            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-%E6%B7%B1%E5%BA%A6%E5%8D%B7%E7%A7%AF%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88AlexNet%EF%BC%89/">深度学习-李沐-第七节-深度卷积神经网络（AlexNet）</a></h2>
-            <p>AlexNet使用8层卷积神经网络 AlexNet比相对较小的LeNet5要深得多。 AlexNet由八层组成：五个卷积层、两个全连接隐藏层和一个全连接输出层。 其次，AlexNet使用ReLU而不是sigmoid...</p>
+            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%83%E8%8A%82-%E4%BD%BF%E7%94%A8%E5%9D%97%E4%B8%AD%E7%9A%84%E7%BD%91%E7%BB%9C/">深度学习-李沐-第七节-使用块中的网络</a></h2>
+            <p>使用块中的网络 VGG块 经典卷积神经网络的基本组成部分： 带填充以保持分辨率的卷积层； 非线性激活函数，如ReLU； 汇聚层，如最大汇聚层。 VGG块与之类似，由一系列卷积层组成，后面再加上用于空间下采样的最大汇...</p>
+            <div class="haru-meta">
+              <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
+              <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
+            </div>
+          </div>
+        </article>
+      
+        <article class="haru-post">
+          
+          <div class="haru-copy">
+            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%89%E8%8A%82-SoftMax/">深度学习-李沐-第三节-SoftMax</a></h2>
+            <p>SoftMax 疑点难点： 损失函数、代码实现 理解 softmax运算获取一个向量并将其映射为概率。 softmax回归适用于分类问题，它使用了softmax运算中输出类别的概率分布。 交叉熵是一个衡量两个概率分...</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
@@ -454,18 +466,6 @@
         <article class="haru-post">
           
           <div class="haru-copy">
-            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B8%89%E8%8A%82-SoftMax/">深度学习-李沐-第三节-SoftMax</a></h2>
-            <p>SoftMax 疑点难点： 损失函数、代码实现 理解 softmax运算获取一个向量并将其映射为概率。 softmax回归适用于分类问题，它使用了softmax运算中输出类别的概率分布。 交叉熵是一个衡量两个概率分...</p>
-            <div class="haru-meta">
-              <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
-              <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
-            </div>
-          </div>
-        </article>
-      
-        <article class="haru-post">
-          
-          <div class="haru-copy">
             <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B9%9D%E8%8A%82-%E7%BC%96%E7%A0%81%E5%99%A8-%E8%A7%A3%E7%A0%81%E5%99%A8%E7%BB%93%E6%9E%84/">深度学习-李沐-第九节-编码器-解码器结构</a></h2>
             <p>机器翻译是序列转换模型的一个核心问题， 其输入和输出都是长度可变的序列。 为了处理这种类型的输入和输出， 我们可以设计一个包含两个主要组件的架构： 第一个组件是一个编码器（encoder）： 它接受一个长度可变的序...</p>
             <div class="haru-meta">
@@ -478,8 +478,8 @@
         <article class="haru-post">
           
           <div class="haru-copy">
-            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B9%9D%E8%8A%82-%E6%9D%9F%E6%90%9C%E7%B4%A2/">深度学习-李沐-第九节-束搜索</a></h2>
-            <p>束搜索 逐个预测输出序列， 直到预测序列中出现特定的序列结束词元“” 小结 序列搜索策略包括贪心搜索、穷举搜索和束搜索。 贪心搜索所选取序列的计算量最小，但精度相对较低。 穷举搜索所选取序列的精度最高，但计算量最大...</p>
+            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B9%9D%E8%8A%82-%E9%95%BF%E7%9F%AD%E6%9C%9F%E8%AE%B0%E5%BF%86%E7%BD%91%E7%BB%9C%EF%BC%88LSTM%EF%BC%89/">深度学习-李沐-第九节-长短期记忆网络（LSTM）</a></h2>
+            <p>长短期存储器（long short-term memory，LSTM） 是一种特殊的RNN，主要是为了解决长序列训练过程中的梯度消失和梯度爆炸问题。简单来说，就是相比普通的RNN，LSTM能够在更长的序列中有更好的...</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
@@ -490,8 +490,8 @@
         <article class="haru-post">
           
           <div class="haru-copy">
-            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B9%9D%E8%8A%82-%E9%95%BF%E7%9F%AD%E6%9C%9F%E8%AE%B0%E5%BF%86%E7%BD%91%E7%BB%9C%EF%BC%88LSTM%EF%BC%89/">深度学习-李沐-第九节-长短期记忆网络（LSTM）</a></h2>
-            <p>长短期存储器（long short-term memory，LSTM） 是一种特殊的RNN，主要是为了解决长序列训练过程中的梯度消失和梯度爆炸问题。简单来说，就是相比普通的RNN，LSTM能够在更长的序列中有更好的...</p>
+            <h2><a href="/2022/08/16/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9D%8E%E6%B2%90-%E7%AC%AC%E4%B9%9D%E8%8A%82-%E6%9D%9F%E6%90%9C%E7%B4%A2/">深度学习-李沐-第九节-束搜索</a></h2>
+            <p>束搜索 逐个预测输出序列， 直到预测序列中出现特定的序列结束词元“” 小结 序列搜索策略包括贪心搜索、穷举搜索和束搜索。 贪心搜索所选取序列的计算量最小，但精度相对较低。 穷举搜索所选取序列的精度最高，但计算量最大...</p>
             <div class="haru-meta">
               <time datetime="2022-08-16"><i class="fa-regular fa-calendar-days"></i>2022-08-16</time>
               <a href="/categories/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0/"><i class="fa-regular fa-folder-open"></i>深度学习</a>
@@ -537,7 +537,7 @@
     <section class="haru-profile">
       <a href="/about/"><img src="/images/haru/avatar.webp" width="94" height="94" alt="关于 Moye"></a>
       <h2>Moye</h2>
-      <p>Python、AI 与量子计算实践</p>
+      <p>写工具，也写日记</p>
       <div class="haru-counts">
         
           <a href="/archives/"><b>197</b>文章</a>
@@ -559,7 +559,9 @@
     </section>
     
     <section class="haru-topics">
-      <h2>正在做</h2>
+      <h2>项目选集</h2>
+      
+        <a href="/projects/#vestige">Vestige<i class="fa-regular fa-arrow-right"></i></a>
       
         <a href="/projects/#mailmind">MailMind<i class="fa-regular fa-arrow-right"></i></a>
       
