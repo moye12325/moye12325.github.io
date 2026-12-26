@@ -2,10 +2,14 @@
 <section class="haru-page haru-about">
   <img src="<%= theme.defaults.avatar %>" alt="" width="94" height="94">
   <h1>你好，我是 Moye</h1>
-  <p>我使用网名 Moye，GitHub 账号是 <a href="<%= social.github %>" target="_blank" rel="noopener noreferrer">@moye12325</a>。这个博客整理我在 Python 工程与开发问题排查、人工智能和深度学习课程、量子计算学习中的笔记，也记录正在做的开源项目。</p>
-  <p>课程笔记是个人学习整理，不代表课程作者或官方文档；排错文章会尽量区分实际观察、可复现步骤与可能原因。部分旧笔记需要随软件版本更新，我会在重新核实后标注更新时间。</p>
-  <h2>学习与项目</h2>
-  <p>深度学习与算法笔记可从<a href="/series/">专题</a>开始；自然语言处理有一条<a href="/tags/NLP/">从语言模型到 BERT 微调的阅读路线</a>。AI 邮件工作流可看 <a href="/projects/#mailmind">MailMind</a>；Python 工具实践可看 <a href="/projects/#provider-hub">Codex Provider Hub</a>。项目状态和代码以对应仓库为准。</p>
+  <p>我参与过量子计算测控系统的工程开发。在 GitHub 上，我是 <a href="<%= social.github %>" target="_blank" rel="noopener noreferrer">@moye12325</a>。工作之外，我写工具整理邮件、切换编程助手用的模型，也给拍回来的照片做选片软件。</p>
+  <h2>一批照片，挑到一半关了窗口呢？</h2>
+  <p>下次打开，应该能接着挑。做 <a href="/projects/#vestige">Vestige</a> 时，我还碰到另一个问题：同一张照片有 JPG 和 RAW 两份，批量导出时可能撞名。比起导完再查少了哪张，我更愿意在动手前就告诉你哪两个文件会冲突。</p>
+  <h2>写 AI 工具时，我也在意这些小事</h2>
+  <p>在 <a href="/projects/#mailmind">MailMind</a> 里，几个邮箱汇成一份摘要后，能不能直接把一件事标成完成？在 <a href="/projects/#provider-hub">Codex Provider Hub</a> 里，手动选的模型为什么又被换回去了？项目页里有我处理这两个问题的代码。</p>
+  <h2>我把踩过的坑写在这里</h2>
+  <p>查 Git 或编辑器问题，可以从<a href="/guides/dev-environment/">开发环境排错指南</a>开始。博客也有 Python 实践、<a href="/series/">深度学习笔记</a>和<a href="/tags/NLP/">从语言模型到 BERT 微调的阅读路线</a>。旧文里的软件版本可能和你用的不同。</p>
+  <p>改稿时，可以用 <a href="https://github.com/moye12325/de-ai-flavor">de-ai-flavor</a> 核对数字、单位、链接和代码。句子可以换个说法，例子里的数字不能跟着变。</p>
   <h2>在这里找到我</h2>
   <nav><a href="<%= social.github %>" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="<%= social.bilibili %>" target="_blank" rel="noopener noreferrer">哔哩哔哩 ↗</a><a href="<%= social.music %>" target="_blank" rel="noopener noreferrer">网易云音乐 ↗</a><a href="/contact/">联系与合作 ↗</a></nav>
   <h2>写作范围</h2>
@@ -16,5 +20,4 @@
   <% for (const [year, list] of years) { %>
     <a class="haru-year" href="/archives/<%= year %>/"><%= year %><span style="width:<%= list.length / max * 100 %>%"></span><b><%= list.length %> 篇</b></a>
   <% } %>
-<p>关于作者、博客主题及联系渠道的说明，也可以通过 <a href="/contact/">联系页面</a> 查看。</p>
 </section>
