@@ -1,14 +1,20 @@
 <% const social = theme.home_banner.social_links.links; %>
 <section class="haru-page haru-about">
-  <img src="<%= theme.defaults.avatar %>" alt="" width="94" height="94">
-  <h1>你好，我是 Moye</h1>
-  <p>我参与过量子计算测控系统的工程开发。在 GitHub 上，我是 <a href="<%= social.github %>" target="_blank" rel="noopener noreferrer">@moye12325</a>。工作之外，我写工具整理邮件、切换编程助手用的模型，也给拍回来的照片做选片软件。</p>
-  <h2>一批照片，挑到一半关了窗口呢？</h2>
+  <div class="haru-identity">
+    <img src="<%= theme.defaults.avatar %>" alt="" width="94" height="94">
+    <div>
+      <h1>你好，我是 Moye</h1>
+      <p>写工具，也写日记</p>
+    </div>
+  </div>
+  <p>在 GitHub 上，我是 <a href="<%= social.github %>" target="_blank" rel="noopener noreferrer">@moye12325</a>。我学的是计算机，参与过量子计算测控系统的工程开发。</p>
+  <p>平时我用 AI 整理邮件，也写软件挑照片。很多时候，一个工具的起点就是一句「下次能不能省点事？」</p>
+  <h2>照片挑到一半，关了窗口呢？</h2>
   <p>下次打开，应该能接着挑。做 <a href="/projects/#vestige">Vestige</a> 时，我还碰到另一个问题：同一张照片有 JPG 和 RAW 两份，批量导出时可能撞名。比起导完再查少了哪张，我更愿意在动手前就告诉你哪两个文件会冲突。</p>
-  <h2>写 AI 工具时，我也在意这些小事</h2>
+  <h2>邮件摘要和模型选择</h2>
   <p>在 <a href="/projects/#mailmind">MailMind</a> 里，几个邮箱汇成一份摘要后，能不能直接把一件事标成完成？在 <a href="/projects/#provider-hub">Codex Provider Hub</a> 里，手动选的模型为什么又被换回去了？项目页里有我处理这两个问题的代码。</p>
-  <h2>我把踩过的坑写在这里</h2>
-  <p>查 Git 或编辑器问题，可以从<a href="/guides/dev-environment/">开发环境排错指南</a>开始。博客也有 Python 实践、<a href="/series/">深度学习笔记</a>和<a href="/tags/NLP/">从语言模型到 BERT 微调的阅读路线</a>。旧文里的软件版本可能和你用的不同。</p>
+  <h2>排错笔记和日记</h2>
+  <p>查 Git 或编辑器问题，可以从<a href="/guides/dev-environment/">开发环境排错指南</a>开始。博客也有 Python 实践、<a href="/series/">深度学习笔记</a>和<a href="/tags/NLP/">从语言模型到 BERT 微调的阅读路线</a>。想读点别的，可以翻翻我的<a href="/journal/">日记</a>。</p>
   <p>改稿时，可以用 <a href="https://github.com/moye12325/de-ai-flavor">de-ai-flavor</a> 核对数字、单位、链接和代码。句子可以换个说法，例子里的数字不能跟着变。</p>
   <h2>在这里找到我</h2>
   <nav><a href="<%= social.github %>" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="<%= social.bilibili %>" target="_blank" rel="noopener noreferrer">哔哩哔哩 ↗</a><a href="<%= social.music %>" target="_blank" rel="noopener noreferrer">网易云音乐 ↗</a><a href="/contact/">联系与合作 ↗</a></nav>
