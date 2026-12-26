@@ -1,20 +1,30 @@
+- id: vestige
+  name: Vestige
+  repo: https://github.com/moye12325/Vestige
+  guide: 下载与开发
+  tagline: 拍完一组照片，先挑出想留下的那几张
+  description: 在 Windows 上并排比较照片，标记保留、待定或淘汰。关掉程序，下次还能接着挑。
+  work: 同名照片转成同一种格式时，可能会写到同一个文件。我把重名检查提前到装裱导出之前。
+  commit: 3b64b4bf97b78b237d3fdc7c1ab4e3c8564f488c
+  note: Windows x64 预览版。RAW 显影和装裱仍在试验，请先用副本试用。
+  stack: [.NET, WPF, SQLite]
 - id: mailmind
   name: MailMind
   repo: https://github.com/Vibe-Coding-X/mailmind-ai-email-copilot
-  tagline: 把几个收件箱整理成一份每日摘要
-  description: 连接 Gmail 和 IMAP 邮箱，把需要回复的邮件、建议动作和截止时间放在一起。邮件在本地同步，可切换 AI 服务，查看每次分析的记录。
-  stack: [FastAPI, SQLAlchemy, Celery, PostgreSQL, Redis, Next.js, React, TypeScript, Electron]
-  details:
-    - 后台异步同步，失败时可以重试并查看进度。
-    - 支持中英文、明暗模式和六套主题。
-    - 桌面端覆盖 Windows、macOS 和 Linux。
+  guide: quick-start
+  tagline: 几个收件箱里，今天先回哪封邮件？
+  description: 把 Gmail 和 IMAP 邮箱汇成一份每日摘要，列出待回复的邮件、建议动作和截止时间。
+  work: 我给合并摘要里的邮件补上了操作入口，让人不用先切回单个邮箱。
+  commit: 54c4e046d859d18016c6c604dd281b0385ab3e58
+  note: 桌面端有预览版本。本地同步不等于离线分析，接入外部模型前请先确认邮件数据的去向。
+  stack: [FastAPI, Celery, Next.js, Electron]
 - id: provider-hub
   name: Codex Provider Hub
   repo: https://github.com/AI-Routing-Research-Institute/codex-provider-hub
-  tagline: 在本地管理 Codex 和 Claude Code 的服务商
-  description: 一个本地服务提供两个控制台，用来切换供应商、查看 Token 用量和检查模型可用性。支持即时切换和失败重试。
-  stack: [Python, FastAPI, httpx, SQLite, tiktoken, PyInstaller]
-  details:
-    - 支持 Codex 和 Claude 两套协议，从 CC Switch 只读载入供应商。
-    - 独立状态页展示服务商和模型的健康情况。
-    - 提供命令行、图形界面和终端界面，支持 Windows 和 macOS 便携版。
+  guide: 五分钟快速开始
+  tagline: 在一个地方切换编程助手的模型服务
+  description: 在本地管理 Codex 和 Claude Code 使用的服务商，查看请求记录、用量和模型可用性。
+  work: 我修复了一个模型名被意外替换的问题。没有匹配的映射规则时，现在保留请求里的原名。
+  commit: 3b4b29cfb666c68929aa379607d42df91615cdcc
+  note: 需要自行配置模型服务。不同版本提供的安装包可能不同，请按系统核对发布文件。
+  stack: [Python, FastAPI, httpx, SQLite]
