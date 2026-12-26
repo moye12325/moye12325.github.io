@@ -146,6 +146,12 @@ const blogProfile = read('blog/index.html');
 check(blogProfile.includes('写工具，也写日记'), '博客侧栏定位应与作者介绍相符');
 const projects = read('projects/index.html');
 const about = read('about/index.html');
+check(files.has('images/haru/shore.webp') && read('css/haru.css').includes('/images/haru/shore.webp'),
+  '作者页与博客侧栏应使用站内海岸题图');
+check(['og:image', 'twitter:image'].every(key => about.includes(`${key}" content="${origin}/images/haru/shore.webp"`)),
+  '关于页分享图应与海岸题图一致');
+check(about.includes('写工具，也写日记') && about.includes('href="https://github.com/moye12325"') && config.description.includes('摄影工具'),
+  '作者签名、GitHub 主页与全站简介应一致');
 for (const id of ['vestige', 'mailmind', 'provider-hub']) {
   const card = projects.match(new RegExp(`<article id="${id}">([\\s\\S]*?)</article>`))?.[1] || '';
   const repo = card.match(/href="(https:\/\/github\.com\/[\w.-]+\/[\w.-]+)"/)?.[1];

@@ -171,7 +171,8 @@ html[data-scene="night"] .haru-sign { color: #fff7ff; text-shadow: 0 2px 7px #13
 .haru-copy p { margin-top: 9px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .haru-side { min-width: 0; }
 .haru-profile { flex-direction: column; position: relative; padding-top: 40px; }
-.haru-profile::before { content: ''; position: absolute; inset: 0 0 auto; height: 90px; background: linear-gradient(135deg,var(--mist) 12%,var(--blush) 68%,var(--mist)); }
+.haru-profile::before { content: ''; position: absolute; inset: 0 0 auto; height: 90px; }
+.haru-profile::before, .haru-about::before { background: var(--mist) 80% center / cover no-repeat url('/images/haru/shore.webp'); }
 .haru-profile img { position: relative; border-radius: 50%; border: 4px solid var(--surface); box-shadow: 0 3px 10px #37466e1a; }
 .haru-profile h2 { margin-top: 7px; }
 .haru-profile p { color: var(--muted); font-size: var(--small); margin: 4px 0 16px; }
@@ -323,7 +324,12 @@ html[data-scene="night"] .haru-sign { color: #fff7ff; text-shadow: 0 2px 7px #13
 }
 .haru-projects .project-note { font-size: 15px; padding-left: 12px; border-left: 3px solid var(--line); }
 .haru-projects small { display: block; margin-top: 12px; color: var(--muted); }
-.haru-about img { float: right; width: 82px; border-radius: 50%; margin: 0 0 16px 20px; }
+.haru-about::before { content: ''; display: block; width: 100%; aspect-ratio: 40 / 11; min-height: 110px; border-radius: 16px; }
+.haru-identity { display: flex; align-items: center; gap: clamp(10px,2vw,22px); margin: 12px 0 20px; }
+.haru-identity img { width: clamp(62px,12vw,94px); height: auto; border-radius: 50%; }
+.haru-identity h1 { line-height: 1.3; margin: 0; }
+.haru-identity h1::before { content: none; }
+.haru-identity p { margin: 4px 0 0; font-size: .95em; }
 .haru-year { display: grid; grid-template-columns: 50px 1fr 70px; gap: 10px; align-items: center; padding: 6px 0; }
 .haru-year span { height: 12px; border-radius: 10px; background: linear-gradient(90deg, #71baff, #ffaecf); }
 .haru-year b { text-align: right; font-size: 15px; }
@@ -407,7 +413,7 @@ body .haru-code figure.highlight { margin: 0; border-radius: 0; overflow: auto; 
   .haru-code-tools span { min-width: 56px; }
   .haru-code-tools:has([data-code=fold]) span { flex-basis: 100%; }
   .haru-page { padding: 15px 6px; font-size: 16px; }
-  .haru-about img { width: 52px; margin-left: 4px; }
+  .haru-about h2 { font-size: 20px; line-height: 1.45; }
   .haru-more { padding: 14px; }
   .haru-search { padding: 15px; margin-top: max(3dvh, env(safe-area-inset-top)); max-height: 88dvh; }
 }
