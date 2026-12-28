@@ -220,6 +220,8 @@ const publicPaths = entries.map(row => decodeURIComponent(row.url));
 const pageTitles = new Set();
 const descriptions = new Set();
 const indexedLists = /^(archives|blog|topics|tags|categories)\//;
+const dailyColumn = `${config.category_dir}/AI日报/`;
+check(files.has(`${dailyColumn}index.html`), '缺少 AI 日报专栏首页');
 for (const file of html) {
   const base = new URL(file, origin);
   const source = read(file);
@@ -283,9 +285,14 @@ for (const file of html) {
     }
   }
   const canonical = [];
+  let dailySubscriptions = 0;
   const parser = new Parser({onopentag(name, attrs) {
     if (name === 'link' && attrs.rel === 'canonical') canonical.push(attrs.href);
     if (name === 'a' && attrs.href) {
+      if (attrs.href === '/daily.xml' && file.startsWith(`${config.category_dir}/`)) {
+        dailySubscriptions++;
+        check(Object.hasOwn(attrs, 'data-no-swup'), `${file}: 订阅链接应绕过 Swup`);
+      }
       try {
         const target = new URL(attrs.href, base);
         if (target.origin === origin) {
@@ -325,6 +332,10 @@ for (const file of html) {
     check((name === 'script' && href === analyticsPath) || localPage, `${file} → /${href}`);
   }});
   parser.end(source);
+  if (file.startsWith(`${config.category_dir}/`)) {
+    check(dailySubscriptions === Number(file.startsWith(dailyColumn)),
+      `${file}: 仅 AI 日报专栏各页应有一个直达订阅源的链接`);
+  }
   if (file.endsWith('index.html') && !/^(intro\/index\.html|page\/\d+\/index\.html|index\.html)$/.test(file)) {
     const expected = origin + '/' + file.slice(0, -'index.html'.length);
     check(canonical.length === 1 && decodeURIComponent(canonical[0]) === expected, `${file}: 规范网址缺失、重复或与实际路径不一致`);
