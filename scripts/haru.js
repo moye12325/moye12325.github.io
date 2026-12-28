@@ -88,6 +88,12 @@ hexo.extend.filter.register('before_generate', function () {
   for (const type of ['category', 'tag']) {
     extendView(this, `pages/${type}/${type}-detail`, [
       [`<div class="${type}-name">`, `<h1 class="${type}-name">`], ['</div>', `</h1>
+      <% if (page.category === 'AI日报') { %>
+        <aside class="haru-guide">
+          <a href="/daily.xml" data-no-swup><i class="fa-regular fa-rss" aria-hidden="true"></i> 订阅 AI 日报（RSS）</a>
+          <p>复制链接到 RSS 阅读器，只接收每日 AI 资讯，不含博客文章。</p>
+        </aside>
+      <% } %>
       <% if (page.tag && page.current === 1 && Object.hasOwn(haru().guides, page.tag)) { %>
         <%- partial('pages/haru/guide', {guide:haru().guides[page.tag]}) %>
       <% } %>`]
