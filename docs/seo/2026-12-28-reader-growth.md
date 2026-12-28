@@ -113,3 +113,32 @@
 
 - [正式站日报专栏](https://www.kanes.top/categories/AI日报/)共 8 页，直接请求各返回 200，各有一条跳过 Swup 的订阅链接；分类总页无此入口。Orca 浏览器桌面 1440 宽看首页、移动模拟 390 宽看[末页](https://www.kanes.top/categories/AI日报/page/8/)，均无横向溢出，点击后在同一页打开 `/daily.xml`，类型 `application/rss+xml`。
 - 用本地最小阅读器（Python 3.12.10、feedparser 6.0.14）保存两条订阅地址，首次抓取和重新读取订阅表后联网刷新均成功：日报与博客各 30 条、链接不重叠、两次顺序一致，最新项分别为 12 月 28 日及 9 月 23 日。sitemap 209 项，不含这 30 条日报。未使用第三方订阅账号，不推断订阅人数或跨日自动刷新。
+
+## G19
+
+2026-12-28，#84。**建议给 G02 的题目：Codex Provider Hub 切了模型，为什么还在发旧模型名？**
+
+最值得给读者看的发现是：**把映射表清空，不一定能恢复原名。** 在有固定模型名时，“空表”和“表里没写这个模型”在 v1.10.3 的行为不同。先看版本、固定值、表是否为空、请求名是否命中；如果根本没设固定值，这组实验不能解释你的问题。以下为写稿依据，非已发表的教程。
+
+### 模拟结果
+
+固定请求 `luna`、单值 `legacy-sol`，表中每格为模拟上游从请求体读到的 `model`。每次只收到一条请求，12 次响应都是 200，单看状态码看不出差别。
+
+| 唯一变量：映射表 | 父提交 `7f930b10` | 修复 `3b4b29cf` | [v1.10.2](https://github.com/AI-Routing-Research-Institute/codex-provider-hub/releases/tag/v1.10.2) `850463a6` | [v1.10.3](https://github.com/AI-Routing-Research-Institute/codex-provider-hub/releases/tag/v1.10.3) `2d30c321` |
+| --- | --- | --- | --- | --- |
+| 只有 `sol → upstream-sol`，没命中 | `legacy-sol` | `luna` | `legacy-sol` | `luna` |
+| 空表 | `legacy-sol` | `legacy-sol` | `legacy-sol` | `legacy-sol` |
+| `luna → upstream-luna`，命中 | `upstream-luna` | `upstream-luna` | `upstream-luna` | `upstream-luna` |
+
+### 如何复核
+
+1. 先查上游公开 Release，再用 `git ls-remote origin refs/tags/v1.10.2 refs/tags/v1.10.3` 核对发布源码。此次本地旧标签指向 `cded4f3`，与远程不一致，未改动标签；表格使用远程 SHA 重新跑出的结果。用 `git rev-parse <sha>:local_proxy/core.py` 比较文件：两个版本与 G16 的父提交、修复提交分别一致，不代表整棵树相同。
+2. 在各自临时目录用 `git archive` 取对应快照的运行模块，使用同一份[修复提交的测试](https://github.com/AI-Routing-Research-Institute/codex-provider-hub/blob/3b4b29cfb666c68929aa379607d42df91615cdcc/tests/test_proxy_core.py#L2964-L2997)。每轮只保留一组 `await run_case` 与紧随的断言，在断言前记录 `observed_models`，独立进程运行 `ProxyAppTests.test_unmapped_model_passes_through_when_mappings_exist`。不改被测逻辑。前两列与 G16 的条件推演一致；按修复后的断言判断，旧代码第一行两次预期失败，其余十次通过。
+3. Windows、Python 3.12.10，`-I -B`，临时用户目录；HTTPX 0.28.1 的 ASGITransport 向 `/v1/responses` 发请求，MockTransport 接收。禁用测试进程外网连接，允许 Windows 事件循环回环。四份 `requirements-status.txt` 相同，只给版本范围，非锁文件。核对实用版本满足范围：FastAPI 0.141.1、uvicorn 0.52.4、curl_cffi 0.16.3、tiktoken 0.14.0、pystray 0.19.5、Pillow 12.3.0、paramiko 5.0.0，另有 Starlette 1.6.0。
+4. 结论仅覆盖这四份源码、这些输入与该接口。未运行桌面安装包、未连接模型服务，不能确认最终由哪个模型生成内容，也不能外推到其他版本或工具。复现副本已按临时目录生命周期释放。
+
+### 读者为什么要点开
+
+- 搜索结果里用具体产品和症状，少用“项目开发记录”这类只有作者知道范围的题目。候选摘要：“配置了固定模型，又给部分模型起了别名？对照 v1.10.2 和 v1.10.3 的三组请求，看清什么时候会改名，什么时候原样发送。”正文先展示第一、二行反差，再给判断顺序，最后给代码证据。
+- 给已经关注项目的人，可从“为什么清空映射表反而保留了旧模型名？”切入。只选一篇、一个 URL；两种表达是选题备选，不另发相似文章。不要把项目问题扩大成所有 Codex 用户的故障。
+- 这是有一手材料的选题，不是已证明有搜索量的词。若作者认可，先请一名目标读者只看标题和摘要，说出他期待解决的问题；再看表格，判断自己的配置属于哪行。记预期落差，不收配置原文。正式发布另行确认。发布后按前述窗口记录页面与相关查询，区分未展示、展示未点击、点击后未解决；最后一项要靠反馈验证，不能用 CTR 代替。
