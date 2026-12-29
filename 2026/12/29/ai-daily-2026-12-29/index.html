@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="keywords" content="Moye, AI 应用, 摄影工具, Python, 深度学习, 量子计算, moye12325">
+    
+    <meta name="author" content="Moye">
+    
+    <script>
+  // Swup can enter the blog from a page without a banner.
+  function haruScene(mode) {
+    if (!mode) {
+      try { mode = localStorage.getItem('haru:scene'); } catch {}
+    }
+    if (!['morning', 'coast', 'dusk', 'night', 'theme'].includes(mode)) mode = 'auto';
+    const root = document.documentElement;
+    const dark = root.classList.contains('dark');
+    const hour = new Date().getHours();
+    let scene = mode;
+    if (mode === 'theme') scene = dark ? 'night' : 'coast';
+    if (mode === 'auto') {
+      scene = dark || hour >= 19 || hour < 5 ? 'night' : hour < 9 ? 'morning' : hour >= 16 ? 'dusk' : 'coast';
+    }
+    root.dataset.scene = scene;
+    return mode;
+  }
+</script>
+
+
+    <!-- Completely eliminate flash of wrong theme -->
+    <script>
+        (function() {
+            const THEME_KEY = "REDEFINE-THEME-STATUS";
+            const DARK = "dark", LIGHT = "light";
+            
+            // Get preferred theme
+            function getTheme() {
+                try {
+                    const saved = localStorage.getItem(THEME_KEY);
+                    if (saved) {
+                        const { isDark } = JSON.parse(saved);
+                        return isDark ? DARK : LIGHT;
+                    }
+                } catch (e) {}
+                
+                return matchMedia("(prefers-color-scheme: dark)").matches ? DARK : LIGHT;
+            }
+            
+            // Apply theme to document
+            function applyTheme(theme) {
+                const isDark = theme === DARK;
+                const root = document.documentElement;
+                
+                // Set data attribute for CSS variables
+                root.setAttribute("data-theme", theme);
+                
+                // Set classes for compatibility
+                root.classList.add(theme);
+                root.classList.remove(isDark ? LIGHT : DARK);
+                root.style.colorScheme = theme;
+            }
+            
+            // Initial application
+            const theme = getTheme();
+            applyTheme(theme);
+            
+            // Listen for system preference changes
+            matchMedia("(prefers-color-scheme: dark)").addEventListener("change", ({ matches }) => {
+                // Only update if using system preference (no localStorage entry)
+                if (!localStorage.getItem(THEME_KEY)) {
+                    applyTheme(matches ? DARK : LIGHT);
+                }
+            });
+            
+            // Set body classes once DOM is ready
+            if (document.readyState !== "loading") {
+                document.body.classList.add(theme + "-mode");
+            } else {
+                document.addEventListener("DOMContentLoaded", () => {
+                    document.body.classList.add(theme + "-mode");
+                    document.body.classList.remove((theme === DARK ? LIGHT : DARK) + "-mode");
+                });
+            }
+        })();
+    </script>
+    
+    <!-- Critical CSS to prevent flash -->
+    <style>
+        :root[data-theme="dark"] {
+            --background-color: #202124;
+            --background-color-transparent: rgba(32, 33, 36, 0.6);
+            --second-background-color: #2d2e32;
+            --third-background-color: #34353a;
+            --third-background-color-transparent: rgba(32, 33, 36, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #ffffff;
+            --second-text-color: #eeeeee;
+            --third-text-color: #bebec6;
+            --fourth-text-color: #999999;
+            --default-text-color: #bebec6;
+            --invert-text-color: #373D3F;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(255, 255, 255, 0.08);
+            --shadow-color-2: rgba(255, 255, 255, 0.05);
+        }
+        
+        :root[data-theme="light"] {
+            --background-color: #fff;
+            --background-color-transparent: rgba(255, 255, 255, 0.6);
+            --second-background-color: #f8f8f8;
+            --third-background-color: #f2f2f2;
+            --third-background-color-transparent: rgba(241, 241, 241, 0.6);
+            --primary-color: #0066CC;
+            --first-text-color: #16171a;
+            --second-text-color: #2f3037;
+            --third-text-color: #5e5e5e;
+            --fourth-text-color: #eeeeee;
+            --default-text-color: #373D3F;
+            --invert-text-color: #bebec6;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --selection-color: #0066CC;
+            --shadow-color-1: rgba(0, 0, 0, 0.08);
+            --shadow-color-2: rgba(0, 0, 0, 0.05);
+        }
+        
+        body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+        
+        /* Apply body classes as soon as DOM is ready */
+        :root[data-theme="dark"] body {
+            background-color: var(--background-color);
+            color: var(--default-text-color);
+        }
+    </style>
+    
+    <!-- preconnect -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    
+    <!--- Seo Part-->
+    
+    
+    <link rel="canonical" href="https://www.kanes.top/2026/12/29/ai-daily-2026-12-29/"/>
+    <meta name="robots" content="index,follow">
+    <meta name="googlebot" content="index,follow">
+    <meta name="revisit-after" content="1 days">
+    
+    
+    
+        
+        <meta name="description" content="AI 日报 2026-12-29：Linux man-pages 项目因资金短缺停止维护；Ansible Galaxy 被指遭入侵，需校验 12 月 7 日后下载的集合；OpenSSH 10.7：大量修复与经典密码学初步应对。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI 日报 · 2026-12-29">
+<meta property="og:url" content="https://www.kanes.top/2026/12/29/ai-daily-2026-12-29/">
+<meta property="og:site_name" content="Moye的日常">
+<meta property="og:description" content="AI 日报 2026-12-29：Linux man-pages 项目因资金短缺停止维护；Ansible Galaxy 被指遭入侵，需校验 12 月 7 日后下载的集合；OpenSSH 10.7：大量修复与经典密码学初步应对。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://www.kanes.top/images/haru/coast.webp">
+<meta property="article:published_time" content="2026-12-29T01:07:12.000Z">
+<meta property="article:modified_time" content="2026-12-29T01:07:12.000Z">
+<meta property="article:author" content="Moye">
+<meta property="article:tag" content="AI 日报">
+<meta property="article:tag" content="Horizon">
+<meta property="article:tag" content="周刊">
+<meta property="article:tag" content="自动生成">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.kanes.top/images/haru/coast.webp">
+    
+    
+    <!--- Icon Part-->
+    <link rel="icon" type="image/png" href="/images/haru/favicon.png" sizes="192x192">
+    <link rel="apple-touch-icon" sizes="180x180" href="/images/haru/favicon.png">
+    <meta name="theme-color" content="#3775bb">
+    <link rel="shortcut icon" href="/images/haru/favicon.png">
+    <!--- Page Info-->
+    
+    <title>
+        
+            AI 日报 · 2026-12-29 | Moye的日常
+        
+    </title>
+
+    
+
+    <!--- Inject Part-->
+    
+
+    
+<link rel="stylesheet" href="/css/style.css">
+
+
+    
+        
+<link rel="stylesheet" href="/css/build/tailwind.css">
+
+    
+
+    
+<link rel="stylesheet" href="/fonts/GeistMono/geist-mono.css">
+
+    
+<link rel="stylesheet" href="/fonts/Geist/geist.css">
+
+    <!--- Font Part-->
+    
+    
+    
+    
+    
+    
+
+    <script id="hexo-configurations">
+    window.config = {"hostname":"www.kanes.top","root":"/","language":"zh-CN"};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.85,"image_border_radius":"14px","image_alignment":"center","image_caption":false,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":[]},"code_block":{"copy":false,"style":"mac","highlight_theme":{"light":"github","dark":"vs2015"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":true,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":false,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#3775bb","secondary":null,"default_mode":"light"},"global":{"fonts":{"chinese":{"enable":false,"family":null,"url":null},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"290px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":false,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":null},"side_tools":{"gear_rotation":false,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/haru/coast.webp","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"static","image":{"light":"/images/haru/coast.webp","dark":"/images/haru/night.webp"},"title":null,"subtitle":{"text":[],"hitokoto":{"enable":false,"show_author":true,"api":"https://v1.hitokoto.cn/?c=a&c=d&c=i&c=k"},"typing_speed":100,"backing_speed":80,"starting_delay":500,"backing_delay":1500,"loop":true,"smart_backspace":true},"text_color":{"light":"#fff","dark":"#d1d1b6"},"text_style":{"title_size":"2.8rem","subtitle_size":"1.5rem","line_height":1.2},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":{"github":"https://github.com/moye12325","instagram":null,"zhihu":null,"twitter":null,"email":null,"music":"https://music.163.com/#/user/home?id=609685181","bilibili":"https://space.bilibili.com/180380237"},"qrs":{"weixin":null}}},"plugins":{"feed":{"enable":false},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":false,"version":"11.4.1","style":{"light":"neutral","dark":"dark"}}},"version":"2.8.5","navbar":{"auto_hide":false,"color":{"left":"#e7f6ff","right":"#fff0f6","transparency":35},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-house"},"博客":{"path":"/blog/","icon":"fa-book-open"},"探索":{"icon":"fa-folders","submenus":{"专题":"/series/","开发环境排错":"/guides/dev-environment/","日记":"/journal/","归档":"/archives/","分类":"/categories/","标签":"/tags/"}},"随笔":{"path":"/categories/随笔/","icon":"fa-pen-nib"},"AI日报":{"path":"/categories/AI日报/","icon":"fa-newspaper"},"项目":{"path":"/projects/","icon":"fa-folder"},"友链":{"path":"/links/","icon":"fa-link"},"关于":{"path":"/about/","icon":"fa-user"},"联系":{"path":"/contact/","icon":"fa-envelope"}},"search":{"enable":false,"preload":false}},"page_templates":{"friends_column":2,"tags_style":"blur"},"home":{"sidebar":{"enable":false,"position":"left","first_item":"menu","announcement":null,"show_on_mobile":true,"links":null},"article_date_format":"auto","excerpt_length":110,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footerStart":"2022/8/17 11:45:14"};
+    window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
+    window.data = {"masonry":false};
+  </script>
+    
+    <link rel="stylesheet" href="/css/haru-icons.css">
+<!-- hexo injector head_end start --><link rel="stylesheet" href="/css/haru.css">
+<link rel="alternate" type="application/rss+xml" title="博客文章" href="/rss.xml">
+<link rel="alternate" type="application/rss+xml" title="AI 日报" href="/daily.xml">
+<!-- hexo injector head_end end --><meta name="generator" content="Hexo 8.1.2"><script type="application/ld+json">[{"@context":"https://schema.org","@type":"WebSite","@id":"https://www.kanes.top/#/website","name":"Moye的日常","url":"https://www.kanes.top/","inLanguage":"zh-CN","sameAs":["https://github.com/moye12325"]},{"@context":"https://schema.org","@type":"WebPage","@id":"https://www.kanes.top/2026/12/29/ai-daily-2026-12-29/#webpage","name":"AI 日报 · 2026-12-29","url":"https://www.kanes.top/2026/12/29/ai-daily-2026-12-29/","description":"AI 日报 2026-12-29：Linux man-pages 项目因资金短缺停止维护；Ansible Galaxy 被指遭入侵，需校验 12 月 7 日后下载的集合；OpenSSH 10.7：大量修复与经典密码学初步应对。","inLanguage":"zh-CN","isPartOf":{"@id":"https://www.kanes.top/#/website"}},{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.kanes.top/2026/12/29/ai-daily-2026-12-29/#article","headline":"AI 日报 · 2026-12-29","description":"AI 日报 2026-12-29：Linux man-pages 项目因资金短缺停止维护；Ansible Galaxy 被指遭入侵，需校验 12 月 7 日后下载的集合；OpenSSH 10.7：大量修复与经典密码学初步应对。","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.kanes.top/2026/12/29/ai-daily-2026-12-29/"},"author":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"publisher":{"@type":"Person","@id":"https://www.kanes.top/#/author","name":"Moye","sameAs":["https://github.com/moye12325"]},"inLanguage":"zh-CN","datePublished":"2026-12-29T01:07:12.000Z","dateModified":"2026-12-29T01:07:12.000Z","image":"https://www.kanes.top/images/haru/coast.webp","keywords":"AI 日报, 自动生成, Horizon, 周刊","articleSection":"AI日报"},{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.kanes.top/"},{"@type":"ListItem","position":2,"name":"博客","item":"https://www.kanes.top/blog/"},{"@type":"ListItem","position":3,"name":"AI日报","item":"https://www.kanes.top/categories/AI日报/"},{"@type":"ListItem","position":4,"name":"AI 日报 · 2026-12-29","item":"https://www.kanes.top/2026/12/29/ai-daily-2026-12-29/"}]}]</script></head>
+
+
+
+<body>
+	<div class="progress-bar-container">
+	
+
+	
+	<span class="pjax-progress-bar"></span>
+	<!--        <span class="swup-progress-icon">-->
+	<!--            <i class="fa-solid fa-circle-notch fa-spin"></i>-->
+	<!--        </span>-->
+	
+</div>
+
+<main class="page-container" id="swup">
+
+	
+
+	<div class="main-content-container flex flex-col justify-between min-h-dvh">
+		<div class="main-content-header">
+			<header class="navbar-container haru-header">
+  <div class="navbar-content">
+    <a class="logo-title" href="/" data-no-swup><img src="/images/haru/sakura.svg" alt="" width="33" height="33">Moye的日常</a>
+    <nav class="haru-nav" aria-label="主导航">
+      
+        
+          <a href="/" data-no-swup>
+            <i class="fa-regular fa-house"></i>首页
+          </a>
+        
+      
+        
+          <a href="/blog/">
+            <i class="fa-regular fa-book-open"></i>博客
+          </a>
+        
+      
+        
+          <details>
+            <summary><i class="fa-regular fa-folders"></i>探索<i class="fa-solid fa-chevron-down"></i></summary>
+            <div>
+              <a href="/series/">专题</a>
+            
+              <a href="/guides/dev-environment/">开发环境排错</a>
+            
+              <a href="/journal/">日记</a>
+            
+              <a href="/archives/">归档</a>
+            
+              <a href="/categories/">分类</a>
+            
+              <a href="/tags/">标签</a>
+            </div>
+          </details>
+        
+      
+        
+          <a href="/categories/%E9%9A%8F%E7%AC%94/">
+            <i class="fa-regular fa-pen-nib"></i>随笔
+          </a>
+        
+      
+        
+          <a href="/categories/AI%E6%97%A5%E6%8A%A5/">
+            <i class="fa-regular fa-newspaper"></i>AI日报
+          </a>
+        
+      
+        
+          <a href="/projects/">
+            <i class="fa-regular fa-folder"></i>项目
+          </a>
+        
+      
+        
+          <a href="/links/">
+            <i class="fa-regular fa-link"></i>友链
+          </a>
+        
+      
+        
+          <a href="/about/">
+            <i class="fa-regular fa-user"></i>关于
+          </a>
+        
+      
+        
+          <a href="/contact/">
+            <i class="fa-regular fa-envelope"></i>联系
+          </a>
+        
+      
+    </nav>
+    <div class="haru-actions">
+      <button class="haru-search-trigger" aria-haspopup="dialog" aria-keyshortcuts="/" aria-label="搜索文章"><i class="fa-regular fa-magnifying-glass"></i></button>
+      <button class="haru-mode" aria-label="切换明暗模式"><i class="fa-regular fa-moon"></i><i class="fa-regular fa-sun"></i></button>
+      <button class="navbar-bar" aria-label="切换导航菜单" aria-controls="mobile-navigation" aria-expanded="false"><i class="fa-solid fa-bars"></i><i class="fa-solid fa-x"></i></button>
+    </div>
+  </div>
+  <nav class="navbar-drawer" id="mobile-navigation" aria-label="移动导航">
+    <div class="drawer-navbar-list">
+      
+        
+          <a class="drawer-navbar-item" href="/" data-no-swup><i class="fa-regular fa-house fa-fw"></i>首页</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/blog/"><i class="fa-regular fa-book-open fa-fw"></i>博客</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/series/"><i class="fa-regular fa-folders fa-fw"></i>专题</a>
+        
+          <a class="drawer-navbar-item" href="/guides/dev-environment/"><i class="fa-regular fa-folders fa-fw"></i>开发环境排错</a>
+        
+          <a class="drawer-navbar-item" href="/journal/"><i class="fa-regular fa-folders fa-fw"></i>日记</a>
+        
+          <a class="drawer-navbar-item" href="/archives/"><i class="fa-regular fa-folders fa-fw"></i>归档</a>
+        
+          <a class="drawer-navbar-item" href="/categories/"><i class="fa-regular fa-folders fa-fw"></i>分类</a>
+        
+          <a class="drawer-navbar-item" href="/tags/"><i class="fa-regular fa-folders fa-fw"></i>标签</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/categories/%E9%9A%8F%E7%AC%94/"><i class="fa-regular fa-pen-nib fa-fw"></i>随笔</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/categories/AI%E6%97%A5%E6%8A%A5/"><i class="fa-regular fa-newspaper fa-fw"></i>AI日报</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/projects/"><i class="fa-regular fa-folder fa-fw"></i>项目</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/links/"><i class="fa-regular fa-link fa-fw"></i>友链</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/about/"><i class="fa-regular fa-user fa-fw"></i>关于</a>
+        
+      
+        
+          <a class="drawer-navbar-item" href="/contact/"><i class="fa-regular fa-envelope fa-fw"></i>联系</a>
+        
+      
+    </div>
+  </nav>
+  <div class="window-mask"></div>
+</header>
+
+		</div>
+
+		<div class="main-content-body transition-fade-up">
+			
+
+			<div class="main-content">
+				<div class="post-page-container flex relative justify-between box-border w-full h-full">
+	<div class="article-content-container">
+
+		<div class="article-title relative w-full">
+			
+			<div class="w-full flex items-center pt-6 justify-start">
+				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">AI 日报 · 2026-12-29</h1>
+			</div>
+			
+		</div>
+
+		
+		<div class="article-header flex flex-row gap-2 items-center px-2 sm:px-6 md:px-8">
+			<div class="avatar w-[46px] h-[46px] flex-shrink-0 rounded-medium border border-border-color p-[1px]">
+				<img src="/images/haru/avatar.webp">
+			</div>
+			<div class="info flex flex-col justify-between">
+				<div class="author flex items-center">
+					<span class="name text-default-text-color text-lg font-semibold">Moye</span>
+					
+					<span class="author-label ml-1.5 text-xs px-2 py-0.5 rounded-small text-third-text-color border border-shadow-color-1">Lv6</span>
+					
+				</div>
+				<div class="meta-info">
+					<div class="article-meta-info">
+    <span class="article-date article-meta-item">
+        <i class="fa-regular fa-pen-fancy"></i>&nbsp;
+        <span class="desktop">2026-12-29 09:07:12</span>
+        <span class="mobile">2026-12-29 09:07:12</span>
+        <span class="hover-info">创建</span>
+    </span>
+    
+
+    
+        <span class="article-categories article-meta-item">
+            <i class="fa-regular fa-folders"></i>&nbsp;
+            <ul>
+                
+                
+                    
+                        
+                        <li>
+                            <a href="/categories/AI%E6%97%A5%E6%8A%A5/">AI日报</a>&nbsp;
+                        </li>
+                    
+                    
+                
+            </ul>
+        </span>
+    
+    
+        <span class="article-tags article-meta-item">
+            <i class="fa-regular fa-tags"></i>&nbsp;
+            <ul>
+                
+                    <li>
+                        <span>AI 日报</span>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <span>自动生成</span>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <span>Horizon</span>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <span>周刊</span>&nbsp;
+                    </li>
+                
+            </ul>
+        </span>
+    
+
+    
+    
+    
+    
+        <span class="article-pv article-meta-item">
+            <i class="fa-regular fa-eye"></i>&nbsp;<span id="busuanzi_value_page_pv"></span>
+        </span>
+    
+</div>
+
+				</div>
+			</div>
+		</div>
+		
+
+		
+
+
+		
+<div class="haru-reader">
+  <button type="button" data-read="focus" aria-pressed="false">专注阅读</button>
+  <button type="button" data-read="smaller" aria-label="缩小字号">A−</button>
+  <button type="button" data-read="larger" aria-label="放大字号">A+</button>
+  <button type="button" data-read="width" aria-pressed="false">收窄正文</button>
+  <button type="button" data-read="toc" hidden>目录</button>
+</div>
+<div class="haru-resume" hidden>
+  <button type="button" data-read="resume"></button>
+  <button type="button" data-read="dismiss">从头读</button>
+</div>
+
+
+
+		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
+			<blockquote>
+<p>从 23 条内容中筛选出 6 条重要资讯。</p>
+</blockquote>
+<hr>
+<p><strong>科技新闻</strong></p>
+<ol>
+<li><a href="#item-tech-news-1">Linux man-pages 项目因资金短缺停止维护</a> ⭐️ 8.0&#x2F;10</li>
+<li><a href="#item-tech-news-2">Ansible Galaxy 被指遭入侵，需校验 12 月 7 日后下载的集合</a> ⭐️ 8.0&#x2F;10</li>
+<li><a href="#item-tech-news-3">OpenSSH 10.7：大量修复与经典密码学初步应对</a> ⭐️ 8.0&#x2F;10</li>
+<li><a href="#item-tech-news-4">39C3 演讲记录 Starlink 用户终端安全研究</a> ⭐️ 8.0&#x2F;10</li>
+<li><a href="#item-tech-news-5">Claude Desktop 加密二进制引发信任争议，恶意载荷未获证实</a> ⭐️ 7.0&#x2F;10</li>
+</ol>
+<p><strong>中文周刊</strong></p>
+<ol>
+<li><a href="#item-weekly-1">不死鸟《每日分享》2026 年 12 月页：正文截断，AI 相关内容无法确认</a> ⭐️ 4.0&#x2F;10</li>
+</ol>
+<hr>
+<h2 id="科技新闻"><a href="#科技新闻" class="headerlink" title="科技新闻"></a>科技新闻</h2><div id="item-tech-news-1"></div>
+
+<h3 id="Linux-man-pages-项目因资金短缺停止维护-⭐️-8-0-10"><a href="#Linux-man-pages-项目因资金短缺停止维护-⭐️-8-0-10" class="headerlink" title="Linux man-pages 项目因资金短缺停止维护 ⭐️ 8.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://lwn.net/ml/all/ay2sbs7hA4yy04_x@devuan/" >Linux man-pages 项目因资金短缺停止维护<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 8.0&#x2F;10</h3><p>Linux man-pages 项目据报因资金短缺而停止维护，该项目为开发者提供 Linux 系统与接口的参考手册页。现有手册页仍可查阅，但停止维护意味着今后不会再有人负责持续更新、纠错和审阅。由于所给材料未包含公告全文，停止维护的具体安排以及是否有人接手尚不明确。</p>
+<p>hackernews · LawnGnome · 12月28日 20:16 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=51093501" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景」</strong> Linux man-pages 项目维护的是随内核和 libc 更新的系统调用、库函数与配置文件等手册页，是开发者查阅接口语义的常用权威来源。这类文档长期依赖志愿维护者与社区资助，编写与审校工作持续消耗人力，而本次公告将维护中止直接归因于资金不足。</p>
+<p><strong>「影响」</strong> 如果无人接手，依赖手册页核对系统调用和库接口行为的开发者将面临文档与上游实现脱节的风险；发行版或上游项目可能需要自行补充并维护相关页面。</p>
+<p><strong>「社区讨论」</strong> 讨论中，有评论者称技术写作岗位受 AI 冲击最严重，身边多位同行被裁并难以求职。也有开发者分享使用 Claude 做大型文档项目的经历，称输出混杂有用信息、过度解释甚至把缺陷写成功能，需要比实现功能更多的人工指导，因此不应让模型直接撰写面向人的权威说明。</p>
+<p><strong>标签</strong>: <code>#linux</code>, <code>#open-source</code>, <code>#documentation</code>, <code>#software-maintenance</code>, <code>#funding</code></p>
+<hr>
+<div id="item-tech-news-2"></div>
+
+<h3 id="Ansible-Galaxy-被指遭入侵，需校验-12-月-7-日后下载的集合-⭐️-8-0-10"><a href="#Ansible-Galaxy-被指遭入侵，需校验-12-月-7-日后下载的集合-⭐️-8-0-10" class="headerlink" title="Ansible Galaxy 被指遭入侵，需校验 12 月 7 日后下载的集合 ⭐️ 8.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://lava.security/blog/ansible-galaxy-compromise" >Ansible Galaxy 被指遭入侵，需校验 12 月 7 日后下载的集合<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 8.0&#x2F;10</h3><p>一篇安全博客报告称，Ansible 官方 Galaxy 仓库发生入侵事件，并警告自 12 月 7 日攻击发生以来直接或经由镜像、缓存下载过集合（collection）的组织校验其完整性。现有信息未说明攻击方式、受影响的集合范围或具体校验方法，事件性质仍为已报告的入侵。由于这些副本来自官方仓库或其镜像、缓存，相关用户不能仅凭来源渠道判断下载内容未被篡改。</p>
+<p>hackernews · geerlingguy · 12月28日 17:00 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=51090466" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景」</strong> Ansible Galaxy 是 Ansible 官方的集合（collection）与角色（role）分发仓库，运维团队通常用 ansible-galaxy 直接从其中拉取自动化内容。据社区讨论中引用的事故说明，此次攻击发生在 12 月 7 日，通告建议自该日起直接或经由镜像与缓存下载过集合的组织核验其完整性。</p>
+<p><strong>「影响」</strong> 直接或通过镜像、缓存从 Ansible Galaxy 获取 collection 的组织，需要清点并校验自 12 月 7 日以来下载的制品；有评论者整理了在 Ansible 论坛查询本机已安装 collection 和 role 的版本、路径、来源与日期的指引，可作为排查清单的起点。</p>
+<p><strong>「社区讨论」</strong> 讨论中，用户 andreashaerter 表示其此前关于如何查看本机已安装集合与角色的说明已失效，并在 Ansible 论坛重新发布包含版本、路径、来源和安装日期的检查方法，反映出版本溯源的实际需求。另有评论认为包管理器仓库目前风险最高，也有用户表示将把对外提供的自托管服务收拢到 VPN 之后以缩小暴露面；这些属于社区观点，而非已证实的攻击细节。</p>
+<p><strong>标签</strong>: <code>#supply-chain security</code>, <code>#Ansible Galaxy</code>, <code>#open-source security</code>, <code>#infrastructure automation</code>, <code>#vulnerability disclosure</code></p>
+<hr>
+<div id="item-tech-news-3"></div>
+
+<h3 id="OpenSSH-10-7：大量修复与经典密码学初步应对-⭐️-8-0-10"><a href="#OpenSSH-10-7：大量修复与经典密码学初步应对-⭐️-8-0-10" class="headerlink" title="OpenSSH 10.7：大量修复与经典密码学初步应对 ⭐️ 8.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://www.openssh.org/releasenotes.html" >OpenSSH 10.7：大量修复与经典密码学初步应对<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 8.0&#x2F;10</h3><p>OpenSSH 10.7 发布。讨论中引用的发布说明称，这一版本包含数量空前的缺陷修复，其中部分具有安全影响；在 10.6 与 10.7 之间的约 2.5 个月里，提交的改动比整个 2025 年还多。发布说明还将其定位为 OpenSSH 对经典密码学不确定性上升的初步回应，特别提到有限域密码学和 256 位素数域上的椭圆曲线密码学。有评论者称，OpenSSH 将不再在这一协议层使用压缩。</p>
+<p>hackernews · hellcow · 12月28日 13:41 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=51087429" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景：OpenSSH 的此前布局」</strong> 2026 年 12 月 3 日的日报曾报道，OpenSSH 已在其后量子密码页面中介绍新兴的后量子 SSH 密钥支持，以及由此带来的互操作性和版本兼容性问题。此次 10.7 的发布说明则把经典密码学（尤其是有限域密码学与 256 位素数域椭圆曲线密码学）的不确定性列为正式议题，可视为这一前期准备之后的进一步动作。</p>
+<p><strong>「部署影响」</strong> 对部署者而言，升级不能只更新一端：评论者指出这项变更需要通信两端都升级，并预计安全补丁传播到部分发行版可能需要数月。</p>
+<p><strong>「社区讨论」</strong> 一名评论者认为，把压缩移出这一层符合关注点分离，并减少了密码学上的隐患；另一人则询问，转向 ECDSA 后是否需要重新担心随机数或 nonce 重用，以及虚拟机 virtio-rng 等运维注意事项。还有人提到 Ubuntu 24.04 LTS 的后量子密码学预览 PPA，以及当时版本为 10.6p2 的 openssh-pq 包。</p>
+<details><summary>参考链接</summary>
+<ul>
+<li><a class="link"   target="_blank" rel="noopener" href="https://www.openssh.org/pq.html" >2026-12-03 — OpenSSH Post-Quantum Cryptography<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></li>
+
+</ul>
+</details>
+
+<p><strong>标签</strong>: <code>#OpenSSH</code>, <code>#cryptography</code>, <code>#post-quantum cryptography</code>, <code>#security</code>, <code>#open source</code></p>
+<hr>
+<div id="item-tech-news-4"></div>
+
+<h3 id="39C3-演讲记录-Starlink-用户终端安全研究-⭐️-8-0-10"><a href="#39C3-演讲记录-Starlink-用户终端安全研究-⭐️-8-0-10" class="headerlink" title="39C3 演讲记录 Starlink 用户终端安全研究 ⭐️ 8.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/" >39C3 演讲记录 Starlink 用户终端安全研究<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 8.0&#x2F;10</h3><p>39C3 大会的一场演讲记录了针对 Starlink 用户终端的安全研究，并披露了一份漏洞报告。大会条目和分析摘要称，SpaceX 据报在报告当天完成修复，并利用研究结果加固了更广泛的技术栈；现有公开材料主要是演讲录像链接，未提供完整技术细节。</p>
+<p>hackernews · ersinesen · 12月28日 13:07 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=51086990" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「背景」</strong> Starlink 用户终端是 SpaceX 面向消费者的卫星宽带接入设备，运行由厂商控制的嵌入式固件，部署在用户侧，负责卫星链路与本地网络之间的接入。39C3（第 39 届 Chaos Communication Congress）的这场议程以“A SpaceX Odyssey”为题，公开记录了对该终端开展安全研究与漏洞报告的过程。</p>
+<p><strong>「影响」</strong> 根据社区评论转述的演讲内容，Starlink 用户终端中可被利用的 TFTP 守护进程在报告当天即获修复，随后 SpaceX 又与研究者合作以 PAC、MDWE 和 seccomp 加固终端栈。对终端用户而言，实际暴露风险取决于设备是否已接收该修复，而现有讨论未说明受影响的固件版本或用户如何确认更新状态。</p>
+<p><strong>「社区讨论」</strong> 有评论者称赞 SpaceX 的响应速度，称其当天修补、支付 10 万美元并邀请两名学生前往雷德蒙德，以 PAC、MDWE 和 seccomp 加固其余系统，并将其与通常拖延数月才回复的 IoT 和路由器厂商对比；另有评论指出，视频约 34:30 处提到的具体问题是 TFTP 守护进程。也有评论质疑为何只向 SpaceX 报告而未告知乌克兰方面。这些均为社区意见，尚未由条目中的独立材料证实。</p>
+<p><strong>标签</strong>: <code>#Starlink</code>, <code>#embedded security</code>, <code>#firmware hacking</code>, <code>#vulnerability disclosure</code>, <code>#satellite internet</code></p>
+<hr>
+<div id="item-tech-news-5"></div>
+
+<h3 id="Claude-Desktop-加密二进制引发信任争议，恶意载荷未获证实-⭐️-7-0-10"><a href="#Claude-Desktop-加密二进制引发信任争议，恶意载荷未获证实-⭐️-7-0-10" class="headerlink" title="Claude Desktop 加密二进制引发信任争议，恶意载荷未获证实 ⭐️ 7.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://twitter.com/addyosmani/status/2137276318526148657" >Claude Desktop 加密二进制引发信任争议，恶意载荷未获证实<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 7.0&#x2F;10</h3><p>针对一则称 Anthropic 工程师确认在 Claude Desktop 植入木马的帖子，现有讨论只提供了社区对加密组件的分析，未给出可验证的恶意载荷或 Anthropic 的确认。评论者称，Claude Desktop 分发了资源文件 resources&#x2F;umber-finch.bin（约 255 KB），本地不含解密密钥；当服务端启用相应机制时，会通过 &#x2F;device_check_token 下发密钥，并接收另一份加密报告。该机制即便不涉及恶意数据，也会让本地检查和网络抓包都难以判断客户端实际发送了什么，因此相关指控目前仍属未经独立证实的争议。</p>
+<p>hackernews · stefan_ · 12月28日 02:32 · <a class="link"   target="_blank" rel="noopener" href="https://news.ycombinator.com/item?id=51080837" >社区讨论<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p><strong>「事件背景」</strong> 据讨论区提供的背景，争议指向 Claude Desktop 安装包中的 <code>resources/umber-finch.bin</code>（约 255 KB）：该文件内容为密文，本地不携带解密密钥。按评论者的说法，Anthropic 可在服务端开启开关后，经 <code>/device_check_token</code> 下发密钥，并将随后产生的加密报告回传，使抓包也难以辨认上报内容；这些细节来自社区讨论，尚待独立核实。</p>
+<p><strong>「潜在影响」</strong> 对处理高敏感数据或需要审计客户端行为的用户和组织，这一设计意味着仅凭本地代码检查和常规网络流量分析难以确认 Claude Desktop 的上报内容；在 Anthropic 作出解释或提供独立审计前，相关信任风险无法被排除。</p>
+<p><strong>「社区讨论」</strong> 评论者 tekacs 还原了上述加密二进制与密钥下发流程，认为无论回传数据是否恶意，这种设计本身已值得警惕；AlexErrant 批评以“好人”立场为不可检查代码辩护，Humans 则把风险扩展到连接第三方推理服务的各类编码代理，称其拥有本机 shell 权限。nperez 表示，对有高价值数据需要保护的用户，这种做法不可接受。</p>
+<p><strong>标签</strong>: <code>#security</code>, <code>#privacy</code>, <code>#AI tooling</code>, <code>#Claude Desktop</code>, <code>#supply chain trust</code></p>
+<hr>
+<h2 id="中文周刊"><a href="#中文周刊" class="headerlink" title="中文周刊"></a>中文周刊</h2><div id="item-weekly-1"></div>
+
+<h3 id="不死鸟《每日分享》2026-年-12-月页：正文截断，AI-相关内容无法确认-⭐️-4-0-10"><a href="#不死鸟《每日分享》2026-年-12-月页：正文截断，AI-相关内容无法确认-⭐️-4-0-10" class="headerlink" title="不死鸟《每日分享》2026 年 12 月页：正文截断，AI 相关内容无法确认 ⭐️ 4.0&#x2F;10"></a><a class="link"   target="_blank" rel="noopener" href="https://iui.su/216/" >不死鸟《每日分享》2026 年 12 月页：正文截断，AI 相关内容无法确认<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> ⭐️ 4.0&#x2F;10</h3><p>这是不死鸟「每日分享」栏目 2026 年 12 月的月度页面，定位是资源合集与开发者自荐投稿入口。目前抓取到的正文严重截断，只能看到 12 月 29 日一条片段：开发者自荐的中式恐怖跑酷游戏「别夹我」，含 6 个场景、30 个关卡、6 个 BOSS。就可见内容而言，本期没有可辨识的 AI、Skill、MCP 或 Python 相关内容，页面其余条目无法查看，整体亮点与规模也判断不了，建议直接点开原页确认。</p>
+<p>rss · 不死鸟月刊分享 · 12月28日 17:50</p>
+<p><strong>标签</strong>: <code>#每日分享</code>, <code>#资源合集</code>, <code>#开发者自荐</code>, <code>#独立游戏</code>, <code>#中式恐怖</code></p>
+<hr>
+<p><em>本文由 <a class="link"   target="_blank" rel="noopener" href="https://github.com/Thysrael/Horizon" >Horizon<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a> 自动采集公开信息源生成，摘要与点评为机器产出，链接均指向原文。</em></p>
+<!-- flag of hidden posts -->
+		</div>
+
+		
+		<div class="post-copyright-info w-full my-8 px-2 sm:px-6 md:px-8">
+			<div class="article-copyright-info-container">
+    <ul>
+        <li><strong>标题:</strong> AI 日报 · 2026-12-29</li>
+        <li><strong>作者:</strong> Moye</li>
+        <li><strong>创建于
+                :</strong> 2026-12-29 09:07:12</li>
+        
+            <li>
+                <strong>更新于
+                    :</strong> 2026-12-29 09:07:12
+            </li>
+        
+        <li>
+            <strong>链接:</strong> https://www.kanes.top/2026/12/29/ai-daily-2026-12-29/
+        </li>
+        <li>
+            <strong>
+                版权声明:
+            </strong>
+            
+
+            
+                本文章采用 <a class="license" target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by-nc-sa/4.0">CC BY-NC-SA 4.0</a> 进行许可。
+            
+        </li>
+    </ul>
+</div>
+
+		</div>
+		
+
+		
+		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
+			
+			<li class="tag-item mx-0.5">
+				<span>#AI 日报</span>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<span>#自动生成</span>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<span>#Horizon</span>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<span>#周刊</span>&nbsp;
+			</li>
+			
+		</ul>
+		
+
+		
+
+
+
+
+		
+
+
+		
+		<div class="comment-container px-2 sm:px-6 md:px-8 pb-8">
+			<div class="comments-container mt-10 w-full ">
+    <div id="comment-anchor" class="w-full h-2.5"></div>
+    <div class="comment-area-title w-full my-1.5 md:my-2.5 text-xl md:text-3xl font-bold">
+        评论
+    </div>
+    
+
+        
+            
+    <div id="giscus-container"></div>
+    <script data-swup-reload-script defer>
+        async function loadGiscus() {
+            const giscusConfig = {
+                'src': 'https://giscus.app/client.js',
+                'data-repo': 'moye12325/moye12325.github.io',
+                'data-repo-id': 'R_kgDOQMk3jQ',
+                'data-category': 'General',
+                'data-category-id': 'DIC_kwDOQMk3jc4DCzwZ',
+                'data-mapping': 'pathname',
+                'data-strict': '0',
+                'data-reactions-enabled': '1',
+                'data-emit-metadata': '1',
+                'data-theme': 'preferred_color_scheme',
+                'data-lang': 'zh-CN',
+                'data-input-position': 'bottom',
+                'data-loading': 'lazy',
+                'crossorigin': 'anonymous',
+                'async': true
+            }
+            const giscusScript = document.createElement('script');
+            for (const key in giscusConfig) {
+                giscusScript.setAttribute(key, giscusConfig[key]);
+            }
+            document.getElementById('giscus-container').appendChild(giscusScript);
+        }
+        if ('true') {
+            let loadGiscusTimeout = setTimeout(() => {
+                loadGiscus();
+                clearTimeout(loadGiscusTimeout);
+            }, 1000);
+        } else {
+            document.addEventListener('DOMContentLoaded', loadGiscus);
+        }
+    </script>
+
+
+        
+        
+    
+</div>
+
+		</div>
+		
+	</div>
+
+	
+	<div class="toc-content-container">
+		<div class="post-toc-wrap">
+	<div class="post-toc">
+		<div class="toc-title">目录</div>
+		<div class="page-title">AI 日报 · 2026-12-29</div>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%A7%91%E6%8A%80%E6%96%B0%E9%97%BB"><span class="nav-number">1.</span> <span class="nav-text">科技新闻</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#Linux-man-pages-%E9%A1%B9%E7%9B%AE%E5%9B%A0%E8%B5%84%E9%87%91%E7%9F%AD%E7%BC%BA%E5%81%9C%E6%AD%A2%E7%BB%B4%E6%8A%A4-%E2%AD%90%EF%B8%8F-8-0-10"><span class="nav-number">1.1.</span> <span class="nav-text">Linux man-pages 项目因资金短缺停止维护 ⭐️ 8.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Ansible-Galaxy-%E8%A2%AB%E6%8C%87%E9%81%AD%E5%85%A5%E4%BE%B5%EF%BC%8C%E9%9C%80%E6%A0%A1%E9%AA%8C-12-%E6%9C%88-7-%E6%97%A5%E5%90%8E%E4%B8%8B%E8%BD%BD%E7%9A%84%E9%9B%86%E5%90%88-%E2%AD%90%EF%B8%8F-8-0-10"><span class="nav-number">1.2.</span> <span class="nav-text">Ansible Galaxy 被指遭入侵，需校验 12 月 7 日后下载的集合 ⭐️ 8.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#OpenSSH-10-7%EF%BC%9A%E5%A4%A7%E9%87%8F%E4%BF%AE%E5%A4%8D%E4%B8%8E%E7%BB%8F%E5%85%B8%E5%AF%86%E7%A0%81%E5%AD%A6%E5%88%9D%E6%AD%A5%E5%BA%94%E5%AF%B9-%E2%AD%90%EF%B8%8F-8-0-10"><span class="nav-number">1.3.</span> <span class="nav-text">OpenSSH 10.7：大量修复与经典密码学初步应对 ⭐️ 8.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#39C3-%E6%BC%94%E8%AE%B2%E8%AE%B0%E5%BD%95-Starlink-%E7%94%A8%E6%88%B7%E7%BB%88%E7%AB%AF%E5%AE%89%E5%85%A8%E7%A0%94%E7%A9%B6-%E2%AD%90%EF%B8%8F-8-0-10"><span class="nav-number">1.4.</span> <span class="nav-text">39C3 演讲记录 Starlink 用户终端安全研究 ⭐️ 8.0&#x2F;10</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Claude-Desktop-%E5%8A%A0%E5%AF%86%E4%BA%8C%E8%BF%9B%E5%88%B6%E5%BC%95%E5%8F%91%E4%BF%A1%E4%BB%BB%E4%BA%89%E8%AE%AE%EF%BC%8C%E6%81%B6%E6%84%8F%E8%BD%BD%E8%8D%B7%E6%9C%AA%E8%8E%B7%E8%AF%81%E5%AE%9E-%E2%AD%90%EF%B8%8F-7-0-10"><span class="nav-number">1.5.</span> <span class="nav-text">Claude Desktop 加密二进制引发信任争议，恶意载荷未获证实 ⭐️ 7.0&#x2F;10</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%AD%E6%96%87%E5%91%A8%E5%88%8A"><span class="nav-number">2.</span> <span class="nav-text">中文周刊</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%8D%E6%AD%BB%E9%B8%9F%E3%80%8A%E6%AF%8F%E6%97%A5%E5%88%86%E4%BA%AB%E3%80%8B2026-%E5%B9%B4-12-%E6%9C%88%E9%A1%B5%EF%BC%9A%E6%AD%A3%E6%96%87%E6%88%AA%E6%96%AD%EF%BC%8CAI-%E7%9B%B8%E5%85%B3%E5%86%85%E5%AE%B9%E6%97%A0%E6%B3%95%E7%A1%AE%E8%AE%A4-%E2%AD%90%EF%B8%8F-4-0-10"><span class="nav-number">2.1.</span> <span class="nav-text">不死鸟《每日分享》2026 年 12 月页：正文截断，AI 相关内容无法确认 ⭐️ 4.0&#x2F;10</span></a></li></ol></li></ol>
+
+	</div>
+</div>
+	</div>
+	
+</div>
+			</div>
+
+			
+		</div>
+
+		<div class="main-content-footer">
+			<footer class="footer mt-5 py-5 h-auto text-base text-third-text-color relative border-t-2 border-t-border-color">
+    <div class="info-container py-3 text-center">
+        
+        <div class="text-center">
+            &copy;
+            
+              <span>2022</span>
+              -
+            
+            2026&nbsp;&nbsp;<img src="/images/haru/sakura.svg" alt="" width="18" height="18" style="display:inline">&nbsp;&nbsp;<a href="/" data-no-swup>Moye</a>
+            
+                
+                <p class="post-count space-x-0.5">
+                    <span>
+                        共撰写了 197 篇文章
+                    </span>
+                    
+                </p>
+            
+        </div>
+        
+            <script async data-swup-reload-script src="https://cn.vercount.one/js"></script>
+            <div class="relative text-center lg:absolute lg:right-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-right">
+                
+                    <span id="busuanzi_container_site_uv" class="lg:!block">
+                        <span class="text-sm">访问人数</span>
+                        <span id="busuanzi_value_site_uv"></span>
+                    </span>
+                
+                
+                    <span id="busuanzi_container_site_pv" class="lg:!block">
+                        <span class="text-sm">总访问量</span>
+                        <span id="busuanzi_value_site_pv"></span>
+                    </span>
+                
+            </div>
+        
+        <div class="relative text-center lg:absolute lg:left-[20px] lg:top-1/2 lg:-translate-y-1/2 lg:text-left">
+            <span class="lg:block text-sm">由 <?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg class="relative top-[2px] inline-block align-baseline" version="1.1" id="圖層_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" width="1rem" height="1rem" viewBox="0 0 512 512" enable-background="new 0 0 512 512" xml:space="preserve"><path fill="#0E83CD" d="M256.4,25.8l-200,115.5L56,371.5l199.6,114.7l200-115.5l0.4-230.2L256.4,25.8z M349,354.6l-18.4,10.7l-18.6-11V275H200v79.6l-18.4,10.7l-18.6-11v-197l18.5-10.6l18.5,10.8V237h112v-79.6l18.5-10.6l18.5,10.8V354.6z"/></svg><a target="_blank" class="text-base" href="https://hexo.io">Hexo</a> 驱动</span>
+            <span class="text-sm lg:block">主题&nbsp;<a class="text-base" target="_blank" href="https://github.com/EvanNotFound/hexo-theme-redefine">Redefine v2.8.5</a></span>
+        </div>
+        
+            <div class="icp-info my-1"><a target="_blank" rel="nofollow" href="
+                
+                    https://beian.miit.gov.cn/
+                
+                ">浙ICP备2024104483号-1</a></div>
+        
+        
+        
+        
+        
+    </div>  
+</footer>
+		</div>
+	</div>
+
+	
+	<div class="post-tools">
+		<div class="post-tools-container">
+	<ul class="article-tools-list">
+		<!-- TOC aside toggle -->
+		
+		<li class="right-bottom-tools page-aside-toggle">
+			<i class="fa-regular fa-outdent"></i>
+		</li>
+		
+
+		<!-- go comment -->
+		
+		<li class="go-comment">
+			<i class="fa-regular fa-comments"></i>
+		</li>
+		
+	</ul>
+</div>
+	</div>
+	
+
+	<div class="right-side-tools-container">
+		<div class="side-tools-container">
+	<ul class="hidden-tools-list">
+		<li class="right-bottom-tools tool-font-adjust-plus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-plus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-font-adjust-minus flex justify-center items-center">
+			<i class="fa-regular fa-magnifying-glass-minus"></i>
+		</li>
+
+		<li class="right-bottom-tools tool-dark-light-toggle flex justify-center items-center">
+			<i class="fa-regular fa-moon"></i>
+		</li>
+
+		<!-- rss -->
+		
+
+		
+
+		<li class="right-bottom-tools tool-scroll-to-bottom flex justify-center items-center">
+			<i class="fa-regular fa-arrow-down"></i>
+		</li>
+	</ul>
+
+	<ul class="visible-tools-list">
+		<li class="right-bottom-tools toggle-tools-list flex justify-center items-center">
+			<i class="fa-regular fa-cog "></i>
+		</li>
+		
+		<li class="right-bottom-tools tool-scroll-to-top flex justify-center items-center">
+			<i class="arrow-up fas fa-arrow-up"></i>
+			<span class="percent"></span>
+		</li>
+		
+		
+	</ul>
+</div>
+	</div>
+
+	<div class="image-viewer-container">
+	<img src="">
+</div>
+
+	
+
+</main>
+
+
+
+<script src="/js/build/libs/Swup.min.js"></script>
+
+<script src="/js/build/libs/SwupSlideTheme.min.js"></script>
+
+<script src="/js/build/libs/SwupScriptsPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupProgressPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupScrollPlugin.min.js"></script>
+
+<script src="/js/build/libs/SwupPreloadPlugin.min.js"></script>
+
+<script>
+    const swup = new Swup({
+        plugins: [
+            new SwupScriptsPlugin({
+                optin: true,
+            }),
+            new SwupProgressPlugin(),
+            new SwupScrollPlugin({
+                offset: 80,
+            }),
+            new SwupSlideTheme({
+                mainElement: ".main-content-body",
+            }),
+            new SwupPreloadPlugin(),
+        ],
+        containers: ["#swup"],
+    });
+</script>
+
+
+
+
+	
+<script src="/js/build/tools/imageViewer.js" type="module"></script>
+
+<script src="/js/build/utils.js" type="module"></script>
+
+<script src="/js/build/main.js" type="module"></script>
+
+<script src="/js/build/layouts/navbarShrink.js" type="module"></script>
+
+<script src="/js/build/tools/scrollTopBottom.js" type="module"></script>
+
+<script src="/js/build/tools/lightDarkSwitch.js" type="module"></script>
+
+<script src="/js/build/layouts/categoryList.js" type="module"></script>
+
+
+
+
+
+
+
+    
+<script src="/js/build/layouts/lazyload.js" type="module"></script>
+
+
+
+
+
+
+  
+<script src="/js/build/libs/Typed.min.js"></script>
+
+  
+<script src="/js/build/plugins/typed.js" type="module"></script>
+
+
+
+
+
+
+
+
+    
+<script src="/js/build/libs/anime.min.js"></script>
+
+
+
+
+
+    
+<script src="/js/build/tools/tocToggle.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/layouts/toc.js" type="module" data-swup-reload-script=""></script>
+
+<script src="/js/build/plugins/tabs.js" type="module" data-swup-reload-script=""></script>
+
+
+
+
+
+
+
+
+
+	
+<script src="/js/haru.js" defer></script>
+</body>
+
+</html>
