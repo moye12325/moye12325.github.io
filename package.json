@@ -41,7 +41,7 @@
     "htmlparser2": "^10.0.0",
     "lucide-static": "^0.468.0",
     "saxes": "^6.0.0",
-    "slugify": "^1.6.6"
+    "slugify": "^1.6.9"
   },
   "overrides": {
     "strip-ansi": "^6.0.1"
