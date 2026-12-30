@@ -20,7 +20,7 @@
   },
   "dependencies": {
     "@fontsource/noto-sans-sc": "^5.2.5",
-    "@napi-rs/canvas": "^0.1.80",
+    "@napi-rs/canvas": "^1.2.1",
     "entities": "^6.0.1",
     "gray-matter": "^4.0.3",
     "hexo": "^8.1.2",
